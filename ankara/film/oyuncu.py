@@ -45,7 +45,10 @@ def binici(b, yuzk, baslik, kaf=KIZIL, kusak=ALTIN, faz=0., desen=None, cizme=rg
 def atli(b, kim, x, y, s=1., yon=1, faz=0., yur=0., kos=0., sah=0., at_=None, ifade=None, bin=None, t=0., **k):
     """sah: şahlanma açısı (rad)."""
     K = KIM[kim]; o = dict(K['y']); o.update(ifade or {}); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.tasi(-110, 0); b.don(-sah); b.tasi(110, 0); A = dict(col=DORU, ortu=rgb('24407e'), dizgin=KIZIL, boyun=.12); A.update(at_ or {}); at(b, 0, 0, 1, 1, faz, yur=yur, kos=kos, t=t, **A); b.tasi(0, -4*abs(math.sin(faz))*yur-14*kos*abs(math.sin(faz)))
-    B = dict(kaf=K['kaf'], kusak=K['kusak'], desen=K.get('desen'), kurk=K.get('kurk')); B.update(bin or {}); binici(b, o, baslik_(kim), faz=faz, t=t, **B); b.restore()
+    B = dict(kaf=K['kaf'], kusak=K['kusak'], desen=K.get('desen'), kurk=K.get('kurk')); B.update(bin or {}); 
+    kl = B.get('kol_', ((26, 66), (88, 92))); u_ = 0. if B.get('elde') else sm(kl[1][1], -20, 30); kl = ((kl[0][0], kl[0][1]+(max(kl[0][1], 64)-kl[0][1])*u_), (kl[1][0]+(min(kl[1][0], 94)-kl[1][0])*u_, kl[1][1]+(max(kl[1][1], 90)-kl[1][1])*u_)); B['kol_'] = kl; bn = A['boyun']; ex, ey, a_ = 212-60*bn-4, -396+110*bn+2, A.get('bas', 0.); eg = B.get('egil', 0.); el_ = lambda p: (-14+p[0]*math.cos(eg)-p[1]*math.sin(eg), -252+p[0]*math.sin(eg)+p[1]*math.cos(eg)); ag = (ex+.92*(90*math.cos(a_)-128*math.sin(a_)), ey+.92*(90*math.sin(a_)+128*math.cos(a_))); diz = B.pop('dizgin', B.get('elde') is None and kl[1][1] > -20)
+    if diz: r_ = kar(A['dizgin'] or KIZIL, SIYAH, .22); p = el_((-24+kl[1][0], -128+kl[1][1])); b.kordon(egri([p, ((p[0]+ag[0])/2, max(p[1], ag[1])+16+5*math.sin(faz)*(yur+.2)), ag], False), r_, 6.5, met=0, h=30)      # dizgin elden geme iner
+    binici(b, o, baslik_(kim), faz=faz, t=t, **B); b.restore()
 def igne(b, x, y, L, a, w=9., col=rgb('dfe3ea'), flama=None, t=0., h=40, ip_=None):
     """Mızrak: dev bir iğne. (x,y) ucu; a yönü (0 = dik yukarı); gözünden iplik ya da flama geçer."""
     b.save(); b.tasi(x, y); b.don(a); p = egri([(0, 0, 's'), (w*.34, w*5), (w*.5, w*14), (w*.5, L-w*3), (w*.75, L-w), (0, L+w, 's'), (-w*.75, L-w), (-w*.5, L-w*3), (-w*.5, w*14), (-w*.34, w*5)]); b.parca(p, col, 'atlas', h, w*.9, w*.7, aci=1.57, dokuH=0, ton=(-w*.5, 0, w*.5, 0, (255, 255, 255)))

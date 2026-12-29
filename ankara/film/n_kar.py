@@ -37,7 +37,7 @@ def kar_(b, t):
     if t < T_ge(1): ucan(b, t)
     kl = sm(t, a-.3, a+.1)*(1-sm(t, T_ge(0)+.3, T_ge(1)+.5)); bx = kf(t, (T0(), (.8, 0)), (y+.5, (.8, 0)), (b_+.1, (.8, 0)), (b_+.55, (-.95, .12)), (y1('I14')+2, (-.95, .12))); sok = sm(t, T_ge(0)+.2, T_ge(1)+.2)
     hop = 5*abs(math.sin(t*2.1)); s_e.sancak(b, MX-150, MY-4, .98, MUS, t, 1, ruz=1.5) if False else None
-    atli(b, 'musa', MX, MY+hop*.3, 1.0, 1, t*2., .10, 0., at_=dict(col=DORU, ortu=rgb('7a4a1c'), boyun=.06*kl, kulak=.5*sok), ifade=dict(cat=lerp(.8, .15, sok), kas=.1+.7*sok, bak=bx, goz=(1.+.18*sok)*kirp_goz(t, T0()+1., b_+.35, K4('gidiyorlardı')+.1)), bin=dict(pelerin=rgb('c98f1e'), ruz=1., kol_=((34, lerp(30, -6, kl)), (lerp(74, 118, kl), lerp(30, -70, kl))), elde=(lambda q, p: igne(q, p[0]+60, p[1]-60, 210, .75, 12, rgb('dfe3ea'), h=120)) if kl > .05 else None), t=t)
+    atli(b, 'musa', MX, MY+hop*.3, 1.0, 1, t*2., .10, 0., at_=dict(col=DORU, ortu=rgb('7a4a1c'), boyun=.06*kl, kulak=.5*sok), ifade=dict(cat=lerp(.8, .15, sok), kas=.1+.7*sok, bak=bx, goz=(1.+.18*sok)*kirp_goz(t, T0()+1., b_+.35, K4('gidiyorlardı')+.1)), bin=dict(pelerin=rgb('c98f1e'), ruz=1., kol_=((34, lerp(30, -6, kl)), (lerp(74, 118, kl), lerp(30, -70, kl))), elde=(lambda q, p: igne(q, p[0]+128, p[1]-138, 210, .75, 12, rgb('dfe3ea'), h=120)) if kl > .05 else None), t=t)
     if t >= T_ge(1): ucan(b, t)
     b.restore(); kar_yagisi(b, t, 110, a=1., ruz=-150)
 def gen_sirt(b): bolge(b, 'karsirt', sirt_, 900, 600, 2700, 1300, .8)

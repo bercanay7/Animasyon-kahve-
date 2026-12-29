@@ -26,14 +26,14 @@ def uc(b, t):
     p = egri(O+[((Ex+X0)/2+16, (Ey+Y0+110)/2+4), (X0+30, Y0+104)]); b.parca(p, BORDO, 'kadife', 92, 24, 16); [b.kivrim([(X0+26, Y0-60+48*k), ((Hx+X0)/2+8, (Hy+Y0)/2-14+20*k+5*w[k]), (Hx+8, Hy+4*k)], 13, 11, p) for k in range(4)]; b.kordon(egri(O, False), ALTIN, 6)
 ELX, ELY = -148, KY_-208                                                                   # perdeyi tutan elin yeri
 def yol_(b, t):
-    T = T0(); d = 118*(t-T)-300; cx, cy, z = kam(t); dunya_(b, t, d, cx, cy, z, 900.); b.save(); kamera(b, cx, cy, z); ka = K11('karar')
+    T = T0(); d = 118*(t-T)-300; cx, cy, z = kam(t); dunya_(b, t, d-680, cx, cy, z, 220.); b.save(); kamera(b, cx, cy, z); ka = K11('karar')
     if t < T+8: ordu(b, t, d+300)
     el = sm(t, ka-.1, ka+.55); bk = kf(t, (T, (.55, .1)), (y0('F05'), (.75, .3)), (K5('Oğullarının')-.1, (.75, .3)), (K5('Oğullarının')+.3, (-.75, .15)), (K5('oğullarından')+.2, (-.75, .15)), (K5('eve'), (.8, .0)), (K11('Bence')-.1, (.6, .35)), (ka-.3, (.6, .35)), (ka+.1, (-.6, .8)), (K11('kimse')-.1, (-.6, .8)), (K11('kimse')+.35, (.8, .0)))
     s = sm(t, K11('kimse')-.1, K11('kimse')+.4)
-    kafile(b, t, d, 0., .30, ruz=.5, mk=dict(ifade=dict(bak=bk, kas=-.05+.1*s, cat=.5+.35*s, goz=(.95+.08*s)*kirp_goz(t, T+2., T+5.2, K5('tepede')+.4, y1('F05')+.6, K11('ne')+.5, K11('Bence')+.5, ka+.9, y1('F11')+.9)), kol1=((lerp(-34, -52, el), lerp(74, 70, el)), (lerp(22, -42, el), lerp(128, 134, el)))))
+    kafile(b, t, d, 0., .30, ruz=.5, mk=dict(ifade=dict(bak=bk, kas=-.05+.1*s, cat=.5+.35*s, goz=(.95+.08*s)*kirp_goz(t, T+2., T+5.2, K5('tepede')+.4, y1('F05')+.6, K11('ne')+.5, K11('Bence')+.5, ka+.9, y1('F11')+.9)), kol1=((-34, 74), (22, 128)) if el < .02 else None))
     uc(b, t)
-    if el > .4:                                                                             # parmaklar kumaşın üstüne kapanır
-        T_ = KIM['musa']['y']['ten']; k = sm(t, ka+.35, ka+.7); [b.parca(egri([(ELX-30, ELY-20+13*i), (ELX-4, ELY-25+13*i), (ELX+lerp(26, 12, k), ELY-20+13*i), (ELX+lerp(28, 13, k), ELY-11+13*i), (ELX-4, ELY-11+13*i), (ELX-30, ELY-8+13*i)]), T_, 'ten', 104+i, 7, 6) for i in range(4)] if k > .05 else None
+    if el >= .02:                                                                           # perdeyi tutan kol, kumaşın önünde
+        C = KIM['musa']; sx_, sy_ = -262+.07*0+66*1.02*1.02, KY_+44-396*1.02; o = lambda p, q: (lerp(p[0], q[0], el), lerp(p[1], q[1], el)); kol(b, [(sx_, sy_), o((sx_+34*1.02, sy_+66*1.02), (sx_+44, sy_+100)), o((sx_-22*1.02, sy_+120*1.02), (ELX-16, ELY-4))], 56, 38, C['kaf'], h=104, ten=C['y']['ten'], els=1.3, a=None if el < .5 else 1.1)
     a_ = .55+.45*sm(t, T+4, y0('F05')); y_ = 1-.7*sm(t, K5('eve'), K11('Bence')); sis(b, t, KY_+8, 1.0, .42*a_*y_, 8, 26., 440, h=150, x0=-1900, ad=470); sis(b, t+9, KY_+120, 1.5, .46*a_*y_, 7, 34., 470, h=156, x0=-1900, ad=560); b.restore()
     b.boya(dik(-60, 600, 1980, 1140), (226, 224, 230), .42*a_*y_, 70)
 def isik_y(t):

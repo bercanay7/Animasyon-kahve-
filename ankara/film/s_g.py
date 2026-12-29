@@ -52,7 +52,7 @@ def harita(b, t, kardes_=True, uc=True):
         (b.restore() if on < 1 else None); b.restore()
     # Musa: yeşilin arkasında, sarı
     mu = sm(t, T_m()+.95, T_m()+1.4)
-    if mu > 0 and kardes_: b.save(); b.kirp(dik(1100, 0, 1700, 462)); boydan(b, 'musa', 1452, lerp(560, 452, mu), .50, -1, dict(bak=(.7, 0), kas=.2, cat=.4), t=t); b.restore()
+    if mu > 0 and kardes_ and YT[0] is None: b.save(); b.kirp(dik(1100, 0, 1700, 462)); boydan(b, 'musa', 1452, lerp(560, 452, mu), .50, -1, dict(bak=(.7, 0), kas=.2, cat=.4), t=t); b.restore()
     for i, (kim, P, col, ad, F, Y_, TT) in enumerate(UC):
         u = yay(t, TT(), TT()+.42, 1.4)
         sn_ = (1-sm(t, T_2()-.50, T_2()-.05)) if kardes_ else 0            # künyeler, eller gelmeden kapanır

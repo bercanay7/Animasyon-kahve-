@@ -130,7 +130,7 @@ def adam(b, x, y, s=1., yon=1, col=KIZIL, etek=None, ic=FIL, kusak=ALTIN, kaftan
     b.don(egil); ek = 34*abs(q); et = etek or col; sal = 8*math.sin(t*1.7+faz)*(.4+yur)
     if arka: arka(b)
     OM = (-70*o, -404), (66*o, -400)
-    kol(b, [(OM[1][0]-6, OM[1][1]+8), (OM[1][0]+kol2[0][0], OM[1][1]+kol2[0][1]), (OM[1][0]+kol2[1][0], OM[1][1]+kol2[1][1])], 48, 34, kar(col, SIYAH, .28), mat, 4, tut=tut[1], ten=(yuzk or {}).get('ten', TEN))
+    if kol2: kol(b, [(OM[1][0]-6, OM[1][1]+8), (OM[1][0]+kol2[0][0], OM[1][1]+kol2[0][1]), (OM[1][0]+kol2[1][0], OM[1][1]+kol2[1][1])], 48, 34, kar(col, SIYAH, .28), mat, 4, tut=tut[1], ten=(yuzk or {}).get('ten', TEN))
     G = egri([(-40, -432), (-84*o, -404), (-92*o*k_, -330), (-78*k_, -262), (-96*k_-ek*.5, -150), (-112*k_-ek+sal*.4, -52, 's'), (-40+sal, -40), (40+sal, -38), (110*k_+ek+sal, -50, 's'), (92*k_+ek*.5, -150), (72*k_, -262), (84*o*k_, -330), (80*o, -402), (40, -432)]); b.parca(G, col, mat, 7, 60, 32, pay=4)
     if desen == 'cinte': cintemani(b, G, -150, -420, 150, -30, 62, cap or kusak, col, .52)
     elif callable(desen): b.save(); b.kirp(G); desen(b); b.restore()
@@ -145,6 +145,6 @@ def adam(b, x, y, s=1., yon=1, col=KIZIL, etek=None, ic=FIL, kusak=ALTIN, kaftan
     b.save(); b.tasi(4, -478); b.don(bas); b.bas_olc = s; yuz(b, 0, 0, bb, **(yuzk or {})); 
     if baslik: b.save(); b.olc(bb); baslik(b); b.restore()
     b.bas_olc = 1.; b.restore()
-    kol(b, [(OM[0][0]+4, OM[0][1]+8), (OM[0][0]+kol1[0][0], OM[0][1]+kol1[0][1]), (OM[0][0]+kol1[1][0], OM[0][1]+kol1[1][1])], 54, 36, kaftan or col, mat, 22, tut=tut[0], ten=(yuzk or {}).get('ten', TEN))
+    if kol1: kol(b, [(OM[0][0]+4, OM[0][1]+8), (OM[0][0]+kol1[0][0], OM[0][1]+kol1[0][1]), (OM[0][0]+kol1[1][0], OM[0][1]+kol1[1][1])], 54, 36, kaftan or col, mat, 22, tut=tut[0], ten=(yuzk or {}).get('ten', TEN))
     b.dol = e; b.restore()
 __all__ = [n for n in globals() if not n.startswith('__')]                                    # alt çizgili adlar da geçsin

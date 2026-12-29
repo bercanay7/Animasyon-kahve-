@@ -51,21 +51,33 @@ def yagmur(A, B, u, t, S, n=64):
         if d < h: o[d:, x0:x1] = A[:h-d, x0:x1]; e = max(1, int(2*S)); (o.__setitem__((slice(d, None), slice(x0, x0+e)), (o[d:, x0:x0+e]*.6).astype(np.uint8)) if d else None)
         if 0 < d < h: s_ = int(26*S); y = max(0, d-s_); o[y:d, x0:x1] = (o[y:d, x0:x1]*np.linspace(1, .5, d-y)[:, None, None]).astype(np.uint8)
     return o
+_KG = {}
+def _kagit(h, w):
+    """Mektubun arka yüzü: lifli kâğıt, kenarı koyuca."""
+    if (h, w) not in _KG:
+        r = np.random.default_rng(5); n = cv2.resize(r.normal(0, 1, (h//3+1, w//9+1)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)*.030+cv2.resize(r.normal(0, 1, (h//40+2, w//40+2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)*.035; _KG[(h, w)] = (np.array([238, 223, 188], np.float32)[None, None]*(1+n[..., None]))
+    return _KG[(h, w)]
 def katla(A, B, u, t, S, yon=1, muhur=(46, 122, 74)):
-    """Kare bir mektup gibi üçe katlanır, mühürlenir, uçar gider."""
-    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; k1, k2, uc = _s(min(1, u/.30)), _s(min(1, max(0, (u-.22)/.30))), max(0, (u-.56)/.44); P = np.zeros_like(A).astype(np.float32); M = np.zeros((h, w), np.float32); a, c = h//3, h-h//3; ar = np.array([236, 220, 184], np.float32); P[a:c] = A[a:c]; M[a:c] = 1
-    def seritle(src, k, ust):                                                               # k 0: açık, 1: ortanın üstüne kapanmış
+    """Kare bir mektup gibi katlanır (üst, alt, iki yan), küçülür; yeşil bağı ve mührüyle iki kişinin arasından yukarı uçar."""
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; k_ = lambda a, b: _s(min(1, max(0, (u-a)/(b-a)))); k1, k2, k3, k4 = k_(0, .20), k_(.13, .33), k_(.28, .44), k_(.38, .54); uc = max(0, (u-.60)/.40); a, c = h//3, h-h//3; e, g = w//3, w-w//3; K = _kagit(h, w); P = np.zeros((h, w, 3), np.float32); M = np.zeros((h, w), np.float32); P[a:c] = A[a:c, :, :3]; M[a:c] = 1; go = lambda k: 1-.38*math.sin(math.pi*k)
+    def dik_(src, arka, k, ust):                                                          # k 0: açık, 1: ortanın üstüne kapanmış
         q = 1-2*k; n = int(abs(q)*src.shape[0])
         if n < 1: return
-        s = (src if q > 0 else np.full_like(src, ar)[:] if False else np.broadcast_to(ar, src.shape).astype(np.float32)); s = cv2.resize(np.ascontiguousarray(s.astype(np.float32)), (w, n), interpolation=cv2.INTER_AREA)*(1-.35*math.sin(math.pi*k))
-        if ust: y0, y1 = (a-n, a) if q > 0 else (a, a+n)
-        else: y0, y1 = (c, c+n) if q > 0 else (c-n, c)
-        P[y0:y1] = s[:y1-y0]; M[y0:y1] = 1
-    seritle(A[c:], k2, False); seritle(A[:a], k1, True)
-    if k1 > .5 and k2 > .5: seritle(A[c:], k2, False)
-    if k2 > .95: cv2.circle(P, (w//2, h//2), int(62*S), tuple(float(v)*.7 for v in muhur), -1, cv2.LINE_AA); cv2.circle(P, (w//2, h//2), int(52*S), tuple(float(v) for v in muhur), -1, cv2.LINE_AA)
-    z = lerp(1., .62, _s(min(1, u/.6)))*lerp(1., .20, uc**1.4); an = yon*(-14*_s(min(1, max(0, (u-.3)/.3)))-40*uc); X = w/2+yon*w*.95*uc**1.7; Y = h/2-h*.50*math.sin(uc*2.2)*uc; R = cv2.getRotationMatrix2D((w/2, h/2), an, z); R[0, 2] += X-w/2; R[1, 2] += Y-h/2
-    p = cv2.warpAffine(P, R, (w, h), flags=cv2.INTER_AREA if z < .6 else cv2.INTER_LINEAR); m = cv2.warpAffine(M, R, (w, h)); g = cv2.GaussianBlur(np.roll(np.roll(m, int(18*S), 0), int(12*S), 1), (0, 0), 16*S); f = B.astype(np.float32)*(1-.5*g*(1-m))[..., None]; return np.clip(f*(1-m[..., None])+p*m[..., None]*1.0+(p*0), 0, 255).astype(np.uint8)
+        s = cv2.resize(np.ascontiguousarray((src if q > 0 else arka)[..., :3].astype(np.float32)), (w, n), interpolation=cv2.INTER_AREA)*go(k); y0, y1 = ((a-n, a) if q > 0 else (a, a+n)) if ust else ((c, c+n) if q > 0 else (c-n, c)); P[y0:y1] = s[:y1-y0]; M[y0:y1] = 1; (cv2.line(P, (0, y1 if ust else y0), (w, y1 if ust else y0), (150, 128, 92), max(1, int(3*S))) if q < 0 else None)
+    dik_(A[c:], K[c:], k2, False); dik_(A[:a], K[:a], k1, True)
+    if k1 > .5 and k2 > .5: dik_(A[c:], K[c:], k2, False)
+    def yan_(k, sol):
+        n0 = e if sol else w-g; q = 1-2*k; n = int(abs(q)*n0); src = P[a:c, :e].copy() if sol else P[a:c, g:].copy(); (P[a:c].__setitem__((slice(None), slice(0, e) if sol else slice(g, w)), 0), M.__setitem__((slice(a, c), slice(0, e) if sol else slice(g, w)), 0))
+        if n < 1: return
+        s = cv2.resize(np.ascontiguousarray(src if q > 0 else K[a:c, :n0]), (n, c-a), interpolation=cv2.INTER_AREA)*go(k); x0, x1 = ((e-n, e) if q > 0 else (e, e+n)) if sol else ((g, g+n) if q > 0 else (g-n, g)); P[a:c, x0:x1] = s; M[a:c, x0:x1] = 1; (cv2.line(P, (x1 if sol else x0, a), (x1 if sol else x0, c), (150, 128, 92), max(1, int(3*S))) if q < 0 else None)
+    if k3 > 0: yan_(k3, True)
+    if k4 > 0: yan_(k4, False)
+    if k3 > .5 and k4 > 0 and k4 < .5: pass
+    b_ = _s(min(1, max(0, (u-.50)/.08)))
+    if b_ > 0:                                                                             # yeşil bağ ve mühür
+        m = tuple(float(v) for v in muhur); y = h//2; x = w//2; r = int(16*S); cv2.rectangle(P, (int(x-(x-e)*b_), y-r), (int(x+(g-x)*b_), y+r), m, -1); cv2.rectangle(P, (x-r, int(y-(y-a)*b_)), (x+r, int(y+(c-y)*b_)), m, -1); [cv2.circle(P, (x, y), int(q*S*b_), tuple(v*f for v in m), -1, cv2.LINE_AA) for q, f in ((54, .62), (45, 1.06), (30, .84))]
+    z = lerp(1., .66, k_(.10, .56))*lerp(1., .30, uc**1.2); an = yon*(-9*k_(.35, .6)+34*uc); X = w/2+yon*w*.05*math.sin(uc*5); Y = h/2+h*.05*math.sin(math.pi*min(1, uc*3))-h*.80*uc**1.9; R = cv2.getRotationMatrix2D((w/2, h/2), an, z); R[0, 2] += X-w/2; R[1, 2] += Y-h/2
+    p = cv2.warpAffine(P, R, (w, h), flags=cv2.INTER_AREA if z < .6 else cv2.INTER_LINEAR); m = cv2.warpAffine(M, R, (w, h)); g_ = cv2.GaussianBlur(np.roll(np.roll(m, int(18*S), 0), int(12*S), 1), (0, 0), 16*S); f = B[..., :3].astype(np.float32)*(1-.5*g_*(1-m))[..., None]; return np.clip(f*(1-m[..., None])+p*m[..., None], 0, 255).astype(np.uint8)
 def gozkapagi(A, B, u, t, S):
     """Göz kapanır, açılır: iki kapak, kirpikler; A'dan B'ye bakışın içinden geçilir."""
     A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; o = (A if u < .46 else B).copy(); q = _s(min(1, u/.40)) if u < .46 else 1-_s(max(0, (u-.52)/.48)); X = np.linspace(-1, 1, w); kub = 1-.55*X**2; us = lerp(-.12, .56, q)*h*np.where(q > .97, 1., kub*q+1*(1-q)*0+(1-q)*(-.2)+q*(1-kub)*q); al = h-lerp(-.12, .46, q)*h*(kub*(1-q)+q)
