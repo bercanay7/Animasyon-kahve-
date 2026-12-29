@@ -81,6 +81,7 @@
     - `yayin.md`: başlık, bölüm zaman damgalı açıklama, künye ve kaynaklar, etiketler, SRT, bitiş ekranı, kapak testi.
     - Arama: niyete uyan ana kelime açıklamanın ilk cümlesinde ve anlatımda geçer; bölüm damgalarının adları ikincil arama ifadeleriyle yazılır; yüklenen dosyanın adı ana kelimedir (etkisi küçük, maliyeti yok).
     - Bitiş ekranı tarifi son karenin kendisinden yazılır.
+    - **Her filmin sonunda tek cümlelik sesli abone çağrısı olur** (kullanıcı, 29 Aralık; Truva'dan beri atlanmıştı). Filmin son sözüne binmez: film biter, sonra o filmin kendi malzemesiyle 12-15 saniyelik ayrı bir kart gelir; içinde abone öğesi ve sıradaki video için yer ayrılır. Metni asıl seslendirmeyle birlikte okutulur. Örnek: `ankara/film/n_kapanis.py`, `ankara/ses/kapanis_ses.py`, `ankara/film/kapat.py`.
     - **Videolar birbirine bağlanır:** bitiş ekranında anlatımın adını verdiği video kalır, ikinci öğe aynı şeritteki komşu video ya da oynatma listesi olur; sabit yorum da ona bağlanır. Yeni video yayına girince bir önceki videonun bitiş ekranına eklenir. (27 Kasım öncesi bitiş ekranı payı %0,1.)
     - Üç kopya:
       - YouTube için yüksek kalite (≤ 400 MiB, `SendUserFile` sınırı);

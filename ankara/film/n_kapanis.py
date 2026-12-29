@@ -6,7 +6,7 @@ import s_l                                                                      
 SON = {'t': 14.4}; VO = 1.25                                                              # sesin kart içindeki başlangıcı
 W_ = lambda x: VO+x
 T_DUG, T_SEN, T_ZK, T_AB, T_SO = W_(.80), W_(1.84), W_(3.12), W_(4.08), W_(4.96)           # düğme, o da sende, Zaman Kuryesi, abone ol, sana bir soru
-BX, BY, BR = 1400, 428, 150; BOS_ = (196, 286, 836, 646)                                  # düğme; 16:9 boş yer
+BX, BY, BR = 1400, 420, 148; BOS_ = (196, 286, 836, 646)                                  # düğme; 16:9 boş yer
 RENK = (rgb('c8342e'), rgb('3a62b0'), rgb('d8a21e'), rgb('2f8a4c'))                        # Süleyman, İsa, Musa, Mehmed
 T_GIR, T_DUR = T_AB-.1, W_(6.1); T_UC = T_DUR+.05                                          # kurye: giriş, duruş; mektubun uçuşu
 def dugme(b, x, y, R, h, t):
@@ -17,7 +17,7 @@ def dugme(b, x, y, R, h, t):
         if u > 0: b.ip(egri([(x-q, yy), (x-q+q*u, yy-5*u), (x-q+2*q*u, yy)], False), c, 11, 1., 7, .6)
     a, e = T_SEN-.30, T_SEN+1.02; v = ln(t, a, e+.5)
     if 0 < v < 1:                                                                          # iğne: ipliklerin ucunda gezer, sonra sağ üste çıkar
-        i = min(3, max(0, int((t-T_SEN-.02)/.24))); u = sm(t, T_SEN+.02+.24*i, T_SEN+.24+.24*i); yy = y+(-q if i < 2 else q)+(-6.5 if i % 2 == 0 else 6.5); g = 1-sm(t, a, T_SEN+.02); c = sm(t, e-.04, e+.5); igne(b, x-q+2*q*u+420*g+700*c, yy-330*g-620*c, 190, .72+math.pi, 12, (236, 230, 214), h=150)
+        i = min(3, max(0, int((t-T_SEN-.02)/.24))); u = sm(t, T_SEN+.02+.24*i, T_SEN+.24+.24*i); yy = y+(-q if i < 2 else q)+(-6.5 if i % 2 == 0 else 6.5); g = 1-sm(t, a, T_SEN+.02); c = sm(t, e-.04, e+.5); igne(b, x-q+2*q*u+420*g+700*c, yy-330*g-620*c, 190, .72+math.pi, 14, (236, 230, 214), h=66, ip_=RENK[i])
 def _yer(b):
     cig_bez(b)
     for P, c, c2, sd, h in (([(-60, 842), (420, 770), (980, 838), (1560, 762), (2000, 826)], '9db0a0', '8ba292', 611, 6), ([(-60, 884), (640, 838), (1240, 886), (1980, 836)], 'a9b06a', '95a058', 612, 12)): q = tepe(b, P, rgb(c), h=h, kabH=22); tarla(b, q, P, sd, rgb(c), rgb(c2), 11, 130, .8, .2)
@@ -35,13 +35,15 @@ def sahne(t, S):
     dugme(b, dx, dy-16*kalk, BR, 60+60*kalk, t)
     if k < 1: cig_kol(b, [(hx+1150, hy+820), (hx+470, hy+330), (hx+34, hy+34)], 160, 98, h=170, els=2.8, a=3.75, tut=False)
     u = sm(t, T_ZK-.15, T_ZK+1.0); yazi(b, 'Zaman Kuryesi', 960, 186, 124, rgb('8e2f35'), u, 'atlas', 16) if u > 0 else None
-    u = sm(t, T_AB-.1, T_AB+.75); yazi(b, 'Abone ol', BX, 712, 124, rgb('8e2f35'), u, 'atlas', 16) if u > 0 else None
+    u = sm(t, T_AB-.1, T_AB+.75); yazi(b, 'Abone ol', BX, 722, 120, rgb('8e2f35'), u, 'atlas', 16) if u > 0 else None
     # kurye: soldan dörtnala gelir, durur; mektup boş yere uçar
     v = ln(t, T_GIR, T_DUR); s = .46; X = lerp(-260, 1010, 1-(1-v)**1.7); hiz = (1-v)**.7 if v < 1 else 0.; uc = sm(t, T_UC, T_UC+.62)
+    sal = sm(t, T_UC+1.2, T_UC+1.65)*(1-sm(t, T_UC+4.2, T_UC+4.7))                          # sonra el sallar
     if v > 0:
-        atli(b, 'haberci', X, 962, s, 1, t*11 if v < 1 else T_DUR*11, .05+.95*hiz, .8*hiz, at_=dict(col=KULA, ortu=rgb('8e2f35'), boyun=.05, bas=.03*math.sin(t*1.6)), ifade=dict(bak=(.7 if uc < .5 else -.5, -.1 if uc < .5 else -.4), cat=-.2, gul=.8, goz=1.*kirp_goz(t, T_DUR+1.3, T_DUR+3.4)), bin=dict(pelerin=rgb('8e2f35'), ruz=.2+.8*hiz), t=t)
-        A0 = np.array([X+26, 962-300*s/.46*.62]); B0 = np.array([(x0+x1)/2, (y0_+y1_)/2]); P = A0+(B0-A0)*uc; ac = sm(t, T_UC+.62, T_UC+1.0)
-        if ac < 1: mektup(b, P[0], P[1]-150*math.sin(math.pi*uc), lerp(74, 250, uc)*(1-.0*ac), -.12+6.283*uc*-1*0+.5*math.sin(math.pi*uc))
+        atli(b, 'haberci', X, 962, s, 1, t*11 if v < 1 else T_DUR*11, .05+.95*hiz, .8*hiz, at_=dict(col=KULA, ortu=rgb('8e2f35'), boyun=.05, bas=.05*math.sin(t*1.6)+.10*sal*max(0, math.sin(t*3.2))), ifade=dict(bak=(.7 if uc < .5 else -.5, -.1 if uc < .5 else -.4), cat=-.2, gul=.8, goz=1.*kirp_goz(t, T_DUR+1.3, T_DUR+3.4)), bin=dict(dict(pelerin=rgb('8e2f35'), ruz=.2+.8*hiz+.14*math.sin(t*2.1)), **({} if sal < .01 else dict(elde=lambda c, p: el(c, p[0]-2, p[1]+6, -1.72+.30*math.sin(t*7.5), lerp(.5, 1.45, sal), KIM['haberci']['y']['ten'], False, 40), uzak=((20.8, 59.4), (79.2, 92)), kol_=((lerp(26, -40, sal), lerp(66, 2, sal)), (lerp(88, -54+17*math.sin(t*7.5), sal), lerp(92, -88+4*math.sin(t*7.5+1), sal)))))), t=t)
+        A0 = np.array([X+44, 842-6*abs(math.sin(t*11))*hiz]); B0 = np.array([(x0+x1)/2, (y0_+y1_)/2]); P = A0+(B0-A0)*uc; ac = sm(t, T_UC+.62, T_UC+1.0)
+        ze = 1-sm(t, T_UC+.70, T_UC+1.12)                                                  # zarf soru büyürken arkasında küçülür
+        if ze > .02: mektup(b, P[0], P[1]-150*math.sin(math.pi*uc), lerp(58, 250, uc)*ze, -.12+.5*math.sin(math.pi*uc))
         if ac > 0: b.save(); b.tasi(B0[0], B0[1]); b.olc(ac); b.don(.05*math.sin(t*1.9)); yazi(b, '?', 0, 112, 320, rgb('8e2f35'), 1., 'atlas', 60, font='Fraunces-Black.ttf', kont=rgb('d9a441')); b.restore()
     Q = dik(40, 36, 1880, 1044, 14); b.kordon(Q, rgb('a83a34'), 12, h=6, met=.2); b.restore(); return b, CIG_L, None
 _k = kareci(sahne)
