@@ -16,25 +16,29 @@ Arada ne oldu, kaça patladı? Cevabı o tepede babasının yanında kalan oğla
 
 Bölümler
 0:00 Bir yol, bir cenaze
-0:44 Yıldırım
-1:02 Beş kardeş, bir oda
-1:46 Doğudan gelen
-2:00 Ankara, 1402
-2:50 Tepe
-3:16 Demir kafes var mıydı?
-4:23 Eve dönüş yolu
-4:51 Üçe bölünen ev
-5:35 Altı yıl
-6:26 Denizin öte yakası
-7:45 Bir gümüş para
-8:12 Kim, hangi gece gidecek?
-9:09 Keçe külah
-9:47 Çamurlu, 1413
-10:45 Devlet geri geldi
-10:54 Sorun var mı?
-12:44 Kanun
-12:58 Bursa'da eski bir türbe
-13:35 Bütün resim
+0:46 Yıldırım
+1:04 Beş kardeş, bir oda
+1:40 Doğudan gelen
+1:55 Ankara, 1402
+2:48 Tepe
+3:14 Demir kafes var mıydı?
+3:51 Yedi ay
+4:21 Eve dönüş yolu
+4:50 Üçe bölünen ev
+5:21 Bursa'da bir mezar
+6:08 Altı yıl
+6:58 Karaman beyinin sofrası
+7:10 Denizin öte yakası
+8:06 Bir gümüş para
+8:32 Kim, hangi gece gidecek?
+9:20 Terzi
+9:41 Keçe külah
+10:24 Çamurlu, 1413
+11:22 Devlet geri geldi
+11:33 Soracağın bir şey var mı?
+13:24 Kanun
+13:39 Bursa'da eski bir türbe
+14:20 Kaça patladı?
 
 Kaynaklar
 Johann Schiltberger, Bondage and Travels, çev. J. B. Telfer, Hakluyt Society 1879 (kamu malı)
@@ -56,7 +60,7 @@ Bütün resimler bu film için kodla dikilmiş kumaş gibi çizildi; bugüne kal
 .
 İZLEDİKTEN SONRA OKU (filmin oyununu açık eder)
 Bayezid'in filleri görünce söylediği söz canlandırmadır, hiçbir kaynakta yazmaz. Fillerin sayısını yalnız Schiltberger verir: otuz iki.
-"Belki" ve "bence" ile söylenen her şey bizim yorumumuzdur: sayfa ve kuşak, perdenin dibi, iki kardeşin sofrası, ordugâhtaki yeşil çadır. Kronik yalnız Musa'nın kılık değiştirip karşı ordugâha girdiğini ve nasıl döndüğünü yazar.
+"Belki" ve "bence" ile söylenen her şey bizim yorumumuzdur: sayfa ve kuşak, perdenin dibi, iki kardeşin sofrası, terzinin o akşam diktiği kol ve keçe külah, ordugâhtaki yeşil çadır. Kronik yalnız Musa'nın kılık değiştirip karşı ordugâha girdiğini ve nasıl döndüğünü yazar.
 "Görünmez oldu" Neşrî'nin, "dedesinin yanına gönderdiler" Anonim'in, "babası gibi ettiler" Âşıkpaşazâde'nin sözü; hepsini bugünün Türkçesine sadeleştirdik. Süleyman için söylediğimiz söz bizim.
 Aynı olayları düz yazan kronikler de var. Biz örtülü olanları seçtik, film de bunu söylüyor.
 İsa'yı ve Süleyman'ı kimin öldürttüğü konusunda birden çok rivayet var. Bayezid'in ölümünde hastalık da intihar da yazılmış.
@@ -81,8 +85,8 @@ Bir sorum var, ama cevabı yazma: ilk hangi dakikada "bir dakika..." dedin? Yaln
 - **Mustafa'ya ne oldu?** "O ayrı bir film" de. Beğenilirse devam konusu hazır: Düzmece Mustafa.
 
 ## Kısa video kesilecekse
-- 10:56'dan sonrasını kesme, filmin bütün oyunu orada. 6:00–6:11, 7:31–7:45 ve 10:31–10:45 arası da tek başına çıkmasın.
-- Uygun parça: 2:17–2:37, fil anı. İkinci seçenek: 7:55–8:12, tırnak kadar bir gümüş para.
+- 11:33'ten sonrasını kesme, filmin bütün oyunu orada. 5:50–6:07, 7:52–8:05 ve 11:08–11:22 arası da tek başına çıkmasın.
+- Uygun parça: 2:11–2:31, fil anı. İkinci seçenek: 8:06–8:31, tırnak kadar bir gümüş para.
 
 ## Etiketler
 ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa çelebi, çelebi mehmed, emir süleyman, isa çelebi, 1402, osmanlı kuruluş dönemi, tarih, animasyon, zaman kuryesi
@@ -98,5 +102,5 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil** (savaş ve ölüm var).
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Ankara Savaşı - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sorusu 13:52'de gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
+6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 14:35'te gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.
