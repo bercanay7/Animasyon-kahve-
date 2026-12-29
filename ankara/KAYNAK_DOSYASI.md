@@ -147,3 +147,8 @@ Kaynaklar: **Öztürk 1999** (ZMAO 34b-35a, Giese Anonimi s. 56, Âşıkpaşazâ
 - **"Musa'nın dedesiyle birlikte savaşmış yaşlı Evrenos":** I. Murad'ın Rumeli fetihlerinde (https://kureansiklopedi.com/tr/detay/evrenosogullari).
 - **Saruca'nın daha önce görünmesi:** kronik onu yalnız son gün anar: "Musa'nun bir kulı var idi. Derzi Saruca dirlerdi." Terzisi olduğu kaynakta; kol dikmesi ve külahı onun dikmesi "belki" ile söylenir.
 - **"Sakalı yoldurulan ağa" ile beylerin Süleyman'dan geçişi:** yukarıda (Öztürk s. 52).
+
+## v7b'de eklenen sözler (29 Aralık)
+- **"O gün orada bir kardeşi de vardı":** Yakub, 1389 Kosova (yukarıda satır "Yakub"; Emecen dn. 3, Âşıkpaşazâde).
+- **"Sonunda güneye, Karaman'a kaçtı":** İsa'nın Karaman'a çekilmesi Neşrî'de (Öztürk dn. 17) ve TDV "Fetret Devri"nde (https://islamansiklopedisi.org.tr/fetret-devri; arama özetiyle görüldü, sayfa bu ortamdan açılmıyor). TDV sonunu Eskişehir'de bağlar; film Neşrî'nin sözünü aktarır, öteki rivayetler açıklamada.
+- **"Parada kimin adı varsa padişah odur":** sikke ve hutbe hükümdarlık alametidir; Osmanlı'da her yeni padişah kendi adına para bastırır (genel bilgi; DergiPark makalelerinde ortak, örn. https://dergipark.org.tr/en/download/article-file/4212971, arama özetiyle görüldü).
