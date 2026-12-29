@@ -265,3 +265,9 @@ Kullanıcının annesi söyledi. Tek kişinin sözü; ama ölçümle ve kendi me
 - **Yeni filmde akılda tutulacak üç soru:** Kimi seviyoruz? Onu kaybetmeden önce onunla kaç saniye geçirdik? Konuyu hiç bilmeyen biri ortadan girse kimin kim olduğunu anlar mı?
 - **Kullanıcının kendi sözü (29 Aralık):** "duyguyu üzüldü demek yerine karakterlerle bağ kurdurarak yaşatmak"; örneği Zweig'ın biyografileri. Kural değil, dönüş.
 - **Ankara'da denenen yol:** her kişiye kaynaktan tek bir insani ayrıntı verildi, kaybından önce. Olay eklenmedi. Ayrıntılar zaten kaynak dosyamızda duruyordu; ilk yazışta "bilgi" sayıp atlamıştık. Tutup tutmadığı film yayınlanınca bakılacak.
+
+## Ankara Savaşı'nın çizim dersleri (29 Aralık 2026; tek video, ikinci filmde görülmeden kural olmaz)
+- **Küçük ekranda başka şey olan şekiller:** küt uçlu pala bıyık (puro), kirişten sarkan fener (darağacı), kılıç altındaki kuşak (kayık), sert kenarlı ön sis (yırtık tül), aynı renk gövdenin önündeki aynı renk kol (kolsuz adam). Hepsi tam boyda doğru görünüyordu, 400 piksellik karede yakalandı.
+- **Yansımada nesne okunur kalmalı:** kılıcın ağzında sahne göstermek için önce kılıç kılıç gibi çizilir (balçak, kabza, tutan el), yansıma sonra.
+- **Savrulan geçiş varsayılan olunca söz söylemiyor:** geçişten önceki ve sonraki kare yan yana dizilince dönüşecek nesne çoğu yerde kendiliğinden çıktı. Bu yan yana levha kurgunun başında yapılırsa sahneler ona göre kurulur.
+- **Uzak kamera hazır katmana yaklaşınca ilmek erir:** yakın plan için yerel sık katman gerekir.

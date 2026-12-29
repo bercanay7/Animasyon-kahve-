@@ -200,3 +200,4 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Ten rengi davul derisi ve ortasında halka:** göğüs. Deri krem, dalga ortadan başlamaz.
 - **Çift sarmal duman:** DNA. Tek kıvrım.
 - **Sarığın altında saçı hiç görünmeyen çocuk:** kel. Şakakta saç gösterilir.
+- (Ankara, 29 Aralık) küt uçlu koyu pala bıyık (ağızda puro); kirişten sarkan tek fener (darağacı); tek başına havada kalan baş ya da başlık (geçişte bile: başsız beden).
