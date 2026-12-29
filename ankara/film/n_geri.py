@@ -18,7 +18,7 @@ def film_k(t, S, sakla=True):
     return im
 def kareler():
     """Şerit: bugünden geriye. (an, saklanır mı)"""
-    K = ykel; return [T0()-.03, y0('J11')+3.6, K('J12', 'para bastırdı')+1.2, y0('I14')+2.2, y0('H06')+2.5, y0('C08')+1.2, kos(T_v()-.6)]
+    K = ykel; return [T0()-.03, y0('J11')+3.6, K('J12', 'para bastırdı')+1.2, K('I14', 'yanına')-.2, y0('H06')+2.5, y0('C08')+1.2, kos(T_v()-.6)]
 def T_b(): return T0()+.35                                                               # şerit kımıldar
 def T_v(): return ykel('K05', 'kelimeyi')-.55                                            # Kosova'ya varış
 def kos(t):

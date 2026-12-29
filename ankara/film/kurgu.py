@@ -19,6 +19,7 @@ def harita(H):
     f.H = H; return f
 n_oda5_k = (700, 601, 1058, 802.4)                                                          # beş kardeşin odasında açık kitabın yeri (son kare)
 CADIR_K = (882, 522, 1042, 612)                                                            # haritada Karaman çadırının ağzı (geçiş anındaki kare)
+PERDE_K = (560, 250, 1240, 632)                                                            # tahtırevanın perdesi (F08'in sonu, F02'nin başı)
 P = []                                                                                     # [ad, başlangıç, kaynak, geçiş, süre]
 def eski(ad, bas, H, gec=None, sure=0., mod=None): h = harita(H); P.append((ad, bas, ('eski', h, mod), gec, sure))
 def yeni(ad, bas, modul, gec=None, sure=0., f='sahne'): P.append((ad, bas, ('yeni', modul, f), gec, sure))
@@ -38,8 +39,9 @@ yeni('ani_kusak', K('E06', 'hani')-.30, 'n_ani', 'erit', .5, 'kusak')
 eski('su2', K('E06', 'en iyi')-.30, H_SU, 'erit', .5)
 yeni('tepede', y0('E07')-1.6, 'n_tepe', ('bicim', dict(iz='tepede', pa=yuvarlak(1336, 372, 126), pb=yuvarlak(1385, 420, 137), ta=[q for q in yuvarlak(1336, 372, 126) if q[1] < 374], tb=[q for q in yuvarlak(1385, 420, 137) if q[1] < 474])), 1.0)
 # ---- D. Perde
-eski('perde', y0('F01')-1.4, [(y0('F01')-1.4, EB('F01')-.6), (y0('F01'), EB('F01')), (K('F01', 'Yanında'), k('F01', 'Onu')), (K('F01', 'iki'), k('F01', 'iki')), (y1('F01'), ES('F01')), (y0('F07'), EB('F07')), (K('F07', 'Timur'), k('F07', 'Timur')), (K('F07', 'konaklayınca'), k('F07', 'durunca')), (y1('F07'), k('F07', 'Yedi')-.5), (y0('F08'), k('F07', 'Yedi')+.6), (y1('F08'), ES('F08')), (y1('F08')+2., ES('F08')+.03)], 'gozkapagi', 1.1)
-yeni('aksehir', y0('F02')-1.2, 'n_aksehir', 'erit', .4)                                       # aynı kare sürer; yedi ay geçer, el çekilir
+eski('perde', y0('F01')-1.4, [(y0('F01')-1.4, EB('F01')-.6), (y0('F01'), EB('F01')), (K('F01', 'Yanında'), k('F01', 'Onu')), (K('F01', 'iki'), k('F01', 'iki')), (y1('F01'), ES('F01')), (y0('F07'), EB('F07')), (K('F07', 'Timur'), k('F07', 'Timur')), (K('F07', 'konaklayınca'), k('F07', 'durunca')), (y1('F07'), k('F07', 'Yedi')-.5), (y0('F08'), k('F07', 'Yedi')+.6), (K('F08', 'oturdu', True)+.5, ES('F08')), (K('F08', 'oturdu', True)+3., ES('F08')+.03)], 'gozkapagi', 1.1)
+yeni('iceride', K('F08', 'Belki babası')-.75, 'n_iceride', ('dal', dict(k=PERDE_K, rad=20)), 1.05, 'kare')                 # perdenin içine girilir; babasının anlattığı kumaşta yürür
+yeni('aksehir', y0('F02')-1.2, 'n_aksehir', ('pencere', dict(k=PERDE_K, rad=20)), 1.0)                                      # aynı pencereden dışarı; yedi ay geçer, el çekilir
 yeni('kaftan', y0('F09')-1.65, 'n_kaftan', 'perde', 1.35)                                    # tahtırevanın perdesi kapanır, Timur'un otağı açılır
 yeni('yol2', y0('F03')-1.0, 'n_yol2', 'savur', .7)
 # ---- E. Aynı ev
@@ -49,7 +51,10 @@ eski('cagiran', y0('H01')+.95, [(y0('H01')+.95, 343.9), (K('H01', "İsa'yı"), 3
 eski('mektup', K('H01', 'mektup')-.75, [(K('H01', 'mektup')-.75, 306.6), (y1('H01')+1.3, 313.6)], ('dal', dict(k=(676, 702, 792, 767))), .9)
 yeni('mezar', y0('H06')-1.3, 'n_mezar', 'katla', 1.3)
 yeni('ani_kapi', y0('H05')-1.45, 'n_ani', 'erit', 1.0, 'kapi')
-eski('isa', K('H05', 'hiç')-.75, [(K('H05', 'hiç')-.75, k('H01', 'geri geldi')-1.5), (K('H05', 'Dört'), k('H01', 'geri geldi')-.45), (K('H05', 'yenildi'), k('H01', 'yenildi')), (K('H05', 'geri'), k('H01', 'Yine geldi')), (y1('H05'), ES('H01')), (y0('H08'), k('H05', 'Nasıl')-.1), (K('H08', 'Bir tek'), k('H05', 'Bir tek')), (K('H08', 'Geri'), k('H05', 'Geri')), (y1('H08'), ES('H05')), (y0('H02'), EB('H02')), (K('H02', 'Orada'), k('H02', 'Orada')), (y1('H02'), ES('H02')), (y0('H03'), EB('H03')), (y1('H03'), ES('H03')+.8), (y0('I01'), EB('I01')), (K('I01', 'şairler'), k('I01', 'Şairleri')), (K('I01', 'hamam'), k('I01', 'hamamı')-.1), (y1('I01')+.2, k('I01', 'hamamı')+.75), (y1('I01')+1.4, k('I01', 'hamamı')+.89)], 'erit', .7)
+eski('isa', K('H05', 'nasıl')-.35, [(K('H05', 'nasıl')-.35, k('H05', 'Nasıl')-.45), (K('H05', 'nasıl'), k('H05', 'Nasıl')), (K('H05', 'gülerdi'), k('H05', 'gülerdi')), (K('H05', 'neyi'), k('H05', 'neyi')), (K('H05', 'kimse'), k('H05', 'kimse')), (K('H05', 'Kaç'), k('H05', 'Bir tek')-.2), (K('H05', 'Kaç')+1., k('H05', 'Bir tek')+.3)], 'erit', .5)
+eski('isa_kos', K('H05', 'Kaç')-.30, [(K('H05', 'Kaç')-.30, k('H01', 'geri geldi')-1.2), (K('H05', 'yenilip')-.15, k('H01', 'yenildi')-.10), (K('H05', 'geri'), k('H01', 'Yine geldi')), (K('H05', 'dört'), ES('H01')), (y1('H05')+1.5, ES('H01')+1.)], 'savur', .5)
+yeni('kapida', y0('H07')-1.5, 'n_kapida', 'erit', 1.0)
+eski('isa2', y0('H02')-1.35, [(y0('H02')-1.35, EB('H02')-1.2), (y0('H02'), EB('H02')), (K('H02', '"Orada'), k('H02', 'Orada')), (y1('H02'), ES('H02')), (y0('H03'), EB('H03')), (y1('H03'), ES('H03')+.8), (y0('I01'), EB('I01')), (K('I01', 'şairler'), k('I01', 'Şairleri')), (K('I01', 'hamam'), k('I01', 'hamamı')-.1), (y1('I01')+.2, k('I01', 'hamamı')+.75), (y1('I01')+1.4, k('I01', 'hamamı')+.89)], 'yanik', 1.3)
 eski('sofra', y0('I11')-1.15, [(y0('I11')-1.15, EB('I11')-.46), (y0('I11'), EB('I11')), (K('I11', 'aynı hocadan'), k('I11', 'Musa')), (K('I11', 'altı'), k('I11', 'Altı')), (K('I11', 'Belki'), k('I11', 'Belki')), (K('I11', 'Ne o'), ES('I11')-.2), (y1('I11')+1.6, ES('I11')+.34)], 'savur', .8)
 # ---- F. Ağabey
 yeni('izin', y0('I02')-1.1, 'n_izin', ('dal', dict(k=(914, 688, 1090, 787))), .9)

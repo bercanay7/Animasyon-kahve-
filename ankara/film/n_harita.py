@@ -50,7 +50,7 @@ def guney(b, t):
     d = sm(t, on-.52, on-.22); yo = -1 if d < .5 else 1                                  # kızıl sınırda durur, atını çevirir
     b.save(); b.tasi(x, y); b.olc(max(.12, abs(math.cos(math.pi*d))), 1); b.tasi(-x, -y); b.kat(1-sm(t, da-.10, da+.06)); atli_(b, t, x, y, yo, hz, .34*(1-.72*sm(t, da-.32, da+.02)), kas=.7*du, cat=.3+.4*du, bak=(.8, -.2*du)); b.restore(); b.restore(); b.restore()
 def kuzey(b, t):
-    T = T1(); c, kd, ge, so = B_('Sonra')-.15, T_kiyi(), B_('geçti'), T_son(); u, w = sm(t, c, kd), sm(t, kd+.02, so+.25)
+    T = T1(); c, kd, ge, so = y0('I14')-.15, T_kiyi(), B_('geçti'), T_son(); u, w = sm(t, c, kd), sm(t, kd+.02, so+.25)
     cx, cy, cz = kf(t, (T-.2, (1230, 754, 2.4)), (c+.1, (1190, 660, 1.72)), (kd-.15, (1040, 400, 1.60)), (ge, (850, 300, 1.52)), (so+.2, (720, 320, 1.74)), (so+1.2, (690, 330, 1.86))); b.save(); kamera(b, cx, cy, cz); zemin(b, t); mehmed_(b, t, c+.9)
     yazi(b, 'Karadeniz', 856, 296, 92, rgb('eef6f2'), sm(t, kd-.35, ge+.05), 'atlas', 16, kont=rgb('2f6a80'))
     b.boya(daire(456, 396, 76, 15), (20, 6, 16), .4, 9); boydan(b, 'suleyman', 430, 392, .50, 1, dict(bak=(.2+.55*sm(t, ge-.2, ge+.2), -.1), kas=.5*sm(t, ge, ge+.3), goz=(1.+.15*sm(t, ge, ge+.3))*kirp_goz(t, ge-.5)), t=t, kol1=((-40, 62), (-6, 104)), kol2=((44, 66), (30, 112)))

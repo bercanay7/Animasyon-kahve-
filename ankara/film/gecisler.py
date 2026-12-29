@@ -160,3 +160,13 @@ def kesim(A, B, u, t, S, y0_=905, y1_=862):
         U = O.Bez(S, saydam=True); y = float(np.interp(xb, X, yo)) if 0 <= xb <= 1920 else (y0_ if xb > 1920 else y1_); makas(U, xb+150, y+8, 1.55, -1.571+math.atan2(y0_-y1_, 1920)*-1*-1, .03+.17*abs(math.sin(q*math.pi*3.5)))
         o = isikli_ust(o, U, O.isik_((-.35, -.74, .58), (1.12, 1.02, .88), (.32, .30, .36), (.1, .08, .06), [], None, 1.05, ruz=0.), t, S)
     return np.clip(o, 0, 255).astype(np.uint8)
+
+_YN = {}
+def yanik(A, B, u, t, S, ox=.46, oy=.62):
+    """Bez yanar: ortasından tutuşur, kenarı kor, çevresi kömür; delikten yeni resim görünür."""
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]
+    if (h, w) not in _YN:
+        r = _r(577); kk = lambda n: cv2.resize(r.standard_normal((int(n*h/w)+3, n+3)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); d = np.hypot((xx-ox*w)/w, (yy-oy*h)/w*1.15); d2 = np.hypot((xx-.78*w)/w, (yy-.30*h)/w*1.15)+.16; _YN[(h, w)] = np.minimum(d, d2)+.050*kk(7)+.026*kk(19)+.011*kk(60)+.005*kk(170)
+    F = _YN[(h, w)]; lo, hi = np.percentile(F, [.02, 99.98]); e = lerp(lo-.10, hi+.05, u**1.25*.86+.14*u); D = F-e                                        # D<0: yanmış, delik
+    ac = np.clip(-D/.0025, 0, 1)[..., None]; ko = np.clip(1-D/.085, 0, 1)*(D > 0); kor = np.exp(-(np.maximum(D, 0)/.0085)**2)*(D > -.0025); ti = .85+.15*np.sin(F*260+t*13); a = A.astype(np.float32); a = a*(1-.93*(ko**1.6))[..., None]; a = a+(kor*ti)[..., None]*np.array([255, 128, 34], np.float32)*1.05+(np.exp(-(np.maximum(D, 0)/.05)**2)*(D > 0))[..., None]*np.array([90, 30, 6], np.float32)*.55
+    g = np.exp(-(np.maximum(-D, 0)/.030)**2)[..., None]*(D < 0)[..., None]; b = B.astype(np.float32)*(1-.35*g)+g*np.array([90, 38, 8], np.float32)*.6; return np.clip(a*(1-ac)+b*ac, 0, 255).astype(np.uint8)
