@@ -195,8 +195,10 @@ def kapi(t, S):
     w = 1-.90*ac; b.save(); b.tasi(1580, 0); b.olc(max(.06, w), 1); b.tasi(-1580, 0); kat(b, 'kanat', _kanat); b.restore()
     if ac < .9:                                                                           # eşik ışığı
         p = dik(1086, 994, 1086+494*w, 1008); b.boya(p, rgb('ffc868'), doku=None); b.isik(p, (255, 190, 90), .8*g); b.isik(yol([(1080, 1006), (1580, 1006), (1700, 1090), (900, 1090)], True), (255, 170, 70), .30*g, 16)
+        b.save(); b.kirp(dik(1086, 900, 1574, 1100))
         for v in gl: X = lerp(1000, 1660, v) if int((t-a)*.4) % 2 == 0 else lerp(1660, 1000, v); [(b.boya(dik(X+dx-26, 990, X+dx+26, 1010), (8, 5, 5), doku=None), b.sis(yol([(X+dx-26, 1006), (X+dx+26, 1006), (X+dx+60, 1090), (X+dx-60, 1090)], True), (0, 0, 0), .6, 8)) for dx in (0, 74)]
-    bk = sm(t, a+.4, a+1.3); kat(b, 'govde_y', _govde_y, x=-150, y=40); bas_(b, 604-150, 526+3*math.sin(t*1.5), 2.05, 1, .14-.16*bk, 'dos', kc=(14, 9, 9), golge=.8, bak=(.3+.6*bk, .8-.8*bk), goz=(.6+.45*bk)*goz_kirp(t, 6), kas=.45*bk, agiz=.10*bk*(1-sm(t, a+1.5, a+2.1))+.08*sm(t, s0('B06')+.2, s0('B06')+.5)*(1-sm(t, s0('B06')+1.2, s0('B06')+1.8)))
+        b.restore()
+    bk = sm(t, a+.4, a+1.3); kat(b, 'govde_y', _govde_y, x=-150, y=40); bas_(b, 604-150, 526+3*math.sin(t*1.5), 2.05, 1, .14-.16*bk, 'dos', kc=(14, 9, 9), golge=.8, bak=(.3+.6*bk, .8-.8*bk), goz=(.6+.45*bk)*goz_kirp(t, 6), kas=.45*bk, agiz=.10*bk*(1-sm(t, a+1.5, a+2.1))+.06*sm(t, s0('B06')+.2, s0('B06')+.5)*(1-sm(t, s0('B06')+1.2, s0('B06')+1.8)))
     b.restore(); cerceve(b); return b, harman(mum_l(300, 200, t, .55, 900, ek=[(1330, 1000, 160, 420, (1.8*g, 1.1*g, .5*g))]), dict(GECE_L, noktalar=[(1380, 420, 340, 900, (2.4, 1.6, .85))]), ac)
 def kasket(b, col=rgb('3b4152'), bant=NAR):
     """Asker kasketi: siperliksiz, yassı."""

@@ -1,5 +1,5 @@
 """Video çizer: python cek.py MODUL cikti.mp4 [--s 1] [--fps 30] [--a 0] [--b son] [--q 14]. Dört işlem, her biri kendi dilimini yazar; dilimler birleştirilir."""
-import sys, os, importlib, subprocess, time
+import sys, os, importlib, subprocess, time, multiprocessing
 os.environ['NUMBA_NUM_THREADS'] = '1'                                    # numba yüklenmeden önce; sonradan değişirse derleme durur
 from concurrent.futures import ProcessPoolExecutor
 def dilim(a):
@@ -13,5 +13,5 @@ if __name__ == '__main__':
     for k in list(O):
         if k in A: i = A.index(k); O[k] = float(A[i+1]); del A[i:i+2]
     m = importlib.import_module(A[0]); b = O['--b'] or m.SON['t']; fps = int(O['--fps']); i0, i1 = int(O['--a']*fps), int(b*fps); D = A[1]+'_d'; os.makedirs(D, exist_ok=True); n = max(4, (i1-i0)//(fps*4)); K = [i0+(i1-i0)*j//n for j in range(n+1)]; t0 = time.time()
-    with ProcessPoolExecutor(int(O['--n'])) as p: Y = list(p.map(dilim, [(A[0], f'{D}/{K[j]:06d}_{K[j+1]:06d}.mp4', K[j], K[j+1], fps, O['--s'], int(O['--q'])) for j in range(n)]))
+    with ProcessPoolExecutor(int(O['--n']), mp_context=multiprocessing.get_context('spawn'), max_tasks_per_child=2) as p: Y = list(p.map(dilim, [(A[0], f'{D}/{K[j]:06d}_{K[j+1]:06d}.mp4', K[j], K[j+1], fps, O['--s'], int(O['--q'])) for j in range(n)]))
     open(D+'/l.txt', 'w').write(''.join(f"file '{os.path.abspath(y)}'\n" for y in Y)); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', D+'/l.txt', '-c', 'copy', A[1]], check=True); print(A[1], i1-i0, 'kare', round(time.time()-t0), 'sn', flush=True)
