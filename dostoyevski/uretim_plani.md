@@ -1,0 +1,32 @@
+# Dostoyevski: üretim planı (30 Aralık 2026)
+
+> Filmin oyununu açık eder. Kullanıcı okumadan izleyecek.
+
+**Konu:** 22 Aralık 1849 sabahı. Kullanıcı seçti ("Olsun", 30 Aralık). Ankara'da eksik bulduğu şey Zweig derinliğiydi; bu film onun için.
+
+## Sonuç
+İzleyici bir adamın beş dakikasını onun içinden, gerçek süresiyle yaşar. Sonra kendi gördüğü ama unuttuğu şeyleri geri alır. Kapanınca başını telefondan kaldırıp etrafına bakar.
+
+## Ölçü
+- **İçeride kalma payı:** filmin en az yarısı Dostoyevski'nin yanında ya da içinde (Ankara'da Musa'nın payı yüzde on birdi). Olay anlatan saniye ayrı sayılır.
+- Beş dakika saniyesi saniyesine beş dakikadır; son elli saniyesinde söz yoktur ve sıkmaz.
+- Sonda adı geçen dört şey sahnelerde gerçekten vardır, telefonda seçilir, ama söz onlara değinmez.
+- Adı akılda kalması gereken kişi en çok beş: Dostoyevski, Mihail, Mombelli, Nikolay, Anna. Ötekiler bir işle anılır (camı kazımayan Speşnev, "Kim istedi" diyen Durov).
+- Süre 12–14 dakika.
+
+## Referans
+Rus lake minyatürü (Lukutin, sonra Fedoskino fabrikası; 1795'ten beri, yani Dostoyevski'nin zamanından): siyah kutu, altın varak ya da sedef üstüne saydam boya, altın kenarlık. Trutovski'nin 1847 çizimi (yüz): geniş alın, seyrek açık saç, sıkı dudak. Kendi en iyi karemiz: `kanal/ornek/alti_film_kareler.jpg`.
+
+## Malzeme: içinden altın geçen lake
+**Tek fizik:** her resmin altında altın varak var, üstünde saydam boya kat kat durur. Işık gezince varak parlar. Dikkat boyayı inceltir, altın çıkar; dalgınlık boyayı kalınlaştırır. Son dakikada bütün dünya altına döner; hayat geri gelince cila koyulaşır. Sonda altının hep orada olduğu görülür.
+- Kenarlık altın telden: beş dakika boyunca kısalan saat odur, rakam yok.
+- Nesne: kutu. Karanlık hücre, araba, sahne, kutu hep aynı siyah.
+- Dönüşümler: nefes buharı yaz bulutu · havaya kalkan tüfekler on yedi ağaç · beyaz gömlek mektup kâğıdı · kırmızı güneş çarın mührü · zincir halkaları çayın buharı.
+- Neden bu: önceki filmlerin malzemesi değil (fener, taş, karton, ebru, çini, kâğıt, bez), dönemin ve ülkenin kendi işi, ve malzemenin adı yine oyunun kendisi (Ankara'da örtü neyse burada altın o).
+
+## Sıra
+1. Metin → kör okur + bağımsız olgu denetimi. 2. Üslup karesi (hücre yüzü, sahne geniş planı, yaz). 3. Motor, kısa deneme. 4. Kredi sorusu. 5. Seslendirme, tek saat. 6. Kaba film, iki taze göz. 7. Son çizim, Neon, Carbon. 8. Kapak, SRT, yayın notu, kapanış kartı.
+
+## Kararlar
+- İki direkli değil üç direkli, kolsuz; bağlı adamlar arkadan ve uzaktan; başlık yuvarlak kumaş, sivri değil; kubbe tepesi kadraj dışı; güneş başların arkasına gelmez (`kanal/HASSASIYET.md`).
+- Öyküdeki öpücük alınmaz; hanım ile çocuk hep ayrı durur.
