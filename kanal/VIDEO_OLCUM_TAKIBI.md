@@ -347,3 +347,12 @@ Kaynak: Studio Since published Advanced Traffic source Total, 27 Aralık 20:00 T
 Kaynak: Advanced New and Returning Viewers, Custom 27–28 Aralık, işlenmiş 2,6 saat; %58,5 gösterim ve %45,6 view yeni kitleye ait. İlk tek takvim günü 292/263 yeni/dönen gösterime göre genişleme var; yeni CTR %2,4 sabit, AVD 0:42→0:57 (iki farklı kümülatif takvim penceresi). Dönen AVD ve CTR belirgin güçlü; genel APV/Intro bu kitle farkını gizleyebilir. Truva ilk iki takvim günü yeni 753 gösterim, %1,1 TO, 1:13 AVD; Şahmeran daha iyi yeni TO fakat daha kısa AVD ve daha az gösterim. Gılgamış (1563/%2,1/2:51) gibi geçmiş karşılaştırma örnekleri farklı süre/talep ve yüzeyler içerir. Bu veri erişim ve yeni kitle tutunması hipotezlerini birlikte destekler; neden kesin değildir.
 
 **Bekleyen ölçüm güncellemesi:** Şahmeran 48s tamamlandı; 7g 3 Ocak 20:15. Medici GX3PU-BoRGs 29 Aralık 20:00 public, test aktif ve paket doğrulandı; 48s 31 Aralık 20:15, 7g 5 Ocak 20:15. Cem Sultan 48s 30 Aralık 18:15, Son Soru 7g 30 Aralık 20:15. Mevcut videolar, paketler ve takvim değişmedi.
+
+
+### Bekleyen ölçüm planı — 30 Aralık 2026, öğle kontrolü
+
+Studio yayın listesi 30 Aralık öğle kontrolünde Medici ve Cem Sultan public, mevcut Ocak sırası aynı; bugün yeni 48s/7g penceresi henüz tamamlanmadı. Yeni Shorts yayını yok. Cem Sultan 48s 30 Aralık 18:15; Son Soru 7g 30 Aralık 20:15.
+
+- Atlantis: 14 Ocak 2027 18:00 TSİ planı; public olduğunda yaklaşık 48s 16 Ocak 18:15, 7g 21 Ocak 18:15.
+- Simurg: 16 Ocak 2027 18:00 TSİ planı; public olduğunda yaklaşık 48s 18 Ocak 18:15, 7g 23 Ocak 18:15.
+- Dinamik kapak pilotu: Theodora (30 Aralık), Filozoflar (1 Ocak) ve Atlantis planlanan yayınlarında deney durumu, görünür varyant metrikleri ve toplam erişim ayrı izlenecek; Simurg klasik A/B. Dinamik kişiselleştirmeyi kazanan seçen klasik A/B ile karıştırma. İlk ara değerlendirme 3 ve 10 Ocak; veri yetersizse sonuç çıkarmama. Henüz yayınlanmamış videolar için performans ölçümü yoktur.
