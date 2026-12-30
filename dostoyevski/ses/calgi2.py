@@ -50,7 +50,7 @@ def tikirti(t, s, g=.05, p=0., d=.085):
     while q < t+s: m = int(.05*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*rg.uniform(3000, 3900)*u)*np.exp(-u*85), q, g*rg.uniform(.3, 1)*np.sin(np.pi*(q-t)/s)**.5, p, .15); q += d*rg.uniform(.6, 1.5)
 def bilya(t, s, g=.07):
     """Rulet: dönen top, yavaşlar, zıplar, oturur."""
-    m = int(s*SR); u = np.linspace(0, 1, m); w = np.sin(2*np.pi*np.cumsum(5.2*(1-.75*u))/SR); ef(bant(gur(m), 700, 3600)*(.55+.45*w)*(1-u)**.5*np.minimum(1, u*12), t, g, 0, .2); ef(bant(gur(m), 1500, 5200)*(.5-.5*w)*(1-u)**.8*np.minimum(1, u*12)*.6, t, g, .5, .2); q = t+s*.78; d = .20
+    m = int(s*SR); u = np.linspace(0, 1, m); w = np.sin(2*np.pi*np.cumsum(5.2*(1-.75*u))/SR); ef(bant(gur(m), 420, 1500, 1)*(.55+.45*w)*(1-u)**.5*np.minimum(1, u*4), t, g, 0, .2); ef(bant(gur(m), 900, 2200, 1)*(.5-.5*w)*(1-u)**.8*np.minimum(1, u*4)*.45, t, g, .5, .2); q = t+s*.78; d = .20
     while d > .03: ef(bant(gur(int(.04*SR)), 700, 3200)*np.exp(-np.linspace(0, 6, int(.04*SR))), q, g*1.5*(d/.2)**.5, .1, .35); q += d; d *= .78
 def tahta(t, g=.2, p=0., n=1, d=.34):
     """Kapıya vurmak."""

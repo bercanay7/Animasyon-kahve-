@@ -85,7 +85,8 @@ def mum_c(t, s, g=.03):
 def yan(t, g=.2, p=0.): m = int(1.1*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 300, 2600)*np.sin(np.pi*u**.35)**2*(1-u), t, g, p, .3)          # mum yanar
 def adim_kar(t, g=.2, p=0., y=.12):
     """Karda bir adım: gıcır."""
-    m = int(.26*SR); u = np.arange(m)/SR; k = np.repeat(rg.uniform(0, 1, m//260+1)**2, 260)[:m]; ef((bant(gur(m), 900, 5200)*k*.8+bant(gur(m), 260, 700)*.5)*np.sin(np.pi*np.minimum(1, u/.24))**.7, t, g*rg.uniform(.85, 1.1), p, y)
+    m = int(.34*SR); u = np.arange(m)/SR; T_ = gur(m)*(rg.random(m) < .012)*6                 # ezilen tanecikler: seyrek çıtırtı; önce topuk, sonra burun
+    e = np.exp(-((u-.055)/.034)**2)+.75*np.exp(-((u-.185)/.050)**2); ef(alcak(bant(T_, 700, 2600)*1.1+bant(gur(m), 420, 1400)*.42+bant(gur(m), 130, 420)*.55, 3000)*e, t, g*rg.uniform(.85, 1.1), p, y)
 def adim_tas(t, g=.2, p=0., y=.8): m = int(.22*SR); u = np.arange(m)/SR; ef(bant(gur(m), 120, 900)*np.exp(-u*42)+.5*bant(gur(m), 1500, 4200)*np.exp(-u*90)+.6*np.sin(2*np.pi*78*u)*np.exp(-u*30), t, g, p, y)
 def kapi_s(t, g=.4, p=0., y=.7): m = int(.9*SR); u = np.arange(m)/SR; ef(sum(np.sin(2*np.pi*f*u)*np.exp(-u*d)*w for f, d, w in ((58, 9, 1), (93, 13, .7), (141, 19, .4)))+bant(gur(m), 90, 900)*np.exp(-u*26)*.9+bant(gur(m), 1800, 5200)*np.exp(-u*60)*.25, t, g, p, y)
 def surgu(t, g=.2, p=0., y=.5):
@@ -110,9 +111,9 @@ def at_yur(t, s, d=.30, g=.13, p0=0., p1=0., e=None):
     for i in range(int(s/d)): nal_kar(t+i*d+(.03 if i % 2 else 0), g*(e(i*d/s) if e else 1), p0+(p1-p0)*i*d/s)
 def tekerlek(t, s, g=.08, p0=0., p1=0., e=None):
     m = int(s*SR); u = np.linspace(0, 1, m); k = np.interp(np.arange(m), np.linspace(0, m, int(s*7)+3), rg.uniform(.4, 1, int(s*7)+3))*(np.array([e(v) for v in np.linspace(0, 1, 60)])[(u*59).astype(int)] if e else 1); x = (bant(gur(m), 120, 520, 1)*.8+bant(gur(m), 900, 3000)*.16)*k*zarf(m, .3, .5); [ef(x*w, t, g*.66, q, .1) for q, w in ((min(1, p0+.3), 1-.5*u), (min(1, p1), .5+.5*u))]
-def at_nefes(t, g=.12, p=0.): m = int(.8*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 500, 3200)*np.sin(np.pi*u)**1.5*(1+.6*np.sin(2*np.pi*26*u*.8)), t, g, p, .2)
+def at_nefes(t, g=.12, p=0.): m = int(.8*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 260, 1300, 1), 1800)*np.sin(np.pi*u)**1.5*(1+.6*np.sin(2*np.pi*26*u*.8)), t, g*.8, p, .3)
 def pirilti(t, g=.03, p=0., n=6, ust='A6'): [kutu(mid(ust)+q, t+i*.055, g*(1-.08*i), p+.1*i, .8, 1.6) for i, q in enumerate((0, 5, 8, 12, 17, 20)[:n])]
-def nefes_s(t, g=.05, p=0., s=1.1): m = int(s*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 500, 2600)*np.sin(np.pi*u**.7)**2, t, g, p, .1)
+def nefes_s(t, g=.05, p=0., s=1.1): m = int(s*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 380, 1300, 1), 1900)*np.sin(np.pi*u**.7)**2, t, g*.8, p, .15)
 def gum(t, g=.4, f=58, s=2.0, y=.4): m = int(s*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(f+22*np.exp(-u*16))*u)*np.exp(-u*2.6)+.3*alcak(gur(m), 130)*np.exp(-u*7), t, g, 0, y)
 def fis(t, s=.9, g=.06, p=0., a=500, b=4500, us=1.6): m = int(s*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), a, b)*np.sin(np.pi*u**us)**2, t, g, p, .35)
 # ---- ezgi (nota, vuruş); 3/4
