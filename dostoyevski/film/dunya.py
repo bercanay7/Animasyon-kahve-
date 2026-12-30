@@ -20,16 +20,19 @@ GECE_L = dict(key=(-.3, -.5, .8), kr=(.34, .40, .58), ort=(.20, .23, .34), cila=
 GUN_L = dict(key=(.55, -.55, .62), kr=(1.02, .92, .78), ort=(.36, .40, .52), cila=.22, cx=500, esik=.95, kos=.38, parla=.5)
 def mum_l(x, y, t, g=1., erim=900, **k):
     q = 1+.035*math.sin(t*11)+.03*math.sin(t*17.3+1)+.02*math.sin(t*5.1); d = dict(key=(-.3, -.5, .8), kr=(.20, .24, .34), ort=(.16, .17, .24), noktalar=[(x+3*math.sin(t*2.3), y, 300, erim, (2.5*g*q, 1.62*g*q, .86*g*q))], cila=.25, cx=1500, esik=.9); d['noktalar'] += k.pop('ek', []); d.update(k); return d
+_ISIK0 = dict(key=(-.5, -.65, .65), kr=(1.05, .98, .86), ort=(.30, .33, .42), dikkat=0., varak=(0., 0.), vol=.9, cila=.6, cx=400., poz=1., kos=.45, parla=.6, esik=.8)     # isla() varsayılanları
 def harman(a, b, u):
-    """İki ışık halinin arası."""
+    """İki ışık halinin arası. Yalnız birinde yazan ayar ötekinde varsayılandan başlar; yoksa geçişin ucunda ışık bir karede sıçrıyordu."""
     o = {}
     for k in {**a, **b}:
-        p, q = a.get(k), b.get(k)
+        p, q = a.get(k, _ISIK0.get(k)), b.get(k, _ISIK0.get(k))
         if k == 'noktalar': p, q = p or [], q or []; o[k] = [(*n[:4], tuple(c*(1-u) for c in n[4])) for n in p if u < 1]+[(*n[:4], tuple(c*u for c in n[4])) for n in q if u > 0]
-        elif p is None or q is None: o[k] = p if q is None else q
         elif isinstance(p, tuple): o[k] = tuple(lerp(x, y, u) for x, y in zip(p, q))
         else: o[k] = lerp(p, q, u)
     return o
+def cevir(t, t0, y0=1, d=.42):
+    """Baş y0 yönünden öteki yöne döner: göz yumulur, baş daralır, ortada yön değişir, açılır. (yön, göz çarpanı, 0-1 ilerleme)"""
+    u = ln(t, t0-d/2, t0+d/2); c = math.cos(math.pi*u); return (y0*math.copysign(lerp(.50, 1., abs(c)**.8), c if c else -1), max(.05, 1-1.25*math.sin(math.pi*u)), u) if 0 < u < 1 else (y0 if u <= 0 else -y0, 1., u)
 # ---- kar
 def kar_yag(b, t, n=120, tohum=1, hiz=60., boy=(1.5, 4.), ruz=-18., a=.9, y1=H+40, x0=-60, x1=W+60):
     r = rg(tohum, 400); X, Y, V, R, F = r.uniform(x0, x1, n), r.uniform(-40, y1, n), r.uniform(.6, 1.3, n), r.uniform(*boy, n), r.uniform(0, 6.3, n); L = []

@@ -8,9 +8,9 @@ SAHNE_ON = lambda b, y=1000: (b.boya(dik(-40, y, W+40, H+60), SIYAHK, h=5, kab=2
 def olamaz(t, S):
     """F01-F02: güneş yüzüne vurur, Durov'a döner; Durov kenarı gösterir."""
     b = Lake(S); a = s0('F01'); g = sm(t, kel('F01', 'güneş')-.4, kel('F01', 'güneş')+.9)*(1-.35*sm(t, s0('F02'), s0('F02')+2)); m = kel('F01', '"Olamaz'); dn = sm(t, kel('F01', 'öbür')-.2, kel('F01', 'öbür')+.6); g2 = sm(t, kel('F02', 'Kenardaki')-.5, kel('F02', 'Kenardaki')+.4); arka_s(b, t, 1280, 470, 1.5, gun=1+.5*g, kub=190, gx=1710); q = 3*math.sin(t*1.5); kn = sm(t, m-.05, m+.1)*(1-sm(t, s1('F01')-.1, s1('F01')+.1))*(.5+.5*math.sin(t*12))*(.65+.35*math.sin(t*5.1))
-    X1, X2 = 1290, 740; D = rgb('6a4438'); yr = -1; bas2 = lerp(0, 1, dn)
+    X1, X2 = 1290, 740; D = rgb('6a4438'); yr = -1; bas2 = lerp(0, 1, dn); yk_, gk_, _ = cevir(t, kel('F01', 'öbür')+.2)
     bust(b, X2, 500-q, 1.5, 1, D, SUT, None, KISI['durov']['ten'], uz=760); bas_(b, X2+6, 504-q, 1.5, 1, .02-.05*g2, 'durov', golge=.35, goz=(.9-.15*g2)*goz_kirp(t, 21), bak=(lerp(.7, .5, g2), lerp(.0, .3, g2)), kas=.2+.5*g2, gul=-.2*g2)
-    bust(b, X1, 500+q, 1.5, -1 if dn > .5 else 1, BAHAR, SUT, NAR, uz=760); bas_(b, X1-(8 if dn > .5 else -8), 504+q, 1.5, -1 if dn > .5 else 1, .04*(1-2*dn), 'dos', golge=.45 if dn > .5 else .15, isik=-1 if dn > .5 else 1, goz=(.9+.1*dn)*goz_kirp(t, 4), kas=.2+.5*dn, gul=.35*dn*(1-g2), agiz=.35*max(0, kn), bak=(lerp(.7, lerp(.6, .95, g2), dn), lerp(-.3, lerp(0, .35, g2), dn)))
+    bust(b, X1, 500+q, 1.5, math.copysign(lerp(.94, 1, (abs(yk_)-.5)*2), yk_), BAHAR, SUT, NAR, uz=760); bas_(b, X1+8*yk_, 504+q, 1.5, yk_, .04*(1-2*dn), 'dos', golge=.45 if dn > .5 else .15, isik=-1 if dn > .5 else 1, goz=(.9+.1*dn)*goz_kirp(t, 4)*gk_, kas=.2+.5*dn, gul=.35*dn*(1-g2), agiz=.35*max(0, kn), bak=(lerp(.7, lerp(.6, .95, g2), dn), lerp(-.3, lerp(0, .35, g2), dn)))
     if g > 0: b.isik(daire(X1+60, 460, 220), (255, 190, 100), .24*g, 80)
     if g2 > 0: bkol(b, X2, 500-q, 1.5, 1, -1, (lerp(-230, -290, g2), lerp(560, 430, g2)), (lerp(-200, -330, g2), lerp(760, 300, g2)), D, 'acik', ela=lerp(1.4, math.pi+.25, g2), tohum=3)
     nefes(b, X1-150*(1 if dn > .5 else -1), 590, t, 1.3, yon=-1 if dn > .5 else 1, a=.7, tohum=3); kar_yag(b, t, 70, 31, 60, (2, 6), -30, .9); cerceve(b); return b, dict(ASKER_L, noktalar=[(1560, 250, 320, 1000, (1.2*g, .85*g, .42*g))])

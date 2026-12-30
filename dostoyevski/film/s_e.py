@@ -2,7 +2,7 @@
 from meydan import *
 from kadin import *
 YAZ_L = dict(key=(-.40, -.56, .72), kr=(1.30, 1.16, .92), ort=(.50, .52, .56), cila=.20, cx=1400, esik=.95, kos=.34, parla=.5)
-def _ygok(b): b.boya(tum(), rgb('3f9cd8'), doku='duz', ol=1.6, ton=(0, -40, 0, 700, rgb('a8dce8'))); b.sis(dik(-200, 520, W+200, 760), rgb('ffdcb0'), .85, 90); b.sis(daire(420, 170, 420, 300), (255, 240, 190), .70, 110); [b.altin(ince([(420+math.cos(w)*96, 170+math.sin(w)*96), (420+math.cos(w)*(150+34*(i % 2)), 170+math.sin(w)*(150+34*(i % 2)))], 6), a=.8, dolu=True, h=.5) for i, w in enumerate(np.linspace(0, 2*math.pi, 25)[:-1])]; b.altin(daire(420, 170, 66), dolu=True, h=8); b.isik(daire(420, 170, 150), (255, 210, 110), .30, 50)
+def _ygok(b, gx=420): b.boya(tum(), rgb('3f9cd8'), doku='duz', ol=1.6, ton=(0, -40, 0, 700, rgb('a8dce8'))); b.sis(dik(-200, 520, W+200, 760), rgb('ffdcb0'), .85, 90); b.sis(daire(gx, 170, 420, 300), (255, 240, 190), .70, 110); [b.altin(ince([(gx+math.cos(w)*96, 170+math.sin(w)*96), (gx+math.cos(w)*(150+34*(i % 2)), 170+math.sin(w)*(150+34*(i % 2)))], 6), a=.8, dolu=True, h=.5) for i, w in enumerate(np.linspace(0, 2*math.pi, 25)[:-1])]; b.altin(daire(gx, 170, 66), dolu=True, h=8); b.isik(daire(gx, 170, 150), (255, 210, 110), .30, 50)
 def _yufuk(b):
     """Uzak tarlalar, ırmak. 2048'de yinelenir."""
     for i, (y, c, c2) in enumerate(((600, 'c9c25e', 'f0dc86'), (640, '9dbb58', 'd8d878'), (690, '7daa4a', 'b8cc62'))):
@@ -23,9 +23,9 @@ def _cayir(b, y=800, tohum=201):
     for i in range(330): x, yy = r.uniform(0, 2048), y+10+(H-y)*r.random()**1.1; h = 12+44*(yy-y)/(H-y); [D[i % 3].append(ince([(x+dx, yy), (x+dx+h*.12*(i % 5-2), yy-h*.6), (x+dx+h*.2*(i % 5-2), yy-h)], 2.4+5*(yy-y)/(H-y))) for dx in (-2048, 0, 2048) if -80 < x+dx < 2010]
     b.boya(topla(D[0]), rgb('3f7a34'), h=1.5, kab=3, doku=None); b.boya(topla(D[1]), rgb('c3d462'), h=1.5, kab=3, doku=None); b.altin(topla(D[2][:60]), dolu=True, a=.6, h=.4)
     for i in range(46): x, yy = r.uniform(0, 2048), y+30+(H-y)*r.random(); [cicek(b, x+dx, yy, .22+.42*(yy-y)/(H-y), i) for dx in (-2048, 0, 2048) if -60 < x+dx < 1990]
-def yaz_arka(b, t, cx=0., z=1., bul_=1., konak=None, gy=0.):
+def yaz_arka(b, t, cx=0., z=1., bul_=1., konak=None, gy=0., gx=420):
     """cx: dünyada kameranın ortası; uzak katlar yavaş kayar. b kamerasız gelir."""
-    kat(b, 'ygok', _ygok); [bulut(b, ((x+t*v-cx*.06+500) % 2900)-500, y, s, k, bul_) for x, y, s, k, v in ((300, 330, .8, 3, 6), (1050, 220, 1.05, 5, 9), (1750, 360, .7, 8, 5), (2350, 250, .9, 11, 8))]
+    kat(b, f'ygok{gx}', lambda l: _ygok(l, gx)); [bulut(b, ((x+t*v-cx*.06+500) % 2900)-500, y, s, k, bul_) for x, y, s, k, v in ((300, 330, .8, 3, 6), (1050, 220, 1.05, 5, 9), (1750, 360, .7, 8, 5), (2350, 250, .9, 11, 8))]
     kx = 960+(cx-960)*.30; b.save(); b.tasi(960, 700); b.olc(1+(z-1)*.5); b.tasi(-kx, -700+gy*.5); dizi_sar_(b, 'yufuk', _yufuk, kx, 1.); (kat(b, 'konak', _konak, 1.4, x=konak, pay=0) if konak is not None else None); b.restore()
 def cayir_(b, cx, z=1., y=800): b.save(); b.tasi(960, 540); b.olc(z); b.tasi(-cx, -540); dizi_sar(b, f'cayir{y}', (lambda l: _cayir(l, y)), cx, z); b.restore()
 def dunya_(b, cx, z=1., cy=540): kamera(b, cx, cy, z)
@@ -71,7 +71,7 @@ def dusen(t, S):
 # ---- E05
 def dusun(t, S):
     """Çocuk mektuba bakar; iki yanında iki ihtimal: kızaran yüz, ağlayan yüz."""
-    b = Lake(S); a = s0('E05'); ki = kel('E05', 'Yüzü'); ag = kel('E05', 'Vermesem'); kos = kel('E05', 'Koşmuş'); yaz_arka(b, t, 700, 1.25, konak=None); cayir_(b, 700, 1.15, 760)
+    b = Lake(S); a = s0('E05'); ki = kel('E05', 'Yüzü'); ag = kel('E05', 'Vermesem'); kos = kel('E05', 'Koşmuş'); yaz_arka(b, t, 700, 1.25, konak=None, gx=-900); cayir_(b, 700, 1.15, 760)
     for i, (x, t0, kw) in enumerate(((330, kel('E05', 'her şeyi')-.3, dict(allik=1., goz=.35, gul=-.2, kas=.7, bak=(-.5, .9))), (1590, ag+.1, dict(goz=.5, gul=-.7, kas=.9, bak=(-.3, .8), allik=.4)))):
         v = sm(t, t0, t0+.9)
         if v <= 0: continue
@@ -122,8 +122,8 @@ def yuzu(t, S):
 def memur_sapka(b): b.boya(egri([(-104, -96), (-96, -150), (-30, -196), (60, -192), (108, -146), (104, -98), (60, -116), (-40, -116)]), rgb('2b3348'), h=9, kab=40, doku='duz'); b.boya(egri([(-104, -98), (-100, -122), (0, -140), (106, -122), (104, -98), (40, -116), (-40, -116)]), rgb('8c2a22'), h=3, kab=8, doku=None)
 def geri(t, S):
     """Yine siyah sahne: iki baş yan yana; memur elinde kâğıtla girer."""
-    b = Lake(S); a = s0('E10'); m = kel('E10', 'Sahneye'); z = 1.7; b.save(); kamera(b, 600, 470, z); meydan_arka(b, t, 600, z); b.restore(); f = 1-sm(t, m-.1, m+.7); w = sm(t, m-.3, s1('E10')+.5); xm = lerp(2360, 1470, w); q = 3*math.sin(t*1.5)
-    bust(b, 1040, 520-q*.5, 1.32, -1 if f > .5 else 1, rgb('4d6a4a'), NAR, None, KISI['momb']['ten'], yaka='dik', uz=760); bas_(b, 1036, 524-q*.5, 1.32, -1 if f > .5 else 1, -.10*f, 'momb', golge=.35, goz=(1.-.15*f)*goz_kirp(t, 9), bak=(.6, .1), kas=.5*(1-f)+.2, gul=.35*f)
+    b = Lake(S); a = s0('E10'); m = kel('E10', 'Sahneye'); z = 1.7; b.save(); kamera(b, 600, 470, z); meydan_arka(b, t, 600, z); b.restore(); f = 1-sm(t, m-.1, m+.7); yk_, gk_, _ = cevir(t, m+.3, -1); w = sm(t, m-.3, s1('E10')+.5); xm = lerp(2360, 1470, w); q = 3*math.sin(t*1.5)
+    bust(b, 1040, 520-q*.5, 1.32, math.copysign(lerp(.94, 1, (abs(yk_)-.5)*2), yk_), rgb('4d6a4a'), NAR, None, KISI['momb']['ten'], yaka='dik', uz=760); bas_(b, 1040+4*yk_, 524-q*.5, 1.32, yk_, -.10*f, 'momb', golge=.35, goz=(1.-.15*f)*goz_kirp(t, 9)*gk_, bak=(.6, .1), kas=.5*(1-f)+.2, gul=.35*f)
     bust(b, 560, 530+q, 1.32, 1, BAHAR, SUT, NAR, uz=760); bas_(b, 566+12*f, 534+q, 1.32, 1, .08*f, 'dos', golge=.35, goz=.9*goz_kirp(t, 4), bak=(.8, .1), kas=.3+.3*(1-f), gul=.3*f, agiz=.1*f)
     if w > 0: st = 6*abs(math.sin(xm/50.))*(1-w); adam(b, xm, 1560-st, 1.62, -1, 'memur', rgb('37415c'), 'dik', ic=rgb('8c2a22'), uz=1350, kol1=((-190, 540), (150, 520)), kol2=((230, 520), (300, 480)), el1='tut', el2='tut', baslik=memur_sapka, ifade=dict(golge=.3, goz=.7, bak=(.3, .6), kas=-.1, cat=.3), basa=.05, once=None, ust=lambda l: kagit(l, [(150, 330), (420, 300), (440, 620), (160, 640)], 9, satir=12))
     kar_yag(b, t, 80, 22, 60, (2, 6), -30, .9); cerceve(b); return b, dict(ASKER_L)
