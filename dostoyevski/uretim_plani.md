@@ -49,17 +49,21 @@ Rus lake minyatürü (Lukutin, sonra Fedoskino fabrikası; 1795'ten beri, yani D
 
 ## 30 Aralık, üçüncü tur (yeni göz + Neon, kaba film 3). [x] = düzeldi ve karede bakıldı
 İki gözün de söylediği (önce bunlar):
-- [ ] Yüz: burun kökünden yanağa inen sert siyah çizgi; alın çok yüksek; Mombelli = Durov, hanım = Anna, polis şefi = general sanılıyor
-- [ ] Direkler: ak cüppe + ak kukuleta küçük boyda KKK; başlık takan asker düz kolla selam gibi; ip direği dolanmıyor
-- [ ] Sarılmalar: 5:35 iki yüz iç içe, 8:48 üç başlı gövde, 5:45 manşetler saydam
-- [ ] Doruk: trampet dev ve Dostoyevski'nin gövdesinde; tüfekler küçük, nişan anı kısa
-- [ ] Hasır kanat gibi asılı kalıyor; altındakiler torba
-- [ ] Kopuk omuz: çar (11:25, 12:13), masada Dostoyevski (12:32), yaşlı Dostoyevski (13:33), Mihail (8:13)
-- [ ] Baş dönüşü kâğıt inceliğinde (12:29); geçiş başsız gövde bırakıyor (16:11)
-- [ ] Eller: tüy kalem havada (5:57), kâğıt cebe el tutmadan (4:48), bardak (8:16), avuçta toz kapak gibi (6:56), kelepçe (12:54)
-- [ ] "Sen bak" dakikasında olay yok; duman sütunu ışık lekesi gibi
-- [ ] Arı kapalı camdan giriyor, yok oluyor (11:34); rahibin haçı seçilmiyor, kimse eğilmiyor (5:06)
+- [x] Yüz: burun kökünden yanağa inen sert siyah çizgi; alın çok yüksek; Mombelli = Durov, hanım = Anna, polis şefi = general sanılıyor
+- [x] Direkler: ak cüppe + ak kukuleta küçük boyda KKK; başlık takan asker düz kolla selam gibi; ip direği dolanmıyor
+- [x] Sarılmalar: 5:35 iki yüz iç içe, 8:48 üç başlı gövde, 5:45 manşetler saydam
+- [x] Doruk: trampet dev ve Dostoyevski'nin gövdesinde; tüfekler küçük, nişan anı kısa
+- [x] Hasır kanat gibi asılı kalıyor; altındakiler torba
+- [x] Kopuk omuz: çar (11:25, 12:13), masada Dostoyevski (12:32), yaşlı Dostoyevski (13:33), Mihail (8:13)
+- [x] Baş dönüşü kâğıt inceliğinde (12:29); geçiş başsız gövde bırakıyor (16:11)
+- [x] Eller: tüy kalem havada (5:57), kâğıt cebe el tutmadan (4:48), bardak (8:16), avuçta toz kapak gibi (6:56), kelepçe (12:54)
+- [x] "Sen bak" dakikasında olay yok; duman sütunu ışık lekesi gibi
+- [x] Arı kapalı camdan giriyor, yok oluyor (11:34); rahibin haçı seçilmiyor, kimse eğilmiyor (5:06)
 Tek gözün söylediği:
-- [ ] Uyuyan çocukta hanım biblo gibi (4:02) · güneş baş arkasında (5:01, 10:58) · rulet göbeği haç (15:01) · omuzdaki çocuğun bacağı yok (10:07), evde kolu havada donuk (13:07) · memurun başı küçük, yürümeden kayıyor (4:36) · atkı bir var bir yok (5:26) · Speşnev aynı gövdede beliriyor (6:39) · polis şefi kadraja yapışık (11:18) · kalemler kapalı çantadan (13:31) · kutunun kapağı kendiliğinden (0:32) · çocuk kalas gibi devriliyor (3:45) · ellerin arasında mum (11:52) · atların bacakları, çizme (2:39, 11:46) · paltolar eriyerek gömlek oluyor (4:54)
-- [ ] Söz: "Yüzler erimiş", "İnsanın elinden her şeyi", "Sahibi", "bir kelimede durdurdu" (kelime ne?), "demetin içine koydum" (neyi?), "Kar, ve"
-- [ ] Ses: kapı gıcırtısı, arı, fısıltı, toz üfleme, rüzgâr darbeleri sert; şarkı insan sesi gibi değil; sessiz dakika 10:05'ten sonra tekdüze
+- [x] Uyuyan çocukta hanım biblo gibi (4:02) · güneş baş arkasında (5:01, 10:58) · rulet göbeği haç (15:01) · omuzdaki çocuğun bacağı yok (10:07), evde kolu havada donuk (13:07) · memurun başı küçük, yürümeden kayıyor (4:36) · atkı bir var bir yok (5:26) · Speşnev aynı gövdede beliriyor (6:39) · polis şefi kadraja yapışık (11:18) · kalemler kapalı çantadan (13:31) · kutunun kapağı kendiliğinden (0:32) · çocuk kalas gibi devriliyor (3:45) · ellerin arasında mum (11:52) · atların bacakları, çizme (2:39, 11:46) · paltolar eriyerek gömlek oluyor (4:54)
+- [x] Söz: "Yüzler erimiş", "İnsanın elinden her şeyi", "Sahibi", "bir kelimede durdurdu" (kelime ne?), "demetin içine koydum" (neyi?), "Kar, ve"
+- [x] Ses: kapı gıcırtısı, arı, fısıltı, toz üfleme, rüzgâr darbeleri sert; şarkı insan sesi gibi değil; sessiz dakika 10:05'ten sonra tekdüze
+- Bilerek bırakılan: paltonun üstüne gömlek yukarıdan aşağı iner (kol geçirme yok); atların bacağı lake minyatürdeki gibi ince; "demetin içine koydum" cümlesi (L05-L06 "seninkiler" dakikalardır, resim gösteriyor).
+- Yeni planlar: `soru_y` ve `cevap_y` (iki dostun tek tek yüzü, söz yok), Speşnev bölümü meydanın öbür yanından (`ayna`), `namlu`, `kucak1`. Sessiz dakikanın her resminde artık küçük bir olay olur: serçe kubbeye konar, sürü dumandan geçer, kar tanesi damlaya döner, serçe uçar, arı kalkar.
+- Söz: K05 Anna'nın anılarındaki gerçek kelimeyle ("Ruletenburg"); bir dakika sonra gelen ruleti hazırlar.
+- Ses: gıcırtı takılmalı tahta, arı yuvarlak harmonik, hücredeki ses kaynak-süzgeç (gırtlak + ağız boşluğu) oldu.
