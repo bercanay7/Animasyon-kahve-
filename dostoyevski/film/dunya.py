@@ -32,7 +32,7 @@ def harman(a, b, u):
     return o
 def cevir(t, t0, y0=1, d=.42):
     """Baş y0 yönünden öteki yöne döner: göz yumulur, baş daralır, ortada yön değişir, açılır. (yön, göz çarpanı, 0-1 ilerleme)"""
-    u = ln(t, t0-d/2, t0+d/2); c = math.cos(math.pi*u); return (y0*math.copysign(lerp(.50, 1., abs(c)**.8), c if c else -1), max(.05, 1-1.25*math.sin(math.pi*u)), u) if 0 < u < 1 else (y0 if u <= 0 else -y0, 1., u)
+    u = ln(t, t0-d/2, t0+d/2); c = math.cos(math.pi*u); return (y0*math.copysign(lerp(.68, 1., abs(c)**.8), c if c else -1), max(.05, 1-1.25*math.sin(math.pi*u)), u) if 0 < u < 1 else (y0 if u <= 0 else -y0, 1., u)
 # ---- kar
 def kar_yag(b, t, n=120, tohum=1, hiz=60., boy=(1.5, 4.), ruz=-18., a=.9, y1=H+40, x0=-60, x1=W+60):
     r = rg(tohum, 400); X, Y, V, R, F = r.uniform(x0, x1, n), r.uniform(-40, y1, n), r.uniform(.6, 1.3, n), r.uniform(*boy, n), r.uniform(0, 6.3, n); L = []
