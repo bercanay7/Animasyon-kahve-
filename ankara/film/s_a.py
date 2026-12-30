@@ -90,12 +90,12 @@ def a3b(b, t):
     """Sur sabahı; kapının açıklığında boş taht."""
     T, T4 = T_a3(), T_a4(); v, w = sm(t, T, T+2.8), dus_(t, T4, T4+1.15); b.save(); kamera(b, 960, lerp(lerp(760, 590, v), 812, sm(t, T4, T4+1.0)), lerp(1.5, 1.0, v)*(1+4.8*w)); bas(b, 'surarka', _sur_arka, pay=130); bas(b, 'sur', _sur, pay=130)
     b.save(); b.kirp(KAPI(2)); b.parca(KAPI(4), rgb('f0c878'), 'bez', 20, 40, 0, kal=.5, ton=('r', 960, 760, 420, rgb('fff0c8'))); u = sm(t, kel('A03', "İstanbul'u")-.2, kel('A03', "İstanbul'u")+.9); b.isik(KAPI(4), (255, 206, 120), .30+.35*u); [b.isik(yaprak(960, 700, a+.12*math.sin(t*.6), 620, 40), (255, 200, 110), .16*u, 12) for a in np.linspace(.2, 6., 9)]; b.restore()
-    bas(b, 'kapion', _kapi_on, pay=130); bas(b, 'ergdip', _erg_dip, pay=130); bas(b, 'yolon', _yol_on, pay=130); taht(b, TX, TY, TZ, h=70); b.restore(); altin(b, sm(t, T4+.55, T4+1.12))
+    bas(b, 'kapion', _kapi_on, pay=130); bas(b, 'ergdip', _erg_dip, pay=130); bas(b, 'yolon', _yol_on, pay=130); taht(b, TX, TY, TZ, h=39); b.restore(); altin(b, sm(t, T4+.55, T4+1.12))
 def sur_isik(t): L = dict(SABAH); L['nok'] = [(960, 760, 200, 420, (.7, .46, .2))]; return L
 def a3(t, S):
     T = T_a3(); b = Bez(S); a3b(b, t); u = ln(t, T, T+1.05); L = harman(harman(oda_isik(t), sur_isik(t), sm(t, T+.05, T+.95)), a4_isik(t), sm(t, T_a4()+.7, T_a4()+1.12))
     if u >= 1: return b, L, None
-    f = Bez(S, saydam=True); a2oda(f, t, tahtli=False); mx, my, dh = dus_perde(S, u, tohum=1.); A = birles(b, f, mx, my, 34, dh); g = Bez(S, saydam=True); taht(g, 962, 936, lerp(1., 1., u), h=80); X, Y = izgara(S); k = 1-sm(u, .75, 1.)*0; v = sm(t, T, T+2.8); z = lerp(1.5, 1., v)/1.5; cy = lerp(760, 590, v); return birles(A, g, ((X-960)/z*S+960*S).astype(np.float32), ((Y-540-(TY-cy)*z*1.5+396*z)/z*S+540*S).astype(np.float32)), L, None
+    f = Bez(S, saydam=True); a2oda(f, t, tahtli=False); mx, my, dh = dus_perde(S, u, tohum=1.); A = birles(b, f, mx, my, 34, dh); g = Bez(S, saydam=True); taht(g, 962, 936, 1., h=26); X, Y = izgara(S); k = 1-sm(u, .75, 1.)*0; v = sm(t, T, T+2.8); z = lerp(1.5, 1., v)/1.5; cy = lerp(760, 590, v); return birles(A, g, ((X-960)/z*S+960*S).astype(np.float32), ((Y-540-(TY-cy)*z*1.5+396*z)/z*S+540*S).astype(np.float32)), L, None
 # ---- A04: dört kardeş, altın ışıktan çıkar
 K4 = (('suleyman', 268, 1), ('isa', 730, 1), ('musa', 1190, -1), ('mehmed', 1652, -1))
 def _a4_arka(b): otag_ici(b, rgb('8a2434'), rgb('27407c'), 5, 960)

@@ -312,7 +312,8 @@ def d1(b, t):
     if T-.2 < t < tc+1.0:                                                                 # arkasındaki atlılar tozun içinden belirir
         import s_d; b.kat(1-sm(t, tc-.35, tc+.45))
         for i in range(9): xi = X-520+165*i+lerp(1100, 0, sm(t, T+.2+.12*i, T+3.2)); s_d.suvari(b, xi, 742+9*(i % 3), .60, -1, t*6+i, .8*sa, 0, 0, t, i % 3) if xi < 2350 and t < tc+.45 else None
-        b.restore(); bas(b, 'd1toz2', _d1_toz2, x=lerp(1500, 0, g**.6), y=9*math.sin(t*1.1+1), a=.95*sa, pay=430)
+        b.restore()
+    if T-.6 < t < tc+1.0: bas(b, 'd1toz2', _d1_toz2, x=lerp(1500, 0, g**.6), y=9*math.sin(t*1.1+1), a=.95*sa, pay=430)      # kadraj dışından girer; ortada belirmez
     if T-.6 < t < tc+1.0: b.kat(1-sm(t, tc+.5, tc+.95)); b.save(); b.tasi(X, 886); b.olc(-1.02, 1.02); at(b, 0, 0, 1, 1, (2420-X)*.017, col=rgb('5a4a48'), yele=SIYAH, yur=.8, ortu=rgb('24405a'), t=t, tohum=8, dizgin=ALTIN); K = KIM['timur']; binici(b, dict(K['y'], bak=(.6, .05), kas=.1, goz=.78*kirp_goz(t, 127.9, 129.8)), bork, kaf=K['kaf'], kusak=K['kusak'], kurk=K['kurk'], pelerin=rgb('3a2a3a'), ruz=1.2, faz=(2420-X)*.017, t=t); b.restore(); b.restore()
     if T+.4 < t < tc+.9:
         for i in range(7): u = (t*.9+i*.143) % 1; bulut(b, X+90+330*u, 925-60*u, .20+.34*u, rgb('dcae72'), .7*(1-u)*sm(u, 0, .18)*sa*sm(t, T+.4, T+.9)*(1-sm(t, tc+.35, tc+.88)), tohum=i+350, ic=rgb('f3d8a4'), h=70)

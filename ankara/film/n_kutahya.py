@@ -29,10 +29,10 @@ def cokmus(b, kim, mx, yer, ms, yon, t, bak, bas=.03, **k):
 MEV = (rgb('f4d2d6'), rgb('7a9a4e'), rgb('d08a34'))
 def agac_(b, x, y, s, t):
     """Aynı dallar: çiçek, yaprak, güz; 'bekledi'ye kadar üç kez döner."""
-    a0 = K4('tabutun')-.5; q = ln(t, a0, y1('G04')-.1)*3.0; badem(b, x, y, s, 0, t); r = _r(731); D = [[(2, -130), (-70, -220), (-150, -270)], [(4, -170), (80, -260), (170, -300)], [(-4, -250), (-40, -340), (-90, -420)], [(-2, -260), (40, -350), (70, -440)], [(-70, -220), (-130, -230), (-200, -210)]]; b.save(); b.tasi(x, y); b.olc(s)
+    a0 = K4('tabutun')-.5; q = max(0, (t-a0)/(y1('G04')-.1-a0))*3.0; badem(b, x, y, s, 0, t); r = _r(731); D = [[(2, -130), (-70, -220), (-150, -270)], [(4, -170), (80, -260), (170, -300)], [(-4, -250), (-40, -340), (-90, -420)], [(-2, -260), (40, -350), (70, -440)], [(-70, -220), (-130, -230), (-200, -210)]]; b.save(); b.tasi(x, y); b.olc(s)
     for i in range(120):
-        p = ornek(D[i % 5], 30)[int(r.uniform(5, 29))]; X, Y = p[0]+r.uniform(-32, 32), p[1]+r.uniform(-28, 28); v = r.random()*.45; m = r.uniform(.8, 1.25); an = r.uniform(0, 6.28); k = sm(q, .0+v, .35+v) if q < 1.2 else 1.; c = kar(MEV[0], MEV[1], sm(q, .7+v, 1.0+v)); c = kar(c, MEV[2], sm(q, 1.7+v, 2.0+v)); d = max(0, q-2.45-v)
-        if d > 0: X += 60*d+18*math.sin(d*9+i); Y = min(Y+520*d*d+60*d, 40+r.uniform(-4, 40)); an += d*6
+        p = ornek(D[i % 5], 30)[int(r.uniform(5, 29))]; X, Y = p[0]+r.uniform(-32, 32), p[1]+r.uniform(-28, 28); v = r.random()*.45; m = r.uniform(.8, 1.25); an = r.uniform(0, 6.28); dip = 40+r.uniform(-4, 40); k = sm(q, .0+v, .35+v) if q < 1.2 else 1.; c = kar(MEV[0], MEV[1], sm(q, .7+v, 1.0+v)); c = kar(c, MEV[2], sm(q, 1.7+v, 2.0+v)); d = max(0, q-2.45-v)
+        if d > 0: d = min(d, (math.sqrt(3600+2080*max(0, dip-Y))-60)/1040); X += 60*d+18*math.sin(d*9+i); Y += 520*d*d+60*d; an += d*6      # yere değince durur, havada asılı kalmaz; dip önceden çekilir (burada çekilince öteki yapraklar her karede yer değiştiriyordu)
         (b.parca(yaprak(X, Y, an, 26*m*k, 13*m*k), c, 'atlas', 54+i % 5, 6, 5) if k > .05 else None)
     b.restore()
 def ulak(b, t):

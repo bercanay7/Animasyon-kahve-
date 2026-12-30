@@ -186,7 +186,8 @@ def yakub_(b, t, u4):
     if not sag: kx, ky = 3830, 800+5*math.sin(e)+300*(1-kf); n_ = max(.42, abs(yo)); kol(b, [(X-220*n_, 730), (lerp(X-250*n_, 4040, kf), lerp(965, 930, kf)), (lerp(X-150*n_, 3912, kf), lerp(1150, 792+5*math.sin(e), kf))], 128, 82, YAK, h=66, ten=KIM['yakub']['y']['ten'], els=2.3, a=3.1, manset=rgb('2f6f7a')); kova(b, kx, ky+30, 1.02, .04*math.sin(e)); el(b, lerp(X-150*n_, 3912, kf)-8, lerp(1150, 792+5*math.sin(e), kf), 3.1, 2.3, KIM['yakub']['y']['ten'], True, 150)          # kovayı kenarından tutan el
     else:
         for z in (-1, 1):                                                                 # iki avuç su yüze, sonra yaka
-            hx = X+z*lerp(150, 62, av)+14*(1-av); hy = lerp(1130, Y+42, av); hx, hy = lerp(hx, X+18+z*58, yk), lerp(hy, 660+6*math.sin(t*13)*z, yk); ek = max(.42, abs(dn)) if t < don_+.26 else 1; hx = X+(hx-X)*ek; kol(b, [(X+z*225*ek, 760), (X+z*250*ek, 960), (hx, hy)], 124*ek, 80, YAK if YT[0] is None else kar(YAK, SIYAH, .15), h=100, ten=KIM['yakub']['y']['ten'], els=2.35, a=-1.57-z*.25, tut=yk > .5, manset=rgb('2f6f7a'))
+            ae, ye = sm(t, w0, w1-.1), sm(t, w2-.05, w2+.70)                              # eller yüzden yakaya doğrudan iner: önce inip geri çıkınca çeyrek saniyede kadrajdan kaybolup dönüyordu
+            hx = X+z*lerp(150, 62, ae)+14*(1-ae); hy = lerp(1130, Y+42, ae); hx, hy = lerp(hx, X+18+z*58, ye), lerp(hy, 660+6*math.sin(t*13)*z, ye); ek = max(.42, abs(dn)) if t < don_+.26 else 1; hx = X+(hx-X)*ek; kol(b, [(X+z*225*ek, 760), (X+z*250*ek, 960), (hx, hy)], 124*ek, 80, YAK if YT[0] is None else kar(YAK, SIYAH, .15), h=100, ten=KIM['yakub']['y']['ten'], els=2.35, a=-1.57-z*.25, tut=ye > .6, manset=rgb('2f6f7a'))
         q = t-w1+.12
         if 0 < q < 1.1: r = _r(341); damla(b, [(X+(a:=r.uniform(-1.3, 1.3))*150*(.5+q), Y+30-r.uniform(60, 260)*q+620*q*q, (1-q/1.1)*r.uniform(.6, 1.4)) for _ in range(22)], 9)
 def serit_isik(t, cam):
