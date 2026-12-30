@@ -15,11 +15,14 @@
 | Kılıç, "Musa Çelebi 1403'te 'Sultan' Oldu mu?" (2012) | dergipark …/en/download/article-file/214272 | tam |
 | Kılıç, "Byzantine-Ottoman Relations in Early 1420's" (2013) | dergipark …/en/download/article-file/272463 | tam |
 | Gürbüz, "Mustafa Çelebi ve Küçük Mustafa İsyanları", OTAM 56 (2024) | dergipark …/tr/download/article-file/4381003 | tam |
-| Mollaoğlu, "'Düzmece' Olarak Anılan Mustafa Çelebi ve Bizans" (2009) | dergipark …/en/download/article-file/2153301 | sonu okunmadı |
-| Saeedi, "In the shadow of Tīmūr" (2024) | dergipark …/en/download/article-file/4328802 | sonu okunmadı |
+| Mollaoğlu, "'Düzmece' Olarak Anılan Mustafa Çelebi ve Bizans" (2009) | dergipark …/en/download/article-file/2153301 | tam |
+| Saeedi, "In the shadow of Tīmūr" (2024) | dergipark …/en/download/article-file/4328802 | tam |
 | Atay, "Osmanlı Hukuk Düzeninde Kanunnâmeler…" (2025) | dergipark …/tr/download/article-file/4959664 | madde ve çevresi |
-| "Chalkokondyles'in Anlatımına Göre Sultan II. Murad'ın Tahta Çıkışı" | dergipark …/tr/download/article-file/782115 | **okunmadı** |
-| Özyurt Ulutaş, "Çevrenin Gözünden Bir Sultanın Portresi: Yıldırım Bayezid" (2017) | dergipark …/tr/download/article-file/333644 | **okunmadı** (Bayezid'in kişiliği için) |
+| "Chalkokondyles'in Anlatımına Göre Sultan II. Murad'ın Tahta Çıkışı" | dergipark …/tr/download/article-file/782115 | okundu |
+| Özyurt Ulutaş, "Çevrenin Gözünden Bir Sultanın Portresi: Yıldırım Bayezid" (2017) | dergipark …/tr/download/article-file/333644 | okundu (Bayezid'in kişiliği için) |
+| Öztürk, "…Musa Çelebi ile Çelebi Mehmed…", Türk Kültürü İncelemeleri 1 (1999), 47-62 | dergipark …/tr/download/article-file/3173322 | tam; **Neşrî ve anonimlerin kendi sözleri dipnotta** |
+| Musalı-Yakupoğlu, İsfendiyâr Bey'in mektubu (2020) | dergipark …/en/download/article-file/1296280 | Şahruh mektubu bölümü |
+| Anonim Tevârîh (haz. C. Çimen, 2006; geç dilli nüsha) | archive.org/details/AnonimTevarih-iAl-iOsmanKurulustan8921487yeKadar | Süleyman, Musa, Bursa kuşatması |
 | Şafakcı, "Osmanlılar ile Karamanlılar…: Akçay Savaşı" | dergipark …/en/download/article-file/2752947 | gerekirse |
 
 Kısaltma: "dergipark …" = `https://dergipark.org.tr`.
@@ -97,7 +100,74 @@ Kaynaklar: Ş. Kılıç, "Byzantine-Ottoman Relations in Early 1420's", U.Ü. Fe
 - **Fatih'in bebek kardeşi tartışmalı:** Ekinci tahta çıktığında yaşayan kardeşi olmadığını yazıyor, başkaları tersini. Girerse iki görüşle girer, yoksa hiç girmez.
 - Fillerin sayısı için ikinci bir ana kaynak bulunamadı; "otuz iki" yalnız Schiltberger'e bağlanarak söylenir. Savaş günü için 20 ve 28 Temmuz birlikte dolaşıyor; okunan makaleler 28 Temmuz diyor.
 
-## Henüz doğrulanmayanlar (senaryo kilitlenmeden biter)
-- Musa'nın sonu ve Süleyman'ı kimin öldürdüğü birincil kaynağında; Mehmed'in Şahruh'a cevabının özgün sözü (Feridun Bey, Münşeât; bulunmazsa dolaylı anlatım).
-- İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
-- İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
+## Dördüncü okuma: kroniklerin kendi sözcükleri (28 Aralık; filmin omurgası)
+Kronikler kardeşlerin sonunu düz sözle değil, örtülü sözle yazıyor. Birebir:
+- **Yakub (1389), Âşıkpaşazâde** (Ulutaş s. 103): savaş meydanında çağırıyorlar: "gel seni baban ister"; "Çadıra gelir gelmez onu da babası gibi ettiler." Babası (I. Murad) az önce ölmüştü. "O gece asker arasında huzursuzluk ve kargaşa oldu."
+- **İsa (1403 sonu, bazı takvimde 1405), Neşrî** (Öztürk dn. 17): "ol yerde nâ-bedîd oldı. Ayruk nâm u nişânı belürmedi." (görünmez oldu, bir daha adı sanı belirmedi.) Öbür kronikler: "Musa İsa'yı giderdi" (Âşıkpaşazâde), "aradan götürdi" (Oruç, Anonim), "hamamda boğduruldu" (Hoca Sadeddin). Kimin yaptığında üç ayrı rivayet var: Musa, Mehmed, Süleyman.
+- **Süleyman (17 Şubat 1411):** Neşrî: Edirne'den kaçarken Düğüncü köyünde sabah sarılıyor, bağlanıyor, Musa'nın emriyle Koyun Musası eliyle "şehid edildi". Anonimler: köylüler öldürdü, Musa öfkelenip köyü evleriyle yaktı. Çağrıldıkça "Musa kimdür ki benüm üstüme gele" deyip hamamdan çıkmamış; onu uyaran Hasan Ağa'nın sakalını yoldurmuş.
+- **Musa (5 Temmuz 1413; Neşrî 10 Temmuz), Anonim** (Öztürk dn. 38): "Musa'nun kaydın gördiler. **Ol gice Bursa'ya dedesinün yanına gönderdiler.**" Dedesi I. Murad 1389'da ölmüştü. Neşrî ve geç anonim: yay kirişi. Dukas: kolundan yaralanıp bataklıkta kan kaybından.
+- **Aynı oda:** Bursa Çekirge'de Hüdavendigâr Türbesi: ortada I. Murad, iki yanında Emir Süleyman ve Musa (TDV Hudâvendigâr Külliyesi; belediye kaydı). Yakub ve Süleyman'ın oğlu Orhan da orada sayılır. Bugünkü yapı 1855 depreminden sonra yenilenmiş.
+- **Musa'nın tabutu Bursa'ya vardığında** Karamanoğlu Mehmed Bey şehri otuz beş gündür kuşatıyordu (kaleyi Hacı İvaz Paşa savunuyor). Haberi hile sandı, cenazeye gidip yüzüne baktı, tanıdı, şehri yakıp kaçtı. Nedimi Harman Danası: "Osmanoğulları'nun ölüsünden böyle kaçdugınız sûretde dirisi gelse acaba ne yapardınuz?" Karamanoğlu onu astırdı (kronik "meşhurdur" der).
+- **Evrenos ve kurbağa:** Musa'dan korkan Evrenos kör numarası yapıyor; Musa sınamak için önüne et yerine kurbağa pişirtip koyduruyor, o da yiyor.
+- **Yabancı düz sözle yazıyor.** Schiltberger, Timur'un torunu Ebubekir için: kardeşi Mansur'u çağırdı, gelmeyince alıp "put him into prison and strangled him, and took his country" (böl. 24). Orada kendisi de vardı. Timur'un ailesinde ülke oğullara paylaştırıldı, savaş yine bitmedi (böl. 21-24).
+- **Ankara'da** (İbn Arabşah, Sanders çev.): Osmanlı ordusu susuz, sıcakta; "many destroyed by thirst and heat". Süleyman ordunun seçme kısmını alıp babasını bırakarak çekiliyor. Yanında yalnız yayalar kalıyor, güneş doğumundan akşama dek dayanıyorlar.
+- **Bayezid'in maskarası** (Anonim, Emecen dn. 59): padişah öfkeyle adamlarını öldürtecekken Habeşî nedimi: "bunları kır; dahi sen sancak getir ben davul çalayım, varalım Timur ile uğraşalım, heman biz ikimiz ona cevap veririz." Padişah vazgeçiyor.
+- **Şahruh'un mektubu** 15 Şubat 1416. Mehmed'in cevabı Ekinci'nin aktarımıyla: "Atalarım bazı müşkülleri tecrübeyle halletmiştir. İki padişah bir ülkede barınamaz." Özgün metin bulunamadı: filmde dolaylı anlatılır.
+
+## Açık kalan
+- Mehmed'in cevabının özgün Farsçası (dolaylı söylenir). Fatih'in küçük kardeşi filme girmez. Schiltberger'i kurtaran şehzadenin adı bilinmiyor.
+
+## Seslendirme öncesi son denetim (28 Aralık)
+- **O04, türbe:** bursa.com.tr ("Mausoleum of Murad I, the Sovereign"): Murad ortada, iki yanında Bayezid'in oğulları Süleyman ve Musa; pencere kenarındaki sandukalar arasında Yakub. Kültür Portalı: Murad'dan başka yedi sanduka. Öztürk s. 59 ise Musa için "babasının yanında" der; bu yüzden filmde "derler". https://www.bursa.com.tr/en/mekan/mausoleum-of-murad-i-the-sovereign-50/
+- **v5 eklemeleri (29 Aralık):** C09 İbn Cezerî (Emecen dn. 66) · F07-F08 solağın anlatısı (Köprülü), yedi ay = 28 Temmuz 1402 – 9 Mart 1403; Musa için "belki" · I08 altmış esir: Schiltberger böl. 6 birebir okundu, "eldest son begged for us", dokuz ay; Telfer notu Emîr Süleyman · I11 Musa 1403-1409 Mehmed'in yanında (Kılıç 2013), sofra "belki" · J10 beylerin Süleyman'dan Musa'ya geçişi (Öztürk s. 52) · **N05: Mehmed'in 7 ve 8 yaşındaki iki oğlunu (Yusuf, Mahmud) imparator Manuel'e yollama vasiyeti Dukas'tan** (Mollaoğlu dn. 11; Kılıç 2013 s. 254: elçiler istedi, Bayezid Paşa vermedi); vasiyetin tam içeriği belirsiz, bu yüzden "bir tarihçiye göre", "belki" · O07 on altı ve kırk yedi: 1396 ile 1427.
+- **C02:** o günün sebebini kronik yazmıyor; "küçük bir suç için" çıkarıldı. **C04:** "aynı kitaptan" kaynakta yok, çıkarıldı. **B06:** Schiltberger "altı yıl yaya koştum, altı yıl ata bindim" der; Niğbolu ile Ankara arası altı yıldan kısa, bu yüzden "yıllarca". **N02:** kaynaklar "ödemeyi kabul etti" der, her yıl ödendiği yazmıyor; söz buna çevrildi.
+- **F03:** Musa'yı cenazeyle birlikte Mehmed getirtiyor (Keskin s. 901, Öztürk s. 49).
+- **K03:** kaçan beyin dostu Anonim'de "gâyet semenle mevsûf", yani çok şişman.
+- **M01, M02:** mektup ve cevap Ekinci'nin aktarımıyla (s. 97); özgün metin görülmedi, bu yüzden tırnaksız.
+
+## Beşinci okuma: Musa'nın hayatı (28 Aralık; v6'nın omurgası)
+Kaynaklar: **Öztürk 1999** (ZMAO 34b-35a, Giese Anonimi s. 56, Âşıkpaşazâde s. 84 dipnotlarda) · **Kılıç 2012** (tam) · **Anonim Tevârîh** (haz. Çimen 2006, 56b-60b; geç dilli nüsha) · **Keskin** s. 899-901.
+- **Babasıyla esir:** Neşrî: "Mûsâ atasıyla giriftâr olmuşdı" (Kılıç s. 290). Halkokondiles: ordugâh çevresinde dolaşmasına izin verildi (Kılıç dn. 19).
+- **Timur'un verdikleri (Yezdî):** hilat, kemer, kılıç, taşlı sadak, bir deve yükü altın, otuz at; babasının cenazesini Bursa'ya götürsün diye bıraktı (Keskin s. 899). Kılıç'ta 100 at; film "otuz" der.
+- **Kütahya'da bekleyiş:** Timur onu cenazeyle Kütahya'ya, Germiyan beyine gönderdi (Öztürk s. 48; Neşrî); Halkokondiles: orada babasının naaşının bekçisi (Kılıç dn. 5). Mehmed, İsa'yı Ulubad'da yenince mektupla tabutu ve Musa'yı istedi, babasını Bursa'ya gömdü (Öztürk s. 49).
+- **Öteki rivayet:** Âşıkpaşazâde, Oruç, Anonim: Musa, İsa ile Karesi'de çarpışıp bir süre Bursa'da oturdu, Süleyman gelince Karaman'a kaçtı. Film Neşrî'yi izler; açıklamada not.
+- **İsa dört kez yenildi** (Öztürk s. 50-51).
+- **Mehmed'e verdiği söz:** izni Musa istedi; Rumeli'de bey olursa parayı ve hutbeyi Mehmed'in adına yaptıracaktı, sözünü tutmadı (Öztürk s. 51-52). Yolda **Karaman beyinin yanında** kaldı (s. 52, dn. 18).
+- **İlk savaşta** beylerin bir kısmı Süleyman'a geçti, Musa yenildi (s. 52). Sakalı yoldurulan Hasan Ağa Musa'ya katıldı, öteki beyler ardından (s. 52).
+- **Akçe:** 813 Edirne; satıcı kataloglarının okuması "موسى بن بایزید" (Musa bin Bayezid), arkada "Edirne'de basıldı, mülkü daim olsun, 813"; 12-13,5 mm, ~1,16 g. Müze örneği: Fitzwilliam Museum, Cambridge (nesne 242634). **Yazı doğrulandı (29 Aralık):** Vildan Aydın, *Dr. Şevkullah Bal Koleksiyonu'ndaki Erken Osmanlı Sikkeleri*, yüksek lisans tezi, Anadolu Üniversitesi 2022, s. 47-49, 121: Musa'nın bütün sikkeleri 813 tarihli, Edirne; bir yüzde "Musa bin Bayezid", öteki yüzde "Hullide mülkuhu"; Mehmed'in adı yok. Müze sayfası doğrudan yine açılmadı, kayıt arama özetinden (yapan: Musa Çelebi, yer: Edirne).
+- **Beylere güvensizlik:** Süleyman'a sadakat göstermeyenlerin kendisine de ihanet edeceğini düşünüyordu; kimini öldürdü, malını aldı (Öztürk s. 56). Evrenos dönünce oğluyla Mehmed'e haber gönderdi (s. 56-57).
+- **Külah:** Anonim 58b-59a: "tebdil-i câme idüp külâh-ı nemedi ile birâderi askerine dâhil ve kemmiyyet-i sipâhdan âgâh olmagla mahzûn ve münfa'il olup me'yûsen leşkergâhına avdet eyledi." (mahzun, kırgın, umutsuz)
+- **Son gün:** yanında Mihal-oğlu Mehmed ile Timurtaş-oğlu Umur Bey'den başka tanınmış bey kalmadı (Anonim 59a; Öztürk s. 58 üç ad gibi okur): "iki üç bey". Âşıkpaşazâde ve anonimler: "Kaçarken atı çamura çökdi. Musa'nun bir kulı var idi. Derzi Saruca dirlerdi. Musa'nun atı sinirin çaldı. Musa düşdi. Saruca Musa'yı dutdı. Sultan Muhammed'e getürdi."
+- **Karaman beyi yüzünü tanıyordu:** "yüzine bakup mukaddemâ görüşdüginden hakîkat-ı hâle vâkıf olmagla" (Anonim 60b). Kuşatma otuz beş gün.
+- **Süleyman'ın sonu iki türlü:** Neşrî: Musa'nın emriyle; anonimler: köylüler öldürdü, Musa öfkelenip onları evleriyle yaktı (Öztürk dn. 20). Film "kimi kroniğe göre".
+- **Kullanılmadı:** Mehmed'in Musa'nın ardından ağladığı (doğrulanamadı); Dukas'ın yara anlatısı.
+
+## v7'de eklenen tanıtma sözleri (29 Aralık)
+- **"Osmanlı'nın eski düşmanı Karaman beyi":** Bayezid, Karaman beyi Alâeddin'i Akçay'da yendi ve topraklarını aldı (TDV, "Bayezid I", https://islamansiklopedisi.org.tr/bayezid-i). Musa'yı ağırlayan bey onun oğlu Mehmed Bey; "eski düşman" iki aile için söyleniyor.
+- **"Musa'nın dedesiyle birlikte savaşmış yaşlı Evrenos":** I. Murad'ın Rumeli fetihlerinde (https://kureansiklopedi.com/tr/detay/evrenosogullari).
+- **Saruca'nın daha önce görünmesi:** kronik onu yalnız son gün anar: "Musa'nun bir kulı var idi. Derzi Saruca dirlerdi." Terzisi olduğu kaynakta; kol dikmesi ve külahı onun dikmesi "belki" ile söylenir.
+- **"Sakalı yoldurulan ağa" ile beylerin Süleyman'dan geçişi:** yukarıda (Öztürk s. 52).
+
+## v7b'de eklenen sözler (29 Aralık)
+- **"O gün orada bir kardeşi de vardı":** Yakub, 1389 Kosova (yukarıda satır "Yakub"; Emecen dn. 3, Âşıkpaşazâde).
+- **"Sonunda güneye, Karaman'a kaçtı":** İsa'nın Karaman'a çekilmesi Neşrî'de (Öztürk dn. 17) ve TDV "Fetret Devri"nde (https://islamansiklopedisi.org.tr/fetret-devri; arama özetiyle görüldü, sayfa bu ortamdan açılmıyor). TDV sonunu Eskişehir'de bağlar; film Neşrî'nin sözünü aktarır, öteki rivayetler açıklamada.
+- **"Parada kimin adı varsa padişah odur":** sikke ve hutbe hükümdarlık alametidir; Osmanlı'da her yeni padişah kendi adına para bastırır (genel bilgi; DergiPark makalelerinde ortak, örn. https://dergipark.org.tr/en/download/article-file/4212971, arama özetiyle görüldü).
+
+## v7c'de eklenen sözler (29 Aralık)
+- **"Sonra kuzeye çıktı, Karadeniz'i geçti":** Musa, İsfendiyar Bey'in yardımıyla Sinop'tan gemiyle Eflak'a geçti (TDV "İsfendiyar Bey", https://islamansiklopedisi.org.tr/isfendiyar-bey; Küre "Mûsâ Çelebi", https://kureansiklopedi.com/tr/detay/musa-celebi-2; ikisi de arama özetiyle görüldü). Karaman'dan önceki durak yukarıda (Öztürk s. 52, dn. 18). Film Sinop ve Eflak adlarını söylemez; haritada iplik kuzey kıyısından karşı yakaya geçer.
+- **Haritadaki yol canlandırmadır:** Musa'nın kızıl sınırda durup güneye dönmesi belgede yok; kısa yolun Süleyman'ın elinde olduğu bilgisinden çizildi.
+- **"Beylerini öldürttüğünü söylemiştim. Sıra kardeşine gelince sustum":** anlatıcının kendi sözü; Musa'nın Süleyman'ın ölümünde emri verdiği yalnız kimi kronikte (yukarıda "Süleyman'ın sonu iki türlü").
+- **"Bir yanında Musa, bir yanında Süleyman var, derler":** Bursa'daki I. Murad türbesi satırı yukarıda; "derler" kabirlerin kime ait olduğunun gelenekle söylendiğini belirtir.
+
+## v7d'de eklenen sözler (29 Aralık; dış izleyicinin takıldığı üç yer)
+- **H07 "Bursa'nın kapısına dayandı … açmadı … ateşe verdi":** İsa, Karaman topraklarından geçip büyük bir kuvvetle Bursa'ya geldi, Mehmed'le anlaştığını söyleyerek şehre girmek istedi; halk kaleye çekilip savunmaya geçti; İsa çevreyi yağmaladı ve Bursa'yı yaktı (Nezihi Aykut, "Îsâ Çelebi", https://kureansiklopedi.com/detay/isa-celebi-2; dayanağı Neşrî, Hoca Sâdeddin ve Aykut'un "Fetret Devri-IV: İsa Çelebi" makalesi, TD 44, 2008). "Babasının yattığı şehir": film Neşrî'nin sırasını izler, Bayezid İsa'nın Ulubad yenilgisinden sonra Bursa'ya gömülmüştür. Gece olması canlandırmadır.
+- **I14 "Karadeniz'in öbür kıyısından bir elçi … Gelsin" (v7h'de evlenme önerisi filmden çıktı, haber tek söz kaldı):** Neşrî (474-477): Eflak voyvodası Mircea'nın elçisi İsfendiyar Bey'e geldi, Musa'nın gönderilmesini rica etti, kızını vereceğini ve onu ülkesinde bey yapacağını bildirdi; İsfendiyar elçiyi Karaman'daki Musa'ya yolladı, sonra Musa'yı Sinop'tan gemiyle geçirdi. (Nilgün Elam, "Musa Çelebi'nin Rumeli'ye Geçişinde Hıristiyan Aktörlerin Rolü", SDÜ SBE Dergisi 13, 2011, s. 20-22 ve dn. 74-79; https://dergipark.org.tr/en/download/article-file/215481.) Eflak bugünkü Romanya'nın güneyi. Film elçinin İsfendiyar'a uğradığını atlar.
+- **F08 "Belki babası ona Kosova'yı … anlattı … Hiç sanmam":** yorum; "belki" ve "sanmam" ile işaretli. Yakub'un o gün Kosova'da olduğu yukarıda.
+- **F02 "kimi canına kıydı":** eskisiyle aynı bilgi (hastalık ve intihar rivayetleri), sözü açıklaştırıldı.
+- **"Asıl istediğim buydu" (v7e'de vardı, v7h'de filmden çıktı):** Neşrî'nin yazdığı cevap: "asıl maksûd dahi buydu!" (Neşrî 474-477; aktaran Nilgün Elam, aynı makale, s. 22 ve dn. 77). Bugünün Türkçesine çevrildi, "Kronik … yazmış" diye söyleniyor. Kızla evlendiği yalnız kaynaksız derlemelerde geçiyor; film söylemiyor.
+- **I13 "Kısa yol Süleyman'ın elindeydi" (v7e):** Süleyman Rumeli'yi ve Bursa yanını tutuyordu (Elam s. 20-23). Haritaya inen el canlandırma.
+- **I13 "Süleyman'ın gözü onun da toprağındaydı" (v7f):** Karaman beyi Musa'yı Süleyman'ın tehdidine rağmen tuttu; Süleyman'ın Anadolu'daki hareketi Karaman'ın egemenliğini de tehdit ediyordu (Elam s. 22-23). "Osmanlı'nın eski düşmanı": yukarıdaki madde.
+- **I14 "Oranın beyi de Süleyman'dan çekiniyordu" (v7f):** Süleyman akıncıların Eflak'a girmesine göz yumuyordu; Mircea, Kastamonu ve Karaman beyleri ona karşı anlaştı (Alexandrescu-Dersca'dan aktaran Elam, dn. 81; Kastritsis anlaşmanın bazı yanlarını sorunlu bulur). Film bu yüzden "anlaştılar" demiyor, yalnız çekindiğini söylüyor.
+- **I14 "o kıyı, Süleyman'ın arka kapısıydı" (v7f):** anlatıcının coğrafya benzetmesi; Eflak Tuna'nın kuzeyinde, Süleyman'ın Rumeli topraklarının ardında. Musa Rumeli'ye oradan girdi (Elam s. 20-22).
+- **H07 "Bursa bir zamanlar onundu" (v7e):** İsa 1403 başında Bursa'daydı (yukarıda "Sıra").
+- **C05-C08 "Dört kardeş, bir oda" (v7g):** İbn Cezerî üç öğrencinin adını yazar: Mehmed, Mustafa, Musa (yukarıda, Emecen dn. 66). Mustafa odada gösterilmiyor ve adı anılmıyor; film onu E06'da anıp bırakıyor, açıklamada yazılı. İki ağabeyin kapıda durması, bağlanan kuşak ve tutulan kapı canlandırma, metinde "belki" ile.

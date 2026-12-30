@@ -185,3 +185,21 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Yatay altın çizgi + dikey dökülen altın:** haç. Dökülen altın kaba girince çizgi kabın dışına taşmaz.
 - **Baş üstünde kalkan ya da başta duran el:** selam okunmasın diye el tacı kenarından tutar, takınca yüzden uzaklaşır; mızrak tutan yumruk mızrağı görünür biçimde kavrar.
 - **Aynı yerde yavaş karışan iki yüz:** çift başlı görüntü. Yüz değişecekse birkaç karede, örten bir şeyin (su, damla) arkasında değişir.
+
+## Ankara Savaşı (28 Aralık 2026; hepsi tam boy karede doğrulandı ve düzeltildi)
+- **Tepeden bakılan sarıklı insan:** iç içe iki daire, hedef tahtası; at sırtında kuş. Sarığın katları sarmal çizilir, atın sağrısı, yelesi ve kulakları görünür.
+- **Boş renkli kaftanın ak V yakası:** iç çamaşırı. Kaftan bir örtünün altından kısmen görünür, yaka sırmalı ve kapalı olur.
+- **Koyu giyside ak kuşak ile ak gömlek açıklığı:** haç. Kuşak renkli olur.
+- **Yüz yıkayan ya da su içen iki el:** tek karede dua. Suyun damladığı an karede kalırsa doğru okunur.
+- **Havada ya da kucakta sivri ucu aşağı duran katlı kâğıt:** hançer, uygunsuz. Yatay iner, iki elle tutulur.
+- **Yerde ya da havada kapanan ip halkası:** ilmek. Kopmuş ipin ucu saçaklı ve açık olur.
+- **Koyultulmuş yüz ya da tepeden tırnağa kara bir figür:** boyalı yüz gibi okunuyor. Gizlenen kişi peçeyle örtülür, gölge ise yüzü olmayan düz ve saydam bir gölge olur.
+- **Yarım küre başlık ve iki yanda sarkan saç:** bir halkın karikatürü. Özellikle öldürülen kişide olmaz.
+- **Başın arkasında kalan güneşli yuvarlak ya da sekizgen pano:** hale. Uzun ak sofranın ortasında oturan kişiyle birlikte dinî bir tabloyu andırır. Panolar başların arasına düşer.
+- **Örtünün altında ucu yuvarlak uzun kabartı:** uygunsuz ya da ceset. Geniş, kırışıklı bir tümsek olur.
+- **Ten rengi davul derisi ve ortasında halka:** göğüs. Deri krem, dalga ortadan başlamaz.
+- **Çift sarmal duman:** DNA. Tek kıvrım.
+- **Sarığın altında saçı hiç görünmeyen çocuk:** kel. Şakakta saç gösterilir.
+- (Ankara, 29 Aralık) küt uçlu koyu pala bıyık (ağızda puro); kirişten sarkan tek fener (darağacı); tek başına havada kalan baş ya da başlık (geçişte bile: başsız beden).
+- (Ankara v7, 29 Aralık) çapraz bağlanan kurdele ya da iplik (haç; tek eğik bağ yeter) · resmi boydan boya kesen makas çizgisinin birinin boynundan geçmesi (çizgi masa örtüsüne iner) · düz kızıl kadifeden harita parçaları (çiğ et; üstüne altın güneş işlenir) · kusursuz oval ve parlak su birikintisi (delik).
+- (Ankara son çizim, 29 Aralık) tam yandan görünen kızıl madalyon (ince kırmızı yarık; kenarı gümüş çizilir) · iğneden sarkan kırmızı ipin bir başın üstünden geçmesi (ilmek; ip kısa ve yana iner) · tek başına kalın parmak (elin geri kalanı da görünür) · perde aralığında kolsuz yumruk · iki yanında uzun sırık ve halka taşıyan sehpa (darağacı; sırık sehpada biter) · yakın planda düz ve uzun balçak (haç; kısa ve kıvrık olur) · kaydırma sırasında güneşin sırayla başların arkasından geçmesi (hale; güneş ufka iner ya da kare üstüne çıkar) · havada, elden kopuk duran kılıç, mektup ve kova (kavrayan el önde çizilir).

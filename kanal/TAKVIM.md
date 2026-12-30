@@ -3,7 +3,10 @@
 > CLAUDE.md'den taşındı (13 Aralık 2026, sadeleştirme). Metin aynen. Güncel aşamalar `kanal/DURUM.md`'de.
 
 
-## Geçerli takvim (17 Aralık 2026, kullanıcının kararı: iki günde bir yayın)
+## Geçerli düzen (28 Aralık 2026, kullanıcının sözü, önceki merkez iletti)
+Ocak sonuna kadar her gün bir video, sonra iki günde bir. Günler tek yerden okunur: `VIDEO_OLCUM_TAKIBI.md` (yalnız okunur). Sık yayın işe yaramazsa ilk haftadan sonra üç günde bir denenebilir (yedek plan, karar değil). Aşağıdaki tablo bu sözle eskidi, kayıt olarak duruyor.
+
+## Eski takvim (17 Aralık 2026, kullanıcının kararı: iki günde bir yayın)
 Uzun videolar 18:00. Filozoflar serisinin yeni sesli hâlleri Studio'ya yüklendi, eski kopyalar gizli (Duete'nin bildirimi). Tarihleri Duete Studio'da kaydediyor.
 
 | Tarih | Video | 7. gün ölçümü |

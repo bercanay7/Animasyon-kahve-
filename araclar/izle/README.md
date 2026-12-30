@@ -21,6 +21,9 @@ araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini Neon (High)"]
 | Baştan sona 0,6 sn ses kayması | normal hızda kaçırdı; **4 kat yavaşlatınca 0,56–0,58 sn ölçtü** | kaçırdı |
 | (konulmamış) altyazıda AURELİUS, TYWİN LANNİSTER | **buldu**; merkez ve Fable kaçırmıştı | kaçırdı |
 | (konulmamış) 10 sn imza ile altyazı üst üste | **buldu** | — |
+| (konulmamış) Ankara: "Timur" bir yerde "Temur" okunmuş | **buldu**; aynı sözcüğü bağlamsız ve sırası gizli dinletince iki ayrı turda yine aynı yeri gösterdi | — |
+| (konulmamış) Ankara: kaydırmada güneşin hale yapması, sehpa (darağacı), düz balçak (haç) | **buldu**; 54 kontak sayfasına bakan yardımcı kaçırmıştı | — |
+| (konulmamış) Ankara: "gönderdiler"in son sesi kesilmiş, üç saniye sonra tek başına duyuluyor | **buldu** (saati üç saniye kayık verdi); ölçümde dört yerde daha çıktı | — |
 
 **Carbon (aynı kopya, aynı istem):** donmayı, sessizliği, İ hatasını, imza çakışmasını buldu; 0,6 sn kaymayı yalnız 29–34 sn'de "altyazı ~0,8–1 sn önde" diye kısmen sezdi. Ama daha çok zayıf iddia getirdi (çadırda kan lekesi, hale, sancakta haç, selam, müzik sıçraması); karede bakılanlar ya çok küçük ya yok. Karar: render kontrolünde **Neon** birinci göz; **Carbon** son teslimde ikinci tarama (kayma ve simge için), iddiaları karede elenir.
 
@@ -60,3 +63,9 @@ Cevabı bilinen 10 kısa klip (yanlış iddialar, doğru bulgu, konulan hata): `
 - **Uzun film tek parça gitmez:** 9 dakikalık 720p kopya 24 MB oldu ve Neon "omitted: unavailable" dedi. Film ~190 sn'lik parçalara bölünür (854 px, CRF 30, ses 64k; parça ≈ 4 MB), isteme "filmdeki N. saniyeden başlar, zamanları film zamanına çevir" notu eklenir.
 - **Carbon'un "anlatıcı sesinde bozulma, uzayan hece" bulguları tam 30 saniyenin katlarına düşüyorsa filmde değildir:** parçayı 13 sn kaydırıp yeniden dinlettik, "bozulmalar" yine 0:30, 1:00, 1:30… üstüne, başka kelimelere düştü. Carbon'un ses dilimleme izi. Ses bulgusu ancak kaydırılmış ikinci dinlemede aynı KELİMEDE çıkarsa bulgudur.
 - Carbon simge taramasında Neon'dan sıkı (eğilen memur sırasını o yakaladı); yazı ve damga "bozuk" iddiaları düşük çözünürlük kaynaklı olabilir, tam boy karede bakılır.
+
+## İlk kez izleyen gözü (29 Aralık 2026, Ankara)
+- **Uzun film tek parça da gider:** 15 dakika, 640 px, 2 kare/sn, 16,7 MB kopya Neon'da ~4 dk, Carbon'da ~20 dk sürdü (`IZLE_HAZIR=1 IZLE_SURE=2400`). 24 MB'lik kopya reddedildi. Render denetimi için yine ~190 saniyelik parça gerekir; hikâye okuması için bütünü izletmek daha değerli, çünkü "bu kimdi" sorusu ancak öyle çıkıyor.
+- **İstem hikâye sorar, kusur sormaz:** nerede kapatırdın, kimi tanımadın, kime ne oldu, kimin için üzüldün. İkisi de aynı dakikada (5:50-6:45) koptu ve aynı üç kişiyi tanımadı; bu, filmin baştan kurulmasına yol açtı.
+- **Carbon'un hikâye okuması (Ankara, 29 Aralık):** öyküde koptuğu yerler doğruydu ve metni düzeltti; elin çekilmesiyle havada kalan dört parmağı yakaladı (kare 6:48). İki yönlü iddia yanlıştı: "iki at ters yöne bakıyor" (ikisi de sağa) ve üç "patlayan geçiş sesi" (ölçümde sözün altında). Ses şiddeti iddiası boşluk ölçümüyle sınanır: konuşma olmayan saniyelerin rms'i söz ortasıyla karşılaştırılır.
+- **Bitmiş filmin iki okuması (Ankara, 30 Aralık; 16 dakika, 13,6 MB kopya):** Neon öyküyü tam anladı, dikişin yanlış kolda olduğunu, üçüncü kolu, kadrajda kesilen at başını buldu. Carbon sessizlikten çıkan çınlamayı, kapanışın erken girişini ve adın bir yerde başka söylendiğini buldu. Yanlışları: olmayan bir baş sıçraması (örnekleme), :00 ve :30'da "metalik ses" (bilinen). İkisi birbirinin kaçırdığını buldu; biri "yayınlanır" derken öteki haklı olarak durdurdu.
