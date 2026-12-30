@@ -110,3 +110,12 @@ Neon hikâyeyi ve son cümleyi eksiksiz anlattı; bağ kurduğu iki kişi Dostoy
 - **Kendi bakışımla:** üç kemerli altın çerçeve ikon gibi okunuyordu, karlı üç pencere oldu ve sonraki gece şehrine bağlandı; altın noktalar duvarda değil, ışıklı pencerelerin içinde; kızak iz bırakıyor.
 - **Ses:** trampetin tizi kısıldı, gövdesi ve meydan yankısı arttı; arı kısıldı; memurun mırıltısı yarıya indi.
 - **Geçilenler:** "gözbebeğindeki direkler haç gibi" (ufuk çizgisi direklerin dibinde, kesişmiyor), arabaya binme anı (araba önlerinden geçince görünmüyorlar, kesme böyle), kapanıştaki abone çağrısı (kullanıcının isteği), siyah halka geçişi (üslubun parçası).
+
+### Sekizinci tur: düzeltilen sahneler ikinci kez izletildi (30 Aralık)
+Neon'a yalnız değişen on üç parça verildi. En kötü üçü doğruydu, düzeltildi:
+- **Haçın öpülmesi** uzakta kafaların yana düşmesi gibi duruyordu. "Hepsi"de yakın plana kesiyor: Speşnev bakar, durur, başı iner. (Sonradan "bir avuç toz" diyecek kişi o; kaynak: hepsi öptü, inanmayan da.) Sırada herkesin gömleği ve duruşu artık farklı, başlar haçı izliyor.
+- **Üç gencin sarılması:** soldakinin kolu arkadan dolanıp gözden kayboluyor, ortada tek kol var. Omza üç kez vuruyor, ortadaki gözünü açıp gülüyor; donuk yedi saniye kalmadı.
+- **Avuçtaki toz:** rüzgâr bitince parmaklar kapanıyor, el öyle iniyor. Kardaki ayak sesine başını çeviriyor; ses önceden sahipsizdi.
+- Ayrıca: çocuk eldivenini gerçekten sallıyor (küçük boyda yumruk gibi okunuyordu), üçüncü pencerenin yüzüne altın süs binmiyor, buharda yazılan satırlar perdeye taşmıyor. İlk trampet vuruşu, arı ve kâğıt hışırtısı biraz daha kısıldı.
+- **Geçilenler:** pencere bölmesinin haç gibi okunması (çift kanat, üç yatay bölme), kapanıştaki duvar ile manzaranın birleşmemesi (duvar köşesi böyle), sahne geçişlerindeki koyu halka. Kesitin ortasından başlayan ya da biten parçalar için yazılan ses itirazları filmde yok.
+- Atlama taraması: plan içindeki bilinen kesmelerden başka iz yok.

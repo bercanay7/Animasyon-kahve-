@@ -74,10 +74,21 @@ def gomlek(t, S):
 def rahip(b, x, y, s=1., yon=1, t=0., f=0., **k):
     """Siyah cüppeli, küçük haçlı yaşlı rahip; haç avucunda, küçük."""
     adam(b, x, y, s, yon, 'rah', rgb('241f2c'), 'dik', ic=rgb('241f2c'), uz=1640, etek=70, apolet=False, yur=f, kol1=((-170, 520), (180, 500)), kol2=((220, 520), (270, 470)), el1='tut', el2='tut', baslik=lambda l: (l.boya(egri([(-84, -96), (-88, -190), (-60, -222), (60, -222), (88, -186), (80, -96), (0, -112)]), rgb('17141d'), h=9, kab=30, doku='kumas'), None)[1], **k)
+def hac_yakin(t, S):
+    """F07 'Hepsi': inanmayan da eğilir. Speşnev yakından; bakar, durur, sonra başı iner."""
+    b = Lake(S); a = kel('F07', 'Hepsi'); e = sm(t, kel('F07', 'eğilip')-.25, kel('F07', 'haçı')+.15)*(1-.75*sm(t, s1('F07')+.15, s1('F07')+.9)); q = 3*math.sin(t*1.5); arka_s(b, t, 1150, 520, 1.9+.03*(t-a), kub=-900); X, Y = 1250, 420+q
+    gbust(b, 1790, 470-q, 1.5, -1, ten=KISI['durov']['ten'], uz=800); bas_(b, 1784, 474-q, 1.5, -1, .04, 'durov', golge=.45, goz=.7*goz_kirp(t, 51), bak=(.8, .35), kas=.4)
+    gbust(b, X-24*e, Y+52*e, 1.74, -1, ten=KISI['spes']['ten'], uz=900, a=-.05*e); bas_(b, X-30-104*e, Y+4+116*e, 1.74, -1, .02+.30*e, 'spes', golge=.35, goz=lerp(.85, .06, sm(e, .15, .8))*goz_kirp(t, 27), bak=(.75, .55), kas=.25+.3*e, gul=0.)
+    hx, hy = 640+36*sm(t, a-.6, a+.5)+66*e+3*math.sin(t*1.1), 905-26*e+3*math.sin(t*1.7); cx_, cy_ = hx+92, hy-196; b.sis(daire(cx_+16, cy_+40, 110, 170), (14, 12, 30), .35, 40)
+    kol(b, [(-260, 1160), (120, 1130), (hx-60, hy+26)], 330, 230, rgb('241f2c'), None, 1., tohum=5)
+    for P_, w_ in (([(cx_, cy_-128), (cx_, cy_+190)], 25), ([(cx_-70, cy_-48), (cx_+70, cy_-48)], 23), ([(cx_-34, cy_+44), (cx_+34, cy_+62)], 17)): b.altin(kalem(P_, w_, w_), dolu=True, h=9)
+    el(b, hx-30, hy+22, -.10, 2.35, 1, 'tut', KISI['rah']['ten']); kar_yag(b, t, 70, 39, 60, (2, 6), -30, .9); cerceve(b); return b, dict(ASKER_L)
 def hac(t, S):
-    """F07: rahip sıranın önünden geçer; beyaz gömlekliler sırayla eğilir. Işık haçtan değil gökten."""
+    """F07: rahip sıranın önünden geçer; başlar haçı izler, sonra yakın plan. Işık haçtan değil gökten."""
+    if t > kel('F07', 'Hepsi')-.12: return hac_yakin(t, S)
+    kv = lambda i: dict(kol1=((-200+14*math.sin(i*2.1), 540), (-150-34*math.sin(i*1.7+1), 800-22*(i % 3))), kol2=((196+12*math.sin(i*1.3), 540), (170+30*math.sin(i*2.7), 800-18*((i+1) % 3))))
     b = Lake(S); a = s0('F07'); arka_s(b, t, 860, 520, 1.12, kub=-900); SAHNE_ON(b, 930); u = ln(t, a-.6, s1('F07')+.8); X = lerp(60, 1560, u)
-    for i in range(8): xi = 240+205*i; e = math.exp(-((X+236-xi)/135)**2); gomlekli(b, (0, 3, 2, 1, 5, 6, 7, 4)[i], xi, 940-10*(i % 2), .80, -1, t, egil=.055*e, basa=.66*e, ifade=dict(bak=(.4, .4+.5*e), goz=.85-.7*e, gul=-.1)) if xi > X-120 else gomlekli(b, (0, 3, 2, 1, 5, 6, 7, 4)[i], xi, 940-10*(i % 2), .80, -1, t, ifade=dict(bak=(.3, .3), goz=.8))
+    for i in range(8): xi = 240+205*i; e = math.exp(-((X+150-xi)/150)**2); y_ = math.tanh((X+136-xi)/160); gomlekli(b, (0, 3, 2, 1, 5, 6, 7, 4)[i], xi, 940-10*(i % 2), .80, -1, t, egil=.02*e+.012*math.sin(i*1.9), basa=.17*e+.05*math.sin(i*2.3), ifade=dict(bak=(-.8*y_, .35+.35*e), goz=.85-.25*e, gul=-.1), **kv(i)) if xi > X-120 else gomlekli(b, (0, 3, 2, 1, 5, 6, 7, 4)[i], xi, 940-10*(i % 2), .80, -1, t, egil=.012*math.sin(i*1.9), basa=.05*math.sin(i*2.3)+.10, ifade=dict(bak=(-.5, .55), goz=.7), **kv(i))
     f = X/26.; ya = abs(math.sin(f)); rahip(b, X, 1030-9*ya, .98, 1, t, f, egil=.022*math.sin(f), ifade=dict(goz=.6, bak=(.6, .4), golge=.3), basa=.05); hx, hy = X+136+13*math.sin(f), 1030-586-9*ya; b.altin(kalem([(hx, hy+40), (hx, hy-66)], 11, 11), dolu=True, h=5); b.altin(kalem([(hx-30, hy-30), (hx+30, hy-30)], 11, 11), dolu=True, h=5); b.altin(kalem([(hx-15, hy+2), (hx+15, hy+9)], 8, 8), dolu=True, h=4)
     kar_yag(b, t, 110, 36, 60, (2, 5), -30, .9); cerceve(b); return b, dict(ASKER_L)
 def yuruyus(b, t, a, e, n=3, x0=1180, y0=780, sec=(4, 2, 5)):

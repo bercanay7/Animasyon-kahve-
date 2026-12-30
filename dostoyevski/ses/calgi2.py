@@ -29,7 +29,7 @@ def cello(n, t, s, g=.08, p=0., y=.4, atak=.05):
 def ari_s(t, s, g=.05, p0=-.6, p1=.6, f=176):
     """Tombul bir arı: yuvarlak, sıcak vızıltı; yaklaşır, uzaklaşır."""
     m = int(s*SR); u = np.linspace(0, 1, m); w = lambda n, a: np.convolve(np.interp(np.arange(m), np.linspace(0, m, int(s*n)+3), rg.normal(0, a, int(s*n)+3)), np.ones(1200)/1200, 'same'); ph = 2*np.pi*np.cumsum(f*(1+w(5, .03)-.04*(u-.5)))/SR
-    x = sum(np.sin(k*ph+k*k)*a for k, a in ((1, 1.), (2, .72), (3, .20), (4, .05)))*(1+w(14, .22)); z = np.sin(np.pi*u)**1.5*.14; ef(x*z*np.cos(u*np.pi/2), t, g, p0, .12); ef(x*z*np.sin(u*np.pi/2), t, g, p1, .12)
+    x = sum(np.sin(k*ph+k*k)*a for k, a in ((1, 1.), (2, .50), (3, .10), (4, .02)))*(1+w(14, .22)); z = np.sin(np.pi*u)**1.5*.115; ef(x*z*np.cos(u*np.pi/2), t, g, p0, .12); ef(x*z*np.sin(u*np.pi/2), t, g, p1, .12)
 def kanat_s(t, s=.6, g=.05, p=0., hz_=15):
     """Küçük kuşun kanat çırpışı: yumuşak, art arda hava vuruşları."""
     for i in range(int(s*hz_)): m = int(.045*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 380, 1900, 1)*np.sin(np.pi*u)**2, t+i/hz_, g*np.sin(np.pi*(i+.7)/(s*hz_+.6))**.5, p, .12)

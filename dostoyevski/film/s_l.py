@@ -53,7 +53,7 @@ def gormezdi(t, S):
     adam(b, X, 1010, 1.10, 1, 'yasli', CEKETY, uz=1250, yur=cx/44., basa=.24, egil=.05, kol1=((-230, 480), (60, 560)), kol2=((230, 480), (200, 600)), el1='tut', ifade=dict(goz=.5*goz_kirp(t, 4), bak=(.3, .9), kas=.15, cat=.5, gul=-.2, golge=.4)); nefes(b, X+110, 330, t, .9, a=.5, tohum=3); kar_yag(b, t, 140, 78, 70, (2, 6), -90, .9); cerceve(b); return b, dict(GECEK, kr=(.66, .66, .82), ort=(.32, .32, .44))
 def saklayanlar(t, S):
     """L05: üç pencere, üç kişi; her biri onun unuttuğu bir şeyi tutuyor."""
-    b = Lake(S); a = s0('L05'); T = [kel('L05', 'Fısıldadığı'), kel('L05', 'Beş'), kel('L05', 'Yeminini')]; kat(b, 'lake_z', _lake_z); q = 2.5*math.sin(t*1.4); C = [('mombe', rgb('5a6a52'), rgb('7aa8c8'), 'f4d8a4'), ('anna', SIYAHE, rgb('8a8a5c'), 'd8c48c'), ('mihail', rgb('4a6a5e'), rgb('b4694a'), 'e0a070')]
+    b = Lake(S); a = s0('L05'); T = [kel('L05', 'Fısıldadığı'), kel('L05', 'Beş'), kel('L05', 'Yeminini')]; kat(b, 'lake_b', _lake_b); q = 2.5*math.sin(t*1.4); C = [('mombe', rgb('5a6a52'), rgb('7aa8c8'), 'f4d8a4'), ('anna', SIYAHE, rgb('8a8a5c'), 'd8c48c'), ('mihail', rgb('4a6a5e'), rgb('b4694a'), 'e0a070')]
     for i, (k, c, z0, z1) in enumerate(C):
         u = sm(t, T[i]-.4, T[i]+.6); x = 340+620*i
         if u <= 0: continue
