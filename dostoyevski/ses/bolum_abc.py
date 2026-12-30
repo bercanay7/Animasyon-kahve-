@@ -30,7 +30,7 @@ def b03(o):
     for i, q in enumerate(A): kutu(KIS[i][0], o+q, .21, -.35+.045*i, .6); pirilti(o+q+.03, .010, -.3+.04*i, 2, 'D6')
     for i in (0, 3, 6, 9, 12): akor(KIS_A[(0, 1, 2, 5, 6)[i//3]], o+A[i], (A[min(15, i+3)]-A[i])+.4, .032, atak=.5, birak=1.)
     f = o+kel('B03', 'fidandı'); kutu('D5', f+.15, .22, .3, .8); kutu('D6', f+.40, .09, .35, .8); pirilti(f+.3, .022, .3, 5, 'D6'); akor(('D3', 'A3', 'F#4'), f+.1, 2.4, .04, atak=.6, birak=1.4)
-    m = o+kel('B03', 'bir mum'); yan(m-.2, .20, .3); mum_c(m+.3, 6.5, .04); oda(m-.4, 8, .03); [piyano(n, m+.1+.09*i, .10, -.3+.2*i, 5., sert=.25) for i, n in enumerate(('G2', 'D3', 'B3', 'G4'))]; z = o+kel('B03', 'Bu da ikinci'); [piyano(n, z+.3+.10*i, .09, -.3+.15*i, 5., sert=.25) for i, n in enumerate(('C3', 'G3', 'E4', 'C5'))]
+    m = o+kel('B03', 'bir mum'); yan(m-.2, .11, .3); mum_c(m+.3, 6.5, .04); oda(m-.4, 8, .03); [piyano(n, m+.1+.09*i, .10, -.3+.2*i, 5., sert=.25) for i, n in enumerate(('G2', 'D3', 'B3', 'G4'))]; z = o+kel('B03', 'Bu da ikinci'); [piyano(n, z+.3+.10*i, .09, -.3+.15*i, 5., sert=.25) for i, n in enumerate(('C3', 'G3', 'E4', 'C5'))]
 math_pi = np.pi
 def b04(o):
     a = o+s0('B04'); mum_c(a-1, 11, .035); k = o+kel('B04', 'Bu karanlıkta'); kalem_s(a-.6, min(4.6, k+1.1-a), .042, .35); g = o+kel('B04', 'güneş'); fis(k+.4, 1.6, .05, .2, 700, 4500, .8)

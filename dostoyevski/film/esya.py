@@ -59,15 +59,16 @@ def pencere(b, x, y, w, h, t=0., gece=GECE, isik=rgb('3b557f'), demir=True, tohu
         for u in (-.34, .34): q = kalem([(w*u*1.02, h+3), (w*u, 0), (w*u, -h*1.05)], 13, 13); b.boya(q, rgb('19151a'), h=6, kab=10, doku=None); b.altin(kalem([(w*u-4.5, h), (w*u-4.5, 0), (w*u-4.5, -h)], 1.3, 1.3), a=.7, dolu=True)
         for v in (-.30, .36): q = kalem([(-w, h*v), (0, h*v), (w, h*v)], 12, 12); b.boya(q, rgb('19151a'), h=6, kab=10, doku=None); b.altin(kalem([(-w, h*v-4), (0, h*v-4), (w, h*v-4)], 1.3, 1.3), a=.7, dolu=True)
     b.restore()
-def kagit(b, P, tohum=1, col=SUT, yazili=1., satir=8, murek=rgb('2a2030'), a=1., resim=None):
-    """Dört köşesi verilen kâğıt; yazılı satır payı 0-1."""
-    P = [np.array(q, float) for q in P]; p = yol(P, True); b.sis(yol([q+[7, 11] for q in P], True), (0, 0, 0), .55*a, 9); b.boya(p, col, a, h=1.6, kab=8, doku='duz', ton=(P[0][0], P[0][1], P[2][0], P[2][1], kar(col, OKRA, .30))); r = rg(tohum, 5); L = []; n = satir*yazili
+def kagit(b, P, tohum=1, col=SUT, yazili=1., satir=8, murek=rgb('2a2030'), a=1., resim=None, sil=None):
+    """Dört köşesi verilen kâğıt; yazılı satır payı 0-1. sil=(v0, v1, g): bu yükseklikteki satırlar g kadar solar (üstüne yazı gelecek)."""
+    P = [np.array(q, float) for q in P]; p = yol(P, True); b.sis(yol([q+[7, 11] for q in P], True), (0, 0, 0), .55*a, 9); b.boya(p, col, a, h=1.6, kab=8, doku='duz', ton=(P[0][0], P[0][1], P[2][0], P[2][1], kar(col, OKRA, .30))); r = rg(tohum, 5); L = []; Ls = []; n = satir*yazili
     f = lambda u, v: (P[0]*(1-u)+P[1]*u)*(1-v)+(P[3]*(1-u)+P[2]*u)*v
     for i in range(int(math.ceil(n))):
         v = .10+.80*i/satir; son = min(1., n-i)*(r.uniform(.45, .8) if i == satir-1 else r.uniform(.84, .92)); u = .08
         while u < son:
-            e = min(son, u+r.uniform(.04, .13)); m = max(3, int((e-u)*70)); L.append(yol([f(u+(e-u)*j/m, v+.018*math.sin(j*2.3+i)*r.uniform(.4, 1.3)) for j in range(m+1)])); u = e+.022
-    if L: b.cizgi(topla(L), murek, max(1.2, np.hypot(*(P[3]-P[0]))/150), .85*a, 0)
+            e = min(son, u+r.uniform(.04, .13)); m = max(3, int((e-u)*70)); (Ls if sil and sil[0] < v < sil[1] else L).append(yol([f(u+(e-u)*j/m, v+.018*math.sin(j*2.3+i)*r.uniform(.4, 1.3)) for j in range(m+1)])); u = e+.022
+    for L_, a_ in ((L, 1.), (Ls, 1-sil[2] if sil else 0)):
+        if L_ and a_ > 0: b.cizgi(topla(L_), murek, max(1.2, np.hypot(*(P[3]-P[0]))/150), .85*a*a_, 0)
     b.altin(yol([P[3], P[0], P[1]]), 1.1, .35*a)
 def kanat(b, x0, x1, y0, y1, u, sol=True):
     """Kapı kanadı menteşesinde bize doğru döner (u 0 kapalı, 1 açık): b.save() ile b.restore() arasında çizilen kapıyı büker."""

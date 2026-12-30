@@ -20,10 +20,16 @@ def kus(t, g=.05, p=0., n=3):
     """Serçe: kısa cik."""
     for i in range(n):
         m = int(.075*SR); u = np.linspace(0, 1, m); f = 3900+1500*np.sin(np.pi*u*1.3)+rg.uniform(-200, 200); ef((np.sin(2*np.pi*np.cumsum(f)/SR)+.3*np.sin(4*np.pi*np.cumsum(f)/SR))*np.sin(np.pi*u)**1.2, t+i*rg.uniform(.13, .19), g*rg.uniform(.7, 1), p, .35)
+def cello(n, t, s, g=.08, p=0., y=.4, atak=.05):
+    """Hücrede söylenen şarkı viyolonsele verilir: yay darbeyle ısırır, sonra açılır; titreşim gecikerek başlar. İnsan sesini taklit etmez."""
+    m = int((s+.16)*SR); u = np.arange(m)/SR; q = hz(n); r = np.random.default_rng(int(round(t*7+mid(n)*3)) % 9999); vb = 1+.0052*np.sin(2*np.pi*5.4*u+r.uniform(0, 6))*np.clip((u-.12)/.22, 0, 1); f = q*vb*(1-.010*np.exp(-u*30)); ph = 2*np.pi*np.cumsum(f)/SR; x = np.zeros(m); bas = np.exp(-u/.10)
+    for k in range(1, int(min(34, 4200/q))):
+        F = k*q; a = (1.*np.exp(-((F-240)/90)**2)+.85*np.exp(-((F-420)/130)**2)+.42*np.exp(-((F-900)/260)**2)+.30*np.exp(-((F-1500)/420)**2)+.22)/k**.9; x += a*np.sin(ph*k+r.uniform(0, 6))*(1+bas*min(1.2, .10*k))
+    x = x/np.sqrt(np.mean(x*x)+1e-9)+bant(gur(m), 700, 2300, 1)*(.05+.22*bas); koy(alcak(x, 3000)*zarf(m, atak, .16)*(.82+.18*np.sin(np.pi*np.clip(u/max(.1, s), 0, 1)))*.16, t, g, p, y)
 def ari_s(t, s, g=.05, p0=-.6, p1=.6, f=176):
     """Tombul bir arı: yuvarlak, sıcak vızıltı; yaklaşır, uzaklaşır."""
     m = int(s*SR); u = np.linspace(0, 1, m); w = lambda n, a: np.convolve(np.interp(np.arange(m), np.linspace(0, m, int(s*n)+3), rg.normal(0, a, int(s*n)+3)), np.ones(1200)/1200, 'same'); ph = 2*np.pi*np.cumsum(f*(1+w(5, .03)-.04*(u-.5)))/SR
-    x = sum(np.sin(k*ph+k*k)*a for k, a in ((1, .55), (2, 1.), (3, .62), (4, .34), (5, .16), (6, .08)))*(1+w(14, .22)); z = np.sin(np.pi*u)**.9*.20; ef(x*z*np.cos(u*np.pi/2), t, g, p0, .12); ef(x*z*np.sin(u*np.pi/2), t, g, p1, .12)
+    x = sum(np.sin(k*ph+k*k)*a for k, a in ((1, .8), (2, 1.), (3, .40), (4, .16), (5, .06)))*(1+w(14, .22)); z = np.sin(np.pi*u)**1.5*.18; ef(x*z*np.cos(u*np.pi/2), t, g, p0, .12); ef(x*z*np.sin(u*np.pi/2), t, g, p1, .12)
 def kanat_s(t, s=.6, g=.05, p=0., hz_=15):
     """Küçük kuşun kanat çırpışı: yumuşak, art arda hava vuruşları."""
     for i in range(int(s*hz_)): m = int(.045*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 380, 1900, 1)*np.sin(np.pi*u)**2, t+i/hz_, g*np.sin(np.pi*(i+.7)/(s*hz_+.6))**.5, p, .12)

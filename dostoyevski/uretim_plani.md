@@ -84,3 +84,13 @@ Tek gözün söylediği:
 - Söz: K09'da kızın sorusu tırnak içinde. I03 ve I04 bilerek tırnaksız: gerçek kişiler.
 - Ses: geçiş solukları, sürgü, cam kazıma ve tüfek halkası 2,5 kHz üstünde 6–15 dB indi; hücredeki şarkı hızlandı ve bir ton yükseldi (yasa benziyordu); 11:06'daki oyuncu pizzicato bir oktav inip seyreldi.
 - Yanlış çıkan bulgular: "hikaye" yazımı (metinde yok), üst üste binen altyazı (yalnız izletme kopyasının erimesi).
+
+## 30 Aralık, altıncı tur (Neon'un altıncı izlemesi)
+Öyküyü doğru anlattı, dakikaların kaydını ve tüyleri diken eden yeri doğru buldu. Doğrulanıp düzeltilenler:
+- Genç askerin süngüsü kadrajın dışında kalıyordu, titremesi görünmüyordu; sonradan "tüfeği titreyen" denince söz havada kalıyordu. Plan geri çekildi, uç kadrajda.
+- Hücredeki şarkı yapay insan sesiyle ucuzdu; viyolonsele verildi (`calgi2.cello`). Çalgı insan sesini taklit etmez, onun yerine geçer.
+- Mektuplardaki sözün altındaki yama belli oluyordu; artık alttaki satırlar soluyor (`kagit(sil=)`).
+- Eldivenli çocuğun dışarıdan yeni geldiği öteki eldivenle anlatıldı (pervazda, üstünde kar).
+- Çarın kalemi kâğıtla gelip gidiyor; arı kapalı camdan değil kadrajın kenarından giriyor. Sarılan kol omuzdan kopmuyor.
+- Koro 4 dB alçaldı, kibrit ve arı yumuşadı.
+Karede doğrulanmayanlar: rahibin adımsız kayması, gömleğin saydam gelişi, mektubun çocuğun yüzünden geçmesi (1 kare/sn örneklemesi).
