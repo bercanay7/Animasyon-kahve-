@@ -125,7 +125,7 @@
 - K06 Roman yetişti. Dört ay sonra evlendiler.
 - K07 O günlerde eline eski bir mektup geçmişti: ağabeyine o gün yazdığı mektup. İçinde "en çok bir dakikam kalmıştı" diyordu; Anna'ya beş demişti. Belki yıllar geçtikçe o bir dakika uzamıştı. Yemini de oradaydı, kendi yazısıyla.
 - K08 Tutmuş muydu?
-- K09 İki yıl sonra bir romanda cevap verdi. Budala'da bir adam, "bir tanıdığım" diye bu beş dakikayı anlatır. İkisi arkadaşlara, ikisi kendine; beş dakikayı böyle böldüğünü de yalnız o romanda okuruz. Dinleyen kız sorar: Hayatını geri vermişler işte. Ne yapmış o hayatla? Saymış mı her dakikasını?
+- K09 İki yıl sonra bir romanda cevap verdi. Budala'da bir adam, "bir tanıdığım" diye bu beş dakikayı anlatır. İkisi arkadaşlara, ikisi kendine; beş dakikayı böyle böldüğünü de yalnız o romanda okuruz. Dinleyen kız sorar: "Hayatını geri vermişler işte. Ne yapmış o hayatla? Saymış mı her dakikasını?"
 - K10 "Yok," der adam. "Kendisi söyledi. Hiç öyle yaşamamış. Çok, çok dakika kaybetmiş."
 - K11 Rulet masasında kaybetti. Kavgada, borçta, hastalıkta kaybetti.
 - K12 Bir dakikasını daha o sahnedeyken kaybetmişti. Hani yaz hikâyesini fısıldamıştı ya. O sabahı ömür boyu anlattı, o hikâyeyi hiç anmadı. Unutmuş olmalı.

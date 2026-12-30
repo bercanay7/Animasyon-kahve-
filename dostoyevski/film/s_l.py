@@ -49,7 +49,7 @@ def gormezdi(t, S):
     for i, (x0, yy, r) in enumerate(((1250, 900, 1), (1750, 330, 4), (2250, 760, 0), (2700, 930, 0), (3150, 300, 4))):
         x = x0-(t-a+1)*168; g = .5+.5*math.sin(t*2+i)
         if not -200 < x < W+200: continue
-        b.isik(daire(x, yy, 90), (255, 200, 110), .30+.12*g, 30); (serce(b, x, yy+30, 1.05, -1, t, i) if r == 1 else ari(b, x, yy, 1.3, t, 0) if r == 4 else kristal(b, x, yy, 46, 1, .2))
+        b.isik(daire(x, yy, 90), (255, 200, 110), .30+.12*g, 30); (serce(b, x, yy+24, .74, -1, t, i) if r == 1 else ari(b, x, yy, 1.0, t, 0) if r == 4 else kristal(b, x, yy, 46, 1, .2))
     adam(b, X, 1010, 1.10, 1, 'yasli', CEKETY, uz=1250, yur=cx/44., basa=.24, egil=.05, kol1=((-230, 480), (60, 560)), kol2=((230, 480), (200, 600)), el1='tut', ifade=dict(goz=.5*goz_kirp(t, 4), bak=(.3, .9), kas=.15, cat=.5, gul=-.2, golge=.4)); nefes(b, X+110, 330, t, .9, a=.5, tohum=3); kar_yag(b, t, 140, 78, 70, (2, 6), -90, .9); cerceve(b); return b, dict(GECEK, kr=(.66, .66, .82), ort=(.32, .32, .44))
 def saklayanlar(t, S):
     """L05: üç pencere, üç kişi; her biri onun unuttuğu bir şeyi tutuyor."""
@@ -104,8 +104,8 @@ def kart(t, S):
     if T > 0:
         from kadin import serce, ucan
         KX, KY = 322, 826; u = ln(T, 0, 1.15)
-        if u < 1: v = sm(u); ucan(b, lerp(1180, KX, v), lerp(330, KY, v)-90*math.sin(math.pi*v), 1.05, -1, T*30, -.25*(1-v))
-        else: i = min(2, int((T-1.6)/.62)) if T > 1.6 else 0; f = ln(T, 1.6+.62*i, 1.85+.62*i); x = KX+44*(min(i, 2)+(sm(f) if i < 2 and T > 1.6 else 0)); hop = 22*math.sin(math.pi*f)*(T > 1.6 and i < 2); gg = max(0, math.sin((T-3.4)*15))*(3.4 < T < 4.25); b.save(); b.tasi(x, KY-hop); b.don((.34*gg) if T < 5 else -.10*sm(T, 5, 5.4)); serce(b, 0, 0, 1.05, 1, 0. if T < 3.2 else t, 1, golge=0); b.restore()
+        if u < 1: v = sm(u); ucan(b, lerp(1180, KX, v), lerp(330, KY, v)-90*math.sin(math.pi*v), .76, -1, T*30, -.25*(1-v))
+        else: i = min(2, int((T-1.6)/.62)) if T > 1.6 else 0; f = ln(T, 1.6+.62*i, 1.85+.62*i); x = KX+44*(min(i, 2)+(sm(f) if i < 2 and T > 1.6 else 0)); hop = 22*math.sin(math.pi*f)*(T > 1.6 and i < 2); gg = max(0, math.sin((T-3.4)*15))*(3.4 < T < 4.25); b.save(); b.tasi(x, KY-hop); b.don((.34*gg) if T < 5 else -.10*sm(T, 5, 5.4)); serce(b, 0, 0, .76, 1, 0. if T < 3.2 else t, 1, golge=0); b.restore()
     kar_yag(b, t, 120, 80, 36, (2, 6), -14, .9); cerceve(b); ac_ = 1-sm(t, a-1.5, a-.3); b.sis(tum(), (0, 0, 0), ac_, 1) if ac_ > 0 else None; son = sm(t, SONU-1., SONU-.05); b.sis(tum(), (0, 0, 0), son, 1) if son > 0 else None; return b, dict(GECEK, kr=(.62, .62, .82), ort=(.30, .32, .46), noktalar=[(370, 300, 220, 900, (1.3, .8, .4))])
 _l3 = [kel('L03', w)-.45 for w in ('şarkı', 'Arı', 'Kızakta', 'Kar tanesi', 'Kırmızı')]
 def once_(t, S): return bes_sey(t, S)

@@ -57,10 +57,10 @@ def avlu(t, S):
     x = lerp(250, 520, u); y = lerp(838, 884, u); bin_ = sm(t, c+3.3, c+3.9)                   # kapının önüne yürür, araba önlerinde durur, ayaklar basamağa kalkar
     if t < c+3.95: b.save(); b.kirp(dik(-400, 0, 3000, lerp(1100, 850, bin_))); adam(b, x, y+14, .405, 1, 'dos', BAHAR, 'devrik', boyun=NAR, uz=1180, pant=rgb('3d4356'), yur=(x-250)/19. if 0 < u < 1 else None, kol1=((-150, 520), (40, 470)), kol2=((170, 500), (30, 540)), el1='tut', el2='tut', ifade=dict(golge=.3, goz=.75*goz_kirp(t, 5), kas=.2, cat=.2), egil=.05+.012*math.sin(t*21)*(t < c)); adam(b, x-lerp(70, 112, sm(t, a, s1('B07'))), y+4, .415, 1, 'gard', ASKER, 'dik', ic=NAR, apolet=False, uz=1350, yur=(x-250)/19.+1 if 0 < u < 1 else None, kol1=((-226, 500), (-120, 720)), kol2=((230, 500), (190, 720)), ifade=dict(golge=.3), baslik=kasket); nefes(b, x+38, y-326, t, .9, a=.8*(1-bin_), tohum=2, sure=1.9); b.restore()
     # arabalar soldan girip sırayla durur
-    T = s1('C01'); ad = [(c-.4, c+3.1), (c+4.0, c+6.9), (T-.1, T+2.4)]; PX = lambda q: 1350*sum((lambda v: v*v*(3-2*v))(ln(q, *k)) for k in ad); hiz = PX(t+.03)-PX(t)
+    T = s1('C01'); ad = [(c-.4, c+3.1), (c+4.0, c+6.9), (T-.1, T+2.4)]; PX = lambda q: 1500*sum((lambda v: v*v*(3-2*v))(ln(q, *k)) for k in ad); hiz = PX(t+.03)-PX(t)
     for i in range(3):                                                                   # arabalar tek sıra: kapıda durur, birini alır, yol verir
-        x = -1000-300*(1-sm(t, c-.4, c+2.))-1350*i+PX(t)
-        if -1300 < x < 2200: araba(b, x, 1024, 1.36, t, PX(t)/1.36, 3+i, atlar=1, adim=min(1, hiz/7), cam=_icerde if i == 0 and t > c+3.6 else None)
+        x = -1150-300*(1-sm(t, c-.4, c+2.))-1500*i+PX(t)
+        if -1500 < x < 2400: araba(b, x, 1024, 1.36, t, PX(t)/1.36, 3+i, atlar=1, adim=min(1, hiz/7), cam=_icerde if i == 0 and t > c+3.6 else None)
     b.restore(); kar_yag(b, t, 170, 7, 120, (1.6, 5.), -130, .95); buz_cerceve(b, sm(t, s0('B07')-.2, s1('B07')+.5)*(1-sm(t, c+1., c+3.))); cerceve(b)
     return b, dict(harman(GECE_L, GUN_L, .45), noktalar=[(960+(250-cx)*z, 540+(660-cy)*z, 220, 420*z, (1.5, .9, .4))])
 # ---- cam

@@ -43,7 +43,7 @@ def havaya(t, S):
     """H02a: çuvallar çekilir, ipler çözülür. Direktekiler yeniden görür."""
     b = Lake(S); c = kel('H02', 'Direktekileri'); e = kel('H02', 'Yeni')+.5; z = lerp(2.35, 2.55, sm(t, c-.6, e)); b.save(); kamera(b, 1636, 762, z); meydan_arka(b, t, 1636, z, kub=-900)
     for i, ((x, y), k) in enumerate(zip(DIREK, ('momb', 'gri', 'pet'))):              # her birinin yanında bir er: çuvalı iki eliyle çeker
-        p = c-.35+.32*i; h = 2-sm(t, p, p+.55)-sm(t, p+.65, p+1.3); ip = sm(t, p+.75, p+1.6); s = .345; bagli(b, k, x, y, s, t, max(0, h-1), i+1, ip=ip, son=sm(t, p+.5, p+1.4)); basci(b, x-58, y+10, .35, t, h, (x, y, s), ('er4', 'er3', 'er2')[i])
+        p = c-.35+(0., .62, .27)[i]; h = 2-sm(t, p, p+.55)-sm(t, p+.65, p+1.3); ip = sm(t, p+.75, p+1.6); s = .345; bagli(b, k, x, y, s, t, max(0, h-1), i+1, ip=ip, son=sm(t, p+.5, p+1.4)); basci(b, x-58, y+10, .35, t, h, (x, y, s), ('er4', 'er3', 'er2')[i])
     b.restore(); kar_yag(b, t, 130, 62, 50, (2, 6), -30, .95); cerceve(b); return b, dict(ASKER_L)
 def zincir_(b, P, r=26, a=1.):
     """Altın kenarlı demir zincir, P eğrisi boyunca."""

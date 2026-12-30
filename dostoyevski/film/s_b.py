@@ -210,7 +210,7 @@ def palto_katli(b):
     for i in range(2): kivrim(b, [(-170, 44+24*i), (0, 54+24*i), (170, 44+24*i)], 12, BAHAR, None, 2)
     b.restore(); [b.boya(egri([(0, -62, 's'), (k*52, -84), (k*92, -60, 's'), (k*64, -22), (k*70, -8, 's'), (0, 44, 's')]), kar(BAHAR, SUT, .20), h=5, kab=12, doku='kumas') for k in (-1, 1)]; [b.altin(egri([(k*52, -84), (k*92, -60, 's'), (k*64, -22), (k*70, -8, 's'), (0, 44, 's')], False), 3., .9) for k in (-1, 1)]; [b.altin(daire(0, 58+20*i, 6), dolu=True, h=5) for i in range(2)]; b.altin(p, 2.6, .7)
     q = egri([(-150, -72), (-40, -98), (60, -92), (150, -70), (146, -50), (40, -66), (-50, -70), (-146, -48)]); b.boya(q, NAR, h=7, kab=16, doku='kumas', aci=.1); kivrim(b, [(-140, -62), (0, -84), (140, -62)], 9, NAR, q, 2)
-def gardiyan(b, t, u): adam(b, 1330, 1120, 1.16, -1, 'gard', rgb('4a5266'), 'dik', ic=NAR, uz=1350, kol1=((-236, 520), (30, 580)), kol2=((246, 500), (250, 570)), el1='tut', el2=None, ifade=dict(isik=-1, golge=.4, bak=(.3, .4), goz=.85*goz_kirp(t, 12)), baslik=kasket, basa=.05, ust=lambda c: (c.save(), c.tasi(150, 520), palto_katli(c), el(c, 176, 66, 2.5, 1.0, -1, 'tut', KISI['gard']['ten']), c.restore()))
+def gardiyan(b, t, u): adam(b, 1330, 1120, 1.16, -1, 'gard', rgb('4a5266'), 'dik', ic=NAR, uz=1350, kol1=((-236, 520), (30, 580)), kol2=((246, 500), (250, 570)), el1='tut', el2=None, ifade=dict(isik=-1, golge=.4, bak=(.3, .4), goz=.85*goz_kirp(t, 12)), baslik=kasket, basa=.05, ust=lambda c: (c.save(), c.tasi(150, 520), palto_katli(c), c.restore()))
 def _bahar(b):
     """Paltonun içi nisan."""
     b.boya(tum(), BAHAR, doku='kumas', aci=1.4, ol=1.5, ton=('r', 1000, 430, 1100, rgb('8ed29c'))); b.sis(daire(1000, 400, 620, 420), rgb('d9f0c0'), .35, 160)

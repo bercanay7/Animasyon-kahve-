@@ -13,7 +13,7 @@ def plan():
             _P.append((ad, b0, f, g))
     return _P
 # Kara lake geçiş yalnız yer ya da zaman değişince. Aynı yerde düz kesme; sessiz dakikanın resimleri birbirinin içine erir.
-KES = set('fidan yaz kapi gunesyuz merhaba general eller fisilti dusun kosu saklar golgede yuzu olamaz araba_b hukum cebe hac ilk_uc saat mombelli_gider kucak kucak1 yenler kucak2 ne_denir soru soru_y orgu genis soru2 cevap_y tozlar gulus tozlar3 direkte kusbakisi dusunce buradayim dusunce2 bak namlu havaya ferman yuzler hasir isyan_y kolda gunler sayar'.split())
+KES = set('fidan yaz kapi gunesyuz merhaba general eller fisilti dusun kosu saklar golgede yuzu olamaz araba_b hukum cebe hac ilk_uc saat mombelli_gider kucak kucak1 yenler kucak2 ne_denir soru soru_y orgu genis soru2 cevap_y tozlar gulus tozlar3 direkte kusbakisi dusunce buradayim dusunce2 bak namlu havaya ferman yuzler hasir isyan_y kolda gunler sayar yalniz'.split())
 ERIT = dict(kubbe1=.7, duman=.6, tane=.6, serce=.6, cocuk=.6, asker=.6, ari=.6, kubbe2=.6, geri1=.4, geri2=.4, geri3=.4, geri4=.4)
 YON = dict(yolda=0., dort_mum=0., budala=.2, sehir=1.57, evlendiler=.2)
 YAKLAS = dict(golgede=(1., 1.05, 1100, 640), cebe=(1.0, 1.06, 960, 560), kucak2=(1.0, 1.06, 900, 480), soru=(1.0, 1.08, 960, 470), soru2=(1.02, 1.12, 960, 470), dusunce2=(1.0, 1.07, 960, 500), cay=(1.0, 1.05, 960, 520), yuzler=(1.0, 1.05, 960, 480), soz=(1.0, 1.08, 960, 520), dikte=(1.0, 1.05, 960, 520), mombelli=(1.0, 1.06, 960, 500), kayip=(1.0, 1.06, 960, 500))

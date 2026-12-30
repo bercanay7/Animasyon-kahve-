@@ -121,9 +121,9 @@ def bot(b, x, y, a=0., col=KOMUR, s=1.):
 def adam(b, x, y, s=1., yon=1, k='dos', col=FEROZ, yaka='devrik', ic=SUT, boyun=None, uz=1230, etek=30., pant=KURSUN, cizme=KOMUR, yur=None, kol1=((-236, 520), (-150, 740)), kol2=((214, 520), (170, 740)), el1='gevsek', el2='gevsek', ifade=None, basa=0., egil=0., baslik=None, once=None, omuz=1., ust=None, kolr=None, w0=118, kb=1., apolet=True):
     """Ayakta kişi; (x,y) yerde. Baş ölçüsünde çizilir. yur: yürüyüş evresi (rad) ya da None. kol1 yakın, kol2 uzak: (dirsek, bilek). ust(b): giysinin üstüne."""
     b.save(); b.tasi(x, y); b.olc(s*OLC*yon, s*OLC*kb); b.tasi(0, -1857)                     # kb < 1: gövde kısalır, baş aynı kalır (çocuk)
-    f = yur if yur is not None else 0.; g = 0. if yur is None else 1.; zp = -10*abs(math.sin(f))*g; b.tasi(0, zp)
+    f = yur if yur is not None else 0.; g = 0. if yur is None else 1.; zp = 15*math.sin(f)**2*g; b.tasi(0, zp)
     for i in ((1, 0) if math.cos(f) > 0 else (0, 1)):
-        q = f+math.pi*i; dx = 190*math.sin(q)*g+(-64 if i == 0 else 58)*(1-g*.7); ka = max(0, math.cos(q))*g*70; an = (.25*math.sin(q))*g; X0 = -60 if i == 0 else 56; ba = -an*.8+.35*sm(ka, 0, 40); hx, hy = dx-8, 1857-ka-zp; kx, ky = hx+262*math.sin(ba), hy-262*math.cos(ba); p = serit(ornek([(X0, uz-160), (X0+(kx-X0)*.5+ka*.5, (uz+ky)/2), (kx, ky)], 14), np.linspace(150, 84, 14)); b.boya(p, kar(pant, (0, 0, 0), .25*i), h=6, kab=50); bot(b, hx, hy, ba, kar(cizme, (0, 0, 0), .2*i))
+        q = f+math.pi*i; fz = (q+math.pi/2) % (2*math.pi); dx = 190*(math.sin(q) if fz < math.pi else 1-2*(fz-math.pi)/math.pi)*g+(-64 if i == 0 else 58)*(1-g*.7); ka = max(0, math.cos(q))*g*84; an = (.25*math.sin(q))*g; X0 = -60 if i == 0 else 56; ba = -an*.8+.35*sm(ka, 0, 40); hx, hy = dx-8, 1857-ka-zp; kx, ky = hx+262*math.sin(ba), hy-262*math.cos(ba); p = serit(ornek([(X0, uz-160), (X0+(kx-X0)*.5+ka*.5, (uz+ky)/2), (kx, ky)], 14), np.linspace(150, 84, 14)); b.boya(p, kar(pant, (0, 0, 0), .25*i), h=6, kab=50); bot(b, hx, hy, ba, kar(cizme, (0, 0, 0), .2*i))
     b.save(); b.tasi(0, 640); b.don(egil); b.tasi(0, -640); c2 = kolr or col
     if kol2: kol(b, [(170, 296), kol2[0], kol2[1]], w0, 82, kar(c2, (6, 4, 8), .28), el2, .95, tohum=5)
     if once: once(b)

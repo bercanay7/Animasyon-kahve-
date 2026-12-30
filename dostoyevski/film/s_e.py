@@ -60,7 +60,7 @@ def konakta(t, S):
     # gülmeyen
     gz = goz_kirp(t, 11); kadin(b, 2800, 985, .98, 1, sal=rgb('a8465a'), otur=True, kol1=((-200, 470), (-40, 640)), kol2=((170, 480), (90, 650)), ifade=dict(goz=.72*gz, bak=(.5, .5), gul=-.35, kas=.35, golge=.1), basa=.07+.01*math.sin(t*1.3)); otluk(b, 2400, 3300, 1010, 44, 60, (30, 80), cic=6)
     # çocuk
-    xc = 330+(t-a+.8)*96; xc = min(xc, 900); yu = xc/26. if xc < 900 else None; cocuk(b, xc, 960, .92, 1, yur=yu, kol1=((-214, 470), (-214+110*math.sin(xc/26.), 640)), kol2=((206, 470), (216-110*math.sin(xc/26.), 640)), ifade=dict(gul=.5, golge=.1, goz=1.*goz_kirp(t, 3), bak=(.6, 0))); otluk(b, 100, 1300, 1000, 45, 90, (30, 90), cic=9); b.restore(); cerceve(b); return b, dict(YAZ_L)
+    xc = 330+(t-a+.8)*96; xc = min(xc, 900); yu = xc/26. if xc < 900 else None; cocuk(b, xc, 960, .92, 1, yur=yu, kol1=((-208+24*math.sin(xc/26.), 470), (-150+92*math.sin(xc/26.), 650)), kol2=((200-24*math.sin(xc/26.), 470), (158-92*math.sin(xc/26.), 640)), ifade=dict(gul=.5, golge=.1, goz=1.*goz_kirp(t, 3), bak=(.6, 0))); otluk(b, 100, 1300, 1000, 45, 90, (30, 90), cic=9); b.restore(); cerceve(b); return b, dict(YAZ_L)
 # ---- E04
 def dusen(t, S):
     """Kayın ağaçlı yol; hanım uzaklaşır, mektup düşer, kırmızı kollu el alır."""
@@ -105,7 +105,7 @@ def _bacak(b, H, F, L1, L2, w, col, cizme, o, yon=-1):
     b.boya(serit(ornek([H, ((H[0]+K[0])/2, (H[1]+K[1])/2), K, ((K[0]+F[0])/2, (K[1]+F[1])/2), (F[0]-v[0]/m*50*o, F[1]-v[1]/m*50*o)], 18), np.linspace(74, 44, 18)*w), col, h=6, kab=20); b.save(); b.tasi(*F); b.olc(o); bot(b, 0, 0, -math.atan2(v[0], v[1]), cizme); b.restore()
 def uzanan(b, x, y, s, u, t, yur=None, ayak=0., ifade=None):
     """Çocuk: u 0 ayakta (ya da yürür), .45 oturdu, 1 sırtüstü. Ayaklar yerde kalır, kalça iner, sonra gövde arkaya yatar."""
-    if u <= 0: cocuk(b, x, y, s, 1, yur=yur, kol1=((-208, 440), (-170+60*math.sin(yur or 0), 620)), kol2=((206, 440), (170-60*math.sin(yur or 0), 610)), ifade=ifade); return
+    if u <= 0: cocuk(b, x, y, s, 1, yur=yur, kol1=((-206+24*math.sin(yur or 0), 450), (-150+90*math.sin(yur or 0), 640)), kol2=((200-24*math.sin(yur or 0), 450), (156-90*math.sin(yur or 0), 630)), ifade=ifade); return
     o = s*OLC; kb = COCUK['kb']; hk = 780; top = (1857-hk)*o*kb; L1, L2 = top*.53, top*.53; c = sm(u, 0, .42); z = sm(u, .36, .66); w = sm(u, .52, 1.); H = (x-lerp(0, 150, c), lerp(y-top, y-34*s, c)-10*math.sin(math.pi*c)); fx = x+lerp(6, 236, z); dr = lerp(0, .34, math.sin(math.pi*min(1, c)*.9))*(1-w)-1.50*w; nf = .008*math.sin(t*1.7)*w
     P_, C_ = COCUK['pant'], KOMUR; _bacak(b, (H[0]+16*s, H[1]), (fx+34*s, y-10-8*z), L1, L2, s, kar(P_, (0, 0, 0), .25), kar(C_, (0, 0, 0), .2), o)
     b.save(); b.tasi(*H); b.don(dr+nf); b.save(); b.kirp(dik(-600, -1200, 600, (COCUK['uz']+18-hk)*o*kb)); e1 = (lerp(-208, -330, w), lerp(440, 120, w)); cocuk(b, 0, top, s, 1, kol1=(e1, (lerp(-170, -150, w)-150*math.sin(math.pi*sm(u, .3, .8)), lerp(620, -40, w))), kol2=((lerp(206, 240, w), 440), (lerp(170, 200, w), 620)), ifade=ifade, basa=-.10*w+.10*math.sin(math.pi*sm(u, .1, .7))); b.restore(); b.restore()

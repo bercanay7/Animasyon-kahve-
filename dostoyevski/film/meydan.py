@@ -71,7 +71,7 @@ def _sahnem(b):
     b.boya(ust, rgb('2a2632'), doku='kumas', aci=.02, ton=(0, SY0, 0, SY1, rgb('3b3546'))); b.boya(on, SIYAHK, h=6, kab=26, doku='kumas', aci=1.5)
     for i in range(15): x = SX0+10+(SX1-SX0-20)*i/14; kivrim(b, [(x, SY1+4), (x+6*math.sin(i*2.), SY1+66), (x+3, SAL-4)], 13, SIYAHK, on, 1)
     b.altin(yol([(SX0-30, SY1), (SX1+30, SY1)]), 2.6, .8); b.altin(ust, 1.4, .4)
-    for i in range(5): y = SY1+i*26; b.boya(dik(SX0-54-30*i, y, SX0-20-0*i, SAL, 2), kar(SIYAHK, rgb('3b3546'), .3+.1*i), h=4, kab=6, doku='kumas'); b.altin(yol([(SX0-54-30*i, y), (SX0-22, y)]), 1.4, .5)
+    for i in range(5): y = SY1+i*26; b.boya(dik(SX0-54-30*i, y, SX0-20-0*i, SAL, 2), kar(SIYAHK, rgb('3b3546'), .3+.1*i), h=4, kab=6, doku='kumas'); b.altin(yol([(SX0-54-30*i, y), (SX0-22, y)]), 1.4, .5); b.boya(dik(SX1+20, y, SX1+46+24*i, SAL, 2), kar(SIYAHK, rgb('3b3546'), .3+.1*i), h=4, kab=6, doku='kumas'); b.altin(yol([(SX1+22, y), (SX1+46+24*i, y)]), 1.4, .5)
 def korkuluk_a(b):
     for x in np.linspace(SX0+46, SX1-46, 9): b.boya(dik(x-4, SY0-46, x+4, SY0), SIYAHK, h=3, kab=4, doku=None)
     b.boya(dik(SX0+36, SY0-52, SX1-36, SY0-40, 3), SIYAHK, h=4, kab=5, doku='kumas'); b.altin(yol([(SX0+36, SY0-51), (SX1-36, SY0-51)]), 1.6, .7)
