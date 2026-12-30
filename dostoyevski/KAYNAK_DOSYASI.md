@@ -27,6 +27,7 @@ Tarihler Rusya'nın o günkü takvimiyle (22 Aralık 1849 = 3 Ocak 1850). Kısal
 | F | "Kurşuna dizilerek ölüm" her birine ayrı ayrı; yarım saat; uzun kollu, başlıklı beyaz gömlekler; haçı herkes öptü, inanmayanlar da | AHŞ, MİL, VOL | |
 | F | İlk üç: Petraşevski, Mombelli, Grigoryev | MİL (Dostoyevski'nin sözü); hüküm sırası | AHŞ Grigoryev yerine Speşnev der. Film Dostoyevski'ninkini izler |
 | G | Pleşçeyev ile Durov'a sarıldı | M22 | Pleşçeyev 24 yaşında şair |
+| G04 (yalnız görüntü) | Müsveddelerine yüzler çizerdi | K. Barşt'ın çizim incelemesi; Cambridge Üniversite Kütüphanesi, *Crime and Punishment* sergisi (exhibitions.lib.cam.ac.uk/crimeandpunishment); 200'den çok yaprakta çizim, çoğu portre ve gotik pencere | Arama özetiyle doğrulandı. Çizilen iki yüzün o iki kişi olması canlandırma |
 | G | "Nous serons avec le Christ" / "Un peu de poussière" | F. N. Lvov'un notu; VOL | Speşnev'in gülümsemesi kaynakta |
 | G | Arkadaşına ilgisiz bir şey sordu, cevabını merak etti | BUD | |
 | G | Mihail bir yaş büyük; 1837'de Petersburg yolunda günde üç şiir; Venedik romanı | *Bir Yazarın Günlüğü*, Ocak 1876, III.1 | |

@@ -33,5 +33,5 @@ Rus lake minyatürü (Lukutin, sonra Fedoskino fabrikası; 1795'ten beri, yani D
 
 ## 30 Aralık akşamı: baştan sona ilk göz gezdirme
 - Bütün film 2,4–7 saniyelik aralıklarla tek tek karelerden tarandı. Düzeltilenler: G bölümündeki 45 saniyelik iki büst planına üç yeni plan (müsvedde, yarım kitap, örgü) girdi; boş yenler boru gibi duruyordu, sarkan kumaş oldu; kubbe başın üstüne denk geliyordu (D02); çarın uzayan kolu; omuzdaki çocuğun oturuşu; arabanın tekerleri kara değdi; iki kâğıt planındaki boş masa.
-- Müsveddeye çizilen yüzler uydurma değil: Dostoyevski müsveddelerinin arasına gerçekten yüzler çizerdi. Film bunu söylemiyor, yalnız gösteriyor. **Seslendirmeden önce kaynağı `kaynaklar` listesine eklenecek.**
+- Müsveddeye çizilen yüzler uydurma değil: Dostoyevski müsveddelerinin arasına gerçekten yüzler çizerdi. Film bunu söylemiyor, yalnız gösteriyor. Kaynağı `KAYNAK_DOSYASI.md` G04 satırında.
 - Hâlâ bakılacak: hareket (kaba film), G07–G08'deki iki büst planı (20 sn), çocukların yüzü.
