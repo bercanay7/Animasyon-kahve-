@@ -252,3 +252,98 @@ Kaynak: Studio Advanced → First 24 hours video performance; 27 Aralık 20:00 T
 ## 24 Aralık erişim teşhisi (ayrı, ilk 24 saat referansı)
 
 Studio 28 Ekim–24 Aralık tarih aralığı, ilk 24 saati tamamlamış önceki 19 uzun video medyanı 3.147 gösterim (Shorts hariç). Aristo 740 gösterim / %2,3 TO / %41,1 APV; Son Soru 448 / %4,7 / %37. Dağıtım düşüşü gerçek; görünür resmî ceza kanıtı yok. 48s/7g kıyaslarıyla doğrulanacak. Aynı yaşta karşılaştır, düşük gösterimde yüksek TO'nun küçük örnekten gelebileceğini unutma.
+
+## 29 Aralık 2026 — erişim teşhisi başlangıç ölçümü (00:19–00:36 TSİ)
+
+Bu bölüm 48 saat/7 gün arşivinden ayrı tanısal karşılaştırmadır. Studio Advanced Mode → First 24 hours video performance (1 Ekim–28 Aralık yayın aralığı, ilk 24 saati tamamlamış 28 public uzun video): son altı video (Aristoteles, Son Soru, Kırmızı Başlıklı Kız, Öldüren Şaka, Truva, Şahmeran) ilk 24s gösterim medyanı 768,5; önceki 22 medyanı 3.312,5 (yaklaşık −%77). Yaklaşık CTR × genel AVD (saniye) medyanı son altıda 4,851, önceki 22'de 2,897 (+%67). Truva 8,568; Şahmeran 5,831; Kırmızı Başlıklı Kız 5,754; Öldüren Şaka 3,312; Gılgamış 10,526; Mary Stuart 9,660; Prometheus 5,640; Sisifos 2,786; Neron 1,593. Bu çarpım gerçek YouTube öneri puanı değildir; genel AVD gösterim kaynaklı izleme ile aynı paydada olmayabilir. İki pencere eşleşen 22 uzun videoda bu ilk 24s yaklaşık değer ile 2.–7. gün ek gösterimlerinin Spearman rho'su −0,61; 7g/ilk24 gösterim oranıyla −0,05. Küçük gözlemsel örneklem, farklı süre/kategori/talep, trafik dağılımı ve ters nedensellik nedeniyle tek başına model doğrulaması veya ceza kanıtı değildir. Gerçek gösterim hunisi varsa aynı kapsamda gösterim kaynaklı izlenme saniyesi/gösterim ayrı hesaplanacaktır.
+
+### Yeni vs geri dönen izleyiciler (ilk iki takvim günü)
+
+Studio Advanced → Breakdown New and Returning Viewers; Thumbnail impressions, CTR, Views, AVD. Tarih aralığı Custom, yayın günü ve ertesi takvim günü (tam geçen 48 saat **değil**). Yayımlandığı saat/gün sınırı farklı olabilir. Yeni izleyici abonelik durumu değildir.
+
+| Public uzun video (ID) | Tarih 2026 | Yeni gösterim | Yeni TO % | Yeni views | Yeni AVD | Dönen gösterim | Dönen TO % | Dönen views | Dönen AVD |
+|---|---|---:|---:|---:|---|---:|---:|---:|---|
+| Sisifos (JLIYCsqOiQ4) | 24–25 Ekim | 12234 | 1,5 | 657 | 3:30 | 33 | 12,1 | 51 | 2:30 |
+| İkaros (L3ZG62RUzuY) | 14–15 Kasım | 8025 | 0,5 | 55 | 1:03 | 358 | 8,4 | 74 | 3:19 |
+| Gılgamış (Jr8RpowN3y8) | 2–3 Aralık | 1563 | 2,1 | 81 | 2:51 | 220 | 10,0 | 46 | 6:35 |
+| Neron (IM4C8B4YPgk) | 18–19 Aralık | 9777 | 0,6 | 100 | 2:20 | 380 | 5,8 | 92 | 3:30 |
+| Pandora (cmn04xaM6vg) | 21–22 Aralık | 3513 | 0,6 | 46 | 2:29 | 512 | 6,6 | 126 | 3:26 |
+| Truva Atı (KwAOw0PTw_U) | 26–27 Aralık | 753 | 1,1 | 27 | 1:13 | 400 | 7,5 | 93 | 4:28 |
+
+Truva 753/1153 gösterim (%65,3) yeni kitleye, 27/120 görüş (%22,5), işlenmiş izlenme süresinin %4,5'i yeni ve %95,5'i geri dönenlere ait. İkaros'ta yeni kitle TO ve AVD daha düşükken yeni gösterim ~10,7 kat; Pandora ve Neron'da geri dönen gösterimler Truva'ya yakın, fark ağırlıkla yeni kitle gösterimleri. Yeni kitlede düşük izleme süresi de ayrı bir sorun hipotezi; yanlış kitleye gösterim, paket/konu, giriş anlaşılırlığı, rekabet veya teknik olasılık tek başına kesinleşmez. Daha fazla gösterim ortalama davranışı düşürebilir. Aynı yaş, kategori, uzunluk ve trafik kaynağıyla kontrol et.
+
+Diğer farklı tarih kapsamları (yukarıdaki eşit iki takvim günüyle birleştirme): Şahmeran (Qbos1f8vOrI), yalnız 27 Aralık: yeni 292/%2,4/42/0:42, dönen 263/%7,6/81/2:47; yeni izlenme süresi %10,6. Kırmızı Başlıklı Kız (oNeF0O9N_WU), 24–27 Aralık: yeni 1069/%1,5/81/1:36, dönen 494/%5,9/94/3:09; yeni izlenme süresi %19, toplam views küçük işleme farkı. Cem Sultan (LP7-kZfU9Tg) ~6s35dk (29 Aralık 00:35 TSİ): Since published 522 gösterim, %2,1, 34 views, 4:38 AVD, ~1,3 saat; tipik aynı yaş 30–50 views, 2:41–3:02 AVD. New/Returning yayın sonrası verisi henüz işlenmemiş; yayın öncesi lifetime verisi public ölçüme dahil edilmedi.
+
+29 Aralık–10 Ocak tanısal gözlem: aynı yaşta yeni/geri dönen gösterim, CTR, AVD, mümkünse yeni izleyici Intro retenyonu ve gösterim hunisini ayrı izle; olgun katalog trafiğini ve aynı kategori/süre/kaynak kontrol örneklerini karşılaştır. 3 ve 10 Ocak Pazar değerlendirmeleri. First 24 hours / Since published seçildiğinde kitle tablosu toplamla sınırlanabilir; takvim aralığıyla canlı pencereyi birbirine karıştırma. Mevcut kapak/başlık, hook, yayın takvimi ve video içeriği değiştirilmeyecek; 28 Aralık Studio teknik geri bildirimi gönderildi, tek başına arıza veya shadowban kanıtı yok.
+
+
+## 29 Aralık 2026 — Truva 72s, Aristoteles 7g, Cem Sultan 24s (18:18–18:23 TSİ civarı)
+
+Studio video listesi üç ID'yi Public, tarihler 26, 22 ve 28 Aralık olarak, A/B Test running ve Notices — ile doğruladı. Medici 29 Aralık 20:00 ve sonraki program değişmedi. Liste ve Insights görüntüleme değerleri işleme gecikmesiyle farklı olabilir.
+
+### Truva Atı — 72s birikimli anlık kayıt, kesin 72s raporu değildir
+
+| Video (ID) | Yaş | Görüntüleme | Gösterim | TO % | AVD | APV % | 0:30 % | Abone dışı izlenme süresi % | Browse / Suggested / Search (views %) | A/B | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---:|---:|---|---|---|---|
+| Truva Atı (KwAOw0PTw_U) | ~72s20dk | 148 | 1362 | 3,4 | 3:53 | ~43 | 62,8 | 20,6 | 83,1 / 6,8 / 2,0 | sürüyor | Mitoloji/masal | Edebiyat, tarih |
+
+Kaynak: Studio Insights Since published, Advanced Traffic source Total, 26 Aralık 18:00 TSİ public yayın. Watch time 4,3 saat, 0 abone, 7 beğeni. İşlenmiş retention 3:54 / %43 ve 0:30 %62,8; abone dışı watch time %20,6 ayrı kitle kartı. Kayan son 48 saat 57 views, ilk 48s değildir.
+
+| Trafik kaynağı | ~48s20dk gösterim (28 Aralık) | ~72s20dk gösterim | Fark | TO % (72s) | Views (72s) | AVD (72s) |
+|---|---:|---:|---:|---:|---:|---|
+| Browse features | 499 | 593 | +94 | 5,6 | 123 | 4:09 |
+| Suggested videos | 686 | 725 | +39 | 1,1 | 10 | 4:12 |
+| YouTube search | 11 | 12 | +1 | 16,7 | 3 | 4:58 |
+| Kanal sayfaları | 20 | 32 | +12 | 9,4 | 5 | 4:19 |
+| Total | 1216 | 1362 | +146 | 3,4 | 148 | 3:53 |
+
+İlk 24s kesin 913 gösterim/88 views → ~48s20dk 1216/128 (+303/+40) → ~72s20dk 1362/148 (+146/+20). Son ~24s artışı öncekinin yaklaşık yarısı; dağıtım durmuş değil, yavaşlamış. Browse +94, Suggested +39, Suggested TO %0,9'dan %1,1'e; yalnız 10 Suggested view nedeniyle yorum sınırlı. AVD 4:12→3:58→3:53; Intro %60,6→%62,8. Yaklaşık 9 dakika sürede APV hedef içinde, CTR başlangıç hedefinde; düşük yeni kitle erişimi/TO ve erken tutma farklı sorunlar olabilir. Bu dar örnekten ceza veya nedensellik çıkarılamaz. 7g 2 Ocak 18:15 tekrar.
+
+### Aristoteles — kesin ilk 7 gün
+
+| Video (ID) | Görüntüleme | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---|---:|---|---|
+| Aristoteles (MDPoQ9vSx6o) | 181 | 1576 | 1,8 | 2:40 | 42,8 | Felsefe/düşünür | Tarih |
+
+Kaynak: Advanced → First 7 days video performance, Public 22 Aralık. Ek Since published, aynı gün civarı: 181 views, 1576 gösterim, 1,9 saat watch time, +0 abone, 5 beğeni, 1 paylaşım, Intro %56,4 (işlenmiş retention 2:40/%42), abone dışı izlenme süresi %43,7; A/B sürüyor. Browse 835 gösterim / %2,3 TO / 162 views / 2:44 AVD, Suggested 586 / %1,2 / 8 / 2:30, Search 45 / %0 / 1 / 0:14; görüntüleme payı %89,5 / %4,4 / %0,6. Ayrı kesin ilk 24s raporu (bu kontrolde güncellenmiş): 77 views, 721 gösterim, %2,4 TO, 2:33/%41,1. 2–7g +855 gösterim/+104 views. İlk gün gösterimleri toplamın %45,7'si; ilk hafta genel eski medyan 278 views ile kıyaslandığında düşük. Kategori ve trafik örneklemi dikkate alınmalı.
+
+### Cem Sultan — kesin ilk 24 saat (48s/7g değil)
+
+| Video (ID) | Eşit pencere | Görüntüleme | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---|---|
+| Cem Sultan (LP7-kZfU9Tg) | İlk 24s | 53 | 850 | 2,0 | 4:53 | 44,8 | Tarih | İktidar, etik |
+
+Kaynak: Advanced → First 24 hours video performance; 28 Aralık 18:00 TSİ public HD sürüm. Ek Since published ~24s20dk: 53 views, 852 gösterim, %2,0 TO, 4:53 AVD, 1,8 saat, +0 abone. Browse 160 gösterim / %5,0 TO / 38 views / 6:17 AVD; Suggested 667 / %1,1 / 8 / 5:02; Search 12 / %0 / —. Browse/Suggested views payları %71,7/%15,1; Suggested gösterim payı %78,3. Abone dışı izlenme süresi %27,2 (ayrı kitle kartı). 0:30 ve tekil izleyici tahmini henüz işlenmedi, karttaki 0 placeholder gerçek 0 kişi değildir. A/B devam ediyor. Ortalama izleme 10:54 süre için hedef içinde fakat CTR düşük, gösterim sınırlı ve Suggested örneklemi yalnız 8 görüntüleme. 48s 30 Aralık 18:15, 7g 4 Ocak 18:15; kitle verisi işlenince aynı tarih kapsamını kıyasla. Silinmiş SD sürüm hariç.
+
+**Bekleyen ölçüm listesi güncellemesi (29 Aralık 18:23 TSİ):** Aristoteles ilk 7g ve Truva 72s tamamlandı, Cem Sultan ilk 24s eklendi; Şahmeran 48s bugün 20:15, Cem 48s yarın 18:15. Önceki bekleyen kayıtların diğer tarihleri geçerli; mevcut yayın, test ve görünürlük değiştirilmedi.
+
+
+## 29 Aralık 2026 — Şahmeran 48s birikimli anlık ölçümü (20:20–20:24 TSİ civarı)
+
+| Video (ID) | Yaş | Görüntüleme | Gösterim | TO % | AVD | APV % | 0:30 % | Abone dışı izlenme süresi % | Browse / Suggested / Search (views %) | A/B | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---:|---:|---|---|---|---|
+| Şahmeran (Qbos1f8vOrI) | ~48s20dk | 205 | 1015 | 4,3 | 2:15 | ~45 | 68,4 | 18,8 | 89,8 / 4,4 / 0,5 | 2 başlık/kapak, sürüyor | Mitoloji/masal | Anadolu halk anlatısı |
+
+Kaynak: Studio Since published Advanced Traffic source Total, 27 Aralık 20:00 TSİ public yayın (29 Aralık akşam Studio listesi Public, A/B running, Notices — doğruladı). 2,8 saat watch time, +0 abone, 8 beğeni, 0 paylaşım. Retention ayrı işlenmiş kartta 2:09 / %43, Intro %68,4; abone dışı watch time %18,8 ayrı kitle kartı, view veya gösterim payı değil. Unique viewers kartı 47, ancak ayrı işleme gecikmesi ve Watch behavior not enough data; canlı 205 views ile doğrudan bölünmez. Kayan 48h views 171, ilk 48s değildir.
+
+| Trafik kaynağı | ~24s20dk gösterim (28 Aralık) | ~48s20dk gösterim | Fark | TO % | Views | AVD |
+|---|---:|---:|---:|---:|---:|---|
+| Browse features | 595 | 736 | +141 | 4,9 | 184 | 2:17 |
+| Suggested videos | 191 | 230 | +39 | 2,6 | 9 | 1:12 |
+| YouTube search | 13 | 18 | +5 | 5,6 | 1 | 5:06 |
+| Kanal sayfaları | 14 | 25 | +11 | 4,0 | 3 | 1:38 |
+| Total | 819 | 1015 | +196 | 4,3 | 205 | 2:15 |
+
+İlk kesin 24s 816 gösterim/171 views → ~48s20dk 1015/205: +199 gösterim/+34 views. Eş kapsamlı anlık ölçümler 819/172 → 1015/205: +196/+33; Browse +28 view, Suggested 9’da kaldı. AVD 1:59→2:15, %45 APV yaklaşık 5 dakikalık hedefin alt sınırında; Intro %68,4 ve CTR %4,3 hedef içinde. Gösterim buna rağmen sınırlı, 2–7g dağıtımı takip edilecek. Reach işlenmiş huni (ayrı kapsam): 947 gösterim, %4,4 TO, 42 engaged views from impressions, 2:22 AVD ve 1,7 saat gösterim kaynaklı WT → yuvarlak ~6,5 sn/gösterim; bu gerçek YouTube puanı değildir. Content suggesting this video 9 Suggested views içinde yılan temalı dizi, folklor, edebiyat, Roblox ve Rusça tank animasyonu gibi farklı bağlamlar gösteriyor; bunlar yalnız tıklanmış yönlendirmeler, tüm gösterim yerleşimlerini temsil etmez. Az örnekten yanlış kitle veya teknik sorun sonucu çıkarılamaz.
+
+### Yeni / geri dönen kitle — 27–28 Aralık (ilk iki takvim günü, kesin 48s değil)
+
+| Kitle | Gösterim | TO % | Views | AVD | WT payı % |
+|---|---:|---:|---:|---|---:|
+| Yeni | 554 | 2,4 | 89 | 0:57 | 14,1 |
+| Geri dönen | 393 | 7,4 | 106 | 2:37 | 85,9 |
+| Total | 947 | 4,4 | 195 | 2:09 | 100 |
+
+Kaynak: Advanced New and Returning Viewers, Custom 27–28 Aralık, işlenmiş 2,6 saat; %58,5 gösterim ve %45,6 view yeni kitleye ait. İlk tek takvim günü 292/263 yeni/dönen gösterime göre genişleme var; yeni CTR %2,4 sabit, AVD 0:42→0:57 (iki farklı kümülatif takvim penceresi). Dönen AVD ve CTR belirgin güçlü; genel APV/Intro bu kitle farkını gizleyebilir. Truva ilk iki takvim günü yeni 753 gösterim, %1,1 TO, 1:13 AVD; Şahmeran daha iyi yeni TO fakat daha kısa AVD ve daha az gösterim. Gılgamış (1563/%2,1/2:51) gibi geçmiş karşılaştırma örnekleri farklı süre/talep ve yüzeyler içerir. Bu veri erişim ve yeni kitle tutunması hipotezlerini birlikte destekler; neden kesin değildir.
+
+**Bekleyen ölçüm güncellemesi:** Şahmeran 48s tamamlandı; 7g 3 Ocak 20:15. Medici GX3PU-BoRGs 29 Aralık 20:00 public, test aktif ve paket doğrulandı; 48s 31 Aralık 20:15, 7g 5 Ocak 20:15. Cem Sultan 48s 30 Aralık 18:15, Son Soru 7g 30 Aralık 20:15. Mevcut videolar, paketler ve takvim değişmedi.
