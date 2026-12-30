@@ -94,3 +94,7 @@ Tek gözün söylediği:
 - Çarın kalemi kâğıtla gelip gidiyor; arı kapalı camdan değil kadrajın kenarından giriyor. Sarılan kol omuzdan kopmuyor.
 - Koro 4 dB alçaldı, kibrit ve arı yumuşadı.
 Karede doğrulanmayanlar: rahibin adımsız kayması, gömleğin saydam gelişi, mektubun çocuğun yüzünden geçmesi (1 kare/sn örneklemesi).
+- İkinci tur (yedi parça ayrıca izletildi): pervaza konan öteki eldiven "havada duran eldiven" diye okundu, kaldırıldı; şapka ve kar yetiyor.
+- **Çarın masası baştan kuruldu.** Kolları beş izlemede en zayıf yer çıktı; kol çizimi yamanmadı, sahne değişti: önce yalnız iki el ve yüzü kadraj dışında bir gövde meydanı dizer, "Çar" sözünde yüzü görünür; kâğıt önüne gelir, imzalar, sol eliyle damgayı basar ve avucunu mührün üstüne kapatır. Uzağa uzanan tek kol kalmadı. Ders: kol kötü duruyorsa eli nesneye yaklaştır, kolu uzatma.
+- Güneş karlı çatıların önüne çiziliyordu (`fir` varağı örtmüyor); `meydan.cati` önce kat atar. Dış göz "köşesi kesik güneş" deyince bulundu.
+- Şarkı eşliksiz tek viyolonsel, ölçüsü esnek; adım sesi görüntüdeki ayaktan hesaplanıyor. Eşit aralıklı adım davul diye duyulmuştu. Kızak çıngırağı evin içinden boğuk duyuluyor (`cingirak(cam=True)`).

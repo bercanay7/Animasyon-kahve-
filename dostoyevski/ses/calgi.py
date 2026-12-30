@@ -67,11 +67,11 @@ def can(t, g=.3, n='D3', p=0., s=9., y=.6):
     def f():
         q = hz(n); m = int(s*SR); u = np.arange(m)/SR; x = sum(w*np.sin(2*np.pi*q*r*u+i*2)*np.exp(-u*d) for i, (r, w, d) in enumerate(((.5, .7, .34), (1, .8, .5), (1.19, .55, .7), (1.5, .3, .9), (2, .6, 1.1), (2.52, .25, 1.7), (3.01, .2, 2.3), (4.1, .16, 3.4), (5.4, .1, 5)))); x[:200] *= np.linspace(0, 1, 200); return x*zarf(m, 0, 2.)*.3
     koy(_son('can', n, s, f=f), t, g, p, y, 'ef')
-def cingirak(t, s, d=.36, g=.05, p=0.):
-    """Kızak çıngırağı: her adımda bir tutam."""
+def cingirak(t, s, d=.36, g=.05, p=0., cam=False):
+    """Kızak çıngırağı: her adımda bir tutam. cam: kapalı pencerenin ardından duyulur (boğuk, uzak)."""
     for i in range(int(s/d)):
         a = t+i*d+rg.normal(0, .008); e = np.sin(np.pi*(i+.5)/(s/d))**.4
-        for j in range(7): q = rg.uniform(3800, 8200); m = int(.28*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*q*u)*np.exp(-u*rg.uniform(16, 30))*(1-np.exp(-u*900)), a+rg.uniform(0, .05), g*e*rg.uniform(.3, 1)*(1 if i % 2 == 0 else .55), p+rg.uniform(-.2, .2), .25)
+        for j in range(7): q = rg.uniform(1500, 2900) if cam else rg.uniform(3200, 6400); m = int(.28*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*q*u)*np.exp(-u*rg.uniform(16, 30))*(1-np.exp(-u*(260 if cam else 700)))*(.55 if cam else 1.), a+rg.uniform(0, .05), g*e*rg.uniform(.3, 1)*(1 if i % 2 == 0 else .55), p+rg.uniform(-.2, .2), .25)
 # ---- hava
 def ruzgar(t, s, g=.1, a=180, b=900, tohum=1, yuk=.6):
     """Rüzgâr: gelir geçer; dip uğultusu yok, arada susar."""

@@ -8,16 +8,17 @@ def _gokm(b):
     for i in range(15): x, y, L_ = r.uniform(-100, W), 70+27*i+r.uniform(-10, 10), r.uniform(260, 700); p = ince([(x, y), (x+L_*.3, y-10), (x+L_*.7, y+6), (x+L_, y-4)], 13+i*.8); b.sis(p, kar(rgb('9fb0d8'), rgb('ffc6a0'), i/14), .5, 7); b.altin(ince([(x+10, y+6), (x+L_*.5, y+4), (x+L_-20, y+4)], 1.8), a=.20+.16*i/14, dolu=True, h=1)
 def gunes(b, x=1560, y=470, r=74, g=1.):
     b.sis(daire(x, y, r*3.4), rgb('ffcf80'), .55*g, 70); b.altin(daire(x, y, r), dolu=True, h=7); b.isik(daire(x, y, r), (255, 176, 80), .55*g, 3); b.isik(daire(x, y, r*2.6), (255, 170, 90), .22*g, 60)
+def cati(b, p, col): b.boya(p, col, doku=None); fir(b, p, col)      # fırça altındaki varağı örtmez: önce kat, yoksa güneş çatının önünde kalır
 def _kentm(b):
     """Ufuktaki kışla, evler, kilise kubbesi. -400…2320."""
     r = rg(41, 3)
     for i in range(23):
         x = -420+122*i; w = r.uniform(108, 126); h = r.uniform(70, 150); c = (rgb('c79a56'), rgb('b8705a'), rgb('9a94ac'), rgb('d1b083'))[int(r.integers(4))]
         if 560 < x+w/2 < 900: continue
-        b.boya(dik(x, 560-h, x+w, 640), kar(c, rgb('6a5f86'), .30), h=2, kab=8, doku='duz'); fir(b, egri([(x-6, 562-h, 's'), (x+w/2, 536-h), (x+w+6, 562-h, 's'), (x+w/2, 566-h)]), (250, 240, 240)); [b.boya(dik(x+12+k*26, 578-h+36*m, x+24+k*26, 600-h+36*m, 2), rgb('ffd27a') if r.random() > .6 else rgb('3a3c62'), doku=None) for k in range(int(w//28)) for m in range(int(h//44))]
-    b.boya(dik(540, 470, 930, 640), rgb('d9b26a'), h=3, kab=14, doku='duz', ton=(0, 470, 0, 640, rgb('b98a56'))); fir(b, egri([(528, 474, 's'), (735, 452), (942, 474, 's'), (735, 482)]), (252, 244, 240)); [b.boya(dik(566+32*i, 500, 574+32*i, 600), rgb('f4e6cc'), h=4, kab=5, doku=None) for i in range(12)]
+        b.boya(dik(x, 560-h, x+w, 640), kar(c, rgb('6a5f86'), .30), h=2, kab=8, doku='duz'); cati(b, egri([(x-6, 562-h, 's'), (x+w/2, 536-h), (x+w+6, 562-h, 's'), (x+w/2, 566-h)]), (250, 240, 240)); [b.boya(dik(x+12+k*26, 578-h+36*m, x+24+k*26, 600-h+36*m, 2), rgb('ffd27a') if r.random() > .6 else rgb('3a3c62'), doku=None) for k in range(int(w//28)) for m in range(int(h//44))]
+    b.boya(dik(540, 470, 930, 640), rgb('d9b26a'), h=3, kab=14, doku='duz', ton=(0, 470, 0, 640, rgb('b98a56'))); cati(b, egri([(528, 474, 's'), (735, 452), (942, 474, 's'), (735, 482)]), (252, 244, 240)); [b.boya(dik(566+32*i, 500, 574+32*i, 600), rgb('f4e6cc'), h=4, kab=5, doku=None) for i in range(12)]
 def _kilise(b):
-    X = 1140; b.boya(dik(X-120, 420, X+120, 640), rgb('b3a6b6'), h=4, kab=18, doku='duz'); b.boya(dik(X-78, 300, X+78, 430), rgb('c5b9c4'), h=4, kab=22, doku='duz'); [b.boya(dik(X-60+30*i, 324, X-46+30*i, 410, 7), rgb('454a78'), doku=None) for i in range(5)]; [fir(b, egri([(X-w, y, 's'), (X, y-16), (X+w, y, 's'), (X, y+5)]), (252, 244, 240)) for w, y in ((128, 424), (84, 304))]
+    X = 1140; b.boya(dik(X-120, 420, X+120, 640), rgb('b3a6b6'), h=4, kab=18, doku='duz'); b.boya(dik(X-78, 300, X+78, 430), rgb('c5b9c4'), h=4, kab=22, doku='duz'); [b.boya(dik(X-60+30*i, 324, X-46+30*i, 410, 7), rgb('454a78'), doku=None) for i in range(5)]; [cati(b, egri([(X-w, y, 's'), (X, y-16), (X+w, y, 's'), (X, y+5)]), (252, 244, 240)) for w, y in ((128, 424), (84, 304))]
 def kubbe(b, g=0., X=1140):
     """Yaldızlı kubbe; tepesi düz topuz. g: ışıma."""
     k = egri([(X-92, 304, 's'), (X-88, 230), (X-52, 164), (X, 128), (X+52, 164), (X+88, 230), (X+92, 304, 's'), (X, 314)]); b.altin(k, dolu=True, h=10); [b.cizgi(egri([(X+j*27, 304), (X+j*24, 214), (X+j*3, 132)], False), rgb('6a4212'), 2., .7, 0) for j in range(-3, 4)]; b.altin(kalem([(X, 134), (X, 96)], 12, 5), dolu=True, h=5); b.altin(daire(X, 92, 9), dolu=True, h=6)
