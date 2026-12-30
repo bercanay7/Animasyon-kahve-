@@ -119,12 +119,19 @@ def _yol_kar(b): karyer(b, [(-576, 690), (-64, 698), (448, 686), (960, 700), (14
 def _korkuluk(b):
     for i in range(-1, 17): x = -64+128*i; b.boya(dik(x+58, 866, x+72, 1010), rgb('141828'), h=5, kab=6, doku=None); b.altin(daire(x+65, 862, 9), dolu=True, h=5); [b.cizgi(egri([(x+72+k*4, 900+k*30), (x+128, 930-k*20+k*k*10), (x+186-k*4, 900+k*30)], False), rgb('141828'), 7, 1, 1) for k in (0, 1, 2)]
     b.boya(dik(-90, 884, 2010, 896), rgb('141828'), h=4, kab=5, doku=None); b.boya(dik(-90, 990, 2010, 1002), rgb('141828'), h=4, kab=5, doku=None); b.altin(yol([(-90, 885), (2010, 885)]), 2, .8); fir(b, egri([(-576, 884), (-64, 878), (448, 881), (960, 877), (1472, 881), (1984, 878), (2496, 882), (2496, 888, 's'), (-576, 888, 's')]), (246, 249, 255))
+def _beyaz_buz(b):
+    """Karın bütün kareyi örttüğü an: düz beyaz değil, donmuş cam."""
+    b.boya(tum(), rgb('eef3fa'), doku=None); r = rg(17, 4); C = []
+    for i in range(64): k = i % 4; q = r.random(); x, y, a = ((10, 1080*q, 0), (1910, 1080*q, math.pi), (1920*q, 1070, -math.pi/2), (1920*q, 10, math.pi/2))[k]; C += don_kristal(x, y, r.uniform(240, 560), a+r.uniform(-.5, .5), r)
+    p = topla(C); fir(b, p, rgb('b4cbe0'), .9); b.kabart(p, 1.8, .9)
+def beyaz_buz(b, a):
+    if a > 0: b.save(); b.kat(a) if a < 1 else None; kat(b, 'beyaz_buz', _beyaz_buz); b.restore(); b.restore() if a < 1 else None
 def yol_(t, S):
     """Yol uzadıkça uzar: arabalar küçülür, kar her şeyi örter."""
     b = Lake(S); a = s0('C04')-1.2; X = (t-a)*250; uz = ln(t, a, s1('C04')+1.); uz = uz*uz*(2-uz); z = lerp(1.12, .94, uz); b.save(); kamera(b, 960, 560, z); safak(b, 640); dizi_sar_(b, 'kent', _ufuk_kent, X*.30, z); dizi_sar_(b, 'yolkar', _yol_kar, X*.8, z)
     for i in range(-1, 4): s_ = lerp(.86, .34, uz); araba(b, 960+(130-900*i)*s_+40*math.sin(t*.35+i)*(1-uz), lerp(850, 742, uz)+4*(i % 2), s_, t, 400+X*lerp(.95, 1.5, uz)+i*60, 3+i, atlar=1)
     dizi_sar_(b, 'korkuluk', _korkuluk, X*1.5, z); b.restore(); kar_yag(b, t, 240, 9, 130, (1.6, 6.), -330, .95); w = sm(t, s1('C04')-1.8, s0('D01')-1.3)
-    if w > 0: b.boya(tum(), rgb('eef3fa'), a=w, doku=None)
+    beyaz_buz(b, w)
     cerceve(b); return b, harman(harman(GECE_L, GUN_L, .55), GUN_L, w)
 def dizi_sar_(b, ad, f, kx, z): m = kx % 2048; b.save(); b.tasi(-m, 0); dizi_sar(b, ad, f, 960+m, z); b.restore()
 PLAN = [('avlu', s0('B07')-1.2, avlu, dict(sure=1.1, merkez=(1500, 560), en=440)), ('cam', s0('C02')-.9, cam, dict(sure=1.3, merkez=(480, 690), en=460)), ('yol', s0('C04')-1.1, yol_, dict(sure=1.4, merkez=(CX0, CY0), en=460))]
