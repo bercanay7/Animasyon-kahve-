@@ -35,3 +35,8 @@ Rus lake minyatürü (Lukutin, sonra Fedoskino fabrikası; 1795'ten beri, yani D
 - Bütün film 2,4–7 saniyelik aralıklarla tek tek karelerden tarandı. Düzeltilenler: G bölümündeki 45 saniyelik iki büst planına üç yeni plan (müsvedde, yarım kitap, örgü) girdi; boş yenler boru gibi duruyordu, sarkan kumaş oldu; kubbe başın üstüne denk geliyordu (D02); çarın uzayan kolu; omuzdaki çocuğun oturuşu; arabanın tekerleri kara değdi; iki kâğıt planındaki boş masa.
 - Müsveddeye çizilen yüzler uydurma değil: Dostoyevski müsveddelerinin arasına gerçekten yüzler çizerdi. Film bunu söylemiyor, yalnız gösteriyor. Kaynağı `KAYNAK_DOSYASI.md` G04 satırında.
 - Hâlâ bakılacak: hareket (kaba film), G07–G08'deki iki büst planı (20 sn), çocukların yüzü.
+
+## 30 Aralık gecesi: hareket hâlinde ilk tur
+- Kaba film (12 kare, küçük boy) `sicrama.py` ve kare dizisiyle tarandı. Dört gerçek kusur çıktı: geçişin ucunda ışık bir karede sıçrıyordu (tek neden: `harman` yalnız bir yanda yazan ayarı hiç karıştırmıyordu), üç yerde baş bir karede ters dönüyordu (`cevir`: göz yumulur, baş daralır, döner), yaz güneşi çocuğun başının arkasında hale gibi duruyordu (`yaz_arka(gx=)`), iki kâğıttan sonra Dostoyevski birden beliriyordu (artık masanın arkasında baştan beri oturuyor).
+- Beş dakikanın ortasında iki büst aynı kadrajda dakikalarca duruyordu. Dört yeni plan: `genis` (uzaktan bütün meydan), `gulus` (Speşnev'in yüzü çok yakın), `buradayim` (gözün içinde üç direk), `dort_mum` (dört yıl, sırayla biten dört mum). Denetim aracı: her geçişin iki ucundaki ışık farkını ölçen betik, seslendirmeden sonra yeniden çalıştırılacak.
+- `film_yazi.py`: bütün filmin gömülü yazısı; dış izleyici sözü buradan okur.

@@ -30,6 +30,8 @@ def g_(o):
     s = o+s0('G16'); akor(('Bb2', 'F3', 'D4', 'A4'), s-.4, 4.6, .055, atak=1.4); akor(('C3', 'G3', 'E4', 'Bb4'), s+3.6, 3.2, .055, atak=1.); akor(('F2', 'C3', 'A3', 'F4'), s+6.4, 5.2, .06, atak=1., birak=2.4); ezy(YAZ, s+.2, .62, 0, 10, .05)
     # 190-211 beyaz gece: kuşlar, zil, iki genç
     n0 = o+s0('G17'); r = o+kel('G17', 'Zil'); [kus(n0+.6+1.1*i, .010, -.6+.25*i, 2) for i in range(6)]; akor(('F3', 'C4', 'A4', 'E5'), n0-.6, r-n0+.2, .032, atak=2., birak=.6); [cekic(r+.13*i, .035, .5) for i in range(7)]; k = o+kel('G17', 'boynuna'); q = .30; ezgi(YAZ, r+.9, q, 0, 17, g=.14); ezgi(YAZ, r+.9+24*q, q, 0, 12, g=.11); [pizz(n, r+.9+q*3*i+q*j, .10, -.2+.2*j) for i, A in enumerate(YAZ_A+YAZ_A[:4]) for j, n in enumerate(A)]; [kumas(k+.3*i, .7, .045, -.2+.2*i) for i in range(3)]; [mir(k+.2*i, 2., .02, -.4+.8*i, 125+25*i, 90+i) for i in range(2)]
+    # görüntünün küçük sesleri: müsvedde, şiş, dört mum
+    kalem_s(G(28.6), 4.2, .035, .25); og = o+kel('G05', 'Belki o')-.2; [cekic(og+.46*i+.05*(i % 3), .011, -.25+.5*(i % 2)) for i in range(9)]; md = o+kel('G18', 'Ne oldu')-.1; mt = (s1('G18')+.5-kel('G18', 'Ne oldu'))/4; [(fis(md+mt*(j+1)-.05, .55, .055, -.45+.3*j, 700, 5200, .5), kutu(n, md+mt*(j+1), .05, -.45+.3*j, .8, 2.)) for j, n in enumerate(('D5', 'C5', 'Bb4', 'A4'))]
     # 211-223 dört yıl: aynı ezgi ağırlaşır, dağılır
     f = o+s0('G18'); ezp(YAZ, f-.6, .95, 0, 7, .085, -1); [P_(n, f+.2+2.3*i, .10, -.3) for i, n in enumerate(('D3', 'C3', 'Bb2', 'A2'))]; yayli('D4', f+1, 8, .02, .2, atak=3.); fis(o+kel('G18', 'geçip') if 'geçip' in SOZ_G18 else o+s1('G18')-1.4, 2.4, .05, 0, 300, 3000, .7)
     # 223-242 ya ölmesem: altın dakikalar takılır; tek yükseliş
