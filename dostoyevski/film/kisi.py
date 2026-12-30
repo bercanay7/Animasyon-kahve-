@@ -4,7 +4,7 @@ from yuz import *
 def kivrim(b, P, w, col, kirp=None, n=3, sol=1, a=.8, ara=5.5, h=5):
     """Kat: ince koyu çizgi, bir yanında eriyen gölge, öbür yanında ışık ve oluğa koşut incelen altın teller."""
     if kirp is not None: b.save(); b.kirp(kirp)
-    Q = ornek(P, 30); d = np.gradient(Q, axis=0); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d[:, 1], d[:, 0]], 1)*sol; b.sis(ince(Q[::3]-N_[::3]*w*.30, w*.95), kar(col, (6, 4, 10), .75), .50, w*.24); b.sis(ince(Q[::3]+N_[::3]*w*.55, w*.55), kar(col, (255, 240, 215), .45), .42, w*.20); fir(b, ince(P, max(2.2, w*.17), 26, .8), kar(col, (8, 4, 10), .78), .95); b.kabart(ince(Q[::3]+N_[::3]*w*.5, w*.7), h*.8, w*.3)
+    Q = ornek(P, 30); d = turev(Q); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d[:, 1], d[:, 0]], 1)*sol; b.sis(ince(Q[::3]-N_[::3]*w*.30, w*.95), kar(col, (6, 4, 10), .75), .50, w*.24); b.sis(ince(Q[::3]+N_[::3]*w*.55, w*.55), kar(col, (255, 240, 215), .45), .42, w*.20); fir(b, ince(P, max(2.2, w*.17), 26, .8), kar(col, (8, 4, 10), .78), .95); b.kabart(ince(Q[::3]+N_[::3]*w*.5, w*.7), h*.8, w*.3)
     for i in range(n): k = .07*i; q = Q[int(30*k):int(30*(1-k*1.6))]; b.altin(kalem(q+N_[int(30*k):int(30*(1-k*1.6))]*(w*.42+ara*(i+.3)), 2.2, .5, 18), a=a*(1-.18*i), dolu=True, h=.25)
     if kirp is not None: b.restore()
 def kumas(b, p, col, h=10, kab=50, isikli=None, a=1.):
@@ -37,14 +37,14 @@ def kol(b, P, w0, w1, col, elp='gevsek', els=.95, ela=None, yon=1, ten=DOSTEN, m
     Q = ornek(P, 40); u = np.linspace(0, 1, 40); w = w0+(w1-w0)*u; w = w*(1+.06*np.exp(-((u-.5)/.12)**2)); p = skia.Op(serit(Q, w), daire(Q[0][0], Q[0][1], w0*.5), skia.PathOp.kUnion_PathOp); d = Q[-1]-Q[-4]; a = math.atan2(d[1], d[0]) if ela is None else ela
     e = Q[-1]+[math.cos(a)*-6, math.sin(a)*-6]
     if elp: el(b, e[0], e[1], a, els, yon, elp, ten, once)
-    d_ = np.gradient(Q, axis=0); d_ /= np.maximum(np.hypot(d_[:, 0], d_[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d_[:, 1], d_[:, 0]], 1); r = rg(tohum, 7)
+    d_ = turev(Q); d_ /= np.maximum(np.hypot(d_[:, 0], d_[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d_[:, 1], d_[:, 0]], 1); r = rg(tohum, 7)
     if manset: q = serit(Q[36:]+d_[36:]*10, w[36:]*.86); b.boya(q, manset, h=6, kab=8, doku='duz')
     b.boya(p, col, h=9, kab=w0*.8, doku='kumas', aci=1.2, ol=.8); b.save(); b.kirp(p); b.sis(serit(Q+N_*w[:, None]*.36, w*.42), (6, 4, 6), .55, w0*.10); b.sis(serit(Q-N_*w[:, None]*.24, w*.26), kar(col, (255, 240, 215), .40), .6, w0*.09); b.restore()
     for i in range(katn): j = int(40*(.36+.075*i+r.uniform(-.02, .02))); j = min(37, j); k = -1 if i % 2 else 1; A_ = Q[j]+N_[j]*w[j]*.52*k; B_ = Q[min(39, j+int(5+3*r.random()))]-N_[j]*w[j]*.18*k; M_ = (A_+B_)/2+d_[j]*w[j]*-.10; kivrim(b, [A_, M_, B_], w[j]*.20, col, p, 3 if altin else 0, sol=1 if k > 0 else -1, a=.7, ara=4.5, h=3)
     for i in range(2): j0 = 2+8*i; kivrim(b, [Q[j0]+N_[j0]*w[j0]*(.1+.18*i), Q[j0+7]+N_[j0+7]*w[j0]*(.15+.12*i), Q[j0+13]+N_[j0+13]*w[j0]*.05], w0*.13, col, p, 3 if altin else 0, a=.6, ara=4.5, h=3)
     if altin: b.altin(ince((Q-N_*w[:, None]*.485)[6:], 1.8, 30), a=.55, dolu=True, h=.2); b.altin(kalem(Q[34:]*0+np.linspace(Q[38]-N_[38]*w[38]*.5, Q[38]+N_[38]*w[38]*.5, 6), 2.4, 2.4, 8), a=.8, dolu=True)
     return e, a
-def bust(b, x, y, s=1., yon=1, col=FEROZ, ic=SUT, boyun=None, ten=DOSTEN, tohum=1, uz=560, omuz=1., yaka='devrik', a=0., egil=0., altin=True, etek=20.):
+def bust(b, x, y, s=1., yon=1, col=FEROZ, ic=SUT, boyun=None, ten=DOSTEN, tohum=1, uz=560, omuz=1., yaka='devrik', a=0., egil=0., altin=True, etek=20., apolet=True):
     """Başın altındaki gövde; (x,y) başın ortası. Yaka: 'devrik' palto, 'halat' hırka/sabahlık, 'dik' üniforma, 'gomlek' keten."""
     T0, T1, T2, T3 = ten; b.save(); b.tasi(x, y); b.olc(s*yon, s); b.don(a); E = lambda *P: egri(P); o = omuz; al = 3 if altin else 0
     p = E((-52, 60), (-60, 120), (-76, 176), (0, 210), (74, 170), (50, 120), (44, 90)); b.boya(p, kar(T1, T2, .35), h=7, kab=40, doku=None, yum=True); b.sis(E((-70, 60), (-46, 60), (-50, 120), (-60, 190), (-90, 190)), kar(T0, T1, .3), .8, 12); b.sis(E((-60, 84), (0, 104), (54, 96), (56, 128), (10, 146), (-50, 128)), kar(T0, T1, .25), .85, 9); b.cizgi(egri([(18, 128), (4, 160), (6, 192)], False), kar(T0, T1, .3), 3, .55, 0); b.cizgi(egri([(-50, 90), (-60, 126), (-70, 156)], False), T0, 3, .8, 0); b.cizgi(egri([(48, 100), (52, 124), (62, 148)], False), T0, 3, .8, 0)
@@ -78,7 +78,8 @@ def bust(b, x, y, s=1., yon=1, col=FEROZ, ic=SUT, boyun=None, ten=DOSTEN, tohum=
             q = E((-70, 116), (-30, 150), (10, 158), (46, 146), (64, 112), (70, 156), (30, 192), (-24, 198), (-78, 166)); b.boya(q, ic, h=8, kab=16); b.altin(egri([(-76, 164), (-24, 196), (30, 190), (69, 156)], False), 3., .9); b.altin(egri([(-68, 120), (-30, 152), (10, 160), (46, 148), (62, 116)], False), 2.4, .9)
             for i in range(6): b.altin(daire(6, 238+58*i, 8), dolu=True, h=5); b.sis(daire(9, 243+58*i, 9), (0, 0, 0), .4, 3)
             b.sis(egri([(10, 200), (16, uz), (22, uz), (20, 200)]), (0, 0, 0), .5, 3)
-            for k in (-1, 1): q = E((k*110, 192), (k*204*o, 222), (k*222*o, 262), (k*190*o, 262), (k*116, 222)); b.boya(q, kar(ALTIN, UMBER, .35), h=8, kab=10); tara(b, [(k*112, 196), (k*200*o, 226)], [(k*118, 222), (k*216*o, 262)], 22, None, 2., .9, 5+k, (.9, 1.1), 0., .3)
+            for k in (-1, 1) if not apolet else (): q = E((k*112, 190), (k*196*o, 216), (k*204*o, 238), (k*118, 214)); b.boya(q, ic, h=4, kab=8); b.altin(q, 1.8, .6)
+            for k in (-1, 1) if apolet else (): q = E((k*110, 192), (k*204*o, 222), (k*222*o, 262), (k*190*o, 262), (k*116, 222)); b.boya(q, kar(ALTIN, UMBER, .35), h=8, kab=10); tara(b, [(k*112, 196), (k*200*o, 226)], [(k*118, 222), (k*216*o, 262)], 22, None, 2., .9, 5+k, (.9, 1.1), 0., .3)
     if altin: b.altin(egri([(-66, 148), (-120, 187), (-196*o, 227)]+sola[:2], False), 1.6, .55); b.altin(egri([(62, 144), (112, 185), (178*o, 227)]+saga[::-1][:2], False), 1.6, .65)
     b.restore()
 def bkol(b, x, y, s, yon, yan, dirsek, bilek, col, elp='gevsek', w0=116, w1=82, els=.92, **k):
@@ -93,11 +94,20 @@ def bas_(b, x, y, s=1., yon=1, a=0., k='dos', **kw):
         if len(_BON) > 90: _BON.pop(next(iter(_BON)))
         l = Lake(z, 300, 420, saydam=True); l.tasi(140, 220); bas(l, 0, 0, 1., 1, 0., k, **q); _BON[an] = l.resim()
     b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); b.tasi(-140, -220); b.koy(_BON[an], 0, 0, z); b.restore()
+_PON = {}
+def onbp(b, anahtar, f, x0, y0, x1, y1, a=1.):
+    """Yerel parça önbelleği: f(l) çizimi (x0,y0)-(x1,y1) kutusunda bir kez çizilir, o anki ölçekte basılır."""
+    z = b.olcek()*b.S; z = min(2600/max(x1-x0, y1-y0), max(.10, math.ceil(z*(20 if z < 1.2 else 6))/(20 if z < 1.2 else 6))); an = (anahtar, z)
+    if an not in _PON:
+        if len(_PON) > 60: _PON.pop(next(iter(_PON)))
+        l = Lake(z, x1-x0, y1-y0, saydam=True); l.tasi(-x0, -y0); f(l); _PON[an] = l.resim()
+    else: _PON[an] = _PON.pop(an)
+    b.koy(_PON[an], x0, y0, z, a)
 OLC = .42                                                                                  # ayakta kişide baş ölçüsü
 def bot(b, x, y, a=0., col=KOMUR, s=1.):
     """Çizme; (x,y) topuk, yere basar. Baş ölçüsünde."""
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); p = egri([(-44, -330), (40, -330), (46, -120), (66, -62), (128, -34), (142, -4), (120, 6, 's'), (-46, 6, 's'), (-52, -60), (-40, -160)]); b.boya(p, col, h=8, kab=50, doku='duz', ton=(-50, 0, 60, -40, kar(col, (200, 180, 170), .30))); b.altin(egri([(-44, -326), (0, -318), (40, -326)], False), 3, .5); b.altin(ince([(52, -100), (74, -54), (126, -26)], 5), a=.5, dolu=True); b.restore()
-def adam(b, x, y, s=1., yon=1, k='dos', col=FEROZ, yaka='devrik', ic=SUT, boyun=None, uz=1230, etek=30., pant=KURSUN, cizme=KOMUR, yur=None, kol1=((-236, 520), (-150, 740)), kol2=((214, 520), (170, 740)), el1='gevsek', el2='gevsek', ifade=None, basa=0., egil=0., baslik=None, once=None, omuz=1., ust=None, kolr=None, w0=118, kb=1.):
+def adam(b, x, y, s=1., yon=1, k='dos', col=FEROZ, yaka='devrik', ic=SUT, boyun=None, uz=1230, etek=30., pant=KURSUN, cizme=KOMUR, yur=None, kol1=((-236, 520), (-150, 740)), kol2=((214, 520), (170, 740)), el1='gevsek', el2='gevsek', ifade=None, basa=0., egil=0., baslik=None, once=None, omuz=1., ust=None, kolr=None, w0=118, kb=1., apolet=True):
     """Ayakta kişi; (x,y) yerde. Baş ölçüsünde çizilir. yur: yürüyüş evresi (rad) ya da None. kol1 yakın, kol2 uzak: (dirsek, bilek). ust(b): giysinin üstüne."""
     b.save(); b.tasi(x, y); b.olc(s*OLC*yon, s*OLC*kb); b.tasi(0, -1857)                     # kb < 1: gövde kısalır, baş aynı kalır (çocuk)
     f = yur if yur is not None else 0.; g = 0. if yur is None else 1.; zp = -10*abs(math.sin(f))*g; b.tasi(0, zp)
@@ -106,7 +116,7 @@ def adam(b, x, y, s=1., yon=1, k='dos', col=FEROZ, yaka='devrik', ic=SUT, boyun=
     b.save(); b.tasi(0, 640); b.don(egil); b.tasi(0, -640); c2 = kolr or col
     if kol2: kol(b, [(170, 296), kol2[0], kol2[1]], w0, 82, kar(c2, (6, 4, 8), .28), el2, .95, tohum=5)
     if once: once(b)
-    bust(b, 0, 0, 1., 1, col, ic, boyun, KISI[k]['ten'] if isinstance(k, str) else k['ten'], uz=uz, etek=etek, yaka=yaka, omuz=omuz)
+    ten = KISI[k]['ten'] if isinstance(k, str) else k['ten']; onbp(b, ('g', col, ic, boyun, ten, uz, etek, yaka, omuz, apolet), lambda l: bust(l, 0, 0, 1., 1, col, ic, boyun, ten, uz=uz, etek=etek, yaka=yaka, omuz=omuz, apolet=apolet), -340-etek, 50, 340+etek, uz+50)
     if ust: ust(b)
     b.save(); b.tasi(0, 150); b.olc(1, 1/kb); b.tasi(0, -150); bas_(b, 6, 4, 1., 1, basa, k, **(ifade or {}))
     if baslik: b.save(); b.tasi(6, 4); b.don(basa); baslik(b); b.restore()

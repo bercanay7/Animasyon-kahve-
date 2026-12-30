@@ -82,9 +82,20 @@ def dallar(x, y, L, a, r, u, d=0, C=None, kal=1.):
     if d == 0: [dallar(P[2+i//2][0], P[2+i//2][1], L*(.62-.05*i+.10*q[i]), a+(-1 if i % 2 else 1)*(.75-.10*i+.2*q[i+1]), r, u, 1, C, kal) for i in range(6)]
     elif d < 4: [dallar(P[j][0], P[j][1], L*(.60+.14*q[i]), aa+k*(.42+.25*q[i+2]), r, u, d+1, C, kal) for i, (k, j) in enumerate(((-1, 3), (1, 4)) if d > 1 else ((-1, 2), (1, 3), (-.7, 5)))]
     return C
+_AG = {}
+def _agac_yol(boy, tohum, u):
+    an = (boy, tohum, round(u, 3))
+    if an not in _AG:
+        if len(_AG) > 200: _AG.clear()
+        r = rg(tohum, 611); _AG[an] = tuple(map(topla, dallar(0, 0, boy*.52, -math.pi/2+r.uniform(-.06, .06), r, u)))
+    return _AG[an]
+def _agac_ciz(b, boy, tohum, u, altin):
+    D, Kr, Al = _agac_yol(boy, tohum, u); b.sis(daire(20, 6, boy*.22, 12), kar(BUZ, LAZUR, .5), .5, 10); b.boya(D, rgb('3b2a2c'), doku=None, h=1.5, kab=5); fir(b, Kr, (244, 248, 255), .98); b.kabart(Kr, 1.8, 1.5); b.altin(Al, a=.45+.5*altin, dolu=True, h=.3)
+    if altin: b.incelt(D, altin, 2.); b.altin(D, a=.75*altin, dolu=True, h=2); b.isik(daire(0, -boy*.55, boy*.5), (255, 190, 90), .13*altin, boy*.18)
 def agac(b, x, y, boy, tohum, u=1., altin=0., sal=0.):
-    r = rg(tohum, 611); C = dallar(0, 0, boy*.52, -math.pi/2+r.uniform(-.06, .06), r, u); b.save(); b.tasi(x, y); b.don(sal); b.sis(daire(20, 6, boy*.22, 12), kar(BUZ, LAZUR, .5), .5, 10); D, Kr, Al = map(topla, C); b.boya(D, rgb('3b2a2c'), doku=None, h=1.5, kab=5); fir(b, Kr, (244, 248, 255), .98); b.kabart(Kr, 1.8, 1.5); b.altin(Al, a=.45+.5*altin, dolu=True, h=.3)
-    if altin: b.incelt(topla(C[0]), altin, 2.); b.altin(D, a=.75*altin, dolu=True, h=2); b.isik(daire(0, -boy*.55, boy*.5), (255, 190, 90), .13*altin, boy*.18)
+    b.save(); b.tasi(x, y); b.don(sal); altin = round(altin*12)/12
+    if u >= 1: onbp(b, ('ag', boy, tohum, altin), lambda l: _agac_ciz(l, boy, tohum, 1., altin), -boy*.75, -boy*1.25, boy*.75, 40)
+    else: _agac_ciz(b, boy, tohum, u, altin)
     b.restore()
 ARAL = 236; AX = [420+ARAL*i for i in range(17)]; AB = [rg(8, i).uniform(560, 690) for i in range(16)]+[150]
 def _bahce_arka(b):
@@ -126,11 +137,10 @@ def fidan(t, S):
 # ---- mum: fidanın yerinde yanar
 def mum_yakin(t, S):
     """'Akşamları bir mum': karanlıkta tek alev, sonra yüz."""
-    b = Lake(S); a = kel('B03', 'Akşamları'); m = kel('B03', 'bir mum'); y = sm(t, m-.15, m+.5); z = lerp(1.55, 1., sm(t, m+.6, m+2.6)); b.save(); kamera(b, lerp(1240, 960, sm(t, m+.6, m+2.6)), lerp(700, 540, sm(t, m+.6, m+2.6)), z); b.boya(tum(), rgb('120c0e'), doku='tem', ol=1.8); b.sis(daire(1240, 640, 700, 520), rgb('5e361e'), .7*y, 170)
-    if y > .3: masa_yakin(b, t, y, gul=.55*sm(t, kel('B03', 'Bu da ikinci'), kel('B03', 'Bu da ikinci')+1.), bak=(.75, .35), goz=.95*goz_kirp(t, 4), kas=.15)
-    mum(b, 1240, 980, 1.75, t, 170, guc=max(.02, y), samdan=True) if y > .02 else mum_sonuk(b)
-    b.incelt(daire(1240, 640, 420, 380), .62*y, 130); b.restore(); cerceve(b); return b, mum_l(1240, 620, t, max(.03, y)*1.1, 1000)
-def mum_sonuk(b): p = dik(1240-30, 980-300, 1240+30, 980); b.boya(p, rgb('d8b98a'), h=9, kab=26, doku='duz')
+    b = Lake(S); a = kel('B03', 'Akşamları'); m = kel('B03', 'bir mum'); y = sm(t, m-.15, m+.5); z = lerp(1.55, 1., sm(t, m+.6, m+2.6)); b.save(); kamera(b, lerp(1027, 960, sm(t, m+.6, m+2.6)), lerp(563, 540, sm(t, m+.6, m+2.6)), z); b.boya(tum(), rgb('120c0e'), doku='tem', ol=1.8); b.sis(daire(1240, 640, 700, 520), rgb('5e361e'), .7*y, 170)
+    masa_yakin(b, t, y, gul=.55*sm(t, kel('B03', 'Bu da ikinci'), kel('B03', 'Bu da ikinci')+1.), bak=(.75, .35), goz=.95*goz_kirp(t, 4), kas=.15)
+    mum(b, 1240, 980, 1.75, t, 170, guc=y, samdan=True)
+    b.incelt(daire(1240, 640, 420, 380), .62*y, 130); b.restore(); cerceve(b); L = mum_l(960+(1240-lerp(1027, 960, sm(t, m+.6, m+2.6)))*z, 620, t, max(.03, y)*1.1, 1000); L['kr'] = tuple(c*(.05+.95*y) for c in L['kr']); L['ort'] = tuple(c*(.10+.90*y) for c in L['ort']); return b, L
 def _govde_y(b): b.save(); b.tasi(590, 480); b.olc(2.05); _govde(b); b.restore()
 def masa_yakin(b, t, y=1., **f): kat(b, 'govde_y', _govde_y); bas_(b, 604, 486+3*math.sin(t*1.5), 2.05, 1, f.pop('a', .06)+.006*math.sin(t*1.5+1), 'dos', kc=(18, 11, 11), golge=.8, **f)
 # ---- yaz hikâyesi: kâğıttan açılan bahar
@@ -153,7 +163,7 @@ def yaz(t, S):
     masa_yakin(b, t, 1, a=.16, bak=(.75, .85), goz=.62*goz_kirp(t, 4), gul=.35*u2, cat=.12*(1-u2))
     # kâğıt ve içinden kalkan dünya
     P = [(880, 830), (1500, 806), (1640, 1010), (830, 1040)]; kagit(b, P, 8, yazili=.25+.6*sm(t, a-1, s1('B04')), satir=7)
-    if u2 > .01:
+    if u2 > .045:
         X0, Y0, w, h = 905, 850, 640, 410*u2; m = skia.Matrix(); m.setPolyToPoly([skia.Point(0, 560), skia.Point(900, 560), skia.Point(900, 0), skia.Point(0, 0)], [skia.Point(X0, Y0+8), skia.Point(X0+w, Y0-14), skia.Point(X0+w+34*u2, Y0-h-24*u2), skia.Point(X0-22*u2, Y0-h)]); b.save(); b.ekle(m)
         q = dik(0, 0, 900, 560, 40); kat(b, 'yazda', _yazda, 1.); gy = lerp(420, 150, sm(t, kel('B04', 'güneş'), kel('B04', 'güneş')+1.4)); b.save(); b.kirp(q); g = daire(660, gy, 62); b.altin(g, dolu=True, h=9); b.isik(daire(660, gy, 130), (255, 190, 80), .35, 40); b.boya(egri([(480, 330), (700, 262), (960, 300), (960, 420), (480, 420)]), rgb('8fae4a'), doku='tem', aci=.1); [ot_yigini(b, 560+88*i, 356+14*(i % 2), .8) for i in range(5)]
         cu = sm(t, kel('B04', 'on bir'), s1('B04')+.6); cx = lerp(-60, 330, cu); adam(b, cx, 508, .46, 1, 'cocuk', rgb('d5412a'), 'gomlek', uz=820, etek=20, pant=rgb('2f5d9e'), yur=cx/24., kb=.70, kol1=((-240, 440), (-330, 330)), kol2=((250, 430), (350, 330)), el1='acik', el2='acik', ifade=dict(golge=0., gul=.8), omuz=.8); b.restore(); b.altin(q, 5); b.restore()
@@ -178,7 +188,7 @@ def _kanat(b):
 def kapi(t, S):
     """Koridorda ayak sesleri; kapı altından ışık, geçen gölgeler; sonra kapı açılır, bahar paltosu gelir."""
     b = Lake(S); a = s0('B05'); ac = sm(t, s0('B06')+.15, s0('B06')+1.3); g = .55+.45*sm(t, kel('B05', 'Kapılar'), kel('B05', 'Kapılar')+.25)*(1-sm(t, kel('B05', 'kapanıyordu')+.5, kel('B05', 'kapanıyordu')+.7)); gl = [((t-a+.8*i)*.40) % 1 for i in range(3)]
-    m = kel('B06', 'geri verdiler'); yk = sm(t, m-.6, kel('B06', 'Nisandı')+.2); yk = yk*yk; b.save(); kamera(b, lerp(960, 1257, sm(yk, 0, .5)), lerp(545, 474, sm(yk, 0, .5)), 1.03*math.exp(yk*math.log(6.5))); kat(b, 'kapi', _kapi, 1. if yk <= 0 else 2.)
+    m = kel('B06', 'geri verdiler'); yk = sm(t, m-.6, kel('B06', 'Nisandı')+.2); yk = yk*yk; b.save(); kamera(b, lerp(lerp(960, 990, sm(t, a, s0('B06'))), 1257, sm(yk, 0, .5)), lerp(lerp(545, 560, sm(t, a, s0('B06'))), 474, sm(yk, 0, .5)), lerp(1.03, 1.11, sm(t, a, s0('B06')))*math.exp(yk*math.log(6.1))); kat(b, 'kapi', _kapi, 1. if yk <= 0 else 2.)
     ic = egri([(1080, 1006, 's'), (1080, 380), (1140, 190), (1330, 120), (1520, 190), (1580, 380), (1580, 1006, 's')])
     if ac > 0:
         b.boya(ic, rgb('6a4120'), doku='tem', ton=('r', 1380, 420, 520, rgb('f3b95a'))); b.save(); b.kirp(ic); b.isik(daire(1380, 420, 380), (255, 180, 80), .35*ac, 110); gardiyan(b, t, ac); b.restore()

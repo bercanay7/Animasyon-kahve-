@@ -82,8 +82,10 @@ class Lake:
         else:
             c2 = tuple(min(255, v*1.25) for v in ton[4]) if doku else ton[4]; c1 = c0 if doku else col
             g = skia.GradientShader.MakeRadial((ton[1], ton[2]), ton[3], [renk(c2), renk(c1)]) if ton[0] == 'r' else skia.GradientShader.MakeLinear([(ton[0], ton[1]), (ton[2], ton[3])], [renk(c1), renk(c2)])
-            if doku: g = skia.Shaders.Blend(skia.BlendMode.kModulate, g, _sha(doku, 0, aci, ol/max(.35, z), *kay))
-            s.C.drawPath(p, _p(Shader=g, Alphaf=a, **k))
+            if doku and a > .999 and not blur: s.C.drawPath(p, _p(Shader=g)); s.C.drawPath(p, _p(Shader=_sha(doku, 0, aci, ol/max(.35, z), *kay), BlendMode=skia.BlendMode.kModulate))     # iki geçiş: Shaders.Blend kurmak 80 ms
+            else:
+                if doku: g = skia.Shaders.Blend(skia.BlendMode.kModulate, g, _sha(doku, 0, aci, ol/max(.35, z), *kay))
+                s.C.drawPath(p, _p(Shader=g, Alphaf=a, **k))
         if not blur: s._duz(p, a)
         if not blur: s.H.drawPath(p, _p(Color=skia.Color(0, 0, 0, int(255*a))))                # alttaki boyanın kabartısı üste geçmez
         if h: q = _p(BlendMode=ART, MaskFilter=bul(max(1, kab)*.5, KNO if yum else KIC)); q.setColor4f(_c4(h*z/HU*a, 0, 0, 1)); s.H.drawPath(p, q)
@@ -110,8 +112,23 @@ class Lake:
         """Bu yerde boya incelir, altından varak görünür."""
         s.D.drawPath(p, _p(Color=skia.Color(int(255*a), 0, 0, 255), BlendMode=ART, MaskFilter=bul(blur)))
     def koy(s, im, x=0., y=0., S=1., a=1.):
-        for c, i in zip(s.k, im): c.save(); c.translate(x, y); c.scale(1/S, 1/S); c.drawImage(i, 0, 0, SO, skia.Paint(Alphaf=a)); c.restore()
-    def resim(s): return [y.makeImageSnapshot() for y in s.yu]
+        for c, i in zip(s.k, im):
+            if i is None: continue
+            i, ox, oy, duz = i if isinstance(i, tuple) else (i, 0, 0, None)
+            c.save(); c.translate(x, y); c.scale(1/S, 1/S)
+            if duz is not None: c.drawRect(skia.Rect.MakeXYWH(ox, oy, *i), _p(Color=skia.Color(*duz), Alphaf=a*duz[3]/255))
+            else: c.drawImage(i, ox, oy, SO, skia.Paint(Alphaf=a))
+            c.restore()
+    def resim(s):
+        """Katmanın resmi; boş tuval atılır, düz renkli tuval dikdörtgen olur, kalanı dolu yerine kırpılır (basma süresi yarıya iner)."""
+        o = []
+        for n, (y, d) in enumerate(zip(s.yu, s.dizi())):
+            g = d[..., 3] > 0; X = np.flatnonzero(g.any(0)); Y = np.flatnonzero(g.any(1))
+            if not len(X): o.append(None); continue
+            x0, x1, y0, y1 = max(0, X[0]-1), min(g.shape[1], X[-1]+2), max(0, Y[0]-1), min(g.shape[0], Y[-1]+2); k = d[y0:y1, x0:x1]; q = k[0, 0]
+            if n != 1 and q[3] == 255 and x0 == 0 and y0 == 0 and (k == q).all(): o.append(((int(x1), int(y1)), 0, 0, tuple(int(v) for v in q))); continue
+            im = y.makeImageSnapshot(); o.append((im if k.shape == d.shape else im.makeSubset(skia.IRect.MakeLTRB(int(x0), int(y0), int(x1), int(y1))), int(x0), int(y0), None))
+        return o
     def dizi(s):
         w, h = s.q; o = []
         for i, y in enumerate(s.yu):
@@ -129,17 +146,23 @@ def egri(P, kapali=True, g=1.):
     for i in range(n if kapali else n-1): a, b = Q[i], Q[(i+1) % n]; ta, tb = teg(i), teg(i+1); p.cubicTo(a[0]+ta[0], a[1]+ta[1], b[0]-tb[0], b[1]-tb[1], *b)
     if kapali: p.close()
     return p
+_LS = {}
+def _ls(n):
+    if n not in _LS: _LS[n] = np.linspace(0, 1, n)
+    return _LS[n]
+def turev(P):
+    """np.gradient(P, axis=0) ile aynı, çok daha çabuk."""
+    d = np.empty_like(P); d[1:-1] = (P[2:]-P[:-2])*.5; d[0] = P[1]-P[0]; d[-1] = P[-1]-P[-2]; return d
 def ornek(P, n=40, kapali=False):
-    m = skia.PathMeasure(P if isinstance(P, skia.Path) else egri(P, kapali), False); L = m.getLength(); o = []
-    for i in range(n): q = m.getPosTan(L*i/(n-1)); o.append((q[0].x(), q[0].y()))
-    return np.array(o)
+    m = skia.PathMeasure(P if isinstance(P, skia.Path) else egri(P, kapali), False); L = m.getLength()/(n-1); g = m.getPosTan; o = [g(L*i)[0] for i in range(n)]; return np.array([(q.x(), q.y()) for q in o])
 def serit(P, w):
-    P = np.asarray([q[:2] for q in P], float); n = len(P); d = np.gradient(P, axis=0); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; Nn = np.stack([-d[:, 1], d[:, 0]], 1); w = np.broadcast_to(np.asarray(w, float), (n,))[:, None]*.5; return yol(np.concatenate([P+Nn*w, (P-Nn*w)[::-1]]), True)
+    P = np.array([q[:2] for q in P], float) if not isinstance(P, np.ndarray) else P[:, :2].astype(float); n = len(P); d = turev(P); l = np.sqrt(d[:, 0]**2+d[:, 1]**2); l[l < 1e-6] = 1e-6; k = np.asarray(w, float)*.5/l; N_ = np.empty_like(P); N_[:, 0] = -d[:, 1]*k; N_[:, 1] = d[:, 0]*k; p = skia.Path(); p.addPoly([skia.Point(*q) for q in np.concatenate([P+N_, (P-N_)[::-1]]).tolist()], True); return p
 def ince(P, w, n=22, us=.7):
     """İki ucu incelen fırça izi."""
-    Q = ornek(P, n); u = np.linspace(0, 1, n); return serit(Q, w*np.sin(np.pi*np.clip(u, .02, .98))**us)
-def kalem(P, w0, w1, n=22):
-    Q = ornek(P, n); return serit(Q, np.linspace(w0, w1, n))
+    a = ('i', n, us)
+    if a not in _LS: _LS[a] = np.sin(np.pi*np.clip(_ls(n), .02, .98))**us
+    return serit(ornek(P, n), w*_LS[a])
+def kalem(P, w0, w1, n=22): return serit(ornek(P, n), w0+(w1-w0)*_ls(n))
 def daire(x, y, r, ry=None): return skia.Path().addOval(skia.Rect.MakeLTRB(x-r, y-(ry or r), x+r, y+(ry or r)))
 def dik(x0, y0, x1, y1, r=0): return skia.Path().addRoundRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), r, r)
 def tum(): return skia.Path().addRect(skia.Rect.MakeLTRB(-600, -600, W+600, H+600))

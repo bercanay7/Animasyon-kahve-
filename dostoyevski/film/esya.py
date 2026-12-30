@@ -38,6 +38,7 @@ def don_kristal(x, y, L, a, r, d=0, C=None):
     """Buz çiçeği: dallanan eğreltiotu."""
     C = [] if C is None else C; kv = r.uniform(-.5, .5); P = [(x, y)]; q = a
     for i in range(6): q += kv/6; P.append((P[-1][0]+math.cos(q)*L/6, P[-1][1]+math.sin(q)*L/6))
+    if L < 4: return C
     C.append(kalem(P, 1.1+L*.013, .5, 14))
     if d < 2:
         for i in range(1, 6):
