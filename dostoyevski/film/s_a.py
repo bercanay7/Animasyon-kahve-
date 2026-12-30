@@ -29,7 +29,9 @@ def kurye_ust(b, at=0, **f):
     u_ = [(116, -46, 's'), (84, -72), (10, -78), (-54, -50), (-70, 10), (-62, 74)]; k = egri([(-92, 116), (-130, 30), (-138, -80), (-116, -186), (-30, -246), (74, -222), (120, -140)]+u_); b.boya(k, PEL, h=12, kab=44, doku='kumas', aci=1.2); kivrim(b, [(-104, 60), (-116, -60), (-88, -170), (-10, -214)], 16, PEL, k, 2); b.altin(egri(u_, False), 7, .95)
 def yolcu_kurye(b):
     """Arkada oturan kurye, kucağında kutu."""
-    b.save(); b.tasi(-60, -236); b.olc(.38); kurye_ust(b); b.restore(); b.boya(dik(-44, -150, 26, -112, 5), rgb('08070a'), h=6, kab=10, doku=None); b.altin(dik(-44, -150, 26, -112, 5), 2.6)
+    PEL = rgb('2b4a78'); b.save(); b.tasi(-60, -236); b.olc(.38); kurye_ust(b); bkol(b, 0, 0, 1., 1, 1, (250, 430), (268, 330), PEL, None, 108, 78); b.restore()
+    b.boya(dik(-40, -142, 38, -104, 4), rgb('0d0b12'), h=7, kab=10, doku=None); k = yol([(-32, -164), (30, -164), (39, -143), (-41, -143)], True); b.boya(k, rgb('24407a'), h=4, kab=6, doku=None, ton=(0, -166, 0, -143, rgb('dfe6f4'))); b.altin(k, 2.6); b.altin(dik(-40, -141, 38, -104, 4), 2.6); b.altin(daire(-1, -122, 5), dolu=True, h=5)
+    b.save(); b.tasi(-60, -236); b.olc(.38); bkol(b, 0, 0, 1., 1, -1, (-90, 440), (62, 330), PEL, 'tut', 112, 80, 1.05, tohum=3, ten=KISI['genc']['ten']); b.restore()
 def _masa_a(b):
     b.boya(tum(), rgb('0a080c'), doku='tem', ol=1.6, ton=('r', 960, 420, 1100, rgb('2c1a1c')))
     b.boya(yol([(-80, 640), (2000, 640), (2000, 1160), (-80, 1160)], True), rgb('0b0708'), doku='tem', aci=.01, ol=2., ton=(0, 640, 0, 1080, rgb('3a1f18'))); b.sis(yol([(-80, 632), (2000, 632), (2000, 650), (-80, 650)], True), (0, 0, 0), .8, 14)

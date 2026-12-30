@@ -40,7 +40,7 @@ def karyer(b, P, y1=H+60, col=SUT, golge=BUZ, tohum=1, n=9, isilti=60, sar=0):
     Q = ornek(P, 60); p = yol(list(map(tuple, Q))+[(Q[-1][0], y1), (Q[0][0], y1)], True); y0 = Q[:, 1].min(); b.boya(p, col, h=3, kab=30, doku='kar', ton=(0, y0, 0, y1, kar(col, golge, .55))); b.save(); b.kirp(p); r = rg(tohum, 41)
     for i in range(n): x = r.uniform(Q[0][0], Q[-1][0]); y = y0+(y1-y0)*((i+.6)/n)**1.2; L = r.uniform(240, 620); q = ince([(x-L, y+r.uniform(-8, 14)), (x-L*.3, y-r.uniform(6, 26)), (x+L*.4, y-r.uniform(-4, 16)), (x+L, y+r.uniform(0, 20))], r.uniform(16, 44)); q2 = skia.Path(q); q2.offset(0, -r.uniform(16, 30)); [(b.save(), b.tasi(dx, 0), b.sis(q, kar(golge, LAZUR, .22), .42, 13), b.sis(q2, (255, 255, 252), .55, 11), b.restore()) for dx in ((0,) if not sar else (-sar, 0, sar))]
     for i in range(isilti): x, y = r.uniform(Q[0][0], Q[-1][0]), r.uniform(y0+20, y1); (b.altin(daire(x, y, r.uniform(.8, 1.8)), dolu=True, a=.8) if i % 3 == 0 else fir(b, daire(x, y, r.uniform(1., 2.4)), (255, 255, 255), .95))
-    b.restore(); return p
+    b.restore(); b.sis(serit(Q, np.full(len(Q), 8.)), kar(col, (255, 255, 255), .4), .9, 3); return p
 # ---- altın çizim: varak telle çizilen düşünce, u ile sırayla belirir
 def ciz(b, yollar, u=1., w=2.6, a=1., ust=.45, uc=True):
     """yollar: [yol] ya da [(yol, kalınlık)]; ust: çizgilerin üst üste binme payı."""

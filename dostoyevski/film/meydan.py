@@ -49,7 +49,7 @@ def _halk(b):
 def askercik(b, x, y, s, tuf=1, yuz=1):
     """Küçük asker, omzunda tüfek."""
     b.save(); b.tasi(x, y); b.olc(s*yuz, s); [b.boya(dik(k-9, -34, k+9, 0, 5), rgb('2a2226'), doku=None, h=3, kab=5) for k in (-11, 12)]; b.boya(egri([(-30, -28, 's'), (-25, -86), (-28, -128), (0, -142), (28, -128), (25, -86), (31, -28, 's')]), rgb('7a8296'), h=6, kab=20, doku='duz'); b.boya(egri([(-14, -134), (0, -128), (14, -134), (13, -146), (-13, -146)]), NAR, h=2, kab=4, doku=None); b.boya(daire(2, -160, 15, 18), DOSTEN[2], h=4, kab=10, doku=None); _yuzcuk(b, 4, -157, rg(int(x), 3), .0); b.boya(egri([(-17, -166), (-18, -184), (0, -192), (19, -182), (19, -166), (0, -171)]), rgb('3b4152'), h=4, kab=10, doku=None); b.boya(egri([(-17, -166), (-17, -173), (0, -178), (19, -172), (19, -165), (0, -170)]), NAR, doku=None); [b.altin(daire(4, -116+22*i, 3), dolu=True) for i in range(4)]
-    if tuf: b.cizgi(kalem([(22, -52), (30, -150), (36, -214)], 7, 4), rgb('4a2a1c'), 1, 1, 1); b.cizgi(kalem([(36, -210), (40, -258)], 3, 1), rgb('c9d2e2'), 1, 1, 1)
+    if tuf: b.boya(kalem([(22, -52), (30, -150), (36, -214)], 7, 4), rgb('4a2a1c'), h=2, kab=3, doku=None); b.boya(kalem([(36, -210), (40, -258)], 3, 1), rgb('c9d2e2'), h=2, kab=3, doku=None)
     b.restore()
 def _askerler(b):
     """Karenin iki yanında dizili asker, 2048'de yinelenir."""
