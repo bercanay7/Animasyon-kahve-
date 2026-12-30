@@ -14,13 +14,29 @@ def olamaz(t, S):
     if g > 0: b.isik(daire(X1+60, 460, 220), (255, 190, 100), .24*g, 80)
     if g2 > 0: bkol(b, X2, 500-q, 1.5, 1, -1, (lerp(-230, -290, g2), lerp(560, 430, g2)), (lerp(-200, -330, g2), lerp(760, 300, g2)), D, 'acik', ela=lerp(1.4, math.pi+.25, g2), tohum=3)
     nefes(b, X1-150*(1 if dn > .5 else -1), 590, t, 1.3, yon=-1 if dn > .5 else 1, a=.7, tohum=3); kar_yag(b, t, 70, 31, 60, (2, 6), -30, .9); cerceve(b); return b, dict(ASKER_L, noktalar=[(1560, 250, 320, 1000, (1.2*g, .85*g, .42*g))])
-def hasir_araba(b, x, y, s=1., kalk=0., ic=True):
-    """Hasır örtülü yük arabası; kalk 0-1: hasır açılır, altından bohçalar."""
+_HP = ornek(egri([(-338, -188), (-322, -238), (-170, -292), (0, -270), (120, -300), (240, -264), (326, -236), (340, -188)], False), 120)
+def _elbise(b, X, y, i):
+    """Katlı kaba kaftan: yaka, düğme, yan tahtadan sarkan kol."""
+    c = (rgb('8d8f98'), rgb('6f7078'), rgb('7f7a74'))[i % 3]; p = egri([(X-70, y+34), (X-74, y-10), (X-48, y-38), (X, y-44), (X+50, y-36), (X+74, y-8), (X+70, y+34), (X, y+40)]); b.boya(p, c, h=9, kab=26, doku='kumas'); kivrim(b, [(X-62, y-4), (X, y+10), (X+64, y-6)], 12, c, p, 0); b.boya(egri([(X-30, y-42), (X, y-20), (X+32, y-40), (X+22, y-50), (X, y-40), (X-22, y-50)]), kar(c, GECE, .35), h=5, kab=8, doku='kumas'); [b.boya(daire(X+k, y+2+j, 4.5), rgb('4a3a30'), h=3, kab=3, doku=None) for k, j in ((-8, 0), (-6, 16))]
+    if i % 2 == 0: Q = [(X+44, y+2), (X+64, y+44), (X+56+8*math.sin(i), y+104)]; q = serit(ornek(egri(Q, False), 16), np.linspace(34, 30, 16)); b.boya(q, kar(c, (255, 255, 255), .06), h=7, kab=14, doku='kumas'); b.boya(egri([(Q[2][0]-17, Q[2][1]-12), (Q[2][0]+17, Q[2][1]-12), (Q[2][0]+18, Q[2][1]+4), (Q[2][0]-17, Q[2][1]+4)]), kar(c, GECE, .4), h=5, kab=6, doku='kumas')
+def hasir_araba(b, x, y, s=1., kalk=0., ic=True, kal=0.):
+    """Hasır örtülü yük arabası; kalk 0-1: hasır sola çekilir, yere yığılır, altından elbiseler çıkar. kal: sağ ucunun kaldırılışı."""
     b.save(); b.tasi(x, y); b.olc(s); b.sis(daire(10, -2, 350, 15), rgb('33466a'), .6, 9); [teker(b, k*190, -72, 80, .3, 10) for k in (-1, 1)]; [(b.sis(daire(k*190+6, 0, 74, 9), rgb('26365a'), .7, 5), b.boya(egri([(k*190-104, 16), (k*190-60, 1), (k*190-16, -5), (k*190+36, -4), (k*190+78, 3), (k*190+112, 16), (k*190, 21)]), rgb('d3dcee'), h=4, kab=9, doku='kar')) for k in (-1, 1)]; b.boya(yol([(-330, -190), (330, -190), (300, -110), (-300, -110)], True), rgb('5c4030'), h=6, kab=12, doku='tem', aci=.02); [b.boya(dik(-320+128*i, -214, -306+128*i, -106, 3), rgb('6e4e3a'), h=4, kab=5, doku='tem', aci=1.5) for i in range(6)]
-    if ic and kalk > .02:
-        for i in range(9): X = -250+62*i; yy = -206-26*(i % 2); p = egri([(X-52, yy+26), (X-46, yy-26), (X, yy-42), (X+46, yy-26), (X+52, yy+26), (X, yy+36)]); b.boya(p, rgb('8d8f98') if i % 2 else rgb('75777f'), h=9, kab=24, doku='kumas'); kivrim(b, [(X-40, yy-10), (X, yy+4), (X+42, yy-14)], 10, rgb('8d8f98'), p, 0); b.cizgi(egri([(X-50, yy+2), (X, yy+14), (X+50, yy-2)], False), rgb('6a4a34'), 5)
-    k = kalk; p = egri([(-336, -176, 's'), (-318, -230-40*k), (-170-300*k, -292-90*k), (0-420*k, -270-150*k), (120-420*k, -300-150*k), (240-460*k, -262-120*k), (322-520*k, -228-60*k), (338-600*k, -176+20*k, 's'), (-120, -168)]) if k > 0 else egri([(-336, -176, 's'), (-318, -230), (-170, -292), (0, -270), (120, -300), (240, -262), (322, -228), (338, -176, 's'), (0, -164)])
-    b.boya(p, rgb('b8934e'), h=9, kab=40, doku='kumas', aci=.5); b.save(); b.kirp(p); [b.cizgi(yol([(X, -420), (X+120, -150)]), rgb('7a5a2c'), 2.4, .7) for X in range(-560, 340, 17)]; [b.cizgi(yol([(X+120, -420), (X, -150)]), rgb('e0c27c'), 1.8, .6) for X in range(-560, 340, 17)]; b.restore(); b.altin(p, 2., .6); [b.boya(egri([(X-60, yy), (X, yy-16), (X+70, yy+2), (X, yy+7)]), rgb('f4f2f8'), h=3, kab=8, doku=None, a=1-kalk) for X, yy in ((-120, -286), (110, -297), (230, -258))]; b.restore()
+    if ic and kalk > .02: [_elbise(b, -244+122*i, -232, i+1) for i in range(5)]; [_elbise(b, -196+128*i, -204, i) for i in range(4)]; [_elbise(b, X, -200, 1) for X in (-276, 290)]
+    k = kalk; xr = lerp(340, -330, k); T = [(X, Y-kal*74*sm(X, 120, 340)**1.5) for X, Y in _HP if X < xr]; P = [(-340, -178, 's')]+[tuple(map(float, q)) for q in T[::5]]
+    if k <= .02 and kal <= 0: P += [(340, -188), (340, -178, 's'), (0, -166)]
+    else: yt = T[-1][1] if T else -190; P += [(xr+8, yt+6, 's'), (xr+22, lerp(yt, -170, .35)-kal*18), (xr+4, lerp(yt, -170, .7)-kal*46), (xr+16, -166-kal*70, 's'), (lerp(-340, xr, .6), -168-kal*8), (lerp(-340, xr, .3), -167)]
+    p = egri(P); d = 340-xr; hy = lerp(-150, 2, min(1, k*2.2)); L = [p]
+    if k > .02: L.insert(0, egri([(-318, -250), (-352, -262), (-392, -206), (-402, -110), (-404-20*k, hy, 's'), (-352-10*k, hy+3, 's'), (-342, -110), (-334, -178)]))
+    for i, q in enumerate(L):
+        b.boya(q, rgb('b8934e') if q is p else rgb('a5823f'), h=9, kab=30, doku='kumas', aci=.5); b.save(); b.kirp(q); o_ = (d % 17); r0, r1 = (-420, 380); [b.cizgi(yol([(X-o_, -430), (X-o_+220, 20)]), rgb('7a5a2c'), 2.4, .7) for X in range(r0-230, r1, 17)]; [b.cizgi(yol([(X-o_+220, -430), (X-o_, 20)]), rgb('e0c27c'), 1.8, .6) for X in range(r0-230, r1, 17)]; b.restore(); b.altin(q, 2., .6)
+    for i in range(4):                                                                     # yere yığılan katlar
+        v = sm(k, .32+.16*i, .46+.16*i)
+        if v > 0: w = lerp(50, 92-9*i, v); yy = -8-19*i; q = egri([(-404-w, yy+4), (-404-w*.7, yy-13*v), (-396, yy-16*v), (-396+w*.7, yy-12*v), (-396+w, yy+4), (-400, yy+12)]); b.boya(q, rgb('b8934e') if i % 2 else rgb('a98643'), h=7, kab=14, doku='kumas'); b.save(); b.kirp(q); [b.cizgi(yol([(X, -120), (X+60, 20)]), rgb('7a5a2c'), 2.2, .6) for X in range(-560, -280, 15)]; b.restore(); b.altin(q, 1.8, .5)
+    for X, w in ((-150, 1.), (110, 1.1), (232, .8)):                                        # üstündeki kar hasırla kayar, kenardan dökülür
+        X_ = X-d*.98; f_ = sm(X_, -300, -390); yy = float(np.interp(X_, _HP[:, 0], _HP[:, 1])) if X_ > -338 else -240; yy += 250*sm(-X_, 330, 560); a_ = 1-sm(-X_, 470, 580)
+        if a_ > 0: r = rg(17, int(X+200)); (b.boya(egri([(X_-60*w, yy+6), (X_-24*w, yy-12), (X_+22*w, yy-10), (X_+66*w, yy+6), (X_, yy+11)]), rgb('f4f2f8'), h=3, kab=8, doku=None) if X_ > -300 else [fir(b, daire(max(X_, -440)+r.uniform(-26, 26), yy+r.uniform(-34, 34), r.uniform(4, 13)), (248, 248, 253), a_) for _ in range(22)])
+    b.restore()
 def araba_b(t, S):
     """F02-F03: kenardaki araba; hasırın altında kabarıklar. Kamera yaklaşır."""
     b = Lake(S); a = kel('F02', 'Kenardaki'); u = sm(t, a, s1('F03')+1.); arka_s(b, t, 420, 640, 1.25+.2*u); b.save(); kamera(b, 960, 700, 1.0+.32*u); hasir_araba(b, 960, 960, 1.55); b.restore(); d = sm(t, s0('F03')-.3, s1('F03')); b.sis(daire(960, 1000, 1100, 300), (14, 12, 30), .45*d, 120); kar_yag(b, t, 90, 32, 60, (2, 6), -30, .95); cerceve(b); return b, harman(dict(ASKER_L), dict(ASKER_L, poz=.62), d)

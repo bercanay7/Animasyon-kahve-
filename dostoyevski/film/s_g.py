@@ -142,21 +142,48 @@ def dort_mum(t, S):
         if 0 < w < 1: [b.sis(daire(x+4+34*math.sin(k*.5+t*1.6)*(k/16.), 754-26*k*min(1, w*2.4), 9+2.2*k), (196, 190, 214), .34*(1-w)*(1-k/17.), 8) for k in range(16)]
         yazi(b, yy, x, 955, 84, 1., lerp(.25, 1., s_)); (no.append((x, 790-boy*1.9, 170, 720, (1.25*s_, .74*s_, .32*s_))) if s_ > .01 else None)
     cer(b, t); return b, dict(key=(-.3, -.5, .8), kr=(.42, .38, .50), ort=(.26, .22, .32), noktalar=no, cila=.2, cx=1500, esik=.92, kos=.5)
-def bagli(b, k, x, y, s, t, u, tohum=1):
-    """Direğin önünde, arkadan bağlı; kollar aşağıda. u: başlığın inişi."""
-    direk(b, x+26*s/.345, y-10, s*4.15); gomlekli(b, k, x, y, s, -1, t, bas_ort=u >= 1, kap=min(u, .999), kol1=((-200, 540), (-120, 860)), kol2=((190, 540), (120, 860)), ifade=dict(goz=1., bak=(.4, -.1), kas=.4))
-    b.save(); b.tasi(x, y); b.olc(s*OLC); [b.cizgi(egri([(-196, -1857+yy), (0, -1857+yy+22), (196, -1857+yy)], False), rgb('8a7448'), 13, 1, 2) for yy in (700, 724)]; b.restore()
+CUVAL = rgb('7d766c')
+def cuval(b, katli=False):
+    """Kaba, kül rengi çuval; dikişli iki köşesi yana yığılır. (0,0) başın ortası."""
+    if katli:
+        p = egri([(-120, -40), (-20, -62), (112, -44), (126, 30), (40, 66), (-96, 56), (-132, 10)]); b.boya(p, CUVAL, h=9, kab=30, doku='kumas', aci=.2); kivrim(b, [(-110, 10), (0, 22), (118, 0)], 14, CUVAL, p, 0); return
+    p = egri([(-136, 176), (-150, 70), (-132, -30), (-136, -112), (-158, -146), (-124, -168), (-60, -152), (10, -146), (74, -160), (120, -184), (146, -156), (118, -104), (118, -10), (140, 78), (130, 184), (50, 206), (-50, 204)]); b.boya(p, CUVAL, h=11, kab=56, doku='kumas', aci=.25, ton=(-120, -160, 120, 200, kar(CUVAL, GECE, .30)))
+    b.sis(egri([(-130, 80), (0, 112), (124, 84), (126, 130), (0, 158), (-134, 132)]), rgb('3a3438'), .5, 12); [kivrim(b, P, w, CUVAL, p, 0) for P, w in (([(-150, -140), (-70, -96), (-40, -30)], 15), ([(134, -160), (70, -92), (52, -20)], 15), ([(-120, 40), (-40, 84), (40, 66)], 14), ([(108, 60), (40, 110), (-20, 116)], 13), ([(-96, 130), (-84, 196)], 12), ([(60, 130), (76, 196)], 12))]
+def _ipler(b, x, y, s, q=0.):
+    """Gövdeyi direğe saran ip; q: çözülüp ayak dibine düşer."""
+    b.save(); b.tasi(x, y); b.olc(s*OLC); d = 1120*q*q; w = 206+90*math.sin(math.pi*min(1, q))+20*q
+    for j, yy in enumerate((690, 722, 752)): Y = -1857+yy+d*(1-.02*j); b.cizgi(egri([(-w, Y-16*(1-q)), (-w*.5, Y+14+20*q), (0, Y+22+26*q), (w*.5, Y+14+20*q), (w, Y-16*(1-q))], False), rgb('6e5a34'), 15, 1, 2); b.cizgi(egri([(-w, Y-19*(1-q)), (0, Y+18+26*q), (w, Y-19*(1-q))], False), rgb('c8ac70'), 4, .8, 1)
+    b.restore()
+def bagli(b, k, x, y, s, t, u, tohum=1, ip=0., son=0.):
+    """Direğe sırtını vermiş, arkadan bağlı; başı önünde. u: çuvalın inişi (0 yok, 1 inmiş). ip: ipin çözülüşü."""
+    direk(b, x+3, y-8, s*4.6); o = s*OLC; ba = .16*(1-son); gomlekli(b, k, x, y, s, -1, t, basa=ba, kol1=((lerp(-196, -214, son), 540), (lerp(-96, -150, son), 800)), kol2=((lerp(186, 206, son), 540), (lerp(100, 160, son), 800)), ifade=dict(goz=lerp(.75, 1.1, son), bak=(.4, lerp(.4, 0, son)), kas=.5))
+    _ipler(b, x, y, s, ip)
+    if u > 0: C = cuval_yer(x, y, s, 1+u); b.save(); b.tasi(C[0], C[1]); b.olc(-o, o); b.don(ba*u); cuval(b); b.restore()
+def cuval_yer(x, y, s, h):
+    """h 1: başın üstünde tutuluyor, 2: inmiş. Dünya yeri."""
+    o = s*OLC; return x-6*o, y-1857*o-300*o*(2-h)
+def basci(b, x, y, s, t, h, D, k='er4', yon=1, yur=None, bos=False, **kw):
+    """Direktekinin yanındaki er. h: 0 çuval karnında katlı, 1 başın üstünde açık, 2 indi. D: karşısındakinin (x, y, s) yeri. bos: elinde çuval yok."""
+    o = s*OLC; Y = lambda X_, Y_: ((X_-x)/o*yon, (Y_-y)/o+1857); hv = min(1., h); od = D[2]*OLC; cx, cy = cuval_yer(*D, max(1., h)); A1, A2 = Y(cx-128*od, cy+168*od), Y(cx+124*od, cy+168*od)
+    if yon < 0: A1, A2 = A2, A1
+    P = lambda A, R: (lerp(R[0], A[0], hv), lerp(R[1], A[1], hv)-90*math.sin(math.pi*hv)); e1, e2 = P(A1, (30, 700)), P(A2, (180, 690)); dir_ = lambda O, E, c: ((O[0]+E[0])/2+c, max(O[1], E[1])*.5+(O[1]+E[1])*.25+90)
+    adam(b, x, y, s, yon, k, ASKER, 'dik', ic=NAR, apolet=False, uz=1350, baslik=kasket, yur=yur, kol1=(dir_((-184, 298), e1, -40*(1-hv)), e1), kol2=(dir_((170, 296), e2, 40), e2), el1='tut', el2='tut', ifade=dict(goz=.75, bak=(.6, .1)), ust=None if bos or hv > .02 else (lambda l: (l.save(), l.tasi(110, 690), cuval(l, True), l.restore())))
+    if 0 < h < 1 and not bos: v = sm(hv, 0, 1); b.save(); b.tasi(lerp(x+110*o*yon, cx, v), lerp(y-(1857-690)*o, cy, v)-40*o*math.sin(math.pi*v)); b.olc(-o*lerp(.6, 1, v), o*lerp(.35, 1, v)); cuval(b); b.restore(); [el(b, *(np.array(e_)*[yon, 1]*o+[x, y-1857*o]), -1.2, o, 1, 'tut', KISI[k]['ten']) for e_ in (e1, e2)]
+def indir(t, p):
+    """Çuvalı kaldır, indir, bırak: p inişin başı."""
+    return sm(t, p-1.0, p-.25)+sm(t, p, p+.8), sm(t, p+1.0, p+1.5)
 def manga(b, t, x0, y, s, n, tuf=0., tohum=1, tit=0.):
     """Sırtı dönük olmayan, yandan asker sırası; tuf: 0 omuzda, 1 doğrultulmuş."""
     for i in range(n):
         x = x0+i*118*s; d = tuf; adam(b, x, y+(i % 3)*3, s*.62, 1, ERLER[(i*3+1) % 5], ASKER, 'dik', ic=NAR, apolet=False, uz=1350, kol1=((lerp(-200, -120, d), lerp(500, 420, d)), (lerp(60, 250, d), lerp(560, 330, d))), kol2=((230, lerp(500, 380, d)), (lerp(150, 420, d), lerp(640, 260, d))), el1='tut', el2='tut', baslik=kasket, ifade=dict(goz=.7, bak=(.6, 0)), once=lambda l: (l.boya(kalem([(lerp(120, -60, d), lerp(760, 330, d)), (lerp(150, 700, d), lerp(-260, 236, d))], 52, 26), rgb('5a3220'), h=7, kab=14, doku=None), l.boya(kalem([(lerp(148, 420, d), lerp(-180, 262, d)), (lerp(160, 960, d), lerp(-560, 206, d))], 20, 14), rgb('c4ccda'), h=6, kab=8, doku=None)))
-def basci(b, x, y, s, t, u, k='er4', yon=1, yur=None):
-    """Direktekinin yanındaki er; u: kolu başlığa uzanır."""
-    adam(b, x, y, s, yon, k, ASKER, 'dik', ic=NAR, apolet=False, uz=1350, baslik=kasket, yur=yur, kol1=((-226, 500), (-120, 720)), kol2=((lerp(230, 330, u), lerp(500, 330, u)), (lerp(150, 452, u), lerp(720, 60, u))), el1='tut', el2='tut', ifade=dict(goz=.75, bak=(.6, 0)))
 def direkte(t, S):
     """97-118: söz yok. Üçü direklerde, uzaktan; başlıklar sırayla iner, askerler dizilir. Dostoyevski'nin omzu önde."""
-    b = Lake(S); a = s1('G08')+4.8; z = 1.7+.10*sm(t, a, G0(118)); cx, cy = 1560, 760; b.save(); kamera(b, cx, cy, z); meydan_arka(b, t, cx, z); x_ = lerp(700, 1120, sm(t, a, a+7)); manga(b, t, x_-60, 905, .50, 5); [bagli(b, k, x, y+4, .345, t, sm(t, a+3.+3.6*i, a+3.9+3.6*i)) for i, ((x, y), k) in enumerate(zip(DIREK, ('momb', 'gri', 'pet')))]
-    P = [a+3.+3.6*i for i in range(3)]; D_ = [DIREK[i][0]-70 for i in range(3)]; N = [(a-1., D_[0]-420), (P[0]-.5, D_[0]), (P[0]+1.5, D_[0]), (P[1]-.5, D_[1]), (P[1]+1.5, D_[1]), (P[2]-.5, D_[2]), (P[2]+1.5, D_[2]), (P[2]+6.5, D_[2]+560)]; X_ = float(np.interp(t, [n_[0] for n_ in N], [n_[1] for n_ in N])); yu = abs(float(np.interp(t+.05, [n_[0] for n_ in N], [n_[1] for n_ in N]))-X_) > .5; uk = max(sm(t, p_-.45, p_)*(1-sm(t, p_+.9, p_+1.35)) for p_ in P); basci(b, X_, 938+.14*(X_-1430), .35, t, uk, yur=X_/9.5 if yu else None); b.restore()
+    b = Lake(S); a = s1('G08')+4.8; z = 1.7+.12*sm(t, a, G0(118)); cx, cy = 1545, 770; b.save(); kamera(b, cx, cy, z); meydan_arka(b, t, cx, z); x_ = lerp(700, 1100, sm(t, a, a+7)); manga(b, t, x_-60, 905, .50, 5)
+    P = [a+3.2+3.8*i for i in range(3)]; Dx = [DIREK[i][0]-58 for i in range(3)]; N = [(a-1., Dx[0]-420)]+sum(([(P[i]-1.1, Dx[i]), (P[i]+1.5, Dx[i])] for i in range(3)), [])+[(P[2]+6.8, Dx[2]+560)]; X_ = float(np.interp(t, [n_[0] for n_ in N], [n_[1] for n_ in N])); yu = abs(float(np.interp(t+.05, [n_[0] for n_ in N], [n_[1] for n_ in N]))-X_) > .5; m = min(2, sum(t > p+1.5 for p in P[:2]))
+    for i, ((x, y), k) in enumerate(zip(DIREK, ('momb', 'gri', 'pet'))):
+        h, r_ = indir(t, P[i]); bagli(b, k, x, y+4, .345, t, max(0, h-1) if h > 1 else 0, i+1)
+        if i == m: basci(b, X_, 938+.14*(X_-1430), .35, t, h*(1-r_), (x, y+4, .345), yur=X_/9.5 if yu else None, bos=(i == 2 and r_ > 0) or 0 < r_ < 1)
+    b.restore()
     kar_yag(b, t, 130, 44, 46, (2, 6), -30, .95); q = 3*math.sin(t*1.5); gbust(b, 250, 640+q, 1.9, 1, ten=KISI['dos']['ten'], uz=800); bas_(b, 258, 644+q, 1.9, 1, .02, 'dos', golge=.6, goz=1.05*goz_kirp(t, 4), bak=(.95, .1), kas=.45, agiz=.05); nefes(b, 480, 760, t, 1.8, a=.6, tohum=3); cer(b, t); return b, dict(ASKER_L)
 def arkadan(t, S):
     """G10: iki dakika kendine. Onu ilk kez arkadan görürüz; karşısında direkler, sıra, boş kar."""
