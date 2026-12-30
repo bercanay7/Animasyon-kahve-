@@ -16,10 +16,10 @@ def gunes_yuz(t, S):
     b = Lake(S); a = s0('D02'); m = kel('D02', 'Sarhoş'); g = sm(t, a+.6, m+1.4); s_ = sm(t, m-.2, m+.6)*(1-.4*sm(t, s1('D02'), s1('D02')+1)); b.save(); kamera(b, 1500+30*g, 500, 1.65); meydan_arka(b, t, 1500, 1.65, gun=1.+.5*g, kub=-900); b.restore(); q = .06*math.sin((t-m)*2.1)*s_; x, y = 640+22*math.sin((t-m)*2.1)*s_, 520; bust(b, x-10, y+4, 1.95, 1, rgb('4a4a5e'), SUT, uz=700, a=q*.4)
     bas_(b, x, y, 1.95, 1, -.10*g+q, 'ahs', isik=1, golge=.15, goz=lerp(.8, .06, g) if t > a+.4 else .8, kas=.35*g, gul=.5*s_, agiz=.12*s_, bak=(.8, -.1)); yz = daire(x+44, y+10, 150, 190); b.incelt(yz, .60*g, 90); b.isik(yz, (255, 190, 110), .16*g, 60); nefes(b, x+190, y+130, t, 1.7, a=.6, tohum=5); kar_yag(b, t, 40, 6, 60, (2, 6), -40, .8); cerceve(b)
     return b, dict(ASKER_L, noktalar=[(1500, 380, 320, 1100, (1.5*(.7+.5*g), 1.0*(.7+.5*g), .52))], ort=(.30, .30, .42))
-def omuzdan(b, A, B, x, y, s, t, u, col_a, col_b, boy_a=None, iz=0., ifade=None, gomlek=False, kup=None):
+def omuzdan(b, A, B, x, y, s, t, u, col_a, col_b, boy_a=None, iz=0., ifade=None, gomlek=False, kup=None, boy_b=None):
     """Omuz üstünden: A arkadan, B'nin yüzü karşıda. u 0 birkaç adım ötede, 1 kucakta; kolları A'nın sırtında kapanır."""
     q = 4*math.sin(t*1.7+iz); sb = s*lerp(.62, 1., u); xb, yb = lerp(x+430*s, x+150*s, u), lerp(y+60*s, y-20*s, u)
-    gbust(b, xb, yb-q, sb, -1, ten=KISI[B]['ten'], uz=900, a=-.04*u) if gomlek else bust(b, xb, yb-q, sb, -1, col_b, SUT, None, KISI[B]['ten'], uz=900, a=-.04*u); bas_(b, xb-8*sb, yb-q, sb, -1, -.06-.10*u, B, **{**dict(golge=.2, isik=1), **(ifade or {})})
+    gbust(b, xb, yb-q, sb, -1, ten=KISI[B]['ten'], uz=900, a=-.04*u) if gomlek else bust(b, xb, yb-q, sb, -1, col_b, SUT, None, KISI[B]['ten'], uz=900, a=-.04*u); (boy_b(xb, yb-q, sb, -.04*u) if boy_b else None); bas_(b, xb-8*sb, yb-q, sb, -1, -.06-.10*u, B, **{**dict(golge=.2, isik=1), **(ifade or {})})
     b.sis(daire(x+42*s, y+130*s, 90*s, 150*s), (8, 6, 14), .34*sm(u, .6, 1), 26*s); xa = x-60*s; sirt(b, xa, y+10*s+q, s, col_a, .05*u, boyun=boy_a, keten=gomlek); ense(b, xa, y+q, s, .10*u-.04*(1-u), A)
     if u > .35: sirt_kol(b, xa, y+10*s+q, s, sm(u, .5, 1.), col_b, KISI[B]['ten'], kup=kup)
 def merhaba(t, S):

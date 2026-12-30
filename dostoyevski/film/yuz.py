@@ -21,7 +21,7 @@ KISI = {
  'mihg': _k(_t('4a2418', 'b87c5e', 'ecbc96', 'fff0da'), ('33241a', '64482e', '967048', 'd2b07c'), '86a2b2', 'b4584c', 'kisa', 'yok', al=2, zayif=0., en=8, cu=-8, bur=(-3, 0, 2), gz=1.12, kk=.8, ge=4),
  'fedg': _k(DOSTEN, ('3a2817', '7c5c36', 'b8925a', 'f0d8a0'), '8fb0c4', 'b85c4e', 'dagin', 'yok', al=0, zayif=0., en=2, cu=-10, huz=.4, bur=(-3, -1, 0), gz=1.2, kk=.75, ge=5),
  'nek':  _k(_t('42201a', 'a86e52', 'dca884', 'fae4ca'), ('0f0b0d', '261a18', '48322a', '84604c'), '3f3a34', '964a40', 'kisa', 'kirli', biyik='ince', zayif=.8, en=-4, cu=6, bur=(6, 3, -1), gz=.95, kk=1.1),
- 'grg':  _k(_t('4e2a1c', 'c08464', 'f0c09a', 'fff2de'), ('3a1c10', '74401f', 'ae6c34', 'e4ac68'), '6a8f7c', 'ac5c4c', 'uzun', 'yok', zayif=.1, en=6, cu=0, bur=(0, -1, 2), gz=1.12, kk=1.),
+ 'grg':  _k(_t('4e2a1c', 'c08464', 'f0c09a', 'fff2de'), ('3a1c10', '74401f', 'ae6c34', 'e4ac68'), '6a8f7c', 'ac5c4c', 'dagin', 'yok', favori=1, zayif=.1, en=10, cu=4, bur=(2, -1, 3), gz=1.05, kk=1.3),
  'gri':  _k(_t('4e2a20', 'b88068', 'e8bca0', 'fdf0e2'), ('4a3a22', '8a7044', 'bc9e68', 'ecd8a4'), '9fb8c4', 'a4605a', 'seyrek', 'top', zayif=1.1, en=-6, cu=4, bur=(2, 3, -1), gz=1.22, huz=1.2, kk=.8),
  'pet':  _k(_t('43211a', 'a86a50', 'dba582', 'fbe6cc'), ('100b0c', '281a16', '4a3024', '86604a'), '5a4030', '964840', 'kisa', 'uzun', zayif=.3, en=12, cu=4, bur=(5, 2, 0), gz=1.0, kk=1.6),
  'gard': _k(_t('4a2418', 'b87858', 'e6b48c', 'fbe8d0'), ('2a1a12', '5c3a22', '8c6038', 'c89c64'), '7a6a4a', 'a85c4c', 'kisa', 'yok', biyik='pala', zayif=0., en=15, cu=5, bur=(1, 3, 5), gz=.86, kk=1.5, yas=.6),
