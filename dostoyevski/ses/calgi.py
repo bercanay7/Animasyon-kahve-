@@ -55,7 +55,8 @@ def yayli(n, t, s, g=.1, p=0., atak=.7, birak=1., parlak=1., y=.4):
     x = alcak(alcak(x, min(9000, (q*3.4+420)*parlak), 2), min(12000, 2600*parlak+q), 1); koy(x*zarf(m, atak, birak)*.10, t, g*3.2, p, y)
 def akor(N, t, s, g=.08, **k): [yayli(n, t+rg.uniform(0, .05), s, g*(1.1 if i == 0 else .85), -.45+.9*i/max(1, len(N)-1), **k) for i, n in enumerate(N)]
 # ---- bas koro, 'o'
-def koro(n, t, s, g=.1, p=0., y=.6, atak=1.2, birak=1.6):
+def koro(n, t, s, g=.1, p=0., y=.6, atak=1.2, birak=1.6, _ust=False):
+    if hz(n) < 105 and not _ust: koro(mid(n)+12, t, s, g*.55, p, y, atak*1.2, birak, True); g *= .42                                  # pes koro telefonda duyulmaz, evde gürler: üstüne sekizlisi
     m = int((s+birak)*SR); u = np.arange(m)/SR; q = hz(n); x = np.zeros(m)
     for i in range(7):
         v = 1+.004*np.sin(2*np.pi*(4.6+.2*i)*u+i)+.002*np.sin(2*np.pi*.7*u+2*i); ph = 2*np.pi*np.cumsum(q*2**(rg.normal(0, 7)/1200)*v)/SR; k = np.arange(1, int(min(26, 3600/q))); F = sum(a*np.exp(-((k*q-f)/b)**2) for f, a, b in ((400, 1., 95), (780, .55, 130), (2500, .10, 260)))+.02
@@ -107,7 +108,7 @@ def tekerlek(t, s, g=.08, p0=0., p1=0., e=None):
 def at_nefes(t, g=.12, p=0.): m = int(.8*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 500, 3200)*np.sin(np.pi*u)**1.5*(1+.6*np.sin(2*np.pi*26*u*.8)), t, g, p, .2)
 def pirilti(t, g=.03, p=0., n=6, ust='A6'): [kutu(mid(ust)+q, t+i*.055, g*(1-.08*i), p+.1*i, .8, 1.6) for i, q in enumerate((0, 5, 8, 12, 17, 20)[:n])]
 def nefes_s(t, g=.05, p=0., s=1.1): m = int(s*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 500, 2600)*np.sin(np.pi*u**.7)**2, t, g, p, .1)
-def gum(t, g=.4, f=46, s=2.6, y=.4): m = int(s*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(f+22*np.exp(-u*16))*u)*np.exp(-u*2.6)+.3*alcak(gur(m), 130)*np.exp(-u*7), t, g, 0, y)
+def gum(t, g=.4, f=58, s=2.0, y=.4): m = int(s*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(f+22*np.exp(-u*16))*u)*np.exp(-u*2.6)+.3*alcak(gur(m), 130)*np.exp(-u*7), t, g, 0, y)
 def fis(t, s=.9, g=.06, p=0., a=500, b=4500, us=1.6): m = int(s*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), a, b)*np.sin(np.pi*u**us)**2, t, g, p, .35)
 # ---- ezgi (nota, vuruş); 3/4
 KIS = [('D5', 2), ('E5', 1), ('F5', 2), ('A4', 1), ('G4', 1.5), ('A4', .5), ('Bb4', 1), ('A4', 3), ('F5', 2), ('E5', 1), ('D5', 1.5), ('C#5', .5), ('D5', 1), ('E5', 1), ('Bb4', 1), ('C#5', 1), ('D5', 3)]

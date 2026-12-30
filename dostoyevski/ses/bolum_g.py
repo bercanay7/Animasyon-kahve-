@@ -22,6 +22,7 @@ def g_(o):
     t = o+s0('G07'); akor(('D3', 'A3', 'F#4', 'D5'), o+kel('G07', '"Mesih')-.8, 5.4, .045, atak=1.6, birak=2.); koro('A3', o+kel('G07', '"Mesih')-.6, 4.6, .05, atak=1.6, birak=2.2); u = o+kel('G08', '"Bir avuç'); P_('D3', u, .12, 0, .3); P_('Ab3', u+.06, .09, .1, .3); fis(u+.4, 4.2, .075, .2, 900, 6500, .5); yayli('Ab3', u+.3, 5., .018, .2, atak=1.6, birak=2.4)
     # 97-117 direkler: söz yok
     koro('D2', G(97), 19, .10, atak=3., birak=3.); koro('A2', G(101), 14, .075, .2, atak=3., birak=3.); [kalp(G(98+1.15*i), .10+.004*i) for i in range(16)]; yayli('Eb4', G(104), 10, .015, .3, atak=4., birak=3.); yayli('D4', G(98), 17, .018, -.3, atak=4., birak=3.); [tufek(G(108+.5*i+.13*(i % 2)), .05, -.6+.3*i) for i in range(4)]
+    dk = o+s1('G08')+4.8; [kumas(dk+3.+3.6*i, .9, .055, .1+.15*i) for i in range(3)]; [adim_kar(t_, .055, .1) for a_, b_ in ((-1., 2.5), (4.5, 6.1), (8.1, 9.7), (11.7, 15.)) for t_ in np.arange(dk+a_, dk+b_, .56)]
     # 118-147 kendine: soru
     e = G(122.5); [P_(n, e+1.7*i, .085, -.2+.1*(i % 4)) for i, n in enumerate(('D4', 'A4', 'E4', 'Bb4', 'F4', 'C5', 'E4', 'A4', 'D4', 'G4', 'C#4'))]; [P_(n, e+3.4*i, .09, -.3) for i, n in enumerate(('D3', 'C3', 'Bb2', 'A2', 'G2', 'A2'))]; akor(('D3', 'A3'), e, 9., .022, atak=3.); w = o+kel('G12', 'Kim?'); kutu('E6', w, .06, -.4, .9); kutu('D6', o+kel('G12', 'Nerede'), .06, .4, .9); c = o+s0('G13'); P_('A2', c+.2, .11); fis(c+.9, 1.8, .04, 0, 400, 3000, .8)
     # 147-188 ağabey: at arabası, yol; yaz ezgisi usul

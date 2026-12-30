@@ -40,3 +40,9 @@ Rus lake minyatürü (Lukutin, sonra Fedoskino fabrikası; 1795'ten beri, yani D
 - Kaba film (12 kare, küçük boy) `sicrama.py` ve kare dizisiyle tarandı. Dört gerçek kusur çıktı: geçişin ucunda ışık bir karede sıçrıyordu (tek neden: `harman` yalnız bir yanda yazan ayarı hiç karıştırmıyordu), üç yerde baş bir karede ters dönüyordu (`cevir`: göz yumulur, baş daralır, döner), yaz güneşi çocuğun başının arkasında hale gibi duruyordu (`yaz_arka(gx=)`), iki kâğıttan sonra Dostoyevski birden beliriyordu (artık masanın arkasında baştan beri oturuyor).
 - Beş dakikanın ortasında iki büst aynı kadrajda dakikalarca duruyordu. Dört yeni plan: `genis` (uzaktan bütün meydan), `gulus` (Speşnev'in yüzü çok yakın), `buradayim` (gözün içinde üç direk), `dort_mum` (dört yıl, sırayla biten dört mum). Denetim aracı: her geçişin iki ucundaki ışık farkını ölçen betik, seslendirmeden sonra yeniden çalıştırılacak.
 - `film_yazi.py`: bütün filmin gömülü yazısı; dış izleyici sözü buradan okur.
+
+## 30 Aralık, dış göz sonrası (Neon ve taze göz)
+- Öykü sözsüz sürümde bile eksiksiz anlaşıldı. Düzeltilen kusurlar: kucaklaşmalarda iç içe geçen yüzler (`sirt.py`: omuz üstünden kucak), kapalı kapıdan giren gençler, atı olmayan general, kendiliğinden çıkan başlıklar (her direğe bir er), havada asılı kâğıtlar, omuzdan kopuk top gibi kollar (`kol(..., omz=True)`), mum alevinin içindeki eller, birbirinin aynı seyirciler, trampetçisiz eller.
+- **Kucağın kafiyesi:** ilk karşılaşmada Durov'un yüzünü Dostoyevski'nin arkasından görürüz, vedada tersi. İki yeni plan: avuç içi ve Dostoyevski'nin arkasından meydan.
+- Duran planlarda bütün resim çok yavaş yaklaşır, çerçeve yerinde kalır (`film.py`, `YAKLAS`).
+- Ses: rüzgâr, kalabalık, tekerlek, arı, kalem ve fısıltı çalgıları yeniden yazıldı. Genel ders: gürültüden yapılan sesin dibi (200 Hz altı) ve tepesi (4 kHz üstü) kesilmezse uzun planda uğultu ve cızırtı diye duyulur; pes koro telefonda duyulmaz, üstüne sekizlisi eklenir.
