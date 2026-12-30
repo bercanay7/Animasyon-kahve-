@@ -10,7 +10,7 @@
 ## A. Kutu
 - A01 Bu kutuda beş dakika var.
   - RESİM: karanlıkta küçük, siyah, lake bir kutu; üstünden ışık kayar, kapakta altın kızak.
-- A02 Sahibi onları 1849'da, karlı bir meydanda saydı. Ölecekti. İki dakikasını arkadaşlarına ayırdı, iki dakikasını kendine. Kalanında etrafına son bir kez bakacaktı.
+- A02 Sahibi onları karlı bir meydanda saydı. Ölecekti. İki dakikasını arkadaşlarına ayırdı, iki dakikasını kendine. Kalanında etrafına son bir kez bakacaktı.
   - RESİM: kapağın resmi yakınlaşır, kızak durur; meydan, siyah sahne, güneş; altın kenarlık ikiye, ikiye, bire bölünür.
 - A03 O arada içinden şu geçti: Ya ölmesem? Ya hayatımı geri verseler? Her dakikasını sayardım. Bir tekini boşa harcamazdım.
   - RESİM: gözü; gözbebeğinde altın.
@@ -22,7 +22,7 @@
   - RESİM: yüzü ilk kez, mum ışığında. AD.
 
 ## B. Hücre
-- B01 Petersburg, 22 Aralık, sabahın altı buçuğu. Kalede bir hücre.
+- B01 Petersburg, 1849. 22 Aralık, sabahın altı buçuğu. Kalede bir hücre.
 - B02 Sekiz aydır burada. Başlıca suçu, bir toplantıda yasak bir mektubu yüksek sesle okumak.
 - B03 İnsanın elinden her şeyi alınca küçük şeyler büyüyor. Ara sıra bahçeye çıkarıyorlar, ağaçları sayıyor. Ağabeyine yazmış: "Neredeyse on yedi ağaç. Benim için koca bir mutluluk." On yedincisi herhalde fidandı. Akşamları bir mum vermişler, bunu da yazmış: "Bu da ikinci mutluluğum."
   - RESİM: on yedi ağaç, on yedincisi fidan.

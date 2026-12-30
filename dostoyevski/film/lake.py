@@ -24,12 +24,12 @@ N = 512
 def _gur(n, s, r, s2=None):
     fy, fx = np.fft.fftfreq(n)[:, None], np.fft.fftfreq(n)[None]; a = np.fft.ifft2(np.fft.fft2(r.standard_normal((n, n)))*np.exp(-2*np.pi**2*((s*fx)**2+((s2 or s)*fy)**2))).real; return (a/a.std()).astype(np.float32)
 def _dokular():
-    f = os.path.join(ONB, 'doku3.npz')
+    f = os.path.join(ONB, 'doku4.npz')
     if os.path.exists(f): z = np.load(f); return {k: z[k] for k in z.files}
     r = np.random.default_rng(5); D = {}
-    tel = .6*_gur(N, 14, r, .8)+.4*_gur(N, 30, r, 1.7); bul = _gur(N, 22, r); D['tem'] = np.stack([1+.075*tel+.045*bul, .5+.20*tel])           # tempera: ince, uzun fırça izleri
+    tel = .6*_gur(N, 14, r, .8)+.4*_gur(N, 30, r, 1.7); bul = _gur(N, 22, r); D['tem'] = np.stack([1+.040*tel+.035*bul, .5+.13*tel])           # tempera: ince, uzun fırça izleri
     k = _gur(N, 24, r, 1.1)+.6*_gur(N, 9, r, 2.6); k = np.tanh(k*1.2); D['kuru'] = np.stack([1+.17*k+.05*bul, .5+.30*k])                      # kuru fırça
-    k = _gur(N, 1.6, r)+.8*_gur(N, 5, r, 3); D['kar'] = np.stack([1+.045*k+.04*bul, .5+.22*k])                                               # kar: kabarık beyaz
+    k = _gur(N, 1.6, r)+.8*_gur(N, 5, r, 3); D['kar'] = np.stack([1+.012*k+.035*bul, .5+.035*k])                                               # kar: kabarık beyaz
     k = _gur(N, 1.0, r); D['duz'] = np.stack([1+.012*k+.03*bul, .5+.03*k])
     D = {k: v.astype(np.float32) for k, v in D.items()}
     # varak: 80 px yapraklar, kırışık; normal (x,y) ve ton
