@@ -21,7 +21,7 @@ def tas_(b, t, yuru, su=1., eg=0., H_=(), ic=None, suk=1.):
     A = daire(0, 0, RX, ry); b.parca(A, rgb('17295a'), 'kadife', 60, 20, -10); b.save(); b.kirp(A); rr = ry/RX
     for k in (.3, .62, .9): v = k*300; b.dikis(daire(0, v*cv, RX*(1-.28*k), ry*(1-.28*k)), rgb('6d86c4'), 14, 12, 3, .7)     # iç duvarın dikişleri
     D_ = daire(0, 330*cv, RX*DIP, ry*DIP)
-    if su < .98 or suk < 1: b.parca(D_, rgb('c79a56'), 'kece', 48, 30, 8, ton=('r', 0, 330*cv, 380, rgb('dcb873'))); (b.save(), b.kirp(D_), b.tasi(0, 330*cv), b.olc(SF, SF*rr), b.tasi(-960, -540), ic(b), b.restore()) if ic and eg > .25 else b.dikis(daire(0, 330*cv, RX*.5, ry*.5), rgb('8a5f30'), 16, 10, 5)
+    if su < .98 or suk < 1: b.parca(D_, rgb('c79a56'), 'kece', 48, 30, 8, ton=('r', 0, 330*cv, 380, rgb('dcb873'))); (b.save(), b.kirp(D_), b.tasi(0, 330*cv), b.olc(SF, SF*lerp(rr, 1, sm(eg, .72, 1.))), b.tasi(-960, -540), ic(b), b.restore()) if ic and eg > .25 else b.dikis(daire(0, 330*cv, RX*.5, ry*.5), rgb('8a5f30'), 16, 10, 5)
     if su > .015:
         d = (1-su)*300; w = RX*lerp(.70, .93, su)*sm(su, -.02, .34); W_ = daire(0, 10*su+d*cv, w, w*rr*.925); (b.kat(suk) if suk < 1 else None); b.parca(W_, rgb('3f86a8'), 'atlas', 58, 30, 6, ton=('r', -120, -10+d*cv, 420, rgb('ffcf86'))); b.save(); b.kirp(W_)
         for a in H_:
@@ -104,7 +104,7 @@ def atlicik(k, S, ren, faz):
         binici(b, dict(ASK[k % 3][0], goz=1.1, bak=(.8, 0)), (lambda c: bork(c, False, R[2], R[3], 96, .9)) if k % 2 == 0 else (lambda c: kulah(c, -4, -62, R[2], R[3], uc=.55, en=96)), kaf=R[1], kusak=HARDAL, faz=f, bb=.58, kol_=((26, 60), (100, 20))); _AT[a] = b.resim()
     return _AT[a]
 def _koy_at(b, k, ren, x, y, t, yon=1, s=1., hiz=0., i=0):
-    f = int((t*hiz+i*1.7) % 4) if hiz else i % 2*2; hp = -7*abs(math.sin((t*hiz+i*1.7)*math.pi/2)) if hiz else 0; im = atlicik(k, b.S, ren, f); b.save(); b.tasi(x, y+hp); b.olc(s*yon, s); b.koy(im, -112, -238, b.S*1.15); b.restore()
+    fz, gn = hiz if isinstance(hiz, tuple) else (t*hiz, 1. if hiz else 0.); f = int((fz+i*1.7) % 4) if hiz else i % 2*2; hp = -7*gn*abs(math.sin((fz+i*1.7)*math.pi/2)); im = atlicik(k, b.S, ren, f); b.save(); b.tasi(x, y+hp); b.olc(s*yon, s); b.koy(im, -112, -238, b.S*1.15); b.restore()
 def _saf_zemin(b):
     r = _r(321)
     for i in range(11): x, y = r.uniform(80, 1840), r.uniform(60, 1020); g = egri([(x+r.uniform(120, 230)*math.cos(q)*(1+.2*r.random()), y+r.uniform(60, 110)*math.sin(q)) for q in np.linspace(0, 6.28, 9)[:-1]]); b.parca(g, kar(rgb('c79a56'), (rgb('a9803e'), rgb('e2c17e'), rgb('b0925a'))[i % 3], .55), 'bez', 2, 20, 6, a=.8); b.dikis(g, rgb('8f6a34'), 11, 9, 2.6, .8)
@@ -112,17 +112,17 @@ def _saf_zemin(b):
 def safi(yon, R, n, a=.72): return [(960-yon*R*math.cos(q), 560+R*.80*math.sin(q)) for q in np.linspace(-a, a, n)]
 def saf(b, t):
     """Yukarıdan savaş düzeni: solda Osmanlı, sağda Timur; ortada öndeki Tatar atlıları."""
-    b.parca(dik(-1400, -1300, W+1400, H+1300, 4), rgb('c79a56'), 'kece', 0, 1, 0, ton=('r', 960, 540, 1100, rgb('dcb873'))); bas(b, 'safz', _saf_zemin, .9, pay=170); T = z_('E02'); g = kel('E02', 'Öndeki')-.25; q0 = kel('E02', 'safına')-.28; so = sm(t, T-.1, T+.5); il = so*18+16*sm(t, T, g); ger = 46*sm(t, q0+.35, q0+1.0); L = []
+    b.parca(dik(-1400, -1300, W+1400, H+1300, 4), rgb('c79a56'), 'kece', 0, 1, 0, ton=('r', 960, 540, 1100, rgb('dcb873'))); bas(b, 'safz', _saf_zemin, .9, pay=170); T = z_('E02'); g = kel('E02', 'Öndeki')-.25; q0 = kel('E02', 'safına')-.28; so = sm(t, T-.1, T+.5); il = so*18+16*sm(t, T, g); ger = 46*sm(t, q0+.35, q0+1.0); L = []; yur = (4*min(t, g+.3)+3*max(0., min(t-q0-.35, .85)), so*(1-sm(t, g+.02, g+.3))+sm(t, q0+.35, q0+.5)*(1-sm(t, q0+.95, q0+1.2)))
     for j, (R, n) in enumerate(((850, 6), (680, 5))):
-        L += [(y, 0, (i+j) % 3, 'os', x+il-ger, 1, 4*so*(t < g+.3)+3*(ger > 2)*(t < q0+1.2), i+j*3) for i, (x, y) in enumerate(safi(1, R, n))]; L += [(y, 0, (i+j+1) % 3, 'ti', x-il*.6, -1, 0, i+j*5) for i, (x, y) in enumerate(safi(-1, R, n))]
+        L += [(y, 0, (i+j) % 3, 'os', x+il-ger, 1, yur, i+j*3) for i, (x, y) in enumerate(safi(1, R, n))]; L += [(y, 0, (i+j+1) % 3, 'ti', x-il*.6, -1, 0, i+j*5) for i, (x, y) in enumerate(safi(-1, R, n))]
     n = 7
     for i in range(n):                                                                    # öndekiler: yürür, ortadan katlanır, döner, renk değiştirir
-        o = abs(i-(n-1)/2); y = 215+118*i; x0 = 640-12*o; tq = q0+.21*o; x = x0+il+(1165-x0)*sm(t, g, tq+.12)+40*sm(t, tq+.25, tq+.9); c = math.cos(math.pi*ln(t, tq, tq+.34)); L.append((y+4, 1, i % 3, 'os' if c > 0 else 'ti', x, math.copysign(max(.16, abs(c)), c), 8 if g < t < tq+.9 else 3*so, i))
+        o = abs(i-(n-1)/2); y = 215+118*i; x0 = 640-12*o; tq = q0+.21*o; x = x0+il+(1165-x0)*sm(t, g, tq+.12)+40*sm(t, tq+.25, tq+.9); c = math.cos(math.pi*ln(t, tq, tq+.34)); L.append((y+4, 1, i % 3, 'os' if c > 0 else 'ti', x, math.copysign(max(.16, abs(c)), c), (3*min(t, g)+8*max(0., min(t-g, tq+.9-g))+3*max(0., t-tq-.9), so), i))
     for X, Y_, s in ((1660, 420, .20), (1700, 760, .22)): L.append((Y_, 2, s, None, X-il*.5, 1, 0, 0))
     for y, tip, k, ren, x, yon, hz, i in sorted(L, key=lambda q: q[0]):
         if tip == 2: fil_yan(b, x, y, k, 1, .4*math.sin(t), t=t, kulak=.4*math.sin(t*2.2), ortu=rgb('1f4a56'), kuleb=rgb('24605e'))
         else: _koy_at(b, k, ren, x, y, t, yon, 1.02 if tip else .96, hz, i)
-        if tip == 1 and hz > 5 and t > g+.2: u = (t*2.4+i*.37) % 1; bulut(b, x-yon*(90+60*u), y-6, .22+.2*u, rgb('f0d79c'), .7*(1-u)*sm(u, 0, .22)*sm(t, g+.2, g+.5), tohum=i+330, h=30)
+        if tip == 1 and g+.2 < t < q0+.21*abs(i-3)+.9: u = (t*2.4+i*.37) % 1; bulut(b, x-yon*(90+60*u), y-6, .22+.2*u, rgb('f0d79c'), .7*(1-u)*sm(u, 0, .22)*sm(t, g+.2, g+.5)*(1-sm(t, q0+.21*abs(i-3)+.5, q0+.21*abs(i-3)+.9)), tohum=i+330, h=30)
     b.isik(tum(), (255, 232, 180), .16*math.exp(-abs(t-T)*6))
 SAFI = isik_((-.42, -.72, .58), (1.30, 1.10, .82), (.36, .33, .32), (.14, .10, .06), [], (960, 520, 1500, ((255, 236, 180), (240, 190, 110), (150, 90, 50)), (0, .45, 1), .45), 1.0, ruz=.3)
 def sahne(t, S):

@@ -115,7 +115,7 @@ def i3(b, t):
     sx = kd(t, (T3, -500), (a+.2, 160), (y-.1, 760), (y+.5, 1060), (y+1.5, 2500)); f = t*9.8; de = yay(t, y-.08, y+.40, .6); kal = sm(t, vz-.05, vz+.7); dus = de*(1-kal); bu = sm(t, kis-.9, bs+.2)
     if t < y+1.7:
         [er(b, sx-240-150*i, 870+22*(i % 2), .72, 1, f+i*1.8, 1., SUL, i+20, t) for i in range(3)]; atli(b, 'suleyman', sx, 930, .86, 1, f, 1., 1., at_=dict(col=YAGIZ, ortu=rgb('7a1f2a')), ifade=dict(bak=(.8, 0), cat=.5), bin=dict(kol_=((30, 40), (96, 10)), pelerin=rgb('8c1c28'), ruz=1.), t=t)
-        [bulut(b, sx-200-110*((t*3+i*.3) % 1)-60*i, 985, .24+.1*i, rgb('eef1f8'), .6*(1-((t*3+i*.3) % 1)), tohum=i+176, h=30, n=5) for i in range(3)]
+        [bulut(b, sx-200-110*((t*3+i*.3) % 1)-60*i, 985, .24+.1*i, rgb('eef1f8'), .6*(1-((t*3+i*.3) % 1))*sm((t*3+i*.3) % 1, 0, .22), tohum=i+176, h=30, n=5) for i in range(3)]
     at_x = kd(t, (kis-1.25, 60), (kis-.62, 1010), (kis-.35, 1010)); zip_ = sm(t, kis-.62, kis-.35)                # binicisiz at gelir, Musa sıçrayıp biner
     if kis-1.25 < t < kis-.35: at(b, at_x, 950, 1.0, 1, f, col=DORU, ortu=rgb('7a4a1c'), yur=min(1., (kis-.62-t)*4+.1) if t < kis-.62 else 0., t=t)
     if t < kis-.35: b.save(); b.tasi(1010+60*dus-10*zip_, 1000-215*math.sin(math.pi/2*zip_)); b.olc(1-.10*zip_); b.don(-1.28*dus); boydan(b, 'musa', 0, 0, .96, -1 if t < vz+.2 else 1, ifade=dict(cat=.6+.5*kal, bak=(.7, .2), agiz=.35*dus*(1-kal), goz=1-.3*dus), kol1=((-30, 70), (lerp(20, 60, kal), lerp(130, 60, kal))), t=t); b.restore(); (kar_yigin(b, 1000, 1010, .8*dus) if dus > .05 else None)

@@ -89,7 +89,7 @@ def h1(b, t, ustsuz=False, gokb=1.):
     for q in C:                                                                           # çarpışma tozu
         z = t-q
         if -.02 < z < 1.5: [bulut(b, 1010+(i-2)*150*(1+.5*z), 960-60*(i % 2)-50*z, (.35+.7*sm(z, 0, .5)), rgb('ead7a0'), .85*sm(z, -.02, .16)*(1-sm(z, .6, 1.5)), tohum=i+90, ic=rgb('fff2cc'), h=40) for i in range(5)]
-    if kk > .3: [bulut(b, ix-yn*(230+90*i+60*((t*3+i*.3) % 1)), 958, .20+.10*i, rgb('ead7a0'), .5*(1-((t*3+i*.3) % 1)), tohum=i+96, h=22, n=5) for i in range(3)]
+    if kk > .3: [bulut(b, ix-yn*(230+90*i+60*((t*3+i*.3) % 1)), 958, .20+.10*i, rgb('ead7a0'), .5*(1-((t*3+i*.3) % 1))*sm((t*3+i*.3) % 1, 0, .22), tohum=i+96, h=22, n=5) for i in range(3)]
     bolge(b, 'hot', _h_ot, -1850, 1000, 4100, 1110, .7); b.restore(); return cx, cy, cz
 OVA_L = isik_((-.46, -.72, .55), (1.26, 1.10, .84), (.32, .35, .40), (.14, .11, .06), [], (1180, 200, 1600, ((255, 246, 200), (220, 214, 170), (110, 150, 150)), (0, .4, 1), .6), 1.0, ruz=.7)
 # ---- H02: tüller, açılan kaftan, deniz

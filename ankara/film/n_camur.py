@@ -42,7 +42,7 @@ def karsi(b, t):
         else: er(b, X, Y-6, .64, -1, dx*.1, 0, MEH, 60+dx//100, t, .08, mizrakli=True)
     for i in range(5): u = 1-sm(t, k+.2, k+.21) if False else 1.; bos_atli(b, 60-250*i, 880+26*(i % 2), .74, 1, u)
     [er(b, 700-170*(i+1), 880+22*(i % 2), .66, 1, i*2., 0, MUS, i+70, t, .08, mizrakli=True) for i in (2, 1, 0)]
-    ka = sm(t, Tb()-.5, Tb()+.1); atli(b, 'musa', 720, 946, .86, 1, 0, .08, 0, sah=.0, at_=dict(col=DORU, ortu=rgb('7a4a1c')), ifade=dict(cat=.6, bak=(kf(t, (K4('yanında')-.2, (.85,)), (K4('iki'), (-.8,)), (K4('kalmıştı'), (-.8,)), (Tb()-.2, (.9,)))[0], .05), goz=1.*kirp_goz(t, K4('kalmıştı')+.2)), bin=dict(pelerin=rgb('c98f1e'), ruz=.25, kol_=((lerp(30, 20, ka), lerp(40, -60, ka)), (lerp(100, 70, ka), lerp(8, -110, ka))), elde=lambda q, p: kilic_tut(q, p, (-34+lerp(30, 20, ka), -130+lerp(40, -60, ka)), .15, .9*ln(ka, 0, .30)+.01)) if ka > 0 else dict(pelerin=rgb('c98f1e'), ruz=.25, kol_=((30, 40), (100, 8))), t=t)
+    ka = sm(t, Tb()-.5, Tb()+.1); atli(b, 'musa', 720, 946, .86, 1, 0, .08, 0, sah=.0, at_=dict(col=DORU, ortu=rgb('7a4a1c')), ifade=dict(cat=.6, bak=(kf(t, (K4('yanında')-.2, (.85,)), (K4('iki'), (-.8,)), (K4('kalmıştı'), (-.8,)), (Tb()-.2, (.9,)))[0], .05), goz=1.*kirp_goz(t, K4('kalmıştı')+.2)), bin=dict(pelerin=rgb('c98f1e'), ruz=.25, dizgin=False, uzak=((24, 49), (87, 56)), kol_=((lerp(30, 20, ka), lerp(54, -60, ka)), (lerp(96.5, 70, ka), lerp(56.4, -110, ka))), elde=lambda q, p: kilic_tut(q, p, (-34+lerp(30, 20, ka), -130+lerp(54, -60, ka)), .15, .9*ln(ka, 0, .30)+.01)) if ka > 0 else dict(pelerin=rgb('c98f1e'), ruz=.25, dizgin=False, uzak=((24, 49), (87, 56)), kol_=((30, 40), (100, 8))), t=t)
     b.restore()
     for m, u0, x, y, by in (('5 Temmuz 1413', y0('J04')-.1, 960, 180, 124), ('Çamurlu', K4('1413')+.1, 960, 288, 92)): u = sm(t, u0, u0+.9); cik = 1-sm(t, K4('ordudan')-.25, K4('ordudan')+.25); (b.kat(cik), yazi(b, m, x, y, by, rgb('6a2412'), u, 'atlas', 60, kont=rgb('fff3cf')), b.restore()) if t > u0 and cik > 0 else None
 def dovus(b, t):
@@ -80,7 +80,7 @@ def saplan(b, t):
     # peşindekiler ufukta
     [er(b, x-900-170*i, 800+12*(i % 2), .40, 1, t*9+i, 1., (MEH, KIM['bey0']['kaf'], MEH, KIM['bey3']['kaf'])[i], 60+i, t, 1.) for i in range(4)] if t < s_+.2 else None
     sx = kd(t, (ya-.3, 1560), (y1('J21')+.5, 2286), (eg-.2, 2310)); sy = 990; g = sm(t, eg-.05, eg+.65); yr = 1-sm(t, y1('J21')+.2, y1('J21')+.6); um = sm(t, K2('yardım')-.25, K2('sandı')+.1); at_binek(b, t, 0, bat, el=sm(t, K2('Musa')-.05, K2('yardım')+.2), yum=um, sagis=sm(t, ya+.5, ya+1.0))
-    if g <= .02: on_camur(b, x-20, CY_+18, bat, t)
+    if g <= .02: on_camur(b, x-20, CY_+18+26*(1-g), bat, t)
     if t > ya-.35: saruca(b, sx-46*g, sy+30+176*g, .98, 1, t, yr, egil=.30*g+.04*yr, ifade=dict(bak=(.75, lerp(-.35, .8, g)), kas=.15, goz=.95*kirp_goz(t, ya+1.1)), bas=.18*g, kol1=((lerp(-16, 40, g), lerp(82, 84, g)), (lerp(26, 104, g), lerp(146, 150, g))), kol2=((lerp(26, 56, g), 78), (lerp(62, 118, g), lerp(138, 128, g))))
     if g > .02: on_camur(b, x-20, CY_+18+26*(1-g), bat, t)
     for i in range(11):                                                                    # sıçrayan çamur

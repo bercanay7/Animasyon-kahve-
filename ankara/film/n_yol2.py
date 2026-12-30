@@ -17,7 +17,7 @@ def ordu(b, t, d):
             x = 340+d+q*250*s+i*170*s+(sr*70); f = int((t*7+i*1.3+sr) % 4); hp = -7*abs(math.sin((t*7+i)*math.pi/2))
             if x-1200 < 2600: b.save(); b.tasi(x, y+hp+10*math.sin(i*2.1)); b.olc(1.6*s); b.koy(atlicik((i+sr) % 3, b.S, 'ti', f), -112, -238, b.S*1.15); b.restore()
     x = 640+d+q*235; atli(b, 'timur', x, 902, 1.02, 1, t*7.5, 1, .35, at_=dict(col=YAGIZ, yele=SIYAH, boyun=.06, ortu=rgb('17505a')), ifade=dict(bak=(.8, 0), kas=.1), bin=dict(pelerin=rgb('0f3540'), ruz=1.), t=t) if x < 2700 else None
-    for i in range(7): u = ((t*.5+i/7.) % 1); (bulut(b, 300+d+q*240+i*190-120*u, 868-10*u, .34+.42*u, rgb('d8c6b0'), .6*(1-u), tohum=i+610, ic=rgb('efe2d0'), h=66) if q < 7 else None)
+    for i in range(7): u = ((t*.5+i/7.) % 1); (bulut(b, 300+d+q*240+i*190-120*u, 868-10*u, .34+.42*u, rgb('d8c6b0'), .6*(1-u)*sm(u, 0, .16), tohum=i+610, ic=rgb('efe2d0'), h=66) if q < 7 else None)
 def uc(b, t):
     """Perdenin esen ucu: kutunun ön kenarından çıkar, Musa'nın eline dolanır."""
     a = K11('karar')-.9; u = sm(t, a, a+1.1); tt = sm(t, K11('karar')+.35, K11('karar')+.75)

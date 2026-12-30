@@ -30,7 +30,7 @@ def c1g_kam(t):
     y2 = t_yak(); v = sm(t, T_c1(), y2); w = dus_(t, y2-.55, y2); e = YIL_IN(t); return lerp(lerp(980, 940, v)-20*w, 960, e), lerp(lerp(560, 540, v)-190*w, -14, e), lerp(lerp(1.0, 1.08, v)*(1+1.2*w), 1.4, e)
 def c1g(b, t):
     """Şahlanan at, arkasında yıldırım."""
-    T = t_cak(); b.save(); kamera(b, *c1g_kam(t)); bas(b, 'c1arka', _c1_arka, pay=430); simsek(b, ln(t, T-.10, T+.08), cak(t)*(t < T+.5), sil=ln(t, T+.22, T+.50)); bas(b, 'c1on', _c1_on, pay=430)
+    T = t_cak(); b.save(); kamera(b, *c1g_kam(t)); bas(b, 'c1arka', _c1_arka, pay=430); simsek(b, ln(t, T-.10, T+.08), cak(t)*(1-sm(t, T+.22, T+.5)), sil=ln(t, T+.22, T+.50)); bas(b, 'c1on', _c1_on, pay=430)
     sh = yay(t, T+.02, T+.62, .9)*.46-.30*sm(t, T+1.2, T+1.9)+.02*math.sin(t*7); atli(b, 'bayezid', 1010, 905, 1.02, -1, 1.1+2.2*sm(t, T, T+.7), .9*sm(t, T, T+.5), sah=sh, at_=dict(col=YAGIZ, bas=-.15-.2*sh, boyun=-.08, kulak=.9, goz=1.12, agiz=.9*sm(t, T+.05, T+.3), kuyruk=.8*sh, ortu=rgb('7a1f2a')), ifade=dict(cat=.8, kas=-.1, bak=(.5, .1), goz=1.1), bin=dict(pelerin=rgb('8c1c28'), ruz=1.2, egil=.14*sh), t=t)
     yagmur_ip(b, t); b.restore(); f = cak(t)
     if f > .02: b.isik(tum(), (150, 170, 240), .42*f)

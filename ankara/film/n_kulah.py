@@ -23,8 +23,8 @@ def _cad(b): otag_ici(b, rgb('6a5230'), rgb('8a6a2c'), 5, 830, rgb('5a4a34'), bo
 def giy(b, t):
     k = K8('keçe'); q = K8('Kılığını')-.1; cx, cy, z = kf(t, (T0()-.2, (960, 520, 1.10)), (k, (960, 470, 1.36)), (K8('belki')-.25, (960, 480, 1.34)), (K8('Saruca')-.05, (1080, 500, 1.22)), (q, (1070, 505, 1.24)), (q+.8, (960, 510, 1.32)), (T1()+.3, (960, 540, 1.42))); b.save(); kamera(b, cx, cy, z); bas(b, 'kucad', _cad, 1.4, pay=170); d = ln(t, k-.35, K8('geçirdi')+.05); ot = 1-(1-d)**2.4; kp = sm(t, q, q+.95)
     yarim(b, 'musa' if ot < .93 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0) if False else None
-    K = KIM['musak']; e = K['kaf']; K['kaf'] = KIM['musa']['kaf']; ku_ = 0 < d and ot < .97; (b.save(), b.kirp(dik(-600, 520+lerp(-420, 0, ot)-1.12*84, 2600, 2400))) if ku_ else None; yarim(b, 'musa' if ot < .97 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0); K['kaf'] = e; b.restore() if ku_ else None        # külah inerken sarık içinde kalır, tepesi taşmaz
-    y = lerp(-420, 0, ot)
+    K = KIM['musak']; e = K['kaf']; K['kaf'] = KIM['musa']['kaf']; ku_ = 0 < d and ot < .97; (b.save(), b.kirp(dik(-600, 520+lerp(-500, 0, ot)-1.12*84, 2600, 2400))) if ku_ else None; yarim(b, 'musa' if ot < .97 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0); K['kaf'] = e; b.restore() if ku_ else None        # külah inerken sarık içinde kalır, tepesi taşmaz
+    y = lerp(-500, 0, ot)
     if ot < .97: b.save(); b.tasi(960, 520+y); b.olc(1.12); kulah(b, -4, -44, rgb('7a5c40'), rgb('5a4230'), uc=.50, en=112); b.restore()
     # kaba keçe pelerin iki yandan kapanır; ortada bir şerit sarı kalır
     if kp > 0:

@@ -254,7 +254,7 @@ def l5_cam(t):
     A = _l5_cam(t)
     if YT[0] is None: return A
     w = sm(t, kel('L05', 'tepede'), s_('L05')-.05); return lerp(A[0], 1115, w), lerp(A[1], 415, w), math.exp(lerp(math.log(A[2]), math.log(1.95), w))      # yeni kurgu: güneş kadrajda kalır, geçiş ondan
-def _l5_cam(t): v = sm(t, T_at()+.2, kel('L05', 'başına')); w = sm(t, kel('L05', 'tepede'), s_('L05')+.75); z = math.exp(lerp(lerp(0, math.log(1.10), v), math.log(2.8), w)); a = (1/z-1/1.1)/(1/2.8-1/1.1) if w > 0 else 0; return lerp(lerp(960, 930, v), 945, a), lerp(lerp(540, 530, v), 402, a), z
+def _l5_cam(t): v = sm(t, T_at()+.2, kel('L05', 'başına')); w = sm(t, kel('L05', 'tepede'), s_('L05')+.75); z0 = 1.10**v; z = math.exp(lerp(math.log(z0), math.log(2.8), w)); a = (1/z-1/z0)/(1/2.8-1/z0); return lerp(lerp(960, 930, v), 945, a), lerp(lerp(540, 530, v), 402, a), z
 def l5(b, t):
     """A01'in tepesi; üstünde önce taht, sonra at. Son kare filmin ilk karesidir."""
     T = T_l5(); k = 1-(1-ln(t, T, T+1.75))**2.4; A = T_at(); dn = ln(t, A, A+.42); c = math.cos(math.pi*dn); kx = max(.12, abs(c)); dy = 560*(1-k); b.save(); kamera(b, *l5_cam(t)); bas(b, 'a1arka', s_a._a1_arka, 1.4)

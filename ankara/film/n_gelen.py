@@ -14,7 +14,7 @@ def gelenler(b, t):
         u = ln(t, a+.30*i, a+.30*i+3.6); v = 1-(1-u)**1.7
         if u <= 0: continue
         x0, y0_, x1, y1_ = 2060+90*(i % 3), 742+10*(i % 2), 1130+108*((i*3) % 7), 872+40*((i*2) % 3); s = lerp(.50, .82+.04*((i*2) % 3), v); X, Yy = lerp(x0, x1, v), lerp(y0_, y1_, v); r = kar(SUL, MUS, sm(v, .42, .72)); hz = max(0., min(1., (1-u)*3)); w = (t*2.+i*.3) % 1
-        (bulut(b, X+140+110*w, Yy+8, .2+.28*w, rgb('eef1f8'), .7*(1-w)*hz, tohum=i+830, h=24, n=5) if hz > .1 else None); (s_e.sancak(b, X+84*s, Yy-6*s, s, r, t+i, -1, ruz=1.2) if i in (0, 3) else None); er(b, X, Yy, s, -1, t*8+i*1.9, hz*.8, r, (40, 47, 55, 61, 33, 38, 44)[i], t, hz, mizrakli=False)
+        (bulut(b, X+140+110*w, Yy+8, .2+.28*w, rgb('eef1f8'), .7*(1-w)*sm(w, 0, .2)*hz, tohum=i+830, h=24, n=5) if hz > .1 else None); (s_e.sancak(b, X+84*s, Yy-6*s, s, r, t+i, -1, ruz=1.2) if i in (0, 3) else None); er(b, X, Yy, s, -1, t*8+i*1.9, hz*.8, r, (40, 47, 55, 61, 33, 38, 44)[i], t, hz, mizrakli=False)
 def sahne_(b, t):
     T = T0(); cx, cy, z = kam(t); b.save(); b.tasi((960-cx)*.05, (560-cy)*.08); bas(b, 'ggok', _g_gok, 1., pay=120); b.restore(); b.save(); kamera(b, cx, cy, z); bolge(b, 'gyer', _g_yer, -900, 480, 2900, 1300, .7); gen_sirt(b); gelenler(b, t)
     [er(b, MX-250-150*i, MY-40+24*(i % 2), .84, 1, i, 0., MUS, 33+i, t+i, 0., mizrakli=False) for i in range(2)]; s_e.sancak(b, MX-200, MY-30, .96, MUS, t, 1, ruz=1.2)

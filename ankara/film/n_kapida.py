@@ -51,6 +51,10 @@ def yangin_on(b, t):
     if y <= 0: return
     for i in range(54):
         v = r.uniform(120, 260); f = r.uniform(0, 1); x0 = r.uniform(-400, 400); q = ((t-a)*v/620+f) % 1; al = sm(y, .1, .5)*(1-q)*sm(q, 0, .1); (b.isik(daire(x0+34*math.sin(t*2+i)+120*q, -240-560*q, 3.4), (255, 170, 70), al, 1) if al > .03 else None)
+EL_ = [0., 0.]
+def dunya_(b, q, x, y, cx, cy, z):
+    """q'nun içindeki (x, y) noktasının kameradan önceki dünya yeri."""
+    p = q.C.getTotalMatrix().mapXY(x, y); return [(p.x()/b.S-W/2)/z+cx, (p.y()/b.S-H/2)/z+cy]
 def mesale(b, x, y, a, t, s=1.): b.save(); b.tasi(x, y); b.don(a); b.olc(s); b.parca(dik(-7, -10, 7, 120, 4), rgb('6a4426'), 'iplik', 90, 7, 7, aci=1.57); b.restore(); alev(b, x+36*math.sin(a)*s, y-36*math.cos(a)*s, .36*s, t, 5); b.save(); b.tasi(x, y); b.don(a); b.olc(s); b.parca(egri([(-17, -4, 's'), (-29, -48, 's'), (0, -42), (29, -48, 's'), (17, -4, 's')]), rgb('4a2e1e'), 'kece', 190, 12, 8); b.kordon(egri([(-28, -46), (0, -40), (28, -46)], False), ALTIN, 4, h=4); b.restore()
 def kam(t): return kf(t, (T0(), (980, 560, 1.06)), (K7('dayandı')+.2, (1000, 566, 1.12)), (K7('Kardeşimle')+.2, (706, 588, 2.30)), (K7('dedi')+.30, (712, 584, 2.42)), (K7('Halk')+.1, (1220, 500, 1.30)), (K7('çekildi')+.1, (1260, 450, 1.34)), (T_ka()-.05, (1330, 760, 2.05)), (T_ka()+.9, (1326, 762, 2.12)), (K7('İsa')-.05, (700, 588, 2.36)), (K7('babasının')-.15, (706, 586, 2.44)), (T_at()-.10, (900, 560, 1.50)), (T_ya()+.5, (1040, 520, 1.12)), (y1('H07')+2.6, (1000, 530, 1.05)))
 def sahne(t, S):
@@ -64,11 +68,11 @@ def sahne(t, S):
     # İsa: gelir, durur, ister; sonra yüzü kapanır
     g = sm(t, T0()-.4, K7('dayandı')); dur = sm(t, K7('dayandı')-.7, K7('dayandı')+.1); X = lerp(80, IX, g); ist = sm(t, K7('Kardeşimle')-.25, K7('Kardeşimle')+.15)*(1-sm(t, T+.1, T+.6)); bek = sm(t, K7('Halk')+.2, K7('çekildi')); kap = sm(t, T+.2, T+.9); at_u = ln(t, T_at()-.38, T_at()+.05); geri = sm(t, T_at()-.75, T_at()-.38)*(1-sm(t, T_at()-.30, T_at()+.02)); yo = 1; ayr = sm(t, T_ya()+1.1, T_ya()+2.8)
     ko = abs(math.sin(t*9.3))*(K7('Kardeşimle')-.05 < t < K7('dedi')-.15)*(1-.8*(K7('anlaştık')+.5 < t < K7('açın')-.05)); elx, ely = lerp(lerp(lerp(96, 60, geri), 150, sm(t, T_at()-.30, T_at()+.02)), 70, sm(t, T_at()+.35, T_at()+1.3)), lerp(lerp(lerp(-30, -104, geri), -60, sm(t, T_at()-.30, T_at()+.02)), 60, sm(t, T_at()+.35, T_at()+1.3)); yurur = (1-dur)
-    atli(b, 'isa', X, IY, 1.05, yo, t*5.5, max(.08, yurur), 0., at_=dict(col=AL, ortu=rgb('24406e'), boyun=.08+.05*math.sin(t*1.1), kulak=.5*kap), ifade=dict(bak=(lerp(.85, .75, kap), lerp(lerp(-.15, -.45, bek), .0, kap)), gul=lerp(2.6*ist, -1.0, kap), kas=lerp(lerp(.2, .75, ist), .1, kap), cat=lerp(lerp(.1, -.55, ist), .55, kap), goz=lerp(1.0, .82, kap)*kirp_goz(t, T0()+1.1, K7('dedi')+.2, T+.45, T_at()+.8), agiz=.45*ko), bin=dict(pelerin=rgb('234a8a'), ic=None, ruz=.25+.5*yurur, uzak=((30, 60), (40, 92)), kol_=((34, 30), (elx, ely)), elde=(lambda q, p: mesale(q, p[0], p[1]-6, lerp(.10, -.9, geri), t, .82)) if t < T_at() else (lambda q, p: None)), t=t)
+    atli(b, 'isa', X, IY, 1.05, yo, t*5.5, max(.08, yurur), 0., at_=dict(col=AL, ortu=rgb('24406e'), boyun=.08+.05*math.sin(t*1.1), kulak=.5*kap), ifade=dict(bak=(lerp(.85, .75, kap), lerp(lerp(-.15, -.45, bek), .0, kap)), gul=lerp(2.6*ist, -1.0, kap), kas=lerp(lerp(.2, .75, ist), .1, kap), cat=lerp(lerp(.1, -.55, ist), .55, kap), goz=lerp(1.0, .82, kap)*kirp_goz(t, T0()+1.1, K7('dedi')+.2, T+.45, T_at()+.8), agiz=.45*ko), bin=dict(pelerin=rgb('234a8a'), ic=None, ruz=.25+.5*yurur, uzak=((30, 60), (40, 92)), kol_=((34, 30), (elx, ely)), elde=(lambda q, p: mesale(q, p[0], p[1]-6, lerp(.10, -.9, geri), t, .82)) if t < T_at() else (lambda q, p: EL_.__setitem__(slice(None), dunya_(b, q, p[0], p[1]-6, cx, cy, z)))), t=t)
     u = ln(t, T_at(), T_ya()+.05)
-    if 0 < u < 1: mx, my = lerp(IX+215, GX-196*GS, u), lerp(IY-560, GY-262*GS, u)-330*math.sin(math.pi*u)*.8; ek = 1-sm(t, T_at(), T_at()+.18); mx -= 156/z*ek; my += 112/z*ek; mesale(b, mx, my, 9.*u+.10*ek, t, lerp(.86, .55, u))
-    b.restore(); f = lambda x, y: ((x-cx)*z+960, (y-cy)*z+540); ti = 1+.07*math.sin(t*11)*math.sin(t*3.7); m = 1. if t < T_at() else 0.; L = dict(GECE_L); nok = []
-    if m: nok.append((*f(X+170, IY-560), 130*z, 560*z, (1.05*ti, .60*ti, .24*ti)))
+    if 0 < u < 1: mx, my = lerp(IX+215, GX-196*GS, u), lerp(IY-560, GY-262*GS, u)-330*math.sin(math.pi*u)*.8; ek = 1-sm(t, T_at(), T_at()+.22); mx, my = lerp(mx, EL_[0], ek), lerp(my, EL_[1], ek); mesale(b, mx, my, 9.*u+.10*ek, t, lerp(.86, .55, u))
+    b.restore(); f = lambda x, y: ((x-cx)*z+960, (y-cy)*z+540); ti = 1+.07*math.sin(t*11)*math.sin(t*3.7); m = 1. if t < T_at() else 1-sm(t, T_ya()-.05, T_ya()+.5); ux = 0 < u < 1; L = dict(GECE_L); nok = []
+    if m > .01: nok.append((*f(*(lerp(X+170, mx, 1-ek), lerp(IY-560, my, 1-ek)) if ux else ((X+170, IY-560) if t < T_at() else (GX-196*GS, GY-262*GS))), 130*z, 560*z, (1.05*ti*m, .60*ti*m, .24*ti*m)))
     if ya > 0: nok += [(*f(GX, GY-330), 330*z, 1250*z, (1.75*ya*ti, .66*ya*ti, .20*ya*ti))]
     L = harman(GECE_L, YAN_L, ya); return b, dict(L, nok=nok), None
 GECE_L = isik_((.40, -.68, .56), (.60, .64, .96), (.22, .24, .40), (.07, .06, .11), [], (1500, 210, 1300, ((210, 200, 235), (120, 110, 180), (40, 36, 90)), (0, .32, 1), .6), 1.18, ruz=.5, parla=.7)

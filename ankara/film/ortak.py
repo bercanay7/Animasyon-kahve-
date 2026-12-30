@@ -11,7 +11,10 @@ z_ = lambda i: Z[i][0]
 s_ = lambda i: Z[i][1]
 def kareci(f):
     def kare(t, S=1.):
-        b, L, d = f(t, S); return b if L is None else isikla(b, L, t, S, d if d is None else topla(ruzgar(t, S, L['ruz']), d))     # L None: resim zaten ışıklanmış
+        b, L, d = f(t, S)
+        if L is None: return b                                                             # resim zaten ışıklanmış
+        if 'esin' in L: q, v = L['esin']; r = tuple(m*(1-v)+n*v for m, n in zip(ruzgar(q, S, L['ruz']), ruzgar(t, S, L['ruz']))); return isikla(b, L, t, S, r if d is None else topla(r, d))      # esin: (başka saat, bu saate dönüş 0-1)
+        return isikla(b, L, t, S, d if d is None else topla(ruzgar(t, S, L['ruz']), d))
     return kare
 def cig_bez(b):
     """Boyasız, resimsiz keten: örtünün ve resmin altındaki zemin."""

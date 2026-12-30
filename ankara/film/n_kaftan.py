@@ -50,7 +50,7 @@ def otag(b, t):
     if ka > 0:
         b.save(); b.tasi((cx-960)*.22, 0); bas(b, 'kdis', _dis, 1.3, pay=170); b.restore(); d = sm(t, so-.1, so+.5)
         if d > 0:                                                                           # atların ardından yükselir
-            s = .60; tahtirevan(b, 965, 745+200*(1-d), s, -1, .4, 0, t, .30*(1+0*d), perde=.22, bas=(.05+.03*math.sin(t*1.1), .10), aortu=rgb('2f2a44'))
+            s = .60; tahtirevan(b, 965, 745+330*(1-d), s, -1, .4, 0, t, .30*(1+0*d), perde=.22, bas=(.05+.03*math.sin(t*1.1), .10), aortu=rgb('2f2a44'))
         suru(b, t); sacak(b, [(-60, 100+0*ka), (1980, 100)], ALTIN, 44, 120, 3) if ka < 1 else None
     if ka < 1: b.save(); b.tasi(0, -890*ka); b.kirp(dik(-600, -1400, 2600, 752)); bas(b, 'kduvar', _duvar, 1.2, pay=170); b.parca(serit(np.array([[-80, 744], [2000, 744]], float), 30), ALTIN, 'sirma', 44, 12, 12) if ka > 0 else None; b.restore()
     bas(b, 'kyer', _yer, 1.2, pay=170); sacakli(b, 60, 62, 11, ZUK, h=70, sal=4*math.sin(t*1.3))

@@ -93,7 +93,7 @@ def a3b(b, t):
     bas(b, 'kapion', _kapi_on, pay=130); bas(b, 'ergdip', _erg_dip, pay=130); bas(b, 'yolon', _yol_on, pay=130); taht(b, TX, TY, TZ, h=70); b.restore(); altin(b, sm(t, T4+.55, T4+1.12))
 def sur_isik(t): L = dict(SABAH); L['nok'] = [(960, 760, 200, 420, (.7, .46, .2))]; return L
 def a3(t, S):
-    T = T_a3(); b = Bez(S); a3b(b, t); u = ln(t, T, T+1.05); L = harman(oda_isik(t), sur_isik(t), sm(t, T+.05, T+.95))
+    T = T_a3(); b = Bez(S); a3b(b, t); u = ln(t, T, T+1.05); L = harman(harman(oda_isik(t), sur_isik(t), sm(t, T+.05, T+.95)), a4_isik(t), sm(t, T_a4()+.7, T_a4()+1.12))
     if u >= 1: return b, L, None
     f = Bez(S, saydam=True); a2oda(f, t, tahtli=False); mx, my, dh = dus_perde(S, u, tohum=1.); A = birles(b, f, mx, my, 34, dh); g = Bez(S, saydam=True); taht(g, 962, 936, lerp(1., 1., u), h=80); X, Y = izgara(S); k = 1-sm(u, .75, 1.)*0; v = sm(t, T, T+2.8); z = lerp(1.5, 1., v)/1.5; cy = lerp(760, 590, v); return birles(A, g, ((X-960)/z*S+960*S).astype(np.float32), ((Y-540-(TY-cy)*z*1.5+396*z)/z*S+540*S).astype(np.float32)), L, None
 # ---- A04: dört kardeş, altın ışıktan çıkar

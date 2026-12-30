@@ -13,4 +13,5 @@ def sahne(t, S):
     q = eski_an(t); a = K('Yakub')-.40; v = sm(t, T0(), a); A = n_kosova.SON_KAM; A = (A[0]+34*v, A[1], A[2]+.03*v); u = sm(t, a, a+1.15); s_l.KAM[0] = tuple(lerp(x, y, u) for x, y in zip(A, s_l.serit_cam(q))) if u < 1 else None
     try: return s_l.sahne(q, S)
     finally: s_l.KAM[0] = None
-kare = kareci(sahne)
+def kare(t, S=1.):
+    b, L, d = sahne(t, S); q = eski_an(t); return isikla(b, L, q, S, d if d is None else topla(ruzgar(q, S, L['ruz']), d))      # rüzgârın saati sonraki sahneyle aynı: ek yerinde ışık sıçramaz

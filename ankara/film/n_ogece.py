@@ -38,9 +38,9 @@ def gece(t, S):
 def kare(t, S):
     if t < TP(): return isikla(pano(t, S, pkam(t)), TUM_L, 0., S)
     if t < TPs():                                                                          # güzel resim kalkar
-        u = ln(t, TP(), TPs()); G = gece(t, S); R = pano(t, S, pkam(t)); B = Bez(S); B.parca(tum(), KEMIK, 'bez', 0, 1, 0); T_ = B.dizi(); A = koy_resim(T_, R, S, -4, -4, W+8, H+8, max(.001, u), golge=0.); P = np.asarray(isikla(A, TUM_L, 0., S)).astype(np.float32)
-        K0 = koy_resim([np.zeros_like(p) for p in T_], [np.full_like(p, 255) if i != 1 else p*0 for i, p in enumerate(R)], S, -4, -4, W+8, H+8, max(.001, u), golge=0.)[0][..., :3].max(-1, keepdims=True).astype(np.float32)/255.
-        m = np.clip(K0*2.2, 0, 1); go = cv2.GaussianBlur(m[..., 0], (0, 0), 34*S)[..., None]; return np.clip(np.asarray(G, np.float32)*(1-.55*go)*(1-m)+P*m, 0, 255).astype(np.uint8)
+        u = ln(t, TP(), TPs()); z_ = sm(t, TP()-.02, TP()+.13); e = 4*sm(t, TP(), TP()+.3); G = gece(t, S); R = pano(t, S, pkam(t)); B = Bez(S); B.parca(tum(), KEMIK, 'bez', 0, 1, 0); T_ = B.dizi(); A = koy_resim(T_, R, S, -e, -e, W+2*e, H+2*e, max(.001, u), golge=0.); P = np.asarray(isikla(A, TUM_L, 0., S)).astype(np.float32)
+        K0 = koy_resim([np.zeros_like(p) for p in T_], [np.full_like(p, 255) if i != 1 else p*0 for i, p in enumerate(R)], S, -e, -e, W+2*e, H+2*e, max(.001, u), golge=0.)[0][..., :3].max(-1, keepdims=True).astype(np.float32)/255.
+        m = np.clip(K0*2.2, 0, 1); go = cv2.GaussianBlur(m[..., 0], (0, 0), 34*S)[..., None]; return np.clip(np.asarray(G, np.float32)*(1-.55*go)*(1-m)+P*m, 0, 255).astype(np.uint8) if z_ >= 1 else np.clip((np.asarray(G, np.float32)*(1-.55*go)*(1-m)+P*m)*z_+np.asarray(isikla(R, TUM_L, 0., S), np.float32)*(1-z_), 0, 255).astype(np.uint8)
     G = gece(t, S)
     if t < TC(): return G
     v = sm(t, TC(), TCs()); z0, z1 = W/GW, .5; z = math.exp(lerp(math.log(z0), math.log(z1), v)); f = (1/z-1/z0)/(1/z1-1/z0); k = (lerp(GX_, TUM_KAM[0], f), lerp(GY_, TUM_KAM[1], f), z)

@@ -72,14 +72,14 @@ def c4_kam(t):
     k = c4_kam_(t)
     if YT[0] is not None:                                                                  # yeni kurguda iki parçanın birleştiği yerde kamera kesilmez, geri çekilir
         T = YT[0]; a = y0('C08')-.45; q = ykel('C05', 'Öteki'); e = y1('C05')
-        if q-.35 < T < a:                                                                  # İsa ile kapı; sonra geri çekilip dört kardeş
+        if q-.35 < T < a or (a <= T < a+.5 and t < 150):                                                                  # İsa ile kapı; sonra geri çekilip dört kardeş
             W = (1392, 562, 1.10); u = sm(T, q-.35, q+.50); v = sm(T, e+.15, a-.12); B = (1752, 552, 1.74+.02*ln(T, q, e)); G = lambda A, B, u: (lerp(A[0], B[0], u), lerp(A[1], B[1], u), math.exp(lerp(math.log(A[2]), math.log(B[2]), u))); return G(G(k, B, u), W, v)
     return k
 def c4_kam_(t):
     T = T_oda(); m = [adi(i)-.30 for i in range(3)]; K = [(T-9, (960, 540, 1.)), (T-.1, (960, 540, 1.)), (T+1.9, (915, 556, 1.18)), (m[0]-.35, (900, 552, 1.24)), (m[0]+.25, (742, 540, 2.15)), *(((m[1]-.12, (752, 540, 2.2)), (m[1]+.30, (958, 548, 2.2)), (m[2]-.20, (966, 548, 2.25)), (m[2]+.25, (1172, 536, 2.35)), (Z['C04'][1]+.25, (1176, 536, 2.40))) if m[1] < m[2] else ((m[2]-.12, (752, 540, 2.2)), (m[2]+.38, (1160, 540, 2.2)), (m[1]-.20, (1152, 540, 2.2)), (m[1]+.30, (962, 546, 2.35)), (Z['C04'][1]+.25, (958, 546, 2.40)))), (z_('C09')+.40, (420, 520, 1.86)), (kel('C09', 'iyi')+.1, (372, 524, 1.94)), (Z['C09'][1]-.25, (384, 526, 1.92)), (z_('C06')+.25, (952, 590, 1.92)), (t_kalk()+.10, (962, 584, 2.02)), (t_kalk()+1.15, (1640, 640, 1.42)), (t_bag()+.75, (1650, 640, 1.48)), (kel('C05', 'ile')+.10, (1655, 600, 1.46)), (Z['C05'][1]+.35, (1650, 596, 1.45)), (z_('C07')+.3, (1664, 594, 1.47)), (ren_t(0)-.1, (1690, 590, 1.50)), (ren_t(1)+.55, (1708, 590, 1.55)), (ren_t(2)+.15, (1500, 606, 1.72)), (ren_t(2)+.75, (1494, 606, 1.74)), (ren_t(3)+.15, (1170, 592, 1.80)), (ren_t(3)+.70, (1164, 592, 1.82)), (ren_t(4)+.15, (850, 590, 1.80)), (z_('C08')-.35, (846, 590, 1.82)), (z_('C08')+1.35, (1392, 552, 1.10)), (t_esme()-.1, (1388, 554, 1.15)), (T_pen(), (1392, 550, 1.14)), (T_pen()+1.75, (940, 285.5, 1920/560.))]
     if v6():
         m = [adi(0)-.30, adi(1)-.22]; C = Z['C04'][1]; i0 = K.index((z_('C09')+.40, (420, 520, 1.86))); i1 = [j for j, q in enumerate(K) if abs(q[0]-(z_('C07')+.3)) < 1e-6][0]
-        K = [(T-9, (960, 540, 1.)), (T-.1, (960, 540, 1.)), (T+1.9, (915, 556, 1.18)), (m[0]-.35, (900, 552, 1.24)), (m[0]+.30, (782, 540, 2.15)), (m[1]-.08, (792, 540, 2.2)), (m[1]+.34, (1140, 546, 2.35)), (m[1]+.75, (1136, 546, 2.38)), (C+.05, (900, 556, 1.22))]+K[i0:i1]+[(z_('C07')+.3, (1650, 600, 1.50)), (z_('C08')-1., (1392, 562, 1.10)), (z_('C08')-.6, (1392, 562, 1.10)), (z_('C08')+1.9, (1392, 554, 1.16)), (T_pen(), (1392, 550, 1.17)), (T_pen()+1.75, (940, 285.5, 1920/560.))]
+        K = [(T-9, (960, 540, 1.)), (T-.1, (960, 540, 1.)), (T+1.9, (915, 556, 1.18)), (m[0]-.35, (900, 552, 1.24)), (m[0]+.30, (782, 540, 2.15)), (m[1]-.08, (792, 540, 2.2)), (m[1]+.34, (1140, 546, 2.35)), (m[1]+.75, (1136, 546, 2.38)), (C+.05, (900, 556, 1.22))]+K[i0:i1]+[(z_('C07')+.3, (1650, 600, 1.50)), (z_('C08')-1., (1392, 562, 1.10)), (z_('C08')-.44, (1392, 562, 1.10)), (z_('C08')+1.9, (1392, 554, 1.16)), (T_pen(), (1392, 550, 1.17)), (T_pen()+1.75, (940, 285.5, 1920/560.))]
     if t <= K[0][0]: return K[0][1]
     for (a, p), (c, q) in zip(K, K[1:]):
         if t < c: u = sm(t, a, c); return lerp(p[0], q[0], u), lerp(p[1], q[1], u), math.exp(lerp(math.log(p[2]), math.log(q[2]), u))
@@ -315,7 +315,7 @@ def d1(b, t):
         b.restore(); bas(b, 'd1toz2', _d1_toz2, x=lerp(1500, 0, g**.6), y=9*math.sin(t*1.1+1), a=.95*sa, pay=430)
     if T-.6 < t < tc+1.0: b.kat(1-sm(t, tc+.5, tc+.95)); b.save(); b.tasi(X, 886); b.olc(-1.02, 1.02); at(b, 0, 0, 1, 1, (2420-X)*.017, col=rgb('5a4a48'), yele=SIYAH, yur=.8, ortu=rgb('24405a'), t=t, tohum=8, dizgin=ALTIN); K = KIM['timur']; binici(b, dict(K['y'], bak=(.6, .05), kas=.1, goz=.78*kirp_goz(t, 127.9, 129.8)), bork, kaf=K['kaf'], kusak=K['kusak'], kurk=K['kurk'], pelerin=rgb('3a2a3a'), ruz=1.2, faz=(2420-X)*.017, t=t); b.restore(); b.restore()
     if T+.4 < t < tc+.9:
-        for i in range(7): u = (t*.9+i*.143) % 1; bulut(b, X+90+330*u, 925-60*u, .20+.34*u, rgb('dcae72'), .7*(1-u)*sa, tohum=i+350, ic=rgb('f3d8a4'), h=70)
+        for i in range(7): u = (t*.9+i*.143) % 1; bulut(b, X+90+330*u, 925-60*u, .20+.34*u, rgb('dcae72'), .7*(1-u)*sm(u, 0, .18)*sa*sm(t, T+.4, T+.9)*(1-sm(t, tc+.35, tc+.88)), tohum=i+350, ic=rgb('f3d8a4'), h=70)
     if t > tc:
         for (x, y, s), c, i in ((CB, KIZIL, 1), (CT, rgb('1d4650'), 2)):
             k = yay(t, tc+.12*i, tc+.85+.12*i, 1.2)
@@ -363,7 +363,9 @@ def sahne(t, S):
         if v > 0: b.save(); b.tasi(0, -1240*(1-v)); b.kirp(dik(-400, -400, W+400, 1240)); c4(b, t); b.restore(); b.kordon(yol([(-40, 1240*v), (W+40, 1240*v)]), ALTIN, 13*(v < 1)+.1, h=8)
         ucus(b, t); return b, harman(L, c4_isik(t), sm(v, .2, .9)), None
     if t < T_pen()+1.75:
-        c4(b, t); L = c4_isik(t); q = t-t_kon(); return b, L, (halka(S, 960, 760, 40+900*q, 9*math.exp(-q*5)) if 0 < q < .7 else None)
+        c4(b, t); L = c4_isik(t); q = t-t_kon(); e = 152.43
+        if YT[0] is not None and e-.02 < t < e+1.2: L = dict(L, esin=(t-e+143.39, sm(t, e, e+1.2)))                 # yeni kurgu burada eski saati 9 sn atlar: rüzgâr sıçramasın
+        return b, L, (halka(S, 960, 760, 40+900*q, 9*math.exp(-q*5)) if 0 < q < .7 else None)
     d1(b, t); q = t-t_sap(); return b, D1L(t), (halka(S, 960, 600, 60+1300*q, 12*math.exp(-q*4)) if 0 < q < .8 else None)
 kare = kareci(sahne)
 # ---- D03'ün başı: ok, örtünün eteğini yere mıhlamış

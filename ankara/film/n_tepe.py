@@ -44,7 +44,7 @@ def yolcu3(b, t, S_=1.):
         if ge > 0: b.kat(ge) if ge < 1 else b.save(); b.parca(serit(np.linspace([x, y], [x, y-560*s], 4), max(2., 14*s)), rgb('7a4a26'), 'iplik', 30, 3, 3); w_ = 10*s*math.sin(t*4+i); b.parca(egri([(x, y-540*s, 's'), (x+yo*170*s, y-520*s+w_), (x+yo*320*s, y-500*s-w_, 's'), (x+yo*190*s, y-440*s), (x+yo*300*s, y-380*s+w_, 's'), (x, y-370*s, 's')]), col, 'atlas', 34, 6, 5); b.parca(egri([(x-60*s, y+6*s), (x, y-190*s), (x+90*s, y+6*s)]), kar(col, SIYAH, .5), 'kece', 28, 5, 4); b.restore()
         b.restore(); (b.restore() if a < 1 else None)
         for j in range(3):                                                               # toz izi
-            v = ((t*.7+j/3.) % 1); (bulut(b, x-yo*(150+140*v)*s*1.6, y-8*s, s*(.5+.5*v), rgb('e0a05a'), .7*(1-v)*a, tohum=j+950, ic=rgb('f4cf90'), h=20) if s > .09 else None)
+            v = ((t*.7+j/3.) % 1); (bulut(b, x-yo*(150+140*v)*s*1.6, y-8*s, s*(.5+.5*v), rgb('e0a05a'), .7*(1-v)*sm(v, 0, .2)*a, tohum=j+950, ic=rgb('f4cf90'), h=20) if s > .09 else None)
 def sirt(b, x, y, s, t, a=0.):
     """Musa arkadan: kaftanın sırtı, ense, sarık."""
     K = KIM['musa']; b.save(); b.tasi(x, y+3*math.sin(t*1.6)); b.olc(s); b.don(a); p = egri([(-70, 60), (-190, 112), (-286, 210), (-330, 420), (-344, 700, 's'), (344, 700, 's'), (330, 420), (286, 210), (190, 112), (70, 60)]); b.parca(p, MUS, 'kadife', 90, 110, 52, pay=6)

@@ -27,7 +27,7 @@ def uc(b, t):
     m = kf(t, (T0(), (760,)), (a-.55, (760,)), (a, (960,)), (a+.9, (800,)), (c-.5, (780,)), (c, (900,)), (c+1., (740,)), (e+1., (700,)))[0]; mv2 = min(1., abs(kf(t+.04, (T0(), (760,)), (a-.55, (760,)), (a, (960,)), (a+.9, (800,)), (c-.5, (780,)), (c, (900,)), (c+1., (740,)), (e+1., (700,)))[0]-m)/20.)
     for i in range(5): u = sm(t, e-.2+.12*i, e+.35+.12*i); bos_atli(b, m-620-235*i, 872+26*(i % 2), .72, 1, u)
     [er(b, m-210-150*i, 884+22*i, .64, 1, f+i*1.9, mv2, MUS, i+70, t, max(.08, mv2), mizrakli=True) for i in range(2)]
-    atli(b, 'musa', m, 944, .84, 1, f, max(.08, mv2), mv2, sah=.38*car, at_=dict(col=DORU, ortu=rgb('7a4a1c')), ifade=dict(cat=.8, bak=(.85, 0), goz=1.*kirp_goz(t, e+1.4)), bin=dict(pelerin=rgb('c98f1e'), ruz=.2+.8*mv2, kol_=((30, 40), (100, 8))), t=t)
+    atli(b, 'musa', m, 944, .84, 1, f, max(.08, mv2), mv2, sah=.38*car, at_=dict(col=DORU, ortu=rgb('7a4a1c')), ifade=dict(cat=.8, bak=(.85, 0), goz=1.*kirp_goz(t, e+1.4)), bin=dict(pelerin=rgb('c98f1e'), ruz=.2+.8*mv2, dizgin=False, uzak=((24, 49), (87, 56)), elde=lambda q, p: dikis5(q, (-34+30*.45, -130+54*.45), (-34+30*1.05, -130+54*1.05), 24), kol_=((30, 54), (96.5, 56.4))), t=t)
     # Mehmed tarafı
     uc_ = t > e-.1; [er(b, mx+(230+150*i), 880+20*(i % 3), .62+.03*(i % 3), mv, f+i*1.7, vv, MEH, i+60, t, max(.08, vv), mizrakli=True) for i in ((1, 0) if not uc_ else (1, 0))]
     if uc_:

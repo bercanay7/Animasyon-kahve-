@@ -26,9 +26,9 @@ def pencere(A, B, u, t, S, k=(793, 84, 1210, 440), geri=True, rad=0):
     cx, cy = lerp(w/2, mx, f), lerp(h/2, my, f); M = np.float32([[z, 0, w/2-cx*z], [0, z, h/2-cy*z]]); o = cv2.warpAffine(B, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     Xc, Yc = (mx-cx)*z+w/2, (my-cy)*z+h/2; r = 2*max(max(min(bw*z/2, Xc), min(bw*z/2, w-Xc))/w, max(min(bh*z/2, Yc), min(bh*z/2, h-Yc))/h)      # pencere kareyi doldururken resim tam ölçüsüne iner, sonda sıçramaz
     N = np.float32([[r, 0, Xc-w*r/2], [0, r, Yc-h*r/2]]); a = cv2.warpAffine(A, N, (w, h), flags=cv2.INTER_AREA if r < .6 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    X0, Y0, X1, Y1 = (x0-cx)*z+w/2, (y0_-cy)*z+h/2, (x1-cx)*z+w/2, (y1_-cy)*z+h/2; r_ = max(2., (rad*S if rad else .045*min(bw, bh))*z); e = 9*S*min(1.6, max(1., z**.5)); g = 1-sm(u, .80, 1.)
+    X0, Y0, X1, Y1 = (x0-cx)*z+w/2, (y0_-cy)*z+h/2, (x1-cx)*z+w/2, (y1_-cy)*z+h/2; r_ = max(.02, max(2., (rad*S if rad else .045*min(bw, bh))*z)*_s(min(1, u/.14))); e = 9*S*min(1.6, max(1., z**.5)); g = 1-sm(u, .80, 1.)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)                                         # resim kesilmiş kâğıt değil, kenarı bastırılmış bez: yuvarlak köşe, krem pay, altın teyel, gölge
-    dd = lambda ox=0., oy=0.: np.hypot(np.maximum(np.abs(xx-(X0+X1)/2-ox)-(X1-X0)/2+r_, 0), np.maximum(np.abs(yy-(Y0+Y1)/2-oy)-(Y1-Y0)/2+r_, 0))-r_
+    def dd(ox=0., oy=0.): qx, qy = np.abs(xx-(X0+X1)/2-ox)-(X1-X0)/2+r_, np.abs(yy-(Y0+Y1)/2-oy)-(Y1-Y0)/2+r_; return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0))+np.minimum(np.maximum(qx, qy), 0)-r_
     D = dd(); Ds = dd(5*S, 9*S); go = (np.clip(1-Ds/(26*S), 0, 1)**2*.42*g*(D > 0))[..., None]; dis = np.clip(e-D+.5, 0, 1); ic = np.clip(.5-D, 0, 1); pay = (dis*(1-ic)*g)[..., None]; tey = np.clip(1.6*S-np.abs(D-e*.52)+.5, 0, 1)*(((xx+yy)/S % 24) < 14); hem = np.array([226, 208, 172], np.float32)*(1-tey[..., None])+np.array([172, 122, 52], np.float32)*tey[..., None]
     o = o*(1-go); o = o*(1-pay)+hem*pay; m = (ic*g)[..., None]; return np.clip(o*(1-m)+a*m+.5, 0, 255).astype(np.uint8)
 def dal(A, B, u, t, S, k=(793, 84, 1210, 440), rad=0):
@@ -44,7 +44,7 @@ def yildirim(A, B, u, t, S):
     if k: ds = np.where(G < e, G-(e-k), (e+k)-G); go = np.clip(ds/(46*S), 0, 1)*(~sol)*(~sag); f *= np.where(sol | sag, 1, .45+.55*go)[..., None]       # kalkan sayfanın gölgesi
     kal = 9*S; c1, c2 = np.array([255, 206, 96], np.float32), np.array([255, 246, 214], np.float32)
     for es in ((e-k, e+k) if k else (e,)):
-        q = np.abs(G-es); m = np.exp(-(q/kal)**2)*(yy[:, None] <= g*1.05); f = f*(1-m[..., None])+(c1 if u > .34 else c2)*m[..., None]
+        q = np.abs(G-es); m = np.exp(-(q/kal)**2)*(yy[:, None] <= g*1.05)*(1-_s(max(0, (u-.80)/.20))); f = f*(1-m[..., None])+(c1 if u > .34 else c2)*m[..., None]
     if u < .42: gl = max(0, 1-abs(u-.24)/.18); f = f+(np.exp(-(np.abs(G-e)/(260*S)))*(yy[:, None] <= g*1.05))[..., None]*np.array([170, 170, 230], np.float32)*gl
     return np.clip(f, 0, 255).astype(np.uint8)
 def yagmur(A, B, u, t, S, n=64):
@@ -140,7 +140,7 @@ def bicim(A, B, u, t, S, pa=None, pb=None, kalk=46, bas=.04, son=.90, don=0., ge
     D = (kutu(A if tam else _delik(A, ka, S, True), a)*(1-g) if g < 1 else 0)+(kutu(B_ if tam else _delik(B, kb, S, True), b)*g if g > 0 else 0)
     if hv > .01:                                                                          # havadayken gölgesi düşer, kenarı ışık alır
         gl = cv2.GaussianBlur(np.roll(np.roll(m, int(26*S*hv), 0), int(16*S*hv), 1), (0, 0), max(1, 18*S)); o *= (1-.42*hv*gl*(1-m))[..., None]; ic = cv2.GaussianBlur(m, (0, 0), max(.8, 3.2*S)); D *= (1+.05*hv+.55*hv*np.clip(1-ic, 0, .5)*m)[..., None]
-    y = min(1, u/.03)*(1-_s(max(0, (u-.92)/.08))); m = (m*y)[..., None]; o = o*(1-m)+D*m
+    y = 1-_s(max(0, (u-.92)/.08)); m = (m*y)[..., None]; o = o*(1-m)+D*m
     if u > .86: z = _s((u-.86)/.14); o = o*(1-z)+B*z
     if u < .06: z = 1-u/.06; o = o*(1-z)+A*z
     return np.clip(o, 0, 255).astype(np.uint8)
