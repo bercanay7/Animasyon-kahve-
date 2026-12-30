@@ -96,7 +96,7 @@ def rulet(t, S):
     cerceve(b); return b, dict(MASA_L, ort=(.36, .34, .34))
 def kayip(t, S):
     """K12: sahnedeki fısıltı bir daha görünür; lake üstüne kapanır, en son nefes söner."""
-    b, L = fisilti(s0('E01')+2.2+.5*((t-s0('K12')) % 6), S); a = s0('K12'); u = sm(t, kel('K12', 'yaz'), kel('K12', 'Unutmuş')); v = sm(t, kel('K12', 'Unutmuş'), s1('K12')+.4); R = lerp(1500, 210, u); d = skia.Path(); d.addRect(skia.Rect.MakeLTRB(-60, -60, W+60, H+60)); b.sis(skia.Op(d, daire(960, 560, R, R*.62), skia.PathOp.kDifference_PathOp), LAKE, .97, 60+.0*R); b.sis(tum(), LAKE, .97*v, 1); cerceve(b); return b, L
+    b, L = fisilti(s0('E01')+2.2+.5*((t-s0('K12')) % 6), S, 0); a = s0('K12'); u = sm(t, kel('K12', 'yaz'), kel('K12', 'Unutmuş')); v = sm(t, kel('K12', 'Unutmuş'), s1('K12')+.4); R = lerp(1500, 210, u); d = skia.Path(); d.addRect(skia.Rect.MakeLTRB(-60, -60, W+60, H+60)); b.sis(skia.Op(d, daire(960, 560, R, R*.62), skia.PathOp.kDifference_PathOp), LAKE, .97, 60+.0*R); b.sis(tum(), LAKE, .97*v, 1); cerceve(b); return b, L
 def mombelli(t, S):
     """K13: yıllar sonra, dağların önünde yaşlı Mombelli. Kulağının dibinden altın bir iplik çıkar: çocuk, demet, arı."""
     b = Lake(S); a = s0('K13'); i3 = kel('K13', 'Hani'); f = kel('K13', 'Ölümü'); y = kel('K13', 'yıllar'); e = s1('K13'); b.boya(tum(), rgb('6a9cc4'), doku='tem', aci=.02, ton=(0, 0, 0, 760, rgb('f8d8a8')))

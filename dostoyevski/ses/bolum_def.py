@@ -26,7 +26,7 @@ def d_(o):
     m = o+s0('D06'); koro('D2', m-.6, 9.6, .10, atak=2.); koro('A2', m+3, 6, .07, .2, atak=2.); w = o+kel('D06', 'üç direk'); [vurus(w+.55*i, .16-.02*i, .6) for i in range(3)]; [adim_tas(m+6.0+.24*i, .05, -.5+.05*i, .3) for i in range(18)]; yayli('F3', m+1, 7, .02, .3, atak=2.5)
 def yaz_yatak(a, b, g=1.): cirpi(a, b-a, .011*g); ot(a, b-a, .020*g, -.3)
 def e_(o):
-    a = o+s0('E01'); ruzgar(a-1., 15.5, .07, 200, 1100, 47, .6); mir(o+kel('E01', 'fısıldayabilirdin'), 1.7, .035, .1, 110, 8, True); P_('D3', a+.4, .08); P_('F3', a+2.0, .07); P_('A3', a+3.6, .07); h = o+kel('E02', 'Hikâyesini'); mir(h-2.6, 3.4, .036, .15, 110, 9, True); fis(h-.6, 2.6, .05, 0, 600, 5000, .8); pirilti(h+.2, .02, .2, 5)
+    a = o+s0('E01'); ruzgar(a-1., 15.5, .07, 200, 1100, 47, .6); [adim_tas(a+.561*i, .13*(1 if i < 3 else .8**(i-2)), min(.8, -.1+.24*i), .3) for i in range(-1, 6)]; mir(o+kel('E01', 'fısıldayabilirdin'), 1.7, .035, .1, 110, 8, True); P_('D3', a+.4, .08); P_('F3', a+2.0, .07); P_('A3', a+3.6, .07); h = o+kel('E02', 'Hikâyesini'); mir(h-2.6, 3.4, .036, .15, 110, 9, True); fis(h-.6, 2.6, .05, 0, 600, 5000, .8); pirilti(h+.2, .02, .2, 5)
     y0 = o+s0('E03')-1.; y1 = o+s1('E09')+.8; yaz_yatak(y0, o+s0('E08')); yaz_yatak(o+s0('E08')-1, y1, .5)
     q = .50; t = y0+.7                                                                     # yaz ezgisi önce kutuda, sonra piyanoda, sonra yaylılarda
     ezgi(YAZ, t, q, g=.17); vals(YAZ_A, t, q, 0, 8, .075); g = o+kel('E03', 'gülüyormuş'); [mir(g-.8+.3*i, 1.3, .012, .5+.1*i, 230+30*i, 70+i) for i in range(3)]; P_('A4', o+kel('E03', 'gülmüyormuş'), .09, .3)
