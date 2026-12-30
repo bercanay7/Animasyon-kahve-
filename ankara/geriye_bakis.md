@@ -81,3 +81,4 @@ Sözü: "ben musadan yana taraf tuttum (bunu başardın) ve en çok Musa'nın ha
 - **Dönüşüm özetlendi.** Sevdiğimiz oğlanın korkulan adama döndüğü yer on altı saniye; kitapta bir bölüm olurdu.
 - **Kaynağın payı da var:** Musa'dan tek satır kalmadı, kronik üç sıfat bırakmış. "Belki" ile ancak bu kadar gidilir. Kendi mektubu ya da günlüğü kalan bir kişide kapı açık durur.
 - **Oyun da yer aldı:** son üç dakika Musa'nın değil örtülen kelimenin. Bu filmde doğru seçimdi, ama derinlik isteyen filmde oyun kişinin içinden çıkmalı, anlatıcının dilinden değil.
+- **İtiraf tarafını değiştirmedi.** Soruldu: Süleyman için emri Musa'nın vermiş olabileceğini duyunca da "Musa'nın hakkı" demiş. Bağ, anlatıcının itirafından güçlü çıktı; sevdirilen kişinin suçu iki cümleyle söylenince ağırlığı hissedilmiyor. Tek izleyicinin sözü.
