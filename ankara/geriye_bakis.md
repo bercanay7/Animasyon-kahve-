@@ -42,7 +42,7 @@
 - **Resimsiz tek bakış:** altyazıyı küçük kopyanın üstüne basıp her cümleye bir kare bakmak (224 kare, beş sayfa) hem sözle resmin uyumunu hem örtülen adı hem yanlış yere bakan kamerayı bir dakikada gösterdi.
 
 ## Son çizim ve kapanış (29 Aralık)
-- **Abone çağrısı filmden sonra ayrı bir kart oldu.** Film son sözünü söyler, yazılar biter, sonra aynı bezin boyanmamış yüzünde on dört saniyelik kart gelir. Çağrı filmin içine girmediği için sonun sessizliği bozulmadı. Kalıcı kural `kanal/IS_AKISI.md`'de.
+- **Abone çağrısı filmden sonra ayrı bir kart oldu.** Film son sözünü söyler, yazılar biter, sonra aynı bezin boyanmamış yüzünde on yedi saniyelik kart gelir. Çağrı filmin içine girmediği için sonun sessizliği bozulmadı. Kalıcı kural `kanal/IS_AKISI.md`'de.
 - **Kartın çizimi filmden bağımsız.** Ayrı modül, ayrı ses, sonda yeniden sıkıştırmadan ekleme (`film/kapat.py`): kart üç kez değişti, on altı dakikalık çizime dokunulmadı.
 - **Elin selamı ile kaldırılan yumruk arasında parmak var.** Kart önce iki kolu havada haberciyle bitiyordu; tek kol ve açık el yetti.
 - **Kayan zeminde duran yazı zeminle gider.** "Mahzun, kırgın, umutsuz" yolun üstüne dikilmişti, kamera yürüyenle birlikte gidince ilk harf kadrajdan çıktı. Bunu son çizimi parça parça izleyen göz buldu; benim baktığım kareler yazı yeni tamamlandığı andandı. Ders: yazıya belirdiği anda değil, sahnenin son karesinde bakılır.
