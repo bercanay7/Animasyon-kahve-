@@ -1,7 +1,7 @@
 """I: Öteki yazar. O sabah önceden yazılmıştı: çarın masasında küçük bir tiyatro. Saklanan af, saklanan mektup: aynı mühür."""
 from s_h import *
 from meydan import _gokm, _kentm, _zemin
-from s_d import ikili_sapka
+from s_d import ikili_sapka, suvari
 LACI = rgb('24365e'); MASA_L = dict(key=(-.45, -.55, .72), kr=(1.02, .86, .64), ort=(.34, .30, .34), cila=.24, cx=600, esik=.95, kos=.42, parla=.5)
 def muhur(b, x, y, s=1., a=0.):
     """Aynı kırmızı balmumu mühür: hem mektupta hem çarın kâğıdında."""
@@ -58,11 +58,7 @@ def isyan(t, S):
     b = Lake(S); a = s0('I04'); k = kel('I04', 'kurşunlar'); ce = sm(t, k-.1, k+.1); z = 1.35; b.save(); b.tasi(960, 540); b.olc(z); b.tasi(-960, -560); kat(b, 'gokm', _gokm); kat(b, 'kentm', _kentm, 1.6); kat(b, 'zeminm', _zemin); b.restore(); b.sis(tum(), rgb('3a4a78'), .38, 1)
     for s in range(3):
         for i in range(16-2*s): x = 1000+62*i+30*(s % 2); y = 770+66*s; askercik(b, x, y, .92+.12*s, tuf=1)
-    y0 = 1000+6*math.sin(t*3); sic = 22*ce*math.exp(-max(0, t-k)*2.)*math.sin((t-k)*20) if t > k else 0; xr, yr, sb = 452+sic, 196+5*math.sin(t*3), .84; yb = y0+50; at(b, 560, yb, 1.80, 1, 1.57, col=rgb('8a5a3a'), yur=.30, t=t, tohum=3, bas=-.12*ce, ortu=rgb('24365e')); dy = 5*math.sin(t*3)
-    b.boya(egri([(xr-150, 470+dy), (xr-190, 600+dy), (xr-176, 690+dy), (xr-90, 676+dy), (xr+10, 610+dy), (xr+70, 540+dy)]), kar(LACI, (6, 4, 10), .25), h=8, kab=30, doku='kumas'); b.altin(egri([(xr-190, 600+dy), (xr-176, 690+dy), (xr-90, 676+dy), (xr+10, 610+dy)], False), 2.4, .8)
-    bust(b, xr, yr, sb, 1, LACI, NAR, None, KISI['car']['ten'], yaka='dik', uz=470); b.sis(egri([(xr-160, 560+dy), (xr+190, 560+dy), (xr+180, 610+dy), (xr-150, 610+dy)]), (6, 4, 10), .4, 12)
-    b.boya(serit(ornek([(xr-6, 566+dy), (xr+96, 604+dy), (xr+196, 690+dy)], 14), np.linspace(128, 92, 14)), rgb('e8e4e0'), h=10, kab=40, doku='duz'); b.boya(egri([(xr+146, 664+dy), (xr+238, 664+dy), (xr+236, 742+dy), (xr+206, 850+dy), (xr+262, 878+dy), (xr+268, 906+dy), (xr+138, 910+dy), (xr+140, 780+dy)]), rgb('1c1a22'), h=9, kab=34, doku='duz'); b.altin(egri([(xr+146, 668+dy), (xr+192, 680+dy), (xr+238, 668+dy)], False), 3, .9); b.altin(egri([(xr+128, 640+dy), (xr+176, 780+dy), (xr+186, 914+dy)], False), 5, .8); b.altin(egri([(xr+146, 920+dy), (xr+200, 926+dy), (xr+244, 916+dy)], False), 9, .95)
-    hx, hy = xr+232, yr+338; [(b.cizgi(egri([(hx, hy+k*8), (hx+190, hy+66+k*14+8*math.sin(t*3)), (1062, 556-70*ce+k*6)], False), rgb('8a2028'), 6, 1), b.altin(egri([(hx, hy-2+k*8), (hx+190, hy+64+k*14+8*math.sin(t*3)), (1062, 554-70*ce+k*6)], False), 1.6, .7)) for k in (0, 1)]; bkol(b, xr, yr, sb, 1, -1, (-96, 470), (240, 398), LACI, 'tut', w0=112, w1=80, ten=KISI['car']['ten'], tohum=7, manset=SUT); bas_(b, xr+4, yr+4, sb*.94, 1, -.02-.05*ce, 'cargenc', goz=(.85+.3*ce)*goz_kirp(t, 72), bak=(.9, .05), kas=.2+.5*ce, golge=.3); r = rg(31, 4)
+    sic = 22*ce*math.exp(-max(0, t-k)*2.)*math.sin((t-k)*20) if t > k else 0; suvari(b, t, 'cargenc', LACI, rgb('8a5a3a'), xr=452+sic, bas=-.12*ce, a=-.02-.05*ce, pant=rgb('e8e4e0'), ifade=dict(goz=(.85+.3*ce)*goz_kirp(t, 72), bak=(.9, .05), kas=.2+.5*ce, golge=.3)); r = rg(31, 4)
     for i in range(12):
         t0 = k-.15+.20*i+.1*r.random(); q = ln(t, t0, t0+.34); Y = r.uniform(170, 700); (b.altin(ince([(lerp(1700, -300, q)+520, Y-14), (lerp(1700, -300, q), Y)], 6), dolu=True, h=2, a=.95) if 0 < q < 1 else None); f = ln(t, t0-.05, t0+.5); (b.isik(daire(1180+520*r.random(), 750+90*r.random(), 26+60*f, 20+46*f), (255, 210, 140), .8*(1-f), 12) if 0 < f < 1 else None)
     [b.sis(daire(1100+140*i+30*t % 60, 620-14*math.sin(t+i), 130, 60), (226, 222, 236), .34*ce, 40) for i in range(6)]; kar_yag(b, t, 90, 67, 60, (2, 6), -40, .9); cerceve(b); return b, dict(ASKER_L)

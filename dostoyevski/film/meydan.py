@@ -87,9 +87,12 @@ def kapson_arka(b):
 def kapson(b):
     """Başa ve gözlere inen yuvarlak bez başlık."""
     K_ = rgb('bdb4ac'); p = egri([(-150, 214), (-158, 130), (-128, 40), (-140, -50), (-112, -136), (-30, -170), (62, -156), (120, -92), (126, 0), (112, 70), (142, 150), (132, 220), (60, 246), (-40, 250)]); b.boya(p, K_, h=12, kab=60, doku='kumas', aci=.3, ton=(-60, -200, 80, 200, kar(K_, GECE, .34))); b.sis(egri([(-130, 60), (0, 96), (118, 74), (112, 112), (0, 136), (-134, 104)]), rgb('5a5068'), .5, 14); [kivrim(b, P, w, K_, p, 0) for P, w in (([(-128, 60), (-40, 104), (30, 78)], 16), ([(116, 72), (40, 120), (-30, 128)], 14), ([(-70, -130), (-96, -50), (-84, 30)], 14), ([(70, -120), (60, -40), (84, 40)], 12), ([(-90, 130), (-100, 180), (-80, 232)], 14), ([(40, 140), (60, 190), (50, 236)], 14))]
-def gomlekli(b, i, x, y, s, yon=1, t=0., bas_ort=False, **k):
+def kapson_u(b, u):
+    """Başlık enseden başa çekilir: u 0 geride, 1 gözlerin üstünde."""
+    b.save(); b.tasi(-113*(1-u), 182*(1-u)-46*math.sin(math.pi*u)); b.olc(lerp(.47, 1, u), lerp(.44, 1, u)); b.don(-.35*math.sin(math.pi*u)*(1-u)); kapson(b); b.restore()
+def gomlekli(b, i, x, y, s, yon=1, t=0., bas_ort=False, kap=0., **k):
     """Beyaz uzun gömlek: kolları elleri örter."""
-    kk = MAHKUM[i % len(MAHKUM)][0] if isinstance(i, int) else i; k.setdefault('kol1', ((-200, 540), (-150, 800))); k.setdefault('kol2', ((196, 540), (170, 800))); ifd = dict(golge=.2, goz=round(goz_kirp(t, (i if isinstance(i, int) else 1)+3)*4)/4, kas=.3); ifd.update(k.pop('ifade', {})); adam(b, x, y, s, yon, kk, KETEN, 'gomlek', uz=1560, etek=40, pant=rgb('3d4356'), el1=None, el2=None, w0=128, ifade=ifd, baslik=kapson if bas_ort else None, once=kapson_arka, **k)
+    kk = MAHKUM[i % len(MAHKUM)][0] if isinstance(i, int) else i; k.setdefault('kol1', ((-200, 540), (-150, 800))); k.setdefault('kol2', ((196, 540), (170, 800))); ifd = dict(golge=.2, goz=round(goz_kirp(t, (i if isinstance(i, int) else 1)+3)*4)/4, kas=.3); ifd.update(k.pop('ifade', {})); adam(b, x, y, s, yon, kk, KETEN, 'gomlek', uz=1560, etek=40, pant=rgb('3d4356'), el1=None, el2=None, w0=128, ifade=ifd, baslik=kapson if bas_ort else (lambda l: kapson_u(l, kap)) if kap > .3 else None, once=None if bas_ort or kap > .3 else (lambda l: kapson_u(l, kap)) if kap > 0 else kapson_arka, **k)
 def gbust(b, x, y, s, yon=1, a=0., ten=DOSTEN, **k):
     """Beyaz gömlekli büst."""
     b.save(); b.tasi(x, y); b.olc(s*yon, s); b.don(a); kapson_arka(b); b.restore(); bust(b, x, y, s, yon, KETEN, KETEN, None, ten, yaka='gomlek', a=a, uz=k.pop('uz', 700), **k)

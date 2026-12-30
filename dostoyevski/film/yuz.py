@@ -11,7 +11,7 @@ KISI = {
  'spes': _k(_t('43211a', 'a86a50', 'dba582', 'fbe6cc'), ('17100f', '35211a', '5f3e2a', 'a37850'), '6f93ad', '9a4a40', 'uzun', 'top', zayif=.5, en=2, bur=(3, -1, -2), gz=1.06, kk=1.25),
  'durov': _k(_t('432018', 'ac7054', 'dfae88', 'fbe8d0'), ('1d120d', '4a2b1a', '7c4e2e', 'bd8a58'), '7a6a48', '9c5042', 'kisa', 'kirli', zayif=.9, en=9, cu=6, bur=(5, 4, -2), gz=.92, kk=1.35),
  'momb': _k(_t('4a2418', 'ba7c5c', 'eabb94', 'fff0dc'), ('20150f', '553420', '8a5a34', 'c99860'), '6d8a5c', 'a85448', 'kisa', 'yok', biyik='ince', zayif=.3, en=-6, cu=-4, bur=(-3, -2, 2), gz=1.16, kk=1.1),
- 'ple':  _k(_t('4e2a1c', 'be8262', 'eebe98', 'fff2de'), ('2c1a10', '6a4226', 'a06c3c', 'dcb074'), '6f8fa8', 'ac5c4c', 'dagin', 'kirli', zayif=.7, en=-4, cu=-3, bur=(-2, 0, 1), gz=1.18, kk=.9, huz=.6),
+ 'ple':  _k(_t('4e2a1c', 'bc8060', 'eebe98', 'fff2de'), ('150d0c', '35211a', '5c3c2a', '9a7050'), '4e3a28', 'ac5c4c', 'uzun', 'yok', biyik='ince', zayif=.55, en=1, cu=-6, bur=(-2, -2, 2), gz=1.12, kk=1.25, huz=.6),
  'ahs':  _k(_t('42201a', 'a86c50', 'dca884', 'fae4ca'), ('120c0c', '2e1c16', '563626', '966a48'), '5a4a34', '9a4c40', 'dagin', 'top', zayif=.8, en=0, cu=2, bur=(2, 1, -1), gz=1.1, kk=1.3),
  'kas':  _k(_t('55281c', 'c4866a', 'f0c09c', 'fff2e2'), ('3a1a0e', '7a3a1c', 'b8602e', 'e8a060'), '7f9f8c', 'b4685a', 'kisa', 'kirli', zayif=.4, en=1, cu=-6, bur=(-4, 0, 3), gz=1.24, al=-4, ge=1),
  'gnl':  _k(_t('4e2620', 'bc7c66', 'ecb898', 'fdeadc'), ('4a4644', '86807a', 'b8b2a8', 'eeeae0'), '7c90a0', 'a4564a', 'kisa', 'yok', biyik='pala', zayif=0., en=20, cu=10, al=8, bur=(3, 6, 6), gz=.82, kk=1.7, yas=1.),
@@ -34,6 +34,7 @@ KISI = {
 }
 for _a, _b, _s, _k in (('h1', 'kas', ('2a1c12', '5a3c22', '8a6238', 'c49a60'), dict(sakal='top', en=8, cu=2)), ('h2', 'durov', ('3a3632', '6e6862', 'a09890', 'dcd4ca'), dict(biyik='pala', sakal='yok', yas=.8)), ('h3', 'mis', ('1a1010', '40241a', '70442c', 'b07e50'), dict(en=2, cu=2, gz=1.0)), ('h4', 'ple', ('4a3018', '8a6032', 'c09250', 'ecc888'), dict(sakal='uzun', en=8, gz=.9, yas=.4)), ('baba', 'mihail', ('2a1a10', '5e3e24', '906238', 'cc9c64'), dict(sakal='uzun', en=10, gz=1.0, kk=1.3))): KISI[_a] = dict(KISI[_b], sac=tuple(R_(c) for c in _s), **{})|_k
 for _a, _b, _g in (('cargenc', 'car', dict(yas=0., al=0, biyik=None, gz=1.08, kk=.9)), ('aleks', 'hanim', dict(goz=R_('6f93ad'), sac=tuple(R_(c) for c in ('4a2e18', '8a5e34', 'c08c4e', 'f0cc8c'))))): KISI[_a] = {k_: v_ for k_, v_ in dict(KISI[_b], **_g).items() if v_ is not None}
+KISI['er2'] = dict(KISI['pet'], sakal='yok', biyik='pala', en=-4, cu=9, kk=1.4, stil='kisa'); KISI['er3'] = dict(KISI['er'], sac=tuple(R_(c) for c in ('3a1a0e', '7a3a1c', 'b8602e', 'e8a060')), en=15, cu=-12, bur=(-4, 1, 6), gz=1.05, biyik='ince'); KISI['er4'] = dict(KISI['gard'], sac=tuple(R_(c) for c in ('4a4644', '86807a', 'b8b2a8', 'eeeae0')), en=6, cu=12, yas=1., bur=(4, 5, 2)); ERLER = ('er', 'gard', 'er2', 'er3', 'er4')
 KISI['kiz'] = dict(KISI['cocuk'], stil='topuz', kadin=.8, sac=tuple(R_(c) for c in ('5a3818', 'a87838', 'dca858', 'fae4a4')))
 KISI['mombe'] = dict(KISI['momb'], sac=tuple(R_(c) for c in ('5a5654', '96928c', 'ccc8c0', 'fbf6ee')), yas=1., zayif=.6, en=4, biyik='pala', gz=1.02)
 def tutam(b, P, w, S, tohum=1, a=1., n=3, tel=.5, dip=.30, uc=.06, koyu=.35):

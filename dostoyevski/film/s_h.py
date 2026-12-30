@@ -23,10 +23,9 @@ def trampet(t, S):
 def havaya(t, S):
     """H02a: nişan bozulur, namlular göğe kalkar; direktekilerin ipi çözülür."""
     b = Lake(S); a = s0('H02'); u = sm(t, a+.1, a+1.); c = kel('H02', 'Direktekileri'); v = sm(t, c, c+1.2); kx = lerp(1130, 1580, sm(t, c-.8, c+.6)); z = lerp(2.75, 2.3, sm(t, c-.8, c+.8)); ky = lerp(700, 770, sm(t, c-.8, c+.6)); b.save(); kamera(b, kx, ky, z); meydan_arka(b, t, kx, z, kub=-900)
-    for i, ((x, y), k) in enumerate(zip(DIREK, ('momb', 'gri', 'pet'))):
-        q = sm(t, c+.25*i, c+.8+.25*i); s = .345; direk(b, x+26, y-10, s*4.15); gomlekli(b, k, x, y, s, -1, t, bas_ort=q < .5, kol1=((-200, 540), (lerp(-120, -60, q), lerp(860, 700, q))), kol2=((190, 540), (lerp(120, 60, q), lerp(860, 700, q))), ifade=dict(goz=1.15, bak=(.5, 0), kas=.7, agiz=.1)); b.save(); b.tasi(x, y); b.olc(s*OLC); [b.cizgi(egri([(-196, -1857+yy+500*q*q), (0, -1857+yy+22+560*q*q), (196, -1857+yy+500*q*q)], False), rgb('8a7448'), 13, 1-sm(q, .8, 1), 2) for yy in (700, 724)]; b.restore()
-        if 0 < q < 1: b.save(); b.tasi(x-90*q, y-250-60*math.sin(q*3)); b.olc(-s*OLC, s*OLC); b.don(1.4*q); b.tasi(0, 60); b.kat(1-sm(q, .6, 1)); kapson(b); b.restore(); b.restore()
-    adam(b, lerp(1330, 1420, sm(t, c-1, c)), 946, .33, 1, 'gard', ASKER, 'dik', ic=NAR, apolet=False, uz=1350, baslik=kasket, yur=(t*7 if t < c else None), kol1=((-120, 520), (lerp(40, 330, sm(t, c-.4, c)), 560)), kol2=((230, 500), (380, 520)), el1='tut', el2='tut')
+    for i, ((x, y), k) in enumerate(zip(DIREK, ('momb', 'gri', 'pet'))):              # her birinin yanında bir er: başlığı geri çeker
+        q = sm(t, c+.25*i, c+.9+.25*i); s = .345; direk(b, x+26, y-10, s*4.15); gomlekli(b, k, x, y, s, -1, t, bas_ort=q <= 0, kap=1-q if 0 < q < 1 else 0., kol1=((-200, 540), (lerp(-120, -60, q), lerp(860, 700, q))), kol2=((190, 540), (lerp(120, 60, q), lerp(860, 700, q))), ifade=dict(goz=1.15, bak=(.5, 0), kas=.7, agiz=.1)); b.save(); b.tasi(x, y); b.olc(s*OLC); [b.cizgi(egri([(-196, -1857+yy+500*q*q), (0, -1857+yy+22+560*q*q), (196, -1857+yy+500*q*q)], False), rgb('8a7448'), 13, 1-sm(q, .8, 1), 2) for yy in (700, 724)]; b.restore()
+        basci(b, x-70, y+8, .35, t, sm(t, c-.35+.25*i, c+.1+.25*i)*(1-.75*q), ('er4', 'er3', 'er2')[i])
     manga(b, t, 1000, 905, .50, 4, 1-u); b.restore(); kar_yag(b, t, 130, 62, 50, (2, 6), -30, .95); cerceve(b); return b, dict(ASKER_L)
 def zincir_(b, P, r=26, a=1.):
     """Altın kenarlı demir zincir, P eğrisi boyunca."""
