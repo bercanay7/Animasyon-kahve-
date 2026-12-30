@@ -53,6 +53,7 @@ KNO, KIC = skia.kNormal_BlurStyle, skia.kInner_BlurStyle; ART = skia.BlendMode.k
 def bul(s, st=KNO): return skia.MaskFilter.MakeBlur(st, max(.3, s))
 def _p(**k): return skia.Paint(AntiAlias=True, **k)
 def kalemle(p, w, uc=skia.Paint.kRound_Cap): p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(w); p.setStrokeCap(uc); p.setStrokeJoin(skia.Paint.kRound_Join); return p
+YAK = {'z': None}                                                                           # film.py: duran planlarda bütün resmin yavaş yaklaşması (çerçeve yerinde kalır)
 class Lake:
     """Beş tuval: C boya (alfa: örtme), H yükseklik (R yukarı, G aşağı), A altın çizgi (R), E kendi ışığı, D dikkat (R: boyanın inceldiği yer)."""
     def __init__(s, S=1., w=W, h=H, saydam=False):
@@ -60,6 +61,8 @@ class Lake:
         s.S, s.w, s.h = S, w, h; s.q = q = (max(1, int(round(w*S))), max(1, int(round(h*S)))); I = lambda ct: skia.Surface.MakeRaster(skia.ImageInfo.Make(*q, ct, skia.kPremul_AlphaType))
         s.yu = [I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_F16_ColorType), I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_8888_ColorType)]; s.k = [y.getCanvas() for y in s.yu]; s.C, s.H, s.A, s.E, s.D = s.k
         for c in s.k: c.clear(0); c.scale(S, S)
+        s.yak = YAK['z'] if YAK['z'] and not saydam and (w, h) == (W, H) else None
+        if s.yak: z, x, y = s.yak; [(c.translate(x, y), c.scale(z, z), c.translate(-x, -y)) for c in s.k]
         if not saydam: s.C.clear(renk(LAKE)); [c.clear(skia.ColorBLACK) for c in (s.A, s.E, s.D)]
     def save(s): [c.save() for c in s.k]
     def restore(s): [c.restore() for c in s.k]
@@ -69,6 +72,7 @@ class Lake:
     def kirp(s, p): [c.clipPath(p, True) for c in s.k]
     def ekle(s, m): [c.concat(m) for c in s.k]
     def kat(s, a): r = None; [c.saveLayerAlpha(r, int(255*a)) for c in s.k]
+    def sabit(s): [c.setMatrix(skia.Matrix.Scale(s.S, s.S)) for c in s.k]
     def olcek(s): m = s.C.getTotalMatrix(); return math.sqrt(abs(m.getScaleX()*m.getScaleY()-m.getSkewX()*m.getSkewY()))/s.S
     def _duz(s, p, a):                                                                      # boya altındaki altın çizgiyi ve ışığı örter
         if s.ort: q = _p(Color=skia.Color(0, 0, 0, int(255*a))); [c.drawPath(p, q) for c in (s.A, s.E, s.D)]

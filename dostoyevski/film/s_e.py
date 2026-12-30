@@ -96,7 +96,7 @@ def saklar(t, S):
     if e > 0: xm, ym = X+lerp(-200, 4, mk)*2.5, Y+lerp(-250, -112, mk)*2.5; k = lerp(420, 0, sm(t, a-.7, a-.2)) if t < a else 0; kol(b, [(-200, 330), (xm-430-520*(1-e)-k, ym+110-200*(1-e)), (xm-190-520*(1-e)-k, ym+30-200*(1-e))], 180, 118, rgb('d5412a'), 'tut' if e > .9 else 'acik', 1.35, tohum=9)
     cerceve(b); return b, dict(YAZ_L)
 # ---- E06-E07
-ARI_T = lambda q: (lerp(2050, 1060, sm(q, 0, 1.6))+130*math.cos(q*3.3)*sm(q, .5, 1.6)+60*math.sin(q*7.7), lerp(180, 430, sm(q, 0, 1.6))+90*math.sin(q*4.1)*sm(q, .3, 1.4)+26*math.cos(q*9))
+ARI_T = lambda q: (lerp(2050, 965, sm(q, 0, 1.6))+120*math.cos(q*3.3)*sm(q, .5, 1.6)+60*math.sin(q*7.7), lerp(180, 430, sm(q, 0, 1.6))+90*math.sin(q*4.1)*sm(q, .3, 1.4)+26*math.cos(q*9))
 def golgede(t, S):
     """Ihlamurun altı: hanım, yanında demet, otların üstünde uyur gibi yapan çocuk; altın arı; demetten düşen mektup."""
     b = Lake(S); a = s0('E06'); uz = kel('E06', 'Çocuk')-.2; r_ = s0('E07'); kv = kel('E07', 'sallamış'); d = kel('E07', 'içinden'); z = 1.02+.05*sm(t, a, s1('E07')); yaz_arka(b, t, 2600, 1.1, konak=None); cayir_(b, 2600, 1., 740); b.save(); kamera(b, 960, 540, z); ihlamur(b, 1500, 850, 1.45, 5)

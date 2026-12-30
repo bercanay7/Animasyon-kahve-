@@ -53,7 +53,7 @@ def c01(o):
     at_nefes(c+3.5, .09, .5); at_nefes(c+7.3, .07, .6); surgu(c+3.35, .07, -.5, .2); kapi_s(c+3.75, .11, -.5, .2); surgu(c+7.05, .06, -.5, .2); kapi_s(c+7.4, .10, -.5, .2)
     q = .52; ezgi(KIS, c+.4, q, 0, 8, cal=lambda n, t, g, p: piyano(n, t, g, p, sert=.35), g=.105, okt=-1); vals(KIS_A, c+.4, q, 0, 5, .07); akor(('D2', 'A2'), c, 8, .045, atak=2., birak=2.)
 def c02(o):
-    a = o+s0('C02'); e = o+s0('C04')-.8; ef(alcak(gur(int((e-a+1)*SR)), 170)*zarf(int((e-a+1)*SR), 1., 1.), a-.7, .10, 0, .05); tekerlek(a-.7, e-a+1, .05, -.2, .2); at_yur(a-.6, e-a+.6, .215, .055, 0, .1)
+    a = o+s0('C02'); e = o+s0('C04')-.8; ef(alcak(gur(int((e-a+1)*SR)), 170)*zarf(int((e-a+1)*SR), 1., 1.), a-.7, .035, 0, .05); tekerlek(a-.7, e-a+1, .05, -.2, .2); at_yur(a-.6, e-a+.6, .215, .055, 0, .1)
     k0, k1 = kel('C02', 'parmağıyla')-.6, kel('C02', 'Yanındaki')-.1; [buz_kazi(o+k0+(k1-k0)*i/12, (k1-k0)/12*.82, .10*(.8+.4*(i % 2)), -.15) for i in range(12)]
     y = o+kel('C02', '"Yapmayın'); yayli('D3', a, y-a, .026, -.3, atak=2.); yayli('F3', y-.1, 5.6, .024, .2, atak=.3, birak=1.6); yayli('C#4', y+.1, 4.6, .016, .4, atak=.6, birak=1.6); piyano('A1', y+.05, .16, -.2, 5.); g = o+s0('C03'); piyano('D3', g+.4, .10, 0, 5., sert=.2); piyano('F4', g+1.6, .08, .2, 5., sert=.2); piyano('E4', g+2.6, .07, .2, 5., sert=.2)
 def c04(o):

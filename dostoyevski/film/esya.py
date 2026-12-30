@@ -14,6 +14,7 @@ def kenar(b, m=26, w=2.4, al=.85, koseli=True):
         for x, y, sx, sy in ((m+20, m+20, 1, 1), (W-m-20, m+20, -1, 1), (m+20, H-m-20, 1, -1), (W-m-20, H-m-20, -1, -1)): b.save(); b.tasi(x, y); b.olc(sx, sy); sus(b, 14, 16, .55, 0, -1, 2.6, al); b.save(); b.don(math.pi/2); sus(b, 14, -16, .55, 0, 1, 2.6, al); b.restore(); b.restore()
 def cerceve(b, kalan=1., al=.95, m=20, boya=True, u0=0.):
     """Kutunun kapağı: dışta siyah lake, içte altın çift tel. kalan 0-1: beş dakikanın saati; tel saat yönünde söner."""
+    if b.yak: b.save(); b.sabit(); y_, b.yak = b.yak, None; cerceve(b, kalan, al, m, boya, u0); b.yak = y_; b.restore(); return
     ic = dik(m+8, m+8, W-m-8, H-m-8, 30); d = skia.Path(); d.addRect(skia.Rect.MakeLTRB(-40, -40, W+40, H+40)); d = skia.Op(d, ic, skia.PathOp.kDifference_PathOp)
     if boya: b.sis(d, (0, 0, 0), .55, 16); b.boya(d, LAKE, doku=None, h=0)
     for e, w, c in ((0, 3.4, 1.), (9, 1.4, .8)):

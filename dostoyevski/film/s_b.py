@@ -188,7 +188,7 @@ def _kanat(b):
 def kapi(t, S):
     """Koridorda ayak sesleri; kapı altından ışık, geçen gölgeler; sonra kapı açılır, bahar paltosu gelir."""
     b = Lake(S); a = s0('B05'); ac = sm(t, s0('B06')+.15, s0('B06')+1.3); g = .55+.45*sm(t, kel('B05', 'Kapılar'), kel('B05', 'Kapılar')+.25)*(1-sm(t, kel('B05', 'kapanıyordu')+.5, kel('B05', 'kapanıyordu')+.7)); gl = [((t-a+.8*i)*.40) % 1 for i in range(3)]
-    m = kel('B06', 'geri verdiler'); yk = sm(t, m-.6, kel('B06', 'Nisandı')+.2); yk = yk*yk; b.save(); kamera(b, lerp(lerp(960, 990, sm(t, a, s0('B06'))), 1257, sm(yk, 0, .5)), lerp(lerp(545, 560, sm(t, a, s0('B06'))), 474, sm(yk, 0, .5)), lerp(1.03, 1.11, sm(t, a, s0('B06')))*math.exp(yk*math.log(6.1))); kat(b, 'kapi', _kapi, 1. if yk <= 0 else 2.)
+    m = kel('B06', 'geri verdiler'); yk = sm(t, m-.15, kel('B06', 'Nisandı')+.2); yk = yk*yk; b.save(); kamera(b, lerp(lerp(960, 990, sm(t, a, s0('B06'))), 1257, sm(yk, 0, .5)), lerp(lerp(545, 560, sm(t, a, s0('B06'))), 474, sm(yk, 0, .5)), lerp(1.03, 1.11, sm(t, a, s0('B06')))*math.exp(yk*math.log(6.1))); kat(b, 'kapi', _kapi, 1. if yk <= 0 else 2.)
     ic = egri([(1080, 1006, 's'), (1080, 380), (1140, 190), (1330, 120), (1520, 190), (1580, 380), (1580, 1006, 's')])
     if ac > 0:
         b.boya(ic, rgb('6a4120'), doku='tem', ton=('r', 1380, 420, 520, rgb('f3b95a'))); b.save(); b.kirp(ic); b.isik(daire(1380, 420, 380), (255, 180, 80), .35*ac, 110); gardiyan(b, t, ac); b.restore()
@@ -223,7 +223,7 @@ def bahar(t, S):
     for i in range(16): x = 60+122*i; cicek(b, x, 1110+16*math.sin(i*2.), 1.5+.5*math.sin(i*1.7), i+2, sm(t, a+.05*i*.6, a+.8+.05*i*.6), t)
     b.restore()
     if g > 0:                                                                              # palto üstünde: hücre karanlığı geri gelir
-        c = Lake(S); c.save(); kamera(c, 960, 545, 1.03); kat(c, 'kapi', _kapi); c.sis(daire(1100, 500, 800, 600), rgb('6a4120'), .5, 160); bust(c, 900, 470, 1.75, col=BAHAR, boyun=NAR, uz=700); bas_(c, 912, 476+3*math.sin(t*1.5), 1.75, 1, .05, 'dos', kc=(14, 9, 9), golge=.7, bak=(.1, .9*(1-sm(t, s1('B06')-.6, s1('B06')))), goz=.8*goz_kirp(t, 8), kas=.2, gul=.15); bkol(c, 900, 470, 1.75, 1, -1, (-240, 480), (-40, 330), BAHAR, 'gevsek', ela=-.5); c.restore(); cerceve(c)
+        c = Lake(S); c.save(); kamera(c, 960, 545, 1.03); kat(c, 'kapi', _kapi); c.sis(daire(1100, 500, 800, 600), rgb('6a4120'), .5, 160); bust(c, 900, 470, 1.75, col=BAHAR, boyun=NAR, uz=700); bas_(c, 912, 476+3*math.sin(t*1.5), 1.75, 1, .05, 'dos', kc=(14, 9, 9), golge=.7, bak=(.1, .9*(1-sm(t, s1('B06')-.6, s1('B06')))), goz=.8*goz_kirp(t, 8), kas=.2, gul=.15); bkol(c, 900, 470, 1.75, 1, -1, (-240, 470), (-52, 336), BAHAR, 'gevsek', els=1.28, ela=-.5); c.restore(); cerceve(c)
         cerceve(b); return b, dict(GUN_L), c, dict(GECE_L, noktalar=[(1700, 420, 340, 1100, (2.2, 1.45, .8))]), g
     cerceve(b); return b, dict(GUN_L)
 PLAN = [('kale', s0('B01')-1., kale, dict(sure=1.2, merkez=(1660, 660), en=460)), ('hucre', s1('B01')+.35, hucre, dict(sure=1.3, merkez=(960, 540), en=420)), ('bahce', s0('B03')+3.3, bahce, dict(sure=1.5, merkez=(960, 540))), ('fidan', kel('B03', 'On yedincisi')-.1, fidan, dict(sure=1.2, merkez=(1350, 800), en=460)),

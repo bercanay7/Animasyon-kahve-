@@ -21,7 +21,7 @@ def _kilise(b):
 def kubbe(b, g=0., X=1140):
     """Yaldızlı kubbe; tepesi düz topuz. g: ışıma."""
     k = egri([(X-92, 304, 's'), (X-88, 230), (X-52, 164), (X, 128), (X+52, 164), (X+88, 230), (X+92, 304, 's'), (X, 314)]); b.altin(k, dolu=True, h=10); [b.cizgi(egri([(X+j*27, 304), (X+j*24, 214), (X+j*3, 132)], False), rgb('6a4212'), 2., .7, 0) for j in range(-3, 4)]; b.altin(kalem([(X, 134), (X, 96)], 12, 5), dolu=True, h=5); b.altin(daire(X, 92, 9), dolu=True, h=6)
-    if g > 0: b.isik(k, (255, 200, 110), .26*g, 2); b.isik(daire(X+34, 200, 100), (255, 200, 120), .42*g, 40); [b.isik(kalem([(X+34, 200), (X+34+L_*math.cos(a), 200+L_*math.sin(a))], 7, .5), (255, 226, 160), .8*g, 1.5) for a, L_ in ((-.3, 210), (2.84, 170), (1.3, 150), (-1.84, 190), (.55, 90), (3.7, 90))]
+    if g > 0: b.isik(k, (255, 200, 110), .26*g, 2); b.isik(daire(X+34, 200, 100), (255, 200, 120), .42*g, 40); b.isik(daire(X+30, 206, 150), (255, 214, 140), .30*g, 60); [b.isik(kalem([(X+j*24+4, 150+14*abs(j)), (X+j*30+6, 214), (X+j*27+4, 292)], 9-1.5*abs(j-1), 2), (255, 236, 180), .75*g*(1-.22*abs(j-1)), 3) for j in (-1, 0, 1, 2)]
 def dumanlar(b, t, g=1.):
     """Bacalardan dimdik yükselen pembe duman (hava donuk)."""
     for j, (x, y) in enumerate(((-180, 470), (120, 452), (420, 466), (1390, 460), (1720, 440), (2060, 462))):

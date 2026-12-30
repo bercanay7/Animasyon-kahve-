@@ -45,10 +45,10 @@ geri0, geri1, geri2, geri3, geri4 = GB
 def gormezdi(t, S):
     """L04: başı önde yürür; altın küçük şeyler yanından geçer, görmez."""
     b = Lake(S); a = s0('L04'); e = s1('L04'); y = kel('L04', 'İnsan'); cx = 600+(t-a+1)*150; kat(b, 'geceg', _geceg); b.save(); b.tasi(960, 540); b.olc(1.12); b.tasi(-960, -600); dizi_sar_(b, 'evler', _evler, cx*.7, 1.6); dizi_sar_(b, 'cadde_kar', _cadde_kar, cx, 1.6); b.restore(); X = 700
-    for i, (x0, yy, r) in enumerate(((1250, 860, 1), (1750, 330, 4), (2250, 900, 0), (2700, 420, 1), (3150, 300, 4))):
-        x = x0-(t-a+1)*(150+30*(i % 2)); g = .5+.5*math.sin(t*2+i)
+    for i, (x0, yy, r) in enumerate(((1250, 900, 1), (1750, 330, 4), (2250, 760, 0), (2700, 930, 1), (3150, 300, 4))):
+        x = x0-(t-a+1)*168; g = .5+.5*math.sin(t*2+i)
         if not -200 < x < W+200: continue
-        b.isik(daire(x, yy, 90), (255, 200, 110), .30+.12*g, 30); (serce(b, x, yy+30, 1.5, -1, t, i) if r == 1 else ari(b, x, yy, 1.3, t, 0) if r == 4 else kristal(b, x, yy, 46, 1, .2))
+        b.isik(daire(x, yy, 90), (255, 200, 110), .30+.12*g, 30); (serce(b, x, yy+30, 1.05, -1, t, i) if r == 1 else ari(b, x, yy, 1.3, t, 0) if r == 4 else kristal(b, x, yy, 46, 1, .2))
     adam(b, X, 1010, 1.10, 1, 'yasli', CEKETY, uz=1250, yur=cx/44., basa=.24, egil=.05, kol1=((-230, 480), (60, 560)), kol2=((230, 480), (200, 600)), el1='tut', ifade=dict(goz=.5*goz_kirp(t, 4), bak=(.3, .9), kas=.15, cat=.5, gul=-.2, golge=.4)); nefes(b, X+110, 330, t, .9, a=.5, tohum=3); kar_yag(b, t, 140, 78, 70, (2, 6), -90, .9); cerceve(b); return b, dict(GECEK, kr=(.66, .66, .82), ort=(.32, .32, .44))
 def saklayanlar(t, S):
     """L05: üç pencere, üç kişi; her biri onun unuttuğu bir şeyi tutuyor."""
