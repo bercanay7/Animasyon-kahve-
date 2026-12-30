@@ -131,7 +131,7 @@ def gulus(b, x, y, s, yon=1, a=0., u=1., don=0., en=.98):
     b.boya(daire(-34+d, 26, 24, 16), (214, 96, 70), .30*u, 9); b.boya(daire(66+d, 24, 14, 13), (214, 96, 70), .28*u, 8); b.restore()
 def yikan(t): a = kel('L03', '"Gel')+.30; return a, a+.55, a+1.15                              # avuç kalkar, yüzde, iner
 def serit_cam(t):
-    A = [(T_goz()-.3, (940, 580, 1.08)), (T_bay(), (930, 590, 1.20)), (T_bay()+1.0, (2230, 560, 1.04)), (T_yak(), (2280, 560, 1.10)), (T_yak()+1.05, (3990, 560, 1.0)), (kel('L02', 'haberi'), (4000, 548, 1.05)), (T_l3()+.1, (4010, 560, 1.03)), (T_l3()+1.0, (4470, 545, 1.08)), (T_l4(), (4440, 530, 1.22))]
+    A = [(T_goz()-.3, (940, 580, 1.08)), (T_bay(), (930, 590, 1.20)), (T_bay()+1.0, (2230, 560, 1.04)), (T_yak(), (2280, 560, 1.10)), (T_yak()+1.05, (3990, 560, 1.0)), (kel('L02', 'haberi'), (4000, 548, 1.05)), (T_l3()+.1, (4010, 560, 1.03)), (T_l3()+1.0, (4390, 545, 1.08)), (T_l4(), (4396, 532, 1.15))]
     for (a, p), (c, q) in zip(A[:-1], A[1:]):
         if t < c: u = sm(t, a, c); return tuple(lerp(x, y, u) for x, y in zip(p, q))
     return A[-1][1]
@@ -175,7 +175,8 @@ def yakub_(b, t, u4):
     """Atına su veren, sonra babasına hazırlanan Yakub."""
     y, l3 = kel('L02', 'öteki'), T_l3(); don_ = l3+1.05; dn = math.cos(math.pi*ln(t, don_, don_+.26)); yo = -math.copysign(max(.42, abs(dn)), dn); sag = t > don_+.13
     e = t*2.0; kf = 1-sm(t, l3+.45, l3+1.02)
-    if u4 < .55: at(b, 3300, 1200, 1.62, 1, .15, col=KULA, yele=rgb('4a2f1e'), yur=0., bas=.10+.05*math.sin(t*5.2)+.10*(1-kf), boyun=.13+.02*math.sin(t*2.6), kulak=.5*math.sin(t*1.7)**4, ortu=rgb('2f6f7a'), dizgin=rgb('2f6f7a'), goz=.95*kirp_goz(t, y+1.4, y+3.3), t=t, tohum=7)
+    at_ad = ln(t, l3+.10, l3+1.0)                                                          # at da sahibinin ardından bir iki adım atar: boynu kadrajda kalır
+    if u4 < .55: at(b, 3300+96*sm(at_ad), 1200, 1.62, 1, .15+5.2*at_ad, col=KULA, yele=rgb('4a2f1e'), yur=.45*math.sin(math.pi*at_ad), bas=.10+.05*math.sin(t*5.2)+.10*(1-kf), boyun=.13+.02*math.sin(t*2.6), kulak=.5*math.sin(t*1.7)**4, ortu=rgb('2f6f7a'), dizgin=rgb('2f6f7a'), goz=.95*kirp_goz(t, y+1.4, y+3.3), t=t, tohum=7)
     X, Y = 4300, 470; g1 = sm(t, kel('L02', 'Yakub.')-.15, kel('L02', 'Yakub.')+.2)*(1-sm(t, kel('L02', 'haberi')-.1, kel('L02', 'haberi')+.3)); w0, w1, w2 = yikan(t); av = sm(t, w0, w1-.1)*(1-sm(t, w2, w2+.25)); yk = sm(t, w2+.20, w2+.45)
     ifd = dict(gul=.75, cat=-.25, bak=((.75*(1-g1)-.05*g1 if not sag else lerp(.8, .15, yk)), .35*(1-g1)*(1-sag)), goz=(1.08+.10*g1)*kirp_goz(t, y+.95, y+2.6, l3+.5, w2+.6)*(1-.95*av), kas=.25+.35*g1+.3*sag*(1-av), don=-.2*g1)
     if sag:

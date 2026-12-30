@@ -18,7 +18,7 @@ def bat(t):
     a, e = T_dk(), K('dikti')+.15; u = ln(t, a, e)*N; i = min(N-1, int(u)); f = min(1., u-i); return i+f, (sm(f, .15, .62)*(1-sm(f, .74, 1.)) if t < e else 1.*sm(t, e, e+.3)*(1-sm(t, T_ks()+.25, T_ks()+.8)))
 def kam(t): return kf(t, (T0()+.2, (690, 563, .487)), (K('terzisiydi')+.1, (960, 545, .98)), (K('oturup')-.2, (975, 535, 1.10)), (K('sökülen')+.1, (980, 610, 1.62)), (T_ks()+.1, (985, 620, 1.74)), (T_ks()+.75, (955, 600, 1.34)), (T_ks()+1.7, (960, 640, 1.13)), (T_ks()+3., (960, 644, 1.12)))
 def terzi(b, t):
-    cx, cy, z = kam(t); T = T0(); d, c = bat(t); ks = T_ks(); b.save(); b.tasi((960-cx)*.0, 0); kamera(b, cx, cy, z); oda(b)
+    cx, cy, z = kam(t); T = T0(); d, c = bat(t); ks = T_ks(); b.save(); b.tasi(1920, 0); b.olc(-1, 1); kamera(b, cx, cy, z); oda(b)                      # ayna: Çamurlu'da aynı terzi aynı kolu aynı yandan tutar
     [bos_yer(b, x, 560, .62, .85, kal=1.15) for x in (-300, 40, 1640, 1980)]                # gidenlerin yeri teyelli kalmış
     ye = sm(t, ks+.35, ks+.95); bk = kf(t, (T, (.2, .55)), (K('biri'), (.2, .55)), (K('terzisiydi')+.3, (.85, .25)), (K('Belki'), (.85, .30)), (K('Musa')-.2, (.75, .75)), (ks+.4, (.75, .75)), (ks+.8, (.85, .10)))
     yarim(b, 'musa', MX, MY+3*math.sin(t*1.3), MS, 1, .03+.03*ye, uz=520, bak=bk, kas=.25+.2*ye, cat=lerp(.45, -.35, sm(t, K('Saruca')-.1, K('oturup'))), gul=lerp(-.3, 1.5, ye), goz=lerp(.92, .74, sm(t, K('Belki'), K('sökülen')))*kirp_goz(t, T+1.4, K('Saruca')+.6, K('kolunu')+.2, ks+1.5))
@@ -43,8 +43,8 @@ def terzi(b, t):
     # makas: sofradan kalkar, ipliği keser
     m = sm(t, ks-.75, ks-.15)*(1-sm(t, ks+.45, ks+1.05)); hx, hy = lerp(1330, 1252, m), lerp(792, 716, m); ax, ay = lerp(1.62, 1.571, m), .0; ag = .24*(1-sm(t, ks-.10, ks+.02))*m+.03          # makas masanın hizasında, terzinin boynundan uzakta
     makas(b, hx-20, hy-20*(1-m), .62, -1.571+.10*(1-m), ag); (b.kat(sm(ge, .90, .995)), kol(b, [(xs+140, 700), (xs+240, 846), (hx+92, hy+6)], 84, 50, C['kaf'], h=186, ten=te, els=1.9, a=math.pi+.1), b.restore()) if ge > .9 else None
-    ad = sm(t, K('Saruca')-.1, K('Saruca')+.4)*(1-sm(t, K('oturup')-.35, K('oturup')+.05)); (adlik(b, 'Terzi Saruca', 1250, 268, rgb('8e3b46'), ad, 50) if ad > 0 else None); b.restore(); return cx, cy, z
+    ad = sm(t, K('Saruca')-.1, K('Saruca')+.4)*(1-sm(t, K('oturup')-.35, K('oturup')+.05)); ((b.save(), b.tasi(1250, 0), b.olc(-1, 1), b.tasi(-1250, 0), adlik(b, 'Terzi Saruca', 1250, 268, rgb('8e3b46'), ad, 50), b.restore()) if ad > 0 else None); b.restore(); return cx, cy, z
 def L_(t, q):
-    cx, cy, z = q; ti = 1+.05*math.sin(t*11)*math.sin(t*3.7); return isik_((.42, -.62, .62), (.66, .60, .66), (.19, .19, .30), (.05, .05, .08), [((1492-cx)*z+960, (720-cy)*z+540, 180*z, 860*z, tuple(1.05*ti*v for v in (1.0, .60, .27)))], (960, 200, 1300, ((150, 130, 160), (80, 74, 116), (24, 26, 54)), (0, .4, 1), .45), 1.14, ruz=.15, parla=.6)
+    cx, cy, z = q; ti = 1+.05*math.sin(t*11)*math.sin(t*3.7); return isik_((-.42, -.62, .62), (.66, .60, .66), (.19, .19, .30), (.05, .05, .08), [(960-(1492-cx)*z, (720-cy)*z+540, 180*z, 860*z, tuple(1.05*ti*v for v in (1.0, .60, .27)))], (960, 200, 1300, ((150, 130, 160), (80, 74, 116), (24, 26, 54)), (0, .4, 1), .45), 1.14, ruz=.15, parla=.6)
 def sahne(t, S): b = Bez(S); q = terzi(b, t); return b, L_(t, q), None
 kare = kareci(sahne)

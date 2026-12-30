@@ -22,7 +22,7 @@ def uc(b, t):
     """Perdenin esen ucu: kutunun ön kenarından çıkar, Musa'nın eline dolanır."""
     a = K11('karar')-.9; u = sm(t, a, a+1.1); tt = sm(t, K11('karar')+.35, K11('karar')+.75)
     if u <= 0: return
-    w = [(1-.8*tt)*math.sin(t*5.2+i*1.1) for i in range(5)]; X0, Y0 = -150, KY_-205; TP = (X0+30, Y0-96); Hx, Hy = lerp(X0-150*u, ELX-4, tt), lerp(Y0+30+20*w[2], ELY, tt); Ex, Ey = lerp(X0-96*u, ELX-30, tt), lerp(Y0+112+14*w[3], ELY+84+5*w[3], tt); O = [TP, ((TP[0]+Hx)/2-8*u, (TP[1]+Hy)/2-10+10*w[0]), (Hx, Hy), ((Hx+Ex)/2-6, (Hy+Ey)/2+4*w[1]), (Ex, Ey)]
+    w = [(1-.8*tt)*math.sin(t*5.2+i*1.1) for i in range(5)]; X0, Y0 = -150, KY_-205; TP = (X0+30, Y0-96); Hx, Hy = lerp(X0-46*u, ELX-4, tt), lerp(Y0+30+20*w[2], ELY, tt); Ex, Ey = lerp(X0-26*u, ELX-30, tt), lerp(Y0+112+14*w[3], ELY+84+5*w[3], tt); O = [TP, ((TP[0]+Hx)/2-8*u, (TP[1]+Hy)/2-10+10*w[0]), (Hx, Hy), ((Hx+Ex)/2-6, (Hy+Ey)/2+4*w[1]), (Ex, Ey)]
     p = egri(O+[((Ex+X0)/2+16, (Ey+Y0+110)/2+4), (X0+30, Y0+104)]); b.parca(p, BORDO, 'kadife', 92, 24, 16); [b.kivrim([(X0+26, Y0-60+48*k), ((Hx+X0)/2+8, (Hy+Y0)/2-14+20*k+5*w[k]), (Hx+8, Hy+4*k)], 13, 11, p) for k in range(4)]; b.kordon(egri(O, False), ALTIN, 6)
 ELX, ELY = -148, KY_-208                                                                   # perdeyi tutan elin yeri
 def yol_(b, t):

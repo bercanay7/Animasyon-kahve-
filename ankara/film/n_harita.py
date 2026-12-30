@@ -29,6 +29,13 @@ def _sabit(b):
         p = egri(P); M = merkez(P); b.save(); b.tasi(0, -9); b.parca(p, col, 'kadife', 42, 34, 24)
         if col is SUL: b.save(); b.kirp(p); [gunes_(b, M[0]+dx, M[1]+dy, 25, ALTIN, rgb('7a1626'), 46, 24) for dx, dy in ((-170, -34), (-60, 24), (52, -36), (160, 22), (-172, 80), (54, 90), (-60, -100))]; b.restore()
         b.dikis(egri([tuple(M+(np.array(q)-M)*.92) for q in P]), kar(col, KEMIK, .5), 15, 10, 4.6, 1.); b.kordon(p, ALTIN, 7, h=5); b.restore()
+def bursa_yesil(b, t):
+    """Bursa son görüldüğünde Mehmed'indi; kızıl kollu el değince parça elin altından kızarır."""
+    u = ln(t, T_el()-.02, T_el()+.75)
+    if u >= 1: return
+    p = egri(BUR); M = merkez(BUR); b.save()
+    if u > 0: R = 330*sm(u); q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(560, 200, 1140, 700)); q.addCircle(900, 462, R); q.setFillType(skia.PathFillType.kEvenOdd); b.kirp(q)
+    b.tasi(0, -9); b.parca(p, MEH, 'kadife', 46, 34, 24); b.dikis(egri([tuple(M+(np.array(q_)-M)*.92) for q_ in BUR]), kar(MEH, KEMIK, .5), 19, 10, 4.6, 1.); b.kordon(p, ALTIN, 7, h=5); b.restore()
 def zemin(b, t):
     bas(b, 'hrarka', s_g._hr_arka, 1.3, pay=290); bas(b, 'uysabit', _sabit, 1.9, pay=60)
     for j, (P, col, dx, dy) in enumerate(BEY): M = merkez(P); s_g.sancakcik(b, M[0]+dx-4, M[1]+dy+34, rgb(col), t, j, 1.35 if j == 3 else 1.)
@@ -51,7 +58,7 @@ def kizil_el(b, t):
     vu = 10*math.exp(-6*max(0, t-T_el()-.05))*math.sin(26*max(0, t-T_el()-.05)); q = A_('elindeydi,'); vu += 12*max(0, math.sin((t-q)*13))*(q < t < q+.48); x, y = lerp(640, 896, u), lerp(-60, 462, u)-vu; b.boya(daire(x+20, y+22, 92, 40), (20, 6, 16), .34*u, 14); K = KIM['suleyman']; kol(b, [(x-560, y-560), (x-250, y-190), (x-46, y-30)], 168, 104, K['kaf'], h=120, ten=K['y']['ten'], els=4.0, a=.12, tut=False)
 def guney(b, t):
     T = T0(); a, dr, on, gu, da = T+.35, T_el()+.10, A_('uzun')+.10, A_('güneye'), T_da(); u, v = sm(t, a, dr), sm(t, on-.35, da-.02)
-    cx, cy, cz = kf(t, (T, (1180, 460, 1.34)), (dr, (1070, 450, 1.72)), (on-.30, (1064, 456, 1.80)), (gu+.35, (1140, 600, 1.72)), (da, (1218, 716, 2.10)), (da+.8, (1230, 754, 2.7))); b.save(); kamera(b, cx, cy, cz); zemin(b, t)
+    cx, cy, cz = kf(t, (T, (1180, 460, 1.34)), (dr, (1070, 450, 1.72)), (on-.30, (1064, 456, 1.80)), (gu+.35, (1140, 600, 1.72)), (da, (1218, 716, 2.10)), (da+.8, (1230, 754, 2.7))); b.save(); kamera(b, cx, cy, cz); zemin(b, t); bursa_yesil(b, t)
     mehmed_(b, t, T+1.5)
     kizil_el(b, t)
     kunye(b, 'Karaman', 1304, 622, rgb('2f7a86'), t, gu-.35); iz(b, KISA, u); iz(b, GUNEY, v); du = sm(t, dr+.15, dr+.45)*(1-sm(t, on-.45, on-.2))
@@ -88,11 +95,12 @@ def uzanan(b, t):
     """Kısa yolu kapatan el, bu kez denizin öte yanına: kol uzadıkça uzar, parmaklar beyin kıyısına değer."""
     u = sm(t, T_uz(), T_uz()+.80)*(1-sm(t, T_ce(), T_ce()+.60))
     if u <= .01: return
-    x, y = lerp(506, 676, u), lerp(204, 62, u)+4*math.sin(t*9)*sm(t, T_uz()+.8, T_uz()+1.); K = KIM['suleyman']; b.boya(serit(ornek([(470, 232), (lerp(490, 586, u), lerp(240, 206, u)), (x+6, y+22)], 20), 34), (20, 6, 16), .30*u, 10); kol(b, [(456, 206), (lerp(484, 580, u), lerp(222, 176, u)), (x-26, y+26)], 46, 42, K['kaf'], h=70, ten=K['y']['ten'], els=1.75, a=-.75, tut=False)
+    dn = sm(t, T_ce(), T_ce()+.34); x, y = lerp(506, 676, u), lerp(lerp(204, 222, dn), 62, u)+118*dn*math.sin(math.pi*min(1, u*1.05))+4*math.sin(t*9)*sm(t, T_uz()+.8, T_uz()+1.);     # çekilirken el aşağı iner, havada açık el kalmaz
+    K = KIM['suleyman']; b.boya(serit(ornek([(470, 232), (lerp(490, 586, u), lerp(240, 206, u)), (x+6, y+22)], 20), 34), (20, 6, 16), .30*u, 10); kol(b, [(456, 206), (lerp(484, 580, u), lerp(lerp(222, 236, dn), 176, u)+58*dn*math.sin(math.pi*min(1, u*1.05))), (x-26, y+26)], 46, 42, K['kaf'], h=70, ten=K['y']['ten'], els=1.75, a=lerp(-.75, .9, dn*(1-u)), tut=False)
 def kuzey_sabit(b, t, a):
     from s_e1 import gen
-    gen(b, 'kzdeniz', _kuzey_deniz, 1960, 560, 1.7, 0, -420); romanya(b, t, a); c = T_ce(); uk = sm(t, T_uz()-.10, T_uz()+.06)*(1-sm(t, c+.52, c+.66)); d = sm(t, c+.2, c+.8); k = sm(t, T_uz(), T_uz()+.3)*(1-d)                 # uzanan kolu ayrı çizilir, bedendeki kol onun altında kalır
-    b.boya(daire(456, 396, 76, 15), (20, 6, 16), .4, 9); boydan(b, 'suleyman', 430, 392, .50, 1, dict(bak=(lerp(.75, .7, d), lerp(-.4, .55, d)), kas=.5*k, goz=kirp_goz(t, a+.8, c+1.2)), t=t, kol1=((-40, 62), (-6, 104)), kol2=((lerp(44, 34, uk), lerp(66, 16, uk)), (lerp(30, 62, uk), lerp(112, 6, uk))))
+    gen(b, 'kzdeniz', _kuzey_deniz, 1960, 560, 1.7, 0, -420); romanya(b, t, a); c = T_ce(); d = sm(t, c+.2, c+.8); k = sm(t, T_uz(), T_uz()+.3)*(1-d)                 # uzanan kolu ayrı çizilir, bedendeki kol onun altında kalır
+    b.boya(daire(456, 396, 76, 15), (20, 6, 16), .4, 9); boydan(b, 'suleyman', 430, 392, .50, 1, dict(bak=(lerp(.75, .7, d), lerp(-.4, .55, d)), kas=.5*k, goz=kirp_goz(t, a+.8, c+1.2)), t=t, kol1=((-40, 62), (-6, 104)), kol2=None if T_uz()+.05 < t < c+.54 else ((44, 66), (30, 112)))
 def sancaklar_(b, t):
     """Kıyının ardından kalkan sarı sancaklar."""
     asl = B_('asker')

@@ -56,6 +56,12 @@ def dovus(b, t):
         if 0 < w < 1: ox = X+(210 if yo > 0 else -210); [b.isik(serit(ornek([(ox+30*math.cos(k*1.05), 560+30*math.sin(k*1.05)), (ox+(60+130*w)*math.cos(k*1.05), 560+(60+130*w)*math.sin(k*1.05))], 5), 7*(1-w)+1), (255, 236, 170), .95*(1-w), 1.5) for k in range(6)]
     [bulut(b, 460+230*i+40*math.sin(t*1.3+i), 1040-(i % 3)*34, .44+.1*(i % 2), kar(rgb('b89a62'), rgb('dcc79a'), (i*.37) % 1), .9, 'kece', tohum=i+360, ic=rgb('eedcb4'), h=130, n=6) for i in range(6)]; b.restore()
 def gx(q): s_ = K1('saplandı'); return kd(q, (Tc()-.4, 700), (s_-.55, 2330), (s_-.1, 2520), (s_+.4, CX_), (s_+99, CX_))
+DIK_ = rgb('8a3418')
+def dikis5(b, a, c, w, k=1., h=80, n=5):
+    """Saruca'nın o akşamki dikişi, küçük boyda: a'dan c'ye kolun üst yüzünde n kısa ilmek."""
+    dx, dy = c[0]-a[0], c[1]-a[1]; L = math.hypot(dx, dy); nx, ny = -dy/L*w/2, dx/L*w/2
+    for i in range(n): u = (i+.5)/n; x, y = a[0]+dx*u, a[1]+dy*u; b.kordon(yol([(x-nx, y-ny), (x+nx, y+ny)]), DIK_, 4.6*k, h=h, met=0)
+def MKOL(b, x, y): b.save(); b.tasi(x, y); b.olc(.92); dikis5(b, (-84, -382), (-110, -336), 30, 1.15, 60); b.restore()          # ayaktaki Musa'nın kolundaki dikiş
 def at_binek(b, t, u, bat, el=0., yum=0., sagis=0.):
     """Çamurdaki at. u: sırması sökülür, düz beze iner."""
     x = gx(t); v = min(1., abs(gx(t+.03)-gx(t-.03))/.06/900.); f = t*10; s = 1.0; ck = bat*(1-u)*(t < Tm()); b.save(); b.tasi(x, CY_+72*bat); b.don(.10*bat+.03*math.sin(t*5.2)*ck+.05*u); b.olc(s, s*(1-.22*sm(u))); A = dict(faz=f*(1-.55*bat), yur=max(.10, v)+.30*ck, kos=v*(1-bat), t=t, bas=.25*bat+.35*u, tohum=2)
@@ -64,7 +70,7 @@ def at_binek(b, t, u, bat, el=0., yum=0., sagis=0.):
         if u > 0: R_ = 60+640*u; q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(-900, -900, 900, 300)); q.addCircle(-150, -80, R_); q.setFillType(skia.PathFillType.kEvenOdd); b.save(); b.kirp(q)
         at(b, 0, 0, 1, 1, col=DORU, ortu=rgb('7a4a1c'), dizgin=KIZIL, goz=1.+.06*bat, boyun=.12, **A); (b.restore() if u > 0 else None)
     K = KIM['musa']; y = dict(K['y']); y.update(cat=lerp(.8, -.2, yum), bak=(lerp(.85, -.75, sagis), lerp(.1, .75, sagis)), kas=.5*yum, goz=lerp(1.05, .95, yum)*kirp_goz(t, K1('terzisi')+.2, K2('Musa')+.3), gul=1.7*yum*(1-u), agiz=.3*bat*(1-sm(t, K1('saplandı')+.4, K1('saplandı')+.9))); kl = ((lerp(30, -56, el), lerp(66, 66, el)), (lerp(92, -128, el), lerp(92, 118, el))); (dizgin_(b, kl[1], .12, A['bas'], 0., KIZIL, 6*math.sin(f)) if el < .05 and u <= 0 else None)
-    binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e') if el < .02 else None, ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u); (b.kat(1-sm(el, .02, .22)), binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e'), ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u), b.restore()) if .02 <= el < .22 else None; b.restore()
+    binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e') if el < .02 else None, ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u, elde=lambda q, p: dikis5(q, (-34+kl[0][0]*.45, -130+kl[0][1]*.45), (-34+kl[0][0]*1.05, -130+kl[0][1]*1.05), 24)); (b.kat(1-sm(el, .02, .22)), binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e'), ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u), b.restore()) if .02 <= el < .22 else None; b.restore()
 def on_camur(b, x, y, u, t):
     b.kat(min(1, u*2.5)); P = egri([(x-560, y+150, 's'), (x-470, y+60-14*u), (x-300, y+26-30*u), (x-120, y+40-22*u), (x+60, y+18-34*u), (x+260, y+34-18*u), (x+450, y+58-10*u), (x+560, y+150, 's'), (x+240, y+190), (x-260, y+190)]); b.parca(P, rgb('5a3a26'), 'kadife', 100, 60, 34); [b.kivrim([(x-440+110*i, y+60), (x-380+110*i, y+92+8*math.sin(t*3+i)), (x-320+110*i, y+56)], 22, 14, P) for i in range(8)]; b.restore()
 def alet(b):
@@ -124,7 +130,7 @@ def gotur(b, t):
     for i, (dx, r_) in enumerate(((-420, MEH), (-640, KIM['bey0']['kaf']))): er(b, X+dx, 900+18*i, .70, 1, f+i, .3, r_, 61+i, t, .5*yr+.06, mizrakli=True)
     for i, (dx, ad) in enumerate(((620, 'evrenos'), (420, 'bey2'), (230, 'bey3'))): atli(b, ad, 2900+dx, 908, .74, -1, 0, .08, 0, at_=dict(col=(KIR, DORU, YAGIZ)[i], ortu=kar(KIM[ad]['kaf'], SIYAH, .25)), ifade=dict(bak=(.7, .3), goz=.9), bin=dict(pelerin=kar(KIM[ad]['kaf'], SIYAH, .15), ruz=.2, kol_=((30, 44), (96, 24))), t=t+i)
     boydan(b, 'mehmed', 2890, 1000, .92, -1, ifade=dict(bak=(.85, 0), goz=1.*kirp_goz(t, e+.2), kas=.2), t=t)
-    boydan(b, 'musa', X+104, 1002, .92, 1, ifade=dict(bak=(.75, lerp(.7, .1, sm(t, K3("Mehmed'e"), e))), cat=.1, kas=.35, goz=.95), t=t, faz=t*6.4, yur=.6*yr, kol1=((-26, 80), (-16, 150)), kol2=((22, 82), (50, 146)), bas=.08); saruca(b, X-70, 1012, .92, 1, t, .6*yr, ifade=dict(bak=(.8, 0), kas=-.1), kol1=((40, 66), (124, 44)), kol2=((50, 62), (140, 40))); b.restore()
+    boydan(b, 'musa', X+104, 1002, .92, 1, ifade=dict(bak=(.75, lerp(.7, .1, sm(t, K3("Mehmed'e"), e))), cat=.1, kas=.35, goz=.95), t=t, faz=t*6.4, yur=.6*yr, kol1=((-40, 76), (-34, 150)), kol2=((22, 82), (50, 146)), bas=.08); MKOL(b, X+104, 1002); saruca(b, X-70, 1012, .92, 1, t, .6*yr, ifade=dict(bak=(.8, 0), kas=-.1), kol1=((62, 70), (148, 92)), kol2=((22, 82), (40, 146))); b.restore()
 CL = isik_((.34, -.78, .54), (1.34, 1.12, .80), (.35, .35, .38), (.15, .12, .06), [], (1300, 160, 1600, ((255, 244, 200), (244, 214, 150), (150, 180, 186)), (0, .42, 1), .75), 1.0, ruz=.45)
 CK = isik_((-.45, -.66, .60), (1.12, 1.0, .82), (.30, .31, .36), (.10, .08, .06), [(1080, 520, 320, 620, (.30, .24, .12))], (700, 200, 1500, ((250, 240, 200), (220, 200, 150), (110, 120, 120)), (0, .42, 1), .5), 1.02, ruz=.2)
 CS = isik_((.44, -.66, .58), (1.06, .92, .80), (.31, .32, .40), (.10, .08, .07), [], (1400, 260, 1600, ((250, 226, 186), (214, 184, 156), (110, 126, 150)), (0, .42, 1), .55), 1.0, ruz=.3)

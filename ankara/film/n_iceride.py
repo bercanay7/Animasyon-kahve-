@@ -37,7 +37,7 @@ def ust(b, t):
     b.parca(daire(ipx, ipy+6, 14), ALTIN, 'sirma', 96, 10, 8); sacak(b, [(ipx-11, ipy+16), (ipx+11, ipy+16)], ALTIN, 54, 8, 4)
     kol(b, [(1190, 850), (900, 985), (640, 905)], 128, 78, rgb('5e1626'), 'kadife', 60, ten=T['y'].get('ten', TEN), manset=ALTIN, els=2.3, a=math.pi-.1)
     yarim(b, 'bayezid', 1390, 560+2*math.sin(t*1.3), 1.16, -1, .03-.03*ba+.06*in_, uz=640, bak=bk, kas=lerp(lerp(.3, .75, ba), .1, in_), cat=lerp(.05, -.45, ba), goz=lerp(lerp(.92, 1.06, ba), .62, in_)*kirp_goz(t, a+1.3, K8('günü')+.1, K8('de')+.1, T_or()+.35), gul=lerp(.8*an, -.8, ba), agiz=.55*ko*an+.34*su*(.6+.4*math.sin(t*9)))
-    if uz_ > .01: hx, hy = lerp(1330, ipx+4, uz_), lerp(1090, ipy-14, uz_); kol(b, [(1590, 1120), (lerp(1430, 1330, uz_), lerp(1120, 960, uz_)), (hx, hy)], 124, 74, rgb('661a2c'), 'kadife', 130, ten=T['y'].get('ten', TEN), manset=ALTIN, els=2.2, a=math.atan2(-120, -150), tut=True)
+    if uz_ > .01: hx, hy = lerp(1330, ipx+4, uz_), lerp(1090, ipy-14, uz_); kol(b, [(1588, 836), (lerp(1600, 1436, uz_), lerp(1080, 1010, uz_)), (hx, hy)], 124, 74, rgb('661a2c'), 'kadife', 130, ten=T['y'].get('ten', TEN), manset=ALTIN, els=2.2, a=math.atan2(-120, -150), tut=True)
     fener(b, 1010, 872, 1.9, 1.)
 def L_(t, q):
     cx, cy, z = q; ti = 1+.05*math.sin(t*11)*math.sin(t*3.7); return isik_((-.10, -.62, .72), (.50, .40, .38), (.17, .14, .19), (.10, .05, .03), [((1010-cx)*z+960, (880-cy)*z+540, 200*z, 960*z, (1.15*ti, .66*ti, .27*ti))], None, 1.10, ruz=.5, parla=.7)
