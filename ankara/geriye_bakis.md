@@ -60,3 +60,10 @@
 - **Ağır sondan sonra kapanış kartı acele etmez.** Karartı 0,4 saniyeydi; şimdi iki saniye karanlıktan yavaş çıkıyor, müziği sözden önce fısıldıyor.
 - **Adın söylenişi sayıyla ölçülür.** "Bayezid" bir cümlede "Be-" diye başlıyordu; ünlünün tınısı (birinci ve ikinci tepe frekansı) bütün çekimlerde ölçülünce elimizdeki öteki çekimin doğru olduğu çıktı, kredi harcanmadı.
 - **Kaç gözle bakılırsa bakılsın son çizim baştan sona izletilir.** Bu yedi kusurun hiçbiri tek karede ya da taramada çıkmamıştı; hepsi iki sahnenin arasında duruyordu.
+
+## Son tarama: aday listesine yakından bakmak (30 Aralık)
+- **Tarama aday verir, hükmü göz verir; göz de önce-sonra ve ısı haritası ister.** Aynı adaylara bir gün önce küçük pencereden bakıp "temiz" demiştim. Önceki kare, sonraki kare ve farkın haritası yan yana konunca otuz kadar gerçek kopma çıktı.
+- **Kopmaların kaynağı altı kalıp:** elin bir duruştan ötekine `if` ile geçmesi (dizgindeki el), hızla açılan pelerinin `g > 0` ile açılması, döngüdeki tozun dolu doğması, iki sahnenin aynı resmi başka saatle çizmesi (rüzgâr ve ışık huzmesi sıçrar), geçişin son karesinde resmin birkaç nokta kayması, bir nesnenin elden bırakıldığı yerden değil sabit bir yerden uçması. Yeni kodda bunların hepsi eşik yerine rampa ile yazılır.
+- **Köşe yarıçapı değişen pencere:** yuvarlak dikdörtgenin uzaklık formülünde iç derinlik terimi yoksa yarıçap sıfıra giderken resim yarı saydam olur (`gecisler.pencere`).
+- **Hangi dilimin değiştiği tahmin edilmez.** Eski ve yeni kodun kareleri küçük boyda özetlenip karşılaştırılınca yeniden çizilecek dilimler kendiliğinden çıkar.
+- **Dış izleyici saniyede bir kare görür.** Sallanan eli "havada duran el" diye okudu. Hızlı ve küçük hareket ona güvenerek denetlenmez, ama tek karede bile doğru okunacak kadar geniş çizilir.
