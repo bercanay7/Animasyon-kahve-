@@ -33,13 +33,13 @@ def ikili_sapka(b):
     """General şapkası: siyah, sırma kenarlı, ak tüylü."""
     p = egri([(-150, -92), (-120, -150), (-30, -232), (60, -222), (140, -140), (168, -84), (90, -110), (0, -118), (-80, -106)]); b.boya(p, rgb('17151d'), h=10, kab=50, doku='duz'); b.altin(p, 5, .95); b.altin(kalem([(36, -122), (52, -176)], 9, 9), dolu=True, h=3)
     for i in range(9): fir(b, ince([(10, -224), (-20+9*i, -262-10*math.sin(i)), (-70+16*i, -250+8*(i % 3))], 13), kar((250, 250, 252), GECE, .1*(i % 3)), .95)
-def suvari(b, t, k, col, atcol, yele=None, xr=452, faz=1.57, yur=.30, bas=0., a=0., ortu=rgb('24365e'), kamci=False, sapka=None, ifade=None, pant=rgb('d9d4d2'), tohum=3):
+def suvari(b, t, k, col, atcol, yele=None, xr=452, faz=1.57, yur=.30, bas=0., a=0., ortu=rgb('24365e'), kamci=False, sapka=None, ifade=None, pant=rgb('d9d4d2'), tohum=3, kusakli=False):
     """Atlı subay, sağa bakar; yerel ölçü 1920x1080. Önce at, sonra ceket eteği, gövde, bacak, dizgin tutan kol, baş."""
     dy = 5*math.sin(t*3)-8*abs(math.sin(faz))*yur; yr, sb = 210+dy, .84; C2 = kar(col, (6, 4, 10), .25); b.sis(daire(xr+110, 1056, 330, 22), rgb('2c3a62'), .55, 14); at(b, xr+108, 1050, 1.80, 1, faz, col=atcol, yele=yele or SIYAH, yur=yur, t=t, tohum=tohum, bas=bas, ortu=ortu); E = lambda *P: egri([(xr+q[0], q[1]+dy, *q[2:]) for q in P]); L_ = lambda *P: egri([(xr+q[0], q[1]+dy) for q in P], False)
     b.boya(E((-150, 470), (-190, 600), (-176, 690), (-90, 676), (10, 610), (70, 540)), C2, h=8, kab=30, doku='kumas'); b.altin(L_((-190, 600), (-176, 690), (-90, 676), (10, 610)), 2.4, .8)
-    bust(b, xr, yr, sb, 1, col, NAR, None, KISI[k]['ten'], yaka='dik', uz=470); b.sis(E((-160, 560), (190, 560), (180, 610), (-150, 610)), (6, 4, 10), .4, 12)
-    b.boya(serit(ornek([(xr+24, 596+dy), (xr+110, 622+dy), (xr+194, 694+dy)], 14), np.linspace(112, 90, 14)), pant, h=10, kab=40, doku='duz'); b.boya(E((-60, 548), (60, 552), (128, 572), (70, 610), (0, 640), (-90, 640)), C2, h=6, kab=24, doku='kumas')
-    b.boya(E((146, 664), (238, 664), (236, 742), (206, 850), (262, 878), (268, 906), (138, 910), (140, 780)), rgb('1c1a22'), h=9, kab=34, doku='duz'); b.altin(L_((146, 668), (192, 680), (238, 668)), 3, .9); b.altin(L_((128, 640), (176, 780), (186, 914)), 5, .8); b.altin(L_((146, 920), (200, 926), (244, 916)), 9, .95)
+    bust(b, xr, yr, sb, 1, col, NAR, None, KISI[k]['ten'], yaka='dik', uz=470); (b.save(), b.kirp(dik(-200, -200, 3000, 575+dy)), sys.modules['s_i'].kusak(b, xr, yr, sb), b.restore()) if kusakli else None; b.sis(E((-160, 560), (190, 560), (180, 610), (-150, 610)), (6, 4, 10), .4, 12)
+    b.boya(serit(ornek([(xr-10, 590+dy), (xr+100, 612+dy), (xr+204, 694+dy)], 14), np.linspace(128, 102, 14)), pant, h=10, kab=40, doku='duz'); b.boya(E((-60, 548), (60, 550), (112, 560), (44, 588), (-20, 640), (-90, 640)), C2, h=6, kab=24, doku='kumas')
+    b.boya(E((146, 672), (200, 652), (258, 668), (252, 744), (222, 846), (290, 874), (304, 906), (146, 912), (144, 780)), rgb('1c1a22'), h=9, kab=34, doku='duz'); b.altin(L_((147, 676), (204, 690), (257, 672)), 3, .9); b.altin(L_((120, 640), (180, 780), (196, 916)), 5, .8); b.altin(L_((150, 922), (214, 928), (280, 916)), 9, .95)
     hx, hy = xr+232, yr+338
     for k_ in (0, 1): Q = [(hx, hy+k_*8), (hx+190, hy+66+k_*14+8*math.sin(t*3)), (xr+610, 556+580*bas+k_*6)]; b.cizgi(egri(Q, False), rgb('8a2028'), 6, 1); b.altin(egri([(x, y-2) for x, y in Q], False), 1.6, .7)
     if kamci: b.boya(kalem([(hx-6, hy+6), (hx-60, hy-90), (hx-150, hy-150)], 6, 2), rgb('3a2418'), h=2, kab=3, doku=None)

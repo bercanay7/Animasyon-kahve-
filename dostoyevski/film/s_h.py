@@ -62,7 +62,7 @@ def ferman(t, S):
 def yuzler(t, S):
     """H03: sevinen yok. Birinin bakışı orada kalır."""
     b = Lake(S); a = s0('H03'); k1 = kel('H03', 'Biri,'); k2 = kel('H03', 'Durov'); u = sm(t, k1-.7, k1+.3)+sm(t, k2-.7, k2+.3); cx = 760*u; b.save(); b.tasi(960, 540); b.olc(1.3); b.tasi(-960-cx*.12+60, -480); meydan_arka(b, t, 960+cx*.12, 1.3, kub=-900); b.restore()
-    for i, k in enumerate(('gri', 'kas', 'durov')):
+    for i, k in enumerate(('gri', 'keske', 'durov')):
         X = 700+900*i-cx*900/760; q = 2.5*math.sin(t*1.4+i)
         if not -400 < X < W+400: continue
         kn = 0 if i == 0 else (sm(t, kel('H03', '"Keşke'), kel('H03', '"Keşke')+.15)*(1-sm(t, kel('H03', 'dedi')-.1, kel('H03', 'dedi'))) if i == 1 else sm(t, kel('H03', '"Bağış'), kel('H03', '"Bağış')+.15)*(1-sm(t, kel('H03', 'diye')-.1, kel('H03', 'diye')))); kn *= max(0, .5+.5*math.sin(t*11.5))*(.6+.4*math.sin(t*4.1)); s = 1.55; gbust(b, X, 480+q, s, 1, ten=KISI[k]['ten'], uz=800); bas_(b, X+8, 484+q, s, 1, (.02, .10, -.03)[i], k, golge=(.55, .4, .3)[i], goz=(1.25, .62*goz_kirp(t, 51), .9*goz_kirp(t, 52))[i], bak=((.0, -.05), (.3, .7), (.8, -.1))[i], kas=(.55, .35, .1)[i], cat=(0, .1, .5)[i], agiz=(.08, .30*kn, .32*kn)[i], gul=(-.1, -.4, -.35)[i])
