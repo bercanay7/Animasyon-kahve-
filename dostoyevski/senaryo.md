@@ -10,7 +10,7 @@
 ## A. Kutu
 - A01 Bu kutuda beş dakika var.
   - RESİM: karanlıkta küçük, siyah, lake bir kutu; üstünden ışık kayar, kapakta altın kızak.
-- A02 Sahibi onları karlı bir meydanda saydı. Ölecekti. İki dakikasını arkadaşlarına ayırdı, iki dakikasını kendine. Kalanında etrafına son bir kez bakacaktı.
+- A02 Bir adam onları karlı bir meydanda saydı. Ölecekti. İki dakikasını arkadaşlarına ayırdı, iki dakikasını kendine. Kalanında etrafına son bir kez bakacaktı.
   - RESİM: kapağın resmi yakınlaşır, kızak durur; meydan, siyah sahne, güneş; altın kenarlık ikiye, ikiye, bire bölünür.
 - A03 O arada içinden şu geçti: Ya ölmesem? Ya hayatımı geri verseler? Her dakikasını sayardım. Bir tekini boşa harcamazdım.
   - RESİM: gözü; gözbebeğinde altın.
@@ -24,7 +24,7 @@
 ## B. Hücre
 - B01 Petersburg, 1849. 22 Aralık, sabahın altı buçuğu. Kalede bir hücre.
 - B02 Sekiz aydır burada. Başlıca suçu, bir toplantıda yasak bir mektubu yüksek sesle okumak.
-- B03 İnsanın elinden her şeyi alınca küçük şeyler büyüyor. Ara sıra bahçeye çıkarıyorlar, ağaçları sayıyor. Ağabeyine yazmış: "Neredeyse on yedi ağaç. Benim için koca bir mutluluk." On yedincisi herhalde fidandı. Akşamları bir mum vermişler, bunu da yazmış: "Bu da ikinci mutluluğum."
+- B03 Elinden her şey alınınca küçük şeyler büyüyor. Ara sıra bahçeye çıkarıyorlar, ağaçları sayıyor. Ağabeyine yazmış: "Neredeyse on yedi ağaç. Benim için koca bir mutluluk." On yedincisi herhalde fidandı. Akşamları bir mum vermişler, bunu da yazmış: "Bu da ikinci mutluluğum."
   - RESİM: on yedi ağaç, on yedincisi fidan.
 - B04 Bir de yazıyor. Bu karanlıkta bir yaz hikâyesi yazdı: güneş, biçilmiş ot, on bir yaşında bir çocuk.
 - B05 O sabah koridorda ayak sesleri vardı. Kapılar açılıyor, kapanıyordu.
@@ -38,9 +38,9 @@
 - C04 Yol uzadıkça uzadı. Hüküm okunacak sanıyorlardı, belki sürgün. Ölüm hiçbirinin aklına gelmemişti.
 
 ## D. Meydan
-- D01 Kapı açıldı. Kar, ve yeni doğmuş bir güneş.
+- D01 Kapı açıldı. Kar ve yeni doğmuş bir güneş.
 - D02 İçlerinden biri sekiz aydır güneş görmemişti. Sarhoş gibi oldum, diye anlatır.
-- D03 Sonra birbirlerini gördüler. Yüzler erimiş, sakallar uzamıştı. Koşup sarıldılar, hepsi bir ağızdan konuşuyordu.
+- D03 Sonra birbirlerini gördüler. Yüzler süzülmüş, sakallar uzamıştı. Koşup sarıldılar, hepsi bir ağızdan konuşuyordu.
 - D04 At üstünde bir general geldi. "Vedalaşmak yok artık!" diye bağırdı. "Dizin bunları!"
 - D05 Halbuki vedalaşmıyorlardı. Merhaba diyorlardı.
 - D06 Meydanın ortasına, karın içine, siyah kumaş kaplı bir sahne kurulmuştu, önünde de üç direk. Yirmi kadar adamı o sahneye çıkardılar.
@@ -121,7 +121,7 @@
 - K02 1866, güneşli bir ekim günü. Yirmi yaşında bir kız kapıyı çaldı: Anna. İşi, söyleneni anında yazıya geçirmekti. Çantasında yeni kalemler vardı.
 - K03 Dostoyevski'nin yine günleri sayılıydı. Ağabeyi ölmüş, borçları ona kalmıştı. Dört haftada bir roman bitirmezse, yazdıklarının hakkını yayıncıya kaptırabilirdi. Ortada tek satır yoktu.
 - K04 Yazdıracağı yerde çay söyledi, hiç tanımadığı bu kıza o sabahı anlattı. Beş dakikası kaldığını. O gün hücrede nasıl şarkı söylediğini.
-- K05 Sonra dört hafta o söyledi, Anna yazdı. Bir gün kız yazdıklarını okurken bir kelimede durdurdu. "Ben öyle mi dedim?" "Evet, siz yazdırdınız." "Olamaz!"
+- K05 Sonra dört hafta o söyledi, Anna yazdı. Daha ilk akşam, kız yazdıklarını okurken, Dostoyevski bir kelimede onu durdurdu. "Ruletenburg mu? Ben öyle mi dedim?" "Evet, siz yazdırdınız." "Olamaz!"
 - K06 Roman yetişti. Dört ay sonra evlendiler.
 - K07 O günlerde eline eski bir mektup geçmişti: ağabeyine o gün yazdığı mektup. İçinde "en çok bir dakikam kalmıştı" diyordu; Anna'ya beş demişti. Yemini de oradaydı, kendi yazısıyla.
 - K08 Tutmuş muydu?

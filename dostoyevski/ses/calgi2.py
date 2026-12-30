@@ -11,18 +11,20 @@ def mir(t, s, g=.05, p=0., f0=118, tohum=1, fis_=False):
     r = np.random.default_rng(tohum); q = t
     while q < t+s:
         d = r.uniform(.11, .24); m = int(d*SR); u = np.arange(m)/SR; f = f0*r.uniform(.88, 1.16)*(1-.12*u/d); a, b = r.choice([310, 420, 560, 680]), r.choice([900, 1250, 1700, 2100]); n = gur(m)
-        x = n if fis_ else 2*((np.cumsum(np.full(m, f))/SR) % 1)-1+.08*n; ef((bant(x, a*.8, a*1.2)+.6*bant(x, b*.88, b*1.12)+(.22*bant(n, 1900, 3800) if fis_ else 0))*np.sin(np.pi*u/d)**(1.3 if fis_ else .7), q, g*(.6 if fis_ else 1)*r.uniform(.6, 1), p, .2); q += d*r.uniform(.9, 1.15)+(.25 if r.random() < .13 else 0)
+        x = n if fis_ else 2*((np.cumsum(np.full(m, f))/SR) % 1)-1+.08*n; ef((bant(x, a*.8, a*1.2)+.6*bant(x, b*.88, b*1.12)+(.12*bant(n, 1900, 3000, 1) if fis_ else 0))*np.sin(np.pi*u/d)**(1.3 if fis_ else .7), q, g*(.36 if fis_ else 1)*r.uniform(.6, 1), p, .2); q += d*r.uniform(.9, 1.15)+(.25 if r.random() < .13 else 0)
 def bagir(t, g=.12, p=0., f0=190, s=.5):
     m = int(s*SR); u = np.linspace(0, 1, m); f = f0*(1+.35*np.sin(np.pi*u**.6)); x = 2*((np.cumsum(f)/SR) % 1)-1; ef((bant(x, 520, 900)+.8*bant(x, 1150, 1700)+.35*bant(x, 2500, 3300))*np.sin(np.pi*u)**.5, t, g, p, .8)
 def kus(t, g=.05, p=0., n=3):
     """Serçe: kısa cik."""
     for i in range(n):
         m = int(.075*SR); u = np.linspace(0, 1, m); f = 3900+1500*np.sin(np.pi*u*1.3)+rg.uniform(-200, 200); ef((np.sin(2*np.pi*np.cumsum(f)/SR)+.3*np.sin(4*np.pi*np.cumsum(f)/SR))*np.sin(np.pi*u)**1.2, t+i*rg.uniform(.13, .19), g*rg.uniform(.7, 1), p, .35)
-def ari_s(t, s, g=.05, p0=-.6, p1=.6, f=168):
-    """Tombul bir arı: alçak, yumuşak vızıltı."""
-    g = g*.62
-    m = int(s*SR); u = np.linspace(0, 1, m); r = np.interp(np.arange(m), np.linspace(0, m, int(s*7)+3), rg.normal(0, 1, int(s*7)+3)); ph = np.cumsum(f*(1+.035*r))/SR; x = alcak(bant(2*(ph % 1)-1, 150, 1100, 1), 1300)*(1+.18*np.sin(2*np.pi*9*u*s)); z = np.sin(np.pi*u)**.5
-    ef(x*z*(1-u), t, g, p0, .1); ef(x*z*u, t, g, p1, .1)
+def ari_s(t, s, g=.05, p0=-.6, p1=.6, f=176):
+    """Tombul bir arı: yuvarlak, sıcak vızıltı; yaklaşır, uzaklaşır."""
+    m = int(s*SR); u = np.linspace(0, 1, m); w = lambda n, a: np.convolve(np.interp(np.arange(m), np.linspace(0, m, int(s*n)+3), rg.normal(0, a, int(s*n)+3)), np.ones(1200)/1200, 'same'); ph = 2*np.pi*np.cumsum(f*(1+w(5, .03)-.04*(u-.5)))/SR
+    x = sum(np.sin(k*ph+k*k)*a for k, a in ((1, .55), (2, 1.), (3, .62), (4, .34), (5, .16), (6, .08)))*(1+w(14, .22)); z = np.sin(np.pi*u)**.9*.20; ef(x*z*np.cos(u*np.pi/2), t, g, p0, .12); ef(x*z*np.sin(u*np.pi/2), t, g, p1, .12)
+def kanat_s(t, s=.6, g=.05, p=0., hz_=15):
+    """Küçük kuşun kanat çırpışı: yumuşak, art arda hava vuruşları."""
+    for i in range(int(s*hz_)): m = int(.045*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 380, 1900, 1)*np.sin(np.pi*u)**2, t+i/hz_, g*np.sin(np.pi*(i+.7)/(s*hz_+.6))**.5, p, .12)
 def trampet(t, s, g=.2, d=.062, art=0.):
     """Kılıf gibi gergin: sürekli vuruş."""
     q = t; i = 0
@@ -58,10 +60,12 @@ def cirpi(t, s, g=.012):
     while q < t+s-.4: kus(q, g*rg.uniform(.6, 1.6), rg.uniform(-.8, .8), int(rg.integers(1, 5))); q += rg.uniform(.7, 2.2)
 def pizz(n, t, g=.12, p=0., y=.3):
     q = hz(n); m = int(.9*SR); u = np.arange(m)/SR; koy(sum(np.sin(2*np.pi*q*i*u+i)*np.exp(-u*(5+3.2*i))/i**1.1 for i in range(1, 9))*np.minimum(1, u/.003)*.5, t, g, p, y)
-UNLU = {'a': ((690, 1., 110), (1130, .7, 130), (2550, .35, 190), (3300, .20, 240)), 'e': ((470, 1., 90), (1750, .55, 150), (2500, .40, 190), (3350, .20, 240)), 'o': ((460, 1., 90), (840, .8, 110), (2500, .22, 190), (3200, .14, 240)), 'm': ((250, 1., 90), (1050, .10, 160), (2200, .05, 200), (3000, .02, 240))}
+UNLU = {'a': (660, 1080, 2420, 2900, 3500), 'e': (470, 1650, 2380, 2950, 3500), 'o': (440, 800, 2350, 2850, 3450), 'm': (240, 1000, 2100, 2800, 3400)}; BANT_ = (85, 100, 140, 170, 230)
+def _yol(f, F): h = np.ones_like(f, dtype=float); [h.__imul__(c*c/np.sqrt((c*c-f*f)**2+(b*f)**2)) for c, b in zip(F, BANT_)]; return h
 def ses_kis(n, t, s, g=.08, p=0., y=.45, u_=None):
-    """Hücrede bağıra bağıra söylenen şarkı: tek erkek sesi, 'la ley lo' diye; her nota dille başlar, ünlü değişir, ses gülümser."""
-    m = int((s+.10)*SR); u = np.arange(m)/SR; q = hz(n); say = int(round(t*7+mid(n)*3)); un = UNLU[u_ or 'aaeoaeao'[say % 8]]; f = q*(1-.045*np.exp(-u*22))*(1+.016*np.sin(2*np.pi*5.7*u)*np.minimum(1, np.maximum(0, u-.12)/.22)); ph = 2*np.pi*np.cumsum(f)/SR; x = np.zeros(m); d = np.clip((u-.035)/.05, 0, 1); d = d*d*(3-2*d)                                   # d: 'l'den ünlüye
-    for k in range(1, int(min(34, 5200/q))):
-        w = lambda F: sum(a*np.exp(-((k*q-c)/b)**2) for c, a, b in F)+.012; x += np.sin(ph*k+k)*(w(un)*d+.55*w(UNLU['m'])*(1-d))*k**-.12
-    z = zarf(m, .03, .10)*(1-.22*np.clip(u/max(.1, s), 0, 1)); koy((x+.04*bant(gur(m), 900, 4000))*z*.10, t, g, p, y, 'ef')
+    """Hücrede bağıra bağıra söylenen şarkı: tek erkek sesi, 'la ley lo' diye. Gırtlaktan çıkan darbe, ağız boşluğundan geçer; perde hafif oynar, nefesi duyulur."""
+    m = int((s+.12)*SR); u = np.arange(m)/SR; q = hz(n); say = int(round(t*7+mid(n)*3)); r = np.random.default_rng(say % 9999); un = UNLU[u_ or 'aaeoaeao'[say % 8]]
+    oy = np.convolve(np.interp(np.arange(m), np.linspace(0, m, int(s*9)+4), r.normal(0, .0045, int(s*9)+4)), np.ones(900)/900, 'same'); f = q*(1-.06*np.exp(-u*18))*(1+oy+.011*np.sin(2*np.pi*5.1*u+r.uniform(0, 6))*np.minimum(1, np.maximum(0, u-.16)/.25)); ph = 2*np.pi*np.cumsum(f)/SR; d = np.clip((u-.03)/.07, 0, 1); d = d*d*(3-2*d); K = np.arange(1, int(min(40, 4300/q))); A = _yol(K*q, un)*K**-1.; B = _yol(K*q, UNLU['m'])*K**-1.*.35; x = np.zeros(m)
+    for k, a, b in zip(K, A, B): x += np.sin(ph*k+.35*k)*(a*d+b*(1-d))
+    ne = bant(gur(m), 500, 2600, 1)*(.5+.5*np.sin(ph))*.10; x = (x/np.sqrt(np.mean(x*x)+1e-9)+ne)*(1+np.convolve(r.normal(0, 1, m), np.ones(700)/700, 'same')*1.2)
+    koy(alcak(x, 3600)*zarf(m, .045, .12)*(1-.25*np.clip(u/max(.1, s), 0, 1))*.16, t, g, p, y, 'ef')

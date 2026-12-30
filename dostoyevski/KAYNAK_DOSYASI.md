@@ -44,7 +44,7 @@ Tarihler Rusya'nın o günkü takvimiyle (22 Aralık 1849 = 3 Ocak 1850). Kısal
 | J | Noel gecesi tam on ikide ilk zincir; açık kızak; ağabeyinin evinin ve çocukların bulunduğu ışıklı evin önünden geçiş; "acı bir hüzün" | M54 | Kızakta yanında bir jandarma |
 | K | Ekim 1866: Anna 20 yaşında, stenograf; güneşli gün; plan bile yok; ağabeyinin borçları; 1 Kasım; tuzak sözleşme | ANNA | |
 | K | Tanıştığı gün çayda anlattı: beş dakika, şarkı, mektubu yeğeninin yeni getirdiği | ANNA | Yemini o mektupta |
-| K | "Ben öyle mi dedim?" "Evet, siz yazdırdınız." "Olamaz!" | ANNA (Ruletenburg sözcüğü) | |
+| K | "Ruletenburg mu? Ben öyle mi dedim?" "Evet, siz yazdırdınız." "Olamaz!"; ilk dikte akşamı | ANNA (ru.wikisource, aynen: "Разве я говорил про Рулетенбург?" "Да, Федор Михайлович, вы продиктовали это слово." "Не может быть!") | 30 Aralık'ta metinden doğrulandı |
 | K | *Budala* 1868: "O sonsuz hayatla ne yaptı?" "Hiç öyle yaşamamış, çok çok dakika kaybetmiş" | BUD | |
 | K | Rulet | mektuplar, ANNA | |
 | K | Evlenme 15 Şubat 1867; on dört yıl | ANNA | |

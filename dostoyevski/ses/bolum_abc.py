@@ -33,7 +33,7 @@ def b03(o):
     m = o+kel('B03', 'bir mum'); yan(m-.2, .20, .3); mum_c(m+.3, 6.5, .04); oda(m-.4, 8, .03); [piyano(n, m+.1+.09*i, .10, -.3+.2*i, 5., sert=.25) for i, n in enumerate(('G2', 'D3', 'B3', 'G4'))]; z = o+kel('B03', 'Bu da ikinci'); [piyano(n, z+.3+.10*i, .09, -.3+.15*i, 5., sert=.25) for i, n in enumerate(('C3', 'G3', 'E4', 'C5'))]
 math_pi = np.pi
 def b04(o):
-    a = o+s0('B04'); mum_c(a-1, 11, .035); k = o+kel('B04', 'Bu karanlıkta'); kalem_s(a-.6, k+1.1-a, .05, .35); g = o+kel('B04', 'güneş'); fis(k+.4, 1.6, .05, .2, 700, 4500, .8)
+    a = o+s0('B04'); mum_c(a-1, 11, .035); k = o+kel('B04', 'Bu karanlıkta'); kalem_s(a-.6, min(4.6, k+1.1-a), .042, .35); g = o+kel('B04', 'güneş'); fis(k+.4, 1.6, .05, .2, 700, 4500, .8)
     q = .40; ezgi(YAZ, k+1.35, q, 0, 14, g=.19, p=.15); vals(YAZ_A, k+1.35, q, 0, 7, .085); akor(('F3', 'A3', 'C4', 'F4'), k+1.2, 3.8, .03, atak=1.2); akor(('G3', 'Bb3', 'D4', 'F4'), k+1.35+12*q, 3.2, .03, atak=.8, birak=1.2)
     for i in range(9): t = g+.4*i+rg.uniform(-.1, .1); f = rg.uniform(3000, 4400); m = int(.09*SR); u = np.arange(m)/SR; [ef(np.sin(2*np.pi*(f+900*np.sin(2*np.pi*14*u))*u)*np.sin(np.pi*u/.09)**2, t+.11*j, .010, rg.uniform(-.2, .7), .5) for j in range(int(rg.integers(1, 4)))]
 def b05(o):
@@ -42,7 +42,7 @@ def b05(o):
     for w, p in (('Kapılar', .6), ('açılıyor', -.4), ('kapanıyordu', .2)): t = o+kel('B05', w); surgu(t-.12, .07, p); gicir(t+.02, .5, .035, p, 190); kapi_s(t+.42, .20, p)
     kapi_s(a+4.7, .28, -.2); gum(o+s1('B05')+.2, .22)
 def b06(o):
-    a = o+s0('B06'); surgu(a-.35, .24, .4); gicir(a+.12, 1.15, .10, .4, 160); fis(a+.3, 1.2, .05, .4, 200, 1800); n = o+kel('B06', 'Nisandı'); akor(('Bb2', 'F3', 'D4'), a+1.6, n-a-1.6, .032, atak=1.4, birak=.8)
+    a = o+s0('B06'); surgu(a-.35, .24, .4); gicir(a+.12, .85, .06, .4, 150); fis(a+.3, 1.2, .05, .4, 200, 1800); n = o+kel('B06', 'Nisandı'); akor(('Bb2', 'F3', 'D4'), a+1.6, n-a-1.6, .032, atak=1.4, birak=.8)
     fis(n-1., 1.6, .07, 0, 500, 6000, .7); q = .34; ezgi(YAZ, n-.1, q, 3, 7, g=.18, okt=0); [kutu(m, n-.1+i*.07, .07, -.4+.1*i, .8) for i, m in enumerate(('F4', 'A4', 'C5', 'F5', 'A5', 'C6'))]; akor(('F3', 'C4', 'A4', 'F5'), n-.2, 2.3, .055, atak=.4, birak=.7); [ef(bant(gur(int(.05*SR)), 1800, 7000)*np.exp(-np.linspace(0, 5, int(.05*SR))), n+rg.uniform(.1, 1.6), .03, rg.uniform(-.8, .8), .3) for _ in range(22)]
     k = o+s1('B06'); [piyano(m, k-1.2+.08*i, .08, -.2+.2*i, 5., sert=.2) for i, m in enumerate(('D2', 'A2', 'F3'))]
 def b07(o):

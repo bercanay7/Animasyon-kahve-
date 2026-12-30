@@ -75,7 +75,7 @@ def cingirak(t, s, d=.36, g=.05, p=0.):
 # ---- hava
 def ruzgar(t, s, g=.1, a=180, b=900, tohum=1, yuk=.6):
     """Rüzgâr: gelir geçer; dip uğultusu yok, arada susar."""
-    m = int(s*SR); r = np.random.default_rng(tohum); N = int(s*.7)+4; k = np.interp(np.arange(m), np.linspace(0, m, N), r.uniform(.0, 1, N)**1.7); g = g*(.46 if b < 3000 else .8); a = max(a, 260)
+    m = int(s*SR); r = np.random.default_rng(tohum); N = int(s*.7)+4; k = np.interp(np.arange(m), np.linspace(0, m, N), r.uniform(.0, 1, N)**1.7); w_ = max(3, int(.9*SR)); c_ = np.cumsum(np.pad(k, (w_//2, w_-w_//2), 'edge')); k = (c_[w_:]-c_[:-w_])[:m]/w_; g = g*(.46 if b < 3000 else .62); a = max(a, 260)
     for p in (-.7, .7): x = bant(r.normal(0, 1, m), a, b, 2)*(.25+.75*k)+yuk*.6*bant(r.normal(0, 1, m), 700, 1600, 2)*k*k; ef(x*zarf(m, min(2, s/3), min(2.5, s/3))*.5, t, g, p, .1)
 def oda(t, s, g=.02): [ef(bant(gur(int(s*SR)), 130, 520, 1)*zarf(int(s*SR), .8, .8), t, g*.42, p, 0) for p in (-.6, .6)]
 def mum_c(t, s, g=.03):
@@ -90,7 +90,12 @@ def adim_tas(t, g=.2, p=0., y=.8): m = int(.22*SR); u = np.arange(m)/SR; ef(bant
 def kapi_s(t, g=.4, p=0., y=.7): m = int(.9*SR); u = np.arange(m)/SR; ef(sum(np.sin(2*np.pi*f*u)*np.exp(-u*d)*w for f, d, w in ((58, 9, 1), (93, 13, .7), (141, 19, .4)))+bant(gur(m), 90, 900)*np.exp(-u*26)*.9+bant(gur(m), 1800, 5200)*np.exp(-u*60)*.25, t, g, p, y)
 def surgu(t, g=.2, p=0., y=.5):
     for dt, f in ((0, 1900), (.11, 2500), (.16, 1500)): m = int(.3*SR); u = np.arange(m)/SR; ef(sum(np.sin(2*np.pi*f*r*u)*np.exp(-u*(22+9*i)) for i, r in enumerate((1, 1.63, 2.41)))*.3+bant(gur(m), 900, 5000)*np.exp(-u*80), t+dt, g*(.7 if dt else 1), p, y)
-def gicir(t, s=.8, g=.1, p=0., f=230, y=.4): m = int(s*SR); u = np.arange(m)/SR; e = np.sin(np.pi*u/s); q = f*(1+.35*np.sin(2*np.pi*.8*u/s)+.05*np.interp(np.arange(m), np.linspace(0, m, 20), rg.normal(0, 1, 20))); ph = np.cumsum(q)/SR; x = 2*(ph % 1)-1; ef(bant(x*(.6+.4*np.sign(np.sin(2*np.pi*23*u))), 300, 3200)*e, t, g, p, y)
+def gicir(t, s=.8, g=.1, p=0., f=230, y=.4):
+    """Tahta gıcırtısı: kısa takılmalar, tahtanın kendi rezonansıyla; keskin değil, kuru."""
+    m = int(s*SR); r = np.random.default_rng(int(t*10) % 9973); x = np.zeros(m); q = .02
+    while q < s-.03:
+        u = q/s; h = (f*.14)*(.55+.9*np.sin(np.pi*u)**1.2); x[int(q*SR)] += r.uniform(.4, 1)*np.sin(np.pi*u)**.7; q += r.uniform(.75, 1.3)/h
+    v = np.arange(int(.05*SR))/SR; k = sum(w*np.sin(2*np.pi*f*c*v)*np.exp(-v*d) for c, d, w in ((2.3, 90, 1.), (3.7, 120, .55), (5.4, 170, .25))); ef(alcak(np.convolve(x, k)[:m], 1900)*.9, t, g*.8, p, y)
 def kalem_s(t, s, g=.04, p=.2):
     """Tüy kalem: kelime kelime, arada mürekkebe uzanır; kâğıdın yumuşak hışırtısı."""
     q = t
