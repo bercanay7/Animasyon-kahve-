@@ -21,7 +21,8 @@ def omuzdan(b, A, B, x, y, s, t, u, col_a, col_b, boy_a=None, iz=0., ifade=None,
     q = 4*math.sin(t*1.7+iz); sb = s*lerp(.62, 1., u); xb, yb = lerp(x+430*s, x+150*s, u), lerp(y+60*s, y-20*s, u)
     gbust(b, xb, yb-q, sb, -1, ten=KISI[B]['ten'], uz=900, a=-.04*u) if gomlek else bust(b, xb, yb-q, sb, -1, col_b, SUT, None, KISI[B]['ten'], uz=900, a=-.04*u); (boy_b(xb, yb-q, sb, -.04*u) if boy_b else None); bas_(b, xb-8*sb, yb-q, sb, -1, -.06-.10*u, B, **{**dict(golge=.2, isik=1), **(ifade or {})})
     b.sis(daire(x+42*s, y+130*s, 90*s, 150*s), (8, 6, 14), .34*sm(u, .6, 1), 26*s); xa = x-60*s; sirt(b, xa, y+10*s+q, s, col_a, .05*u, boyun=boy_a, keten=gomlek); ense(b, xa, y+q, s, .10*u-.04*(1-u), A)
-    if u > .35: sirt_kol(b, xa, y+10*s+q, s, sm(u, .5, 1.), col_b, KISI[B]['ten'], kup=kup)
+    k = lerp(.62, 1., u)
+    if u > .35 or kup: sirt_kol(b, xa, y+10*s+q, s, sm(u, .4 if kup else .5, 1.), col_b, KISI[B]['ten'], kup=kup, om=(490-280*u+165*k, lerp(50, -30, u)+298*k) if kup else None, k=k)
 def merhaba(t, S):
     """D03: tanıyamadan bakış, sonra kucak. Arkada başka kucaklaşmalar."""
     b = Lake(S); a = s0('D03'); u = sm(t, kel('D03', 'Koşup')-.5, kel('D03', 'Koşup')+.8); tn = sm(t, a-.6, kel('D03', 'Koşup')-.4); z = lerp(1.22, 1.32, sm(t, a, s1('D03')+.5)); b.save(); kamera(b, 900, 560, z); meydan_arka(b, t, 900, z, kub=1285); b.restore()

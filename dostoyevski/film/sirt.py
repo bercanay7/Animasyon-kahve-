@@ -27,12 +27,12 @@ def sirt(b, x, y, s, col, a=0., yaka='devrik', uz=760, keten=False, boyun=None):
     y_ = egri([(-74, 112, 's'), (-40, 146), (0, 156), (40, 146), (74, 112, 's'), (92, 168), (50, 208), (0, 218), (-50, 208), (-92, 168)]) if yaka != 'halat' else egri([(-70, 126, 's'), (0, 160), (70, 126, 's'), (82, 166), (0, 200), (-82, 166)])
     b.boya(y_, boyun or (kar(col, (255, 255, 255), .15) if ak else kar(col, (255, 236, 210), .13)), h=8, kab=18, doku='duz' if ak else 'kumas', aci=.1); b.altin(egri([(-92, 168), (-50, 208), (0, 218), (50, 208), (92, 168)], False), 2.2, .8)
     b.altin(egri([(-62, 142), (-120, 183), (-204, 227), (-246, 311)], False), 1.6, .5); b.altin(egri([(62, 142), (120, 183), (204, 227), (246, 311)], False), 1.6, .65); b.restore()
-def sirt_kol(b, x, y, s, u, col, ten, kup=None, tohum=4, a=0.):
-    """Karşıdakinin kolları iki yandan sırta dolanır; u 0-1. Kol gövdenin kenarından çıkar, gerisi gövdenin arkasındadır. kup: elini örten boş yen."""
+def sirt_kol(b, x, y, s, u, col, ten, kup=None, tohum=4, a=0., om=None, k=1.):
+    """Karşıdakinin kolları iki yandan sırta dolanır; u 0-1. Kol gövdenin kenarından çıkar, gerisi gövdenin arkasındadır. kup: elini örten boş yen. om, k: kolun sahibinin o anki omzu ve ölçüsü (kol omuzdan kopmadan uzanır)."""
     b.save(); b.tasi(x, y); b.olc(s); b.don(a); e = 1-u
     for yn, P in ((-1, [(-470, 372), (-310, 366), (-170, 346), (-62, 306)]), (1, [(470, 276), (310, 300), (170, 338), (58, 374)])):
-        dx = yn*330*e; ac = kup and yn > 0; P = [(372, 268), (318, 408), (176, 372), (64, 384)] if ac else P; b.save(); (None if ac else b.kirp(egri(SIRT(900, 2)))); Q = [(q[0]+dx, q[1]+30*e) for q in P]; b.sis(kalem([(q[0], q[1]+26) for q in Q], 100, 84), (10, 8, 18), .50 if ac else .40, 16)
-        e_, an = kol(b, Q, 128 if ac else 112, 92, col, None if kup else 'acik', .95, yon=-yn, ten=ten, tohum=tohum+yn, manset=None if kup else SUT)
+        dx = yn*330*e; ac = kup and yn > 0; P = [(372, 268), (318, 408), (176, 372), (64, 384)] if ac else P; b.save(); (None if ac else b.kirp(egri(SIRT(900, 2)))); Q = [(lerp(om[0]+p[0]*k, q[0], u), lerp(om[1]+p[1]*k, q[1], u)) for p, q in zip(((0, 0), (26, 150), (-26, 238), (-96, 300)), P)] if ac and om else [(q[0]+dx, q[1]+30*e) for q in P]; b.sis(kalem([(q[0], q[1]+26) for q in Q], 100, 84), (10, 8, 18), .50 if ac else .40, 16)
+        e_, an = kol(b, Q, lerp(128*k, 128, u) if ac else 112, lerp(92*k, 92, u) if ac else 92, col, None if kup else 'acik', .95, yon=-yn, ten=ten, tohum=tohum+yn, manset=None if kup else SUT)
         if kup: kup(b, Q, an)
         b.restore()
     b.restore()

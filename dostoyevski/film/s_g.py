@@ -37,7 +37,7 @@ def kucak(t, S, b_=0):
     kar_yag(b, t, 90, 41, 56, (2, 6), -30, .9); cer(b, t); return b, dict(ASKER_L)
 def kucak1(t, S):
     """G02: şaire sarılır. Dostoyevski'yi arkadan görürüz; omzunda şairin yüzü. Durov'dakinin aynadaki eşi."""
-    b = Lake(S); y1 = kel('G02', 'Ona'); u = sm(t, y1-1.4, y1+.3); arka_s(b, t, 900, 500, 1.35, kub=-900, gx=-900); [gomlekli(b, k_, x_, 1010, .72, yn_, t, ifade=dict(goz=.6, bak=(.2, .7))) for x_, k_, yn_ in ((96, 'spes', 1), (1836, 'kas', -1))]
+    b = Lake(S); y1 = kel('G02', 'Ona'); u = .46+.54*sm(t, y1-1.4, y1+.3); arka_s(b, t, 900, 500, 1.35, kub=-900, gx=-900); [gomlekli(b, k_, x_, 1010, .72, yn_, t, ifade=dict(goz=.6, bak=(.2, .7))) for x_, k_, yn_ in ((96, 'spes', 1), (1836, 'kas', -1))]
     X, Y, s = 930, 480, 1.42; q = 4*math.sin(t*1.7+3); omuzdan(b, 'dos', 'ple', X, Y, s, t, u, KETEN, KETEN, iz=3, gomlek=True, kup=_yenkup, ifade=dict(goz=lerp(1., .10, sm(u, .75, 1)), kas=.6, gul=.12, bak=(.55, .05)), boy_b=lambda xb, yb, sb, a: atki(b, xb, yb, sb, -1, a))
     kar_yag(b, t, 90, 141, 56, (2, 6), -30, .9); cer(b, t); return b, dict(ASKER_L)
 def murekkep(b, L, u, w=4.6, col=rgb('2a1c1a'), a=.92):

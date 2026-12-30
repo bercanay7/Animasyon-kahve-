@@ -7,4 +7,4 @@ if __name__ == '__main__':
         for j, c in enumerate(P): a = m.index(c[:12], q); q = a+len(c)-2; L.append([T(a), T(min(len(m), a+len(c)))+(.45 if j == len(P)-1 else 0), c])
     for x, y in zip(L, L[1:]): x[1] = min(x[1], y[0]-.04)
     B = '[Script Info]\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: a,EB Garamond Medium,58,&H00F2FAFF,&H00140C0A,&H96000000,0,1,3.4,1.5,2,220,220,58\n[Events]\nFormat: Layer, Start, End, Style, Text\n'
-    open(sys.argv[1], 'w').write(B+''.join(f'Dialogue: 0,{an(a)},{an(b)},a,{{\\fad(120,120)}}{c}\n' for a, b, c in L)); print(len(L), 'parça')
+    open(sys.argv[1], 'w').write(B+''.join(f'Dialogue: 0,{an(a)},{an(b)},a,{c}\n' for a, b, c in L)); print(len(L), 'parça')
