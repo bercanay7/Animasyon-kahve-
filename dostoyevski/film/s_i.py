@@ -41,6 +41,9 @@ def oyuncak(b, t, u=1., g=0., us=1., dk=None):
 def ik(ox, oy, x, y, L1, L2, yon=1):
     """İki kemik: omuzdan bileğe dirsek yeri; dirsek hep aşağı kırılır. Uzaksa kol gerilir."""
     d = max(1., math.hypot(x-ox, y-oy)); k = max(1., d/(L1+L2-6)); L1, L2 = L1*k, L2*k; a_ = math.acos(max(-1., min(1., (L1*L1+d*d-L2*L2)/(2*L1*d)))); f = math.atan2(y-oy, x-ox)+yon*a_; return ox+L1*math.cos(f), oy+L1*math.sin(f)
+def uzat(ox, oy, x, y, k=.15):
+    """Masanın üstünden öne uzanan kol: kısalmış görünür, dirsek hafifçe yukarı kırılır."""
+    d = max(1., math.hypot(x-ox, y-oy)); nx, ny = (y-oy)/d, -(x-ox)/d; return ox+(x-ox)*.47+nx*k*d, oy+(y-oy)*.47+ny*k*d
 MAVI = rgb('9cc8de')
 def kusak(b, x, y, s, yon=1):
     """Açık mavi kordon ve yıldız: çarı her sahnede tanıtan işaret."""
@@ -51,7 +54,7 @@ def tiyatro(t, S):
     """I03: çar o sabahı dizer. Kâğıt masaya gelir, onaylar, mührü basar. Masadan altın bir arı geçer."""
     b = Lake(S); a = s0('I03'); d = kel('I03', 'Direkleri'); o = kel('I03', 'Çar'); p_ = kel('I03', 'sahnenin'); m = kel('I03', 'affım'); e = s1('I03'); z = 1.06+.08*sm(t, a, e); b.save(); kamera(b, 980, 560, z); kat(b, 'calisma', _calisma); u = .02+.98*ln(t, a+.4, o+.3); ku = sm(t, o-.2, o+.7); mu = sm(t, m-.4, m-.15); kk = sm(t, m+1.1, m+2.2); bk = sm(t, m+.2, m+1.); sh = (-110+470*sm(u, .30, .66))*(1-ku)+250*ku*(1-sm(t, m+1.3, m+2.6)); YC = 338+3*math.sin(t*1.3)
     car_(b, 400+sh, YC, 1.30, t, a=.10-.10*bk, bak=(.6-.1*bk, .7-.6*bk), goz=(.62+.25*bk)*goz_kirp(t, 71)); kat(b, 'masa_c', _masa_c); bkol(b, 400+sh, YC, 1.30, 1, -1, (-206, 338), (-34, 374), LACI, 'gevsek', w0=120, w1=84, ela=.1, tohum=5, manset=SUT, ten=KISI['car']['ten']); mum(b, 1740, 900, 1.05, t, boy=130); oyuncak(b, t, u, sm(t, e-1.5, e)); O = (400+sh+176, YC+304); O2 = (400+sh+212, YC+372)
-    def uzan(x, y, poz, w0=150, w1=104, ust=0): kol(b, [O, O2 if not ust else (O[0]+30, O[1]+18), ik(*(O2 if not ust else (O[0]+30, O[1]+18)), x-24, y, *((210, 250, 1) if not ust else (170, 190, -1))), (x-24, y)], w0, w1, LACI, poz, 1.12, ten=KISI['car']['ten'], tohum=7, manset=SUT, omz=True)
+    def uzan(x, y, poz, w0=150, w1=104, ust=0): kol(b, [O, O2 if not ust else (O[0]+30, O[1]+18), uzat(*(O2 if not ust else (O[0]+30, O[1]+18)), x-24, y, .15 if ust else .24), (x-24, y)], w0, w1, LACI, poz, 1.12, ten=KISI['car']['ten'], tohum=7, manset=SUT, omz=True)
     if ku < .99:                                                                          # dizen el
         w = u; tx, ty = (880, 850) if w < .16 else (730+37*min(8, (w-.16)/.045), 800) if w < .60 else (1270+88*min(2, (w-.62)/.07), 860); uzan(lerp(tx-20, 1000, ku), ty-10-30*abs(math.sin(t*5))*(1-ku)-40*ku, 'tut', ust=1)
     if ku > 0:                                                                            # onay kâğıdı masada, dizilenlerin üstünde
@@ -83,7 +86,7 @@ def ayni_sabah(t, S):
     """I05: geri verilen hayatla: son direği yerine koyar, geri çekilip bakar."""
     b = Lake(S); a = s0('I05'); s_ = kel('I05', 'bu sabahı'); e = s1('I05'); kon = s_+.25; u = lerp(.70, 1., sm(t, s_-.3, s_+.3)); z = 1.24+.10*sm(t, a, e); b.save(); kamera(b, 1120, 628, z); kat(b, 'calisma', _calisma); YC = 440+3*math.sin(t*1.3); ge = sm(t, kon+.7, kon+1.9); XC = 960-60*ge
     car_(b, XC, YC, 1.30, t, a=.13-.09*ge, bak=(lerp(.75, .55, ge), lerp(.75, .7, ge)), goz=(.6+.12*ge)*goz_kirp(t, 71), kas=-.1); kat(b, 'masa_c', _masa_c, 1.6); bkol(b, XC, YC, 1.30, 1, -1, (-206, 300), (-40, 340), LACI, 'gevsek', w0=120, w1=84, ela=.1, tohum=5, manset=SUT, ten=KISI['car']['ten']); mum(b, 1740, 900, 1.05, t, boy=130); oyuncak(b, t, u, sm(t, s_, e), dk=(1, 1, float(t >= kon)))
-    h = 1-sm(t, s_-.9, s_+.2); X, Y = 1446, 868-150*h; (b.boya(dik(X-7, Y-12, X+7, Y+112, 3), rgb('5a4038'), h=6, kab=7, doku='tem', aci=1.5) if t < kon else None); xe, ye = lerp(X, XC+330, ge), lerp(Y, 842, ge)-46*math.sin(math.pi*min(1, ge*1.3))*(ge < .77); O, O2 = (XC+172, YC+296), (XC+206, YC+316); kol(b, [O, O2, ik(O2[0], O2[1], xe-26, ye-14, 175, 200, -1), (xe-26, ye-14)], 150, 104, LACI, 'tut' if t < kon+.45 else 'gevsek', 1.05, ten=KISI['car']['ten'], tohum=7, manset=SUT, omz=True)
+    h = 1-sm(t, s_-.9, s_+.2); X, Y = 1446, 868-84*h; (b.boya(dik(X-7, Y-12, X+7, Y+112, 3), rgb('5a4038'), h=6, kab=7, doku='tem', aci=1.5) if t < kon else None); xe, ye = lerp(X, XC+330, ge), lerp(Y, 842, ge)-46*math.sin(math.pi*min(1, ge*1.3))*(ge < .77); O, O2 = (XC+172, YC+296), (XC+206, YC+316); kol(b, [O, O2, uzat(O2[0], O2[1], xe-26, ye-14), (xe-26, ye-14)], 150, 104, LACI, 'tut' if t < kon+.45 else 'gevsek', 1.05, ten=KISI['car']['ten'], tohum=7, manset=SUT, omz=True)
     b.restore(); cerceve(b); return b, dict(MASA_L, noktalar=[(960+620*z, 540-60*z, 240, 900, (1.2, .8, .4))])
 def iki_muhur(t, S):
     """I06: ortadan altın çizgi. Solda yaz: çocuk mektubu çiçeğe saklar. Sağda kış: çar affı kâğıtların altına. Mühür aynı. Sonra yalnız çocuk aydınlık kalır."""

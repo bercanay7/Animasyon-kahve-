@@ -45,8 +45,14 @@ def kol(b, P, w0, w1, col, elp='gevsek', els=.95, ela=None, yon=1, ten=DOSTEN, m
     if manset: q = serit(Q[36:]+d_[36:]*10, w[36:]*.86); b.boya(q, manset, h=6, kab=8, doku='duz')
     ak = acikmi(col); b.boya(p, col, h=9, kab=w0*.8, doku='duz' if ak else 'kumas', aci=0 if ak else 1.2, ol=1 if ak else .8); b.save(); b.kirp(p); b.sis(serit(Q+N_*w[:, None]*.36, w*.42), kar(col, (52, 46, 88), .62) if ak else (6, 4, 6), .55, w0*.10); b.sis(serit(Q-N_*w[:, None]*.24, w*.26), kar(col, (255, 240, 215), .40), .6, w0*.09); b.restore()
     ic_ = float(np.sign(D1[je-4, 0]*D2[je-4, 1]-D1[je-4, 1]*D2[je-4, 0])) or 1.; bk = B_.max() > .35; j0 = je if bk else 18                     # katlar dirseğin iç yanından yelpaze gibi açılır, birbirini kesmez
-    for i in range(katn): o_ = i-(katn-1)/2; j = int(np.clip(j0+o_*2.2+r.uniform(-.5, .5), 2, 36)); j2 = int(np.clip(j0+o_*(6.5 if bk else 4.6)+(0 if bk else 5), 3, 38)); A_ = Q[j]+N_[j]*w[j]*.50*ic_; B_ = Q[j2]-N_[j2]*w[j2]*(.20-.05*abs(o_))*ic_; M_ = (A_+B_)/2+(d_[j]*w[j]*.05*o_); kivrim(b, [A_, M_, B_], w[j]*.17, col, p, 3 if altin else 0, sol=ic_*(1 if o_ > 0 else -1), a=.6, ara=4.5, h=3)
-    for i in range(2): j0 = 2+8*i; kivrim(b, [Q[j0]+N_[j0]*w[j0]*(.1+.18*i), Q[j0+7]+N_[j0+7]*w[j0]*(.15+.12*i), Q[j0+13]+N_[j0+13]*w[j0]*.05], w0*.13, col, p, 3 if altin else 0, a=.6, ara=4.5, h=3)
+    if bk:                                                                                # bükük dirsek: iç köşeden açılan üç kısa kat, kolun iki yarısında birer uzun kat; hiçbiri kesişmez
+        I_ = Q[je]+N_[je]*w[je]*.46*ic_; T_, D_ = d_[je], -N_[je]*ic_; sk_ = min(1., (B_.max()-.35)/.5)
+        for o_ in (-1, 0, 1): c_, s_ = math.cos(o_*.62), math.sin(o_*.62); V_ = D_*c_+T_*s_; P0 = I_+T_*(o_*w[je]*.13); L_ = w[je]*(.60 if o_ == 0 else .50)*(.6+.4*sk_); kivrim(b, [P0, P0+V_*L_*.55+T_*(o_*w[je]*.02), P0+V_*L_+T_*(o_*w[je]*.07)], w[je]*.15, col, p, 1 if altin else 0, sol=ic_*(1 if o_ >= 0 else -1), a=.45, h=3)
+        for a_, z_ in ((3, je-6), (je+6, 35)):
+            if z_-a_ >= 7: m_ = (a_+z_)//2; kivrim(b, [Q[a_]-N_[a_]*w[a_]*.10*ic_, Q[m_]-N_[m_]*w[m_]*.17*ic_, Q[z_]-N_[z_]*w[z_]*.12*ic_], w0*.12, col, p, 2 if altin else 0, sol=ic_, a=.5, ara=4.5, h=3)
+    else:
+        for i in range(katn): o_ = i-(katn-1)/2; j = int(np.clip(j0+o_*2.2+r.uniform(-.5, .5), 2, 36)); j2 = int(np.clip(j0+o_*(6.5 if bk else 4.6)+(0 if bk else 5), 3, 38)); A_ = Q[j]+N_[j]*w[j]*.50*ic_; B_ = Q[j2]-N_[j2]*w[j2]*(.20-.05*abs(o_))*ic_; M_ = (A_+B_)/2+(d_[j]*w[j]*.05*o_); kivrim(b, [A_, M_, B_], w[j]*.17, col, p, 3 if altin else 0, sol=ic_*(1 if o_ > 0 else -1), a=.6, ara=4.5, h=3)
+        for i in range(2): j0 = 2+8*i; kivrim(b, [Q[j0]+N_[j0]*w[j0]*(.1+.18*i), Q[j0+7]+N_[j0+7]*w[j0]*(.15+.12*i), Q[j0+13]+N_[j0+13]*w[j0]*.05], w0*.13, col, p, 3 if altin else 0, a=.6, ara=4.5, h=3)
     if altin: b.altin(ince((Q-N_*w[:, None]*.485)[6:], 1.8, 30), a=.55, dolu=True, h=.2); b.altin(kalem(Q[34:]*0+np.linspace(Q[38]-N_[38]*w[38]*.5, Q[38]+N_[38]*w[38]*.5, 6), 2.4, 2.4, 8), a=.8, dolu=True)
     return e, a
 def bust(b, x, y, s=1., yon=1, col=FEROZ, ic=SUT, boyun=None, ten=DOSTEN, tohum=1, uz=560, omuz=1., yaka='devrik', a=0., egil=0., altin=True, etek=20., apolet=True):
