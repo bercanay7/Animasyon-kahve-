@@ -265,6 +265,8 @@ Kullanıcının annesi söyledi. Tek kişinin sözü; ama ölçümle ve kendi me
 - **Yeni filmde akılda tutulacak üç soru:** Kimi seviyoruz? Onu kaybetmeden önce onunla kaç saniye geçirdik? Konuyu hiç bilmeyen biri ortadan girse kimin kim olduğunu anlar mı?
 - **Kullanıcının kendi sözü (29 Aralık):** "duyguyu üzüldü demek yerine karakterlerle bağ kurdurarak yaşatmak"; örneği Zweig'ın biyografileri. Kural değil, dönüş.
 - **Ankara'da denenen yol:** her kişiye kaynaktan tek bir insani ayrıntı verildi, kaybından önce. Olay eklenmedi. Ayrıntılar zaten kaynak dosyamızda duruyordu; ilk yazışta "bilgi" sayıp atlamıştık. Tutup tutmadığı film yayınlanınca bakılacak.
+- **Kullanıcı Ankara'yı izledi (30 Aralık):** Truva'dan sonra ikinci sıraya koydu, Musa'nın tarafını tuttu; "ancak gene de o Zweig'ın karakter derinliğini alamadım". Yani **bağ ile derinlik ayrı şeyler**: bağ için küçük insani ayrıntı yetti, derinlik için zaman gerekiyor. Musa'nın içinde toplam 1:50 kaldık, 16:28'in yüzde on biri (`ankara/geriye_bakis.md` sonu).
+- **Derinlik isteyen filmde denenecek yol (kural değil):** ömür değil tek bir karar, birkaç gün ya da bir gece · birbirine zıt iki kişi, ikisinin de içi · kişinin birbiriyle çelişen iki isteği · kendi mektubu, günlüğü ya da tutanağı kalmış biri (`OKUMA_SESI.md` eğilim 4 ile aynı yer) · metin yazılırken "içerideyiz" ve "olay" saniyeleri ayrı sayılır.
 
 ## Ankara Savaşı'nın çizim dersleri (29 Aralık 2026; tek video, ikinci filmde görülmeden kural olmaz)
 - **Küçük ekranda başka şey olan şekiller:** küt uçlu pala bıyık (puro), kirişten sarkan fener (darağacı), kılıç altındaki kuşak (kayık), sert kenarlı ön sis (yırtık tül), aynı renk gövdenin önündeki aynı renk kol (kolsuz adam). Hepsi tam boyda doğru görünüyordu, 400 piksellik karede yakalandı.

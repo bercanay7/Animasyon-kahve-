@@ -71,3 +71,13 @@
 - **Tarama listesinin sonuna kadar gidilir.** Araç varsayılan olarak ilk 24 adayı yazar; "25'e indi" sandım, gerçekte 235'ti (`--n 300`).
 - **Kaynayan resim ayrı kusurdur.** Kütahya avlusunda düşen yaprakların biri fazladan rastgele sayı çektiği için bütün ağaç her karede yeniden diziliyordu. Bunu `araclar/denetim/titreme.py` bulur. Rastgele sayılar koşuldan önce çekilir.
 - **Kabartma payı yüksek verilince doku silinir** (`HU` = 64 sınırı). Taht bir sahnede h=26, ötekinde h=80 idi; kesmesiz geçişte tek karede başka bir taht oldu.
+
+## Kullanıcı izledi: "Truva'dan sonra 2 numara", ama Zweig derinliği yok (30 Aralık)
+Sözü: "ben musadan yana taraf tuttum (bunu başardın) ve en çok Musa'nın hakkı dedim. Ancak gene de o zweigin karakter derinliğini alamadım. Ama kendi tarzımızla çok beğendim."
+- **Tutan:** tek kişi, tekrar eden küçük işaretler ve dikilen kol onu Musa'nın tarafına geçirdi. Bağ kuruldu.
+- **Tutmayan, sayıyla:** Musa'nın içinde kaldığımız altı an (tepe 23 sn, perdenin dibi 16, tabutla yol 18, altı yıllık sofra 11, beylere bakış 16, kardeşinin ordugâhı 27) toplam **bir dakika elli saniye**, filmin yüzde on biri. Kalanı olay.
+- **İçine bir tek duygu koyduk:** bırakılma korkusu. Mehmed'i sevip sevmediğini, tahtı niye istediğini, ilk beyi öldürttüğü geceyi hiç sormadık. Zweig'ın kişisi iki isteğin arasında bölünür; bizimki tek bir yaradan yürüyor.
+- **Karşısındaki boş kaldı.** Mehmed altı yıl aynı evde yaşadığı kardeş; onun da içine bakan tek cümle "belki güvendi, belki hesabı basitti". İki insan birbirini açar, bir insan ile on bir olay açmaz.
+- **Dönüşüm özetlendi.** Sevdiğimiz oğlanın korkulan adama döndüğü yer on altı saniye; kitapta bir bölüm olurdu.
+- **Kaynağın payı da var:** Musa'dan tek satır kalmadı, kronik üç sıfat bırakmış. "Belki" ile ancak bu kadar gidilir. Kendi mektubu ya da günlüğü kalan bir kişide kapı açık durur.
+- **Oyun da yer aldı:** son üç dakika Musa'nın değil örtülen kelimenin. Bu filmde doğru seçimdi, ama derinlik isteyen filmde oyun kişinin içinden çıkmalı, anlatıcının dilinden değil.
