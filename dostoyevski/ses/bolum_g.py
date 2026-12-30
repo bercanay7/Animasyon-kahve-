@@ -38,8 +38,10 @@ def g_(o):
     f = o+s0('G18'); ezp(YAZ, f-.6, .95, 0, 7, .085, -1); [P_(n, f+.2+2.3*i, .10, -.3) for i, n in enumerate(('D3', 'C3', 'Bb2', 'A2'))]; yayli('D4', f+1, 8, .02, .2, atak=3.); fis(o+kel('G18', 'geçip') if 'geçip' in SOZ_G18 else o+s1('G18')-1.4, 2.4, .05, 0, 300, 3000, .7)
     # 223-242 ya ölmesem: altın dakikalar takılır; tek yükseliş
     b0 = o+s0('G19'); b1 = o+s0('G20'); N = 60
-    for i in range(N): kutu(('D5', 'F5', 'A5', 'D6', 'F6')[(i*3) % 5 if i > 30 else i % 4], b0-.6+(b1-b0+.4)*(i/N)**.72, .035+.085*i/N, -.7+1.4*(i*11 % N)/N, .7, 1.4)
+    for i in range(N): kutu(('D5', 'F5', 'A5', 'D6', 'F6')[(i*3) % 5 if i > 30 else i % 4], b0-.6+(b1-b0+.4)*(i/N)**.72, .022+.040*i/N, -.7+1.4*(i*11 % N)/N, .7, 1.4)
     [yayli(n, b0-.6+2.3*i, b1-b0+.5-2.3*i, .028+.004*i, -.4+.2*i, atak=2.6, birak=.5) for i, n in enumerate(('D3', 'A3', 'D4', 'F#4', 'A4'))]; koro('D3', b0+8, b1-b0-8, .07, atak=4., birak=.4); [kalp(b0+4+1.05*i, .06+.006*i) for i in range(int((b1-b0-4)/1.05))]
+    from s_g import SAY_T
+    [kutu(('D5', 'E5', 'F5', 'G5', 'A5', 'Bb5', 'C6', 'D6', 'E6', 'F6', 'G6', 'A6', 'Bb6', 'C7', 'D7')[i], o+t_, .15, .35, .9, 1.8) for i, t_ in enumerate(SAY_T())]
     # 242-249 öfke: kopar
     x = b1; [P_(n, x+.1, .20, p, .8) for n, p in (('D2', -.3), ('A1', -.2), ('Eb3', .1), ('G#3', .2))]; gum(x+.1, .28); koro('Eb2', x, 5.6, .11, atak=.3, birak=1.); [vurus(x+.6+.5*i, .10+.022*i, .4) for i in range(10)]; yayli('Eb4', x+.4, 4.8, .035, .2, atak=2.5, birak=.15); yayli('D4', x+.4, 4.8, .035, -.2, atak=2.5, birak=.15); P_('D2', o+s1('G20')+.15, .24, 0, .8)
 def son_dakika(o):

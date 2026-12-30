@@ -96,7 +96,15 @@ def kart(t, S):
     for i in range(13): u = i/12; x, y = lerp(640, 1040, u), lerp(1010, 828, u**.7); s = lerp(1., .28, u); b.sis(daire(x+(16 if i % 2 else -16)*s, y, 17*s, 9*s), rgb('5a74a8'), .8, 2.5*s); b.kabart(daire(x+(16 if i % 2 else -16)*s, y, 17*s, 9*s), -5, 4)
     # tokmak
     vu = max(0, math.sin((t-k)*17))*sm(t, k-.02, k)*(1-sm(t, k+.75, k+.8)); b.altin(daire(438, 560, 17), dolu=True, h=8); b.save(); b.tasi(438, 562); b.don(-.35*vu); b.altin(daire(0, 40, 26, 34), 9, 1.); b.altin(daire(0, 74, 9), dolu=True, h=6); b.restore()
+    # serçe kutuya konar, seker, kapağı gagalar; sonra kapı aralanır, ışık kutunun üstüne düşer
+    q0 = e+.5; T = t-q0; g_ = sm(T, 4.6, 7.4)
+    if g_ > 0: w = 46*g_; b.boya(dik(370-w*.5, 352, 370+w*.5, 892, 2), rgb('ffd68a'), h=2, kab=8, doku=None); b.isik(dik(370-w*1.6, 340, 370+w*1.6, 900, 30), (255, 200, 110), .55*g_, 34); b.isik(yol([(352, 900), (388, 900), (388+230*g_, 1090), (352-230*g_, 1090)], True), (255, 200, 110), .45*g_, 22)
     b.save(); b.tasi(372, 852); b.olc(.40); b.sis(daire(10, 96, 330, 30), (0, 0, 0), .55, 16); q = np.array([(-250, -110), (250, -110), (312, 30), (-312, 30)], float); kutu_on(b, q, 92); b.save(); m = skia.Matrix(); m.setPolyToPoly([skia.Point(0, 0), skia.Point(W, 0), skia.Point(W, H), skia.Point(0, H)], [skia.Point(*p) for p in q.tolist()]); b.ekle(m); b.kirp(tum()); kapak_resmi(b, 3., 300.); cerceve(b); b.restore(); b.restore()
+    if T > 0:
+        from kadin import serce, ucan
+        KX, KY = 322, 826; u = ln(T, 0, 1.15)
+        if u < 1: v = sm(u); ucan(b, lerp(1180, KX, v), lerp(330, KY, v)-90*math.sin(math.pi*v), 1.05, -1, T*30, -.25*(1-v))
+        else: i = min(2, int((T-1.6)/.62)) if T > 1.6 else 0; f = ln(T, 1.6+.62*i, 1.85+.62*i); x = KX+44*(min(i, 2)+(sm(f) if i < 2 and T > 1.6 else 0)); hop = 22*math.sin(math.pi*f)*(T > 1.6 and i < 2); gg = max(0, math.sin((T-3.4)*15))*(3.4 < T < 4.25); b.save(); b.tasi(x, KY-hop); b.don((.34*gg) if T < 5 else -.10*sm(T, 5, 5.4)); serce(b, 0, 0, 1.05, 1, 0. if T < 3.2 else t, 1, golge=0); b.restore()
     kar_yag(b, t, 120, 80, 36, (2, 6), -14, .9); cerceve(b); ac_ = 1-sm(t, a-1.5, a-.3); b.sis(tum(), (0, 0, 0), ac_, 1) if ac_ > 0 else None; son = sm(t, SONU-1., SONU-.05); b.sis(tum(), (0, 0, 0), son, 1) if son > 0 else None; return b, dict(GECEK, kr=(.62, .62, .82), ort=(.30, .32, .46), noktalar=[(370, 300, 220, 900, (1.3, .8, .4))])
 _l3 = [kel('L03', w)-.45 for w in ('şarkı', 'Arı', 'Kızakta', 'Kar tanesi', 'Kırmızı')]
 def once_(t, S): return bes_sey(t, S)
