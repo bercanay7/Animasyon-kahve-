@@ -154,7 +154,9 @@ def turev(P):
     """np.gradient(P, axis=0) ile aynı, çok daha çabuk."""
     d = np.empty_like(P); d[1:-1] = (P[2:]-P[:-2])*.5; d[0] = P[1]-P[0]; d[-1] = P[-1]-P[-2]; return d
 def ornek(P, n=40, kapali=False):
-    m = skia.PathMeasure(P if isinstance(P, skia.Path) else egri(P, kapali), False); L = m.getLength()/(n-1); g = m.getPosTan; o = [g(L*i)[0] for i in range(n)]; return np.array([(q.x(), q.y()) for q in o])
+    m = skia.PathMeasure(P if isinstance(P, skia.Path) else egri(P, kapali), False); L = m.getLength()/(n-1); g = m.getPosTan; o = [g(L*i) for i in range(n)]; o = [q[0] for q in o if q is not None]
+    if not o: q = P[0] if not isinstance(P, skia.Path) else (P.getPoint(0).x(), P.getPoint(0).y()); return np.array([(float(q[0]), float(q[1])+1e-3*i) for i in range(n)])     # boyu sıfır yol (iki nokta üst üste)
+    return np.array([(q.x(), q.y()) for q in o+[o[-1]]*(n-len(o))])
 def serit(P, w):
     P = np.array([q[:2] for q in P], float) if not isinstance(P, np.ndarray) else P[:, :2].astype(float); n = len(P); d = turev(P); l = np.sqrt(d[:, 0]**2+d[:, 1]**2); l[l < 1e-6] = 1e-6; k = np.asarray(w, float)*.5/l; N_ = np.empty_like(P); N_[:, 0] = -d[:, 1]*k; N_[:, 1] = d[:, 0]*k; p = skia.Path(); p.addPoly([skia.Point(*q) for q in np.concatenate([P+N_, (P-N_)[::-1]]).tolist()], True); return p
 def ince(P, w, n=22, us=.7):
