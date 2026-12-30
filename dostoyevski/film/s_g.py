@@ -147,7 +147,7 @@ def genis(t, S):
 def buradayim(t, S):
     """G12: "Şimdi buradayım." Gözün içinde meydan ve üç direk."""
     from s_a2 import ya_goz
-    a = s0('G12'); return ya_goz(s0('A03')+.5+.55*(t-a+.5), S, lambda b: cer(b, t))
+    a = s0('G12'); return ya_goz(s0('A03')+.5+.55*(t-a+.5), S, lambda b: cer(b, t), False)
 MY = [(420, '1846'), (780, '1847'), (1140, '1848'), (1500, '1849')]
 def _mum_oda(b): b.boya(tum(), rgb('2c2238'), doku='kumas', aci=1.5, ton=(0, 0, 0, 900, rgb('1c1626'))); [b.altin(egri([(60+130*i, 60+120*j), (76+130*i, 40+120*j), (92+130*i, 60+120*j), (76+130*i, 84+120*j)], True), 1.6, .32) for j in range(7) for i in range(15)]; b.boya(dik(-60, 800, W+60, H+60), rgb('4a2c22'), h=8, kab=24, doku='tem', aci=.01, ton=(0, 800, 0, 1080, rgb('2a1812'))); b.altin(yol([(-60, 802), (W+60, 802)]), 3, .8)
 def dort_mum(t, S):

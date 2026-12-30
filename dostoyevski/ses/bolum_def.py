@@ -12,9 +12,9 @@ def a2(o):
     b = o+s0('A03'); e = o+s1('A03')
     for i in range(24): kutu(('D5', 'F5', 'A5', 'D6')[i % 4], b+.3+(e-b-.2)*(i/24)**.8, .045+.05*i/24, -.6+1.2*(i*7 % 24)/24, .7, 1.2)
     yayli('D3', b, e-b+.3, .03, -.3, atak=2.); yayli('A3', b+2, e-b-1.7, .03, .3, atak=2.); yayli('D4', b+4, e-b-3.7, .028, 0, atak=2.); fis(e-1.2, 1.9, .07, 0, 500, 7000, .7)
+    y_ = o+kel('A03', 'Ya'); [kutu(n, y_+.35+.26*i, .11, -.3+.12*i, .6) for i, n in enumerate(('D5', 'F5', 'A5', 'C6', 'D6', 'F6'))]; [kumas(y_+.2+.5*i, .4, .014, .2*i-.2) for i in range(4)]; kus(y_+1.3, .020, .3, 2)      # direkler dal verir
     c = o+s0('A04'); [kutu(n, c+.04*i, .16, -.5+.2*i, .9, 3.4) for i, n in enumerate(('D4', 'A4', 'D5', 'F#5', 'A5', 'D6'))]; akor(('D2', 'A2', 'F#3', 'D4'), c-.05, 2.4, .10, atak=.25, birak=1.6); gum(c, .16)
     d = o+s0('A05'); cingirak(d-.2, 5., .42, .022, -.2); ruzgar(d-.8, 11, .05, 250, 1200, 33); ezgi(KIS, d+.6, .52, 0, 17, g=.13); vals(KIS_A, d+.6, .52, 0, 6, .05); t = o+kel('A05', 'Gerçekten'); gicir(t-.3, .5, .03, .1, 420); pirilti(t+.1, .035, .1, 6); akor(('F3', 'A3', 'C4'), t, 2.6, .035)
-    f = o+s0('A06'); mum_c(f-.6, 6, .035); oda(f-.6, 6, .03); [P_(n, f+.05+.5*i, .10, -.2+.1*i) for i, n in enumerate(('D3', 'A3', 'D4', 'F4', 'E4'))]; akor(('D2', 'A2', 'D3'), f, 4, .035, atak=1.2, birak=1.6)
 def d_(o):
     a = o+s0('D01'); kapi_s(a-1., .20, -.2); gicir(a-.9, .8, .06, -.1, 200); ruzgar(a-.7, o+s1('E01')-a+1, .10, 200, 1300, 41, .6); uultu(a-.2, o+s1('D06')-a+1.5, .032, 41); g = o+kel('D01', 'yeni')
     akor(('D3', 'A3', 'D4', 'F#4'), g-.6, 5.5, .055, atak=1.6, birak=2.); ezy(YAZ, g+.2, .62, 0, 4, .035, -1); at_nefes(a+1.6, .05, .6); kus(g+1.6, .012, .6, 2)

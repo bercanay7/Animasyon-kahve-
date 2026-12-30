@@ -10,16 +10,14 @@
 ## A. Kutu
 - A01 Bu kutuda beş dakika var.
   - RESİM: karanlıkta küçük, siyah, lake bir kutu; üstünden ışık kayar, kapakta altın kızak.
-- A02 Bir adam onları karlı bir meydanda saydı. Ölecekti. İki dakikasını arkadaşlarına ayırdı, iki dakikasını kendine. Kalanında etrafına son bir kez bakacaktı.
+- A02 Fyodor Dostoyevski onları karlı bir meydanda saydı. Yirmi sekiz yaşındaydı. Ölecekti. İki dakikasını arkadaşlarına ayırdı, iki dakikasını kendine. Kalanında etrafına son bir kez bakacaktı.
   - RESİM: kapağın resmi yakınlaşır, kızak durur; meydan, siyah sahne, güneş; altın kenarlık ikiye, ikiye, bire bölünür.
 - A03 O arada içinden şu geçti: Ya ölmesem? Ya hayatımı geri verseler? Her dakikasını sayardım. Bir tekini boşa harcamazdım.
   - RESİM: gözü; gözbebeğinde altın.
 - A04 Geri verdiler.
   - RESİM: altın bir an bütün boyanın altından parlar.
-- A05 Sözünü tuttu mu, sonunda söyleyeceğim. Ama önce o beş dakikayı sana getirdim. Gerçekten beş dakika. Zamanı gelince saatine bakabilirsin.
+- A05 Sözünü tuttu mu? Ama önce o beş dakikayı sana getirdim. Gerçekten beş dakika. Zamanı gelince saatine bakabilirsin.
   - RESİM: kurye eli kutuyu bize uzatır; kapak aralanır.
-- A06 Adı Fyodor Dostoyevski'ydi. Yirmi sekiz yaşındaydı.
-  - RESİM: yüzü ilk kez, mum ışığında. AD.
 
 ## B. Hücre
 - B01 Petersburg, 1849. 22 Aralık, sabahın altı buçuğu. Kalede bir hücre.
