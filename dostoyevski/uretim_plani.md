@@ -46,3 +46,20 @@ Rus lake minyatürü (Lukutin, sonra Fedoskino fabrikası; 1795'ten beri, yani D
 - **Kucağın kafiyesi:** ilk karşılaşmada Durov'un yüzünü Dostoyevski'nin arkasından görürüz, vedada tersi. İki yeni plan: avuç içi ve Dostoyevski'nin arkasından meydan.
 - Duran planlarda bütün resim çok yavaş yaklaşır, çerçeve yerinde kalır (`film.py`, `YAKLAS`).
 - Ses: rüzgâr, kalabalık, tekerlek, arı, kalem ve fısıltı çalgıları yeniden yazıldı. Genel ders: gürültüden yapılan sesin dibi (200 Hz altı) ve tepesi (4 kHz üstü) kesilmezse uzun planda uğultu ve cızırtı diye duyulur; pes koro telefonda duyulmaz, üstüne sekizlisi eklenir.
+
+## 30 Aralık, üçüncü tur (yeni göz + Neon, kaba film 3). [x] = düzeldi ve karede bakıldı
+İki gözün de söylediği (önce bunlar):
+- [ ] Yüz: burun kökünden yanağa inen sert siyah çizgi; alın çok yüksek; Mombelli = Durov, hanım = Anna, polis şefi = general sanılıyor
+- [ ] Direkler: ak cüppe + ak kukuleta küçük boyda KKK; başlık takan asker düz kolla selam gibi; ip direği dolanmıyor
+- [ ] Sarılmalar: 5:35 iki yüz iç içe, 8:48 üç başlı gövde, 5:45 manşetler saydam
+- [ ] Doruk: trampet dev ve Dostoyevski'nin gövdesinde; tüfekler küçük, nişan anı kısa
+- [ ] Hasır kanat gibi asılı kalıyor; altındakiler torba
+- [ ] Kopuk omuz: çar (11:25, 12:13), masada Dostoyevski (12:32), yaşlı Dostoyevski (13:33), Mihail (8:13)
+- [ ] Baş dönüşü kâğıt inceliğinde (12:29); geçiş başsız gövde bırakıyor (16:11)
+- [ ] Eller: tüy kalem havada (5:57), kâğıt cebe el tutmadan (4:48), bardak (8:16), avuçta toz kapak gibi (6:56), kelepçe (12:54)
+- [ ] "Sen bak" dakikasında olay yok; duman sütunu ışık lekesi gibi
+- [ ] Arı kapalı camdan giriyor, yok oluyor (11:34); rahibin haçı seçilmiyor, kimse eğilmiyor (5:06)
+Tek gözün söylediği:
+- [ ] Uyuyan çocukta hanım biblo gibi (4:02) · güneş baş arkasında (5:01, 10:58) · rulet göbeği haç (15:01) · omuzdaki çocuğun bacağı yok (10:07), evde kolu havada donuk (13:07) · memurun başı küçük, yürümeden kayıyor (4:36) · atkı bir var bir yok (5:26) · Speşnev aynı gövdede beliriyor (6:39) · polis şefi kadraja yapışık (11:18) · kalemler kapalı çantadan (13:31) · kutunun kapağı kendiliğinden (0:32) · çocuk kalas gibi devriliyor (3:45) · ellerin arasında mum (11:52) · atların bacakları, çizme (2:39, 11:46) · paltolar eriyerek gömlek oluyor (4:54)
+- [ ] Söz: "Yüzler erimiş", "İnsanın elinden her şeyi", "Sahibi", "bir kelimede durdurdu" (kelime ne?), "demetin içine koydum" (neyi?), "Kar, ve"
+- [ ] Ses: kapı gıcırtısı, arı, fısıltı, toz üfleme, rüzgâr darbeleri sert; şarkı insan sesi gibi değil; sessiz dakika 10:05'ten sonra tekdüze
