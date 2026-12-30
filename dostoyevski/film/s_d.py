@@ -8,7 +8,7 @@ def kapidan(t, S):
         if ac < .98: w = 1-ac; b.save(); b.tasi(700, 0); b.olc(max(.03, w), 1); b.tasi(-700, 0); b.boya(d, LAKSI, h=8, kab=30, doku='kumas'); b.altin(d, 4); b.restore()
         b.restore()
     w = 1-sm(t, a-1.2, a-.2)
-    if w > 0: b.sis(tum(), rgb('eef3fa'), .96*w, 1)
+    if w > 0: b.boya(tum(), rgb('eef3fa'), a=w, doku=None)
     cerceve(b); return b, harman(dict(ASKER_L, noktalar=[(1300, 420, 260, 900, (1.0, .72, .40))]), GUN_L, .9*w)
 def gunes_yuz(t, S):
     """D02: sekiz aydır güneş görmemiş yüz; gözünü yumar, tenin altından altın geçer."""

@@ -101,7 +101,7 @@ def nefes(b, x, y, t, s=1., yon=1, a=.5, sure=3.4, tohum=1):
         for i in range(6): q = max(0, u-.06*i); b.sis(daire(x+yon*s*(10+q*130+r.uniform(-8, 8)*u), y+s*(-q*46+14*math.sin(i*2+t)), s*(7+38*q)*(1-.06*i), s*(5+26*q)), (232, 240, 250), a*.30*math.sin(math.pi*min(1, u*1.02))*(1-.1*i), s*(5+16*q))
 def dizi_sar(b, ad, f, cx, z=1.):
     """Yan yana dizilen sonsuz katman: f 2048 px'te bir kendini yineler (kenarlar -64 ve 1984)."""
-    for i in range(int(math.floor((cx-960/z-64)/2048)), int(math.floor((cx+960/z+64)/2048))+1): kat(b, ad, f, 1., x=2048*i, pay=64)
+    for i in range(int(math.floor((cx-960/z-64)/2048)), int(math.floor((cx+960/z+64)/2048))+1): kat(b, ad, f, 1., x=2048*i, pay=67)                  # 3 px bindirme: ek yeri ince çizgi gibi görünmesin
 def cicekli_dal(b, x, y, a, L, tohum, u=1., t=0., s=1.):
     """Çiçek açan ince dal: u ile uzar, sonra çiçeklenir."""
     if u <= 0: return

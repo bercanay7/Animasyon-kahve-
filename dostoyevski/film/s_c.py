@@ -123,8 +123,8 @@ def yol_(t, S):
     """Yol uzadıkça uzar: arabalar küçülür, kar her şeyi örter."""
     b = Lake(S); a = s0('C04')-1.2; X = (t-a)*250; uz = ln(t, a, s1('C04')+1.); uz = uz*uz*(2-uz); z = lerp(1.12, .94, uz); b.save(); kamera(b, 960, 560, z); safak(b, 640); dizi_sar_(b, 'kent', _ufuk_kent, X*.30, z); dizi_sar_(b, 'yolkar', _yol_kar, X*.8, z)
     for i in range(-1, 4): s_ = lerp(.86, .34, uz); araba(b, 960+(130-900*i)*s_+40*math.sin(t*.35+i)*(1-uz), lerp(850, 742, uz)+4*(i % 2), s_, t, 400+X*lerp(.95, 1.5, uz)+i*60, 3+i, atlar=1)
-    dizi_sar_(b, 'korkuluk', _korkuluk, X*1.5, z); b.restore(); kar_yag(b, t, 240, 9, 130, (1.6, 6.), -330, .95); w = sm(t, s1('C04')-1.3, s1('C04')+.6)
-    if w > 0: b.sis(tum(), rgb('eef3fa'), .96*w, 1)
+    dizi_sar_(b, 'korkuluk', _korkuluk, X*1.5, z); b.restore(); kar_yag(b, t, 240, 9, 130, (1.6, 6.), -330, .95); w = sm(t, s1('C04')-1.8, s0('D01')-1.3)
+    if w > 0: b.boya(tum(), rgb('eef3fa'), a=w, doku=None)
     cerceve(b); return b, harman(harman(GECE_L, GUN_L, .55), GUN_L, w)
 def dizi_sar_(b, ad, f, kx, z): m = kx % 2048; b.save(); b.tasi(-m, 0); dizi_sar(b, ad, f, 960+m, z); b.restore()
 PLAN = [('avlu', s0('B07')-1.2, avlu, dict(sure=1.1, merkez=(1500, 560), en=440)), ('cam', s0('C02')-.9, cam, dict(sure=1.3, merkez=(480, 690), en=460)), ('yol', s0('C04')-1.1, yol_, dict(sure=1.4, merkez=(CX0, CY0), en=460))]
