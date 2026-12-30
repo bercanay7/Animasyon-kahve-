@@ -356,3 +356,37 @@ Studio yayın listesi 30 Aralık öğle kontrolünde Medici ve Cem Sultan public
 - Atlantis: 14 Ocak 2027 18:00 TSİ planı; public olduğunda yaklaşık 48s 16 Ocak 18:15, 7g 21 Ocak 18:15.
 - Simurg: 16 Ocak 2027 18:00 TSİ planı; public olduğunda yaklaşık 48s 18 Ocak 18:15, 7g 23 Ocak 18:15.
 - Dinamik kapak pilotu: Theodora (30 Aralık), Filozoflar (1 Ocak) ve Atlantis planlanan yayınlarında deney durumu, görünür varyant metrikleri ve toplam erişim ayrı izlenecek; Simurg klasik A/B. Dinamik kişiselleştirmeyi kazanan seçen klasik A/B ile karıştırma. İlk ara değerlendirme 3 ve 10 Ocak; veri yetersizse sonuç çıkarmama. Henüz yayınlanmamış videolar için performans ölçümü yoktur.
+
+
+## 30 Aralık 2026 — Cem Sultan 48s birikimli anlık ölçüm (18:20–18:24 TSİ)
+
+| Video (ID) | Yaş | Views | Gösterim | TO % | AVD | APV % | 0:30 | Abone dışı | Browse / Suggested / Search (views %) | A/B | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---:|---:|---|---|---|---|---|---|
+| Cem Sultan (LP7-kZfU9Tg) | ~48s20dk | 80 | 1214 | 1,7 | 4:58 | ~45,6 | ~50–55% (0:26–0:33) | %41,7 views / %35,6 WT, 28–29 Aralık | 78,8 / 12,5 / — | sürüyor | Tarih | İktidar, etik |
+
+Kaynak: Studio public 28 Aralık 18:00 TSİ, HD, A/B running, Notices —; Since published / Advanced Traffic source Total. Reach kartı yuvarlak 1,2K gösterim ve %1,6 TO (işlem farkı); Advanced kesin 1214 ve %1,7 kaydedildi. 2,2 saat WT, +0 abone, 3 beğeni, 0 paylaşım. Kayan 48h 69 views, ilk 48s değildir. İlk kesin24s 850/53 → ~48s20dk 1214/80 (+364/+27); anlık 852/53 → 1214/80 (+362/+27). AVD 4:53→4:58; süreye göre hedef içinde, TO düşük.
+
+| Kaynak | ~24s20dk gösterim | ~48s20dk gösterim | Δ | TO % | Views | AVD |
+|---|---:|---:|---:|---:|---:|---:|
+| Browse features | 160 | 338 | +178 | 3,0 | 63 | 5:02 |
+| Suggested videos | 667 | 844 | +177 | 1,0 | 10 | 6:20 |
+| Search | 12 | 14 | +2 | 0 | — | — |
+| Total | 852 | 1214 | +362 | 1,7 | 80 | 4:58 |
+
+Suggested gösterim payı %69,5; tıklama düşük, izleyen 10 view uzun süre kalıyor. Reach hunisi ayrı işlenmiş kapsam: ~1,0K gösterim, %1,9 TO, 20 engaged views from impressions, 5:53 AVD, 2,0 saat gösterim kaynaklı WT (~7 sn/gösterim, yaklaşık; gerçek öneri puanı değil). Content suggesting this video 10 Suggested views içinde sinema (Oscar, Eyes Wide Shut), Kurtlar Vadisi, İran temalı film ve Lisa çeviri gibi farklı başlıklar birer view; bunlar sadece tıklanmış referrer, tüm gösterim yerleşimleri veya yanlış kitle kanıtı değil. Studio WT ve views×AVD değerleri yuvarlama/işleme kapsamında tutarsız göründüğünden ham ekrandaki değerler ayrı kaydedildi.
+
+### Yeni / geri dönen kitle (28–29 Aralık, ilk iki takvim günü; kesin 48s değil)
+
+| Segment | Gösterim | TO % | Views | AVD | WT payı % |
+|---|---:|---:|---:|---:|---:|
+| Yeni | 876 | 0,8 | 7 | 3:42 | 14,2 |
+| Geri dönen | 199 | 6,5 | 33 | 5:07 | 55,5 |
+| Total | 1075 | 1,9 | 72 | 4:58 | 100 |
+
+Kaynak Advanced New and Returning Viewers Custom 28–29 Aralık. 32 view segment satırlarında açıklanmıyor, sıfır/yanlış gruba atama yok; gösterim toplamı eşleşiyor. Yeni kitle %81,5 gösterim ve yalnız 7 sınıflandırılmış view, fakat AVD 3:42 Truva/Şahmeran yeni kitle AVD'sinden yüksek. Dönen TO güçlü, yeni TO düşük. Abonelik ayrımı (aynı Custom dönem): 42 abone view (%58,3) / 30 abone dışı (%41,7), AVD 4:53 / 5:08, abone dışı WT %35,6. Abone dışı ile yeni izleyici aynı değil. Advanced Content aynı 28–29 Aralık: 72 views, 16 unique viewers tahmini; 80 güncel birikimli view ile doğrudan bölünmez, UV ayrı işleme/gecikme ve küçük örneklem, sonraki ölçümde güncellenecek.
+
+### Gerçek tutma eğrisi ve 29 Aralık AI kör testinin karşılaştırması
+
+Studio Advanced Audience retention Since published, işlenmiş 73 view (segment tablosu), 4:48 / %44,1. Yeni izleyici retention çizgisi gösterilmiyor (—), geri dönen çizgi 34 view / 4:48 / %44,2. Tüm izleyici hover noktaları (eşik kesin saniye değil, en yakın ölçüm noktası; örneklem çok küçük): 0:26 %55, 0:33 %50; 3:18 %55→3:25 %50; 4:11 %45→4:31 %40; 5:50 %35→5:57 %40; 6:43 ve 6:56 %40; 7:42 ve 7:49 %35. Erken ilk yarım dakikada güçlü düşüş (hedef %65–75 altında). 3:25 ve 4:31 civarı yaklaşık 5'er puan düşüş, kör testteki merak kapanışı ihtimaliyle uyumlu ama doğal düşüş veya az örneklem de olabilir. Ressam bölümünde 6:43–6:56 varsayılan dip görülmedi, 5:57 küçük yükseliş; 7:42–7:49 düz. Kör AI test sentetik, gerçek izleyici verisi ayrı. 7g 4 Ocak yeniden kontrol ve yeni segment varsa karşılaştır.
+
+Bekleyen kontrol: Theodora (30 Aralık) Public ve Dynamic Thumbnails running, Notices — doğrulandı; henüz sonuç çıkarmaya veri yok. Son Soru ilk 7g ve Theodora yayın sonrası gözlem akşam 20:15, Medici 48s 31 Aralık 20:15. Mevcut video, test, paket ve takvim değiştirilmedi.
