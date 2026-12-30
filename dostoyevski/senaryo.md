@@ -107,7 +107,7 @@
 - I03 Çünkü o sabahı biri önceden yazmıştı. Direkleri, gömlekleri, kimin ilk gideceğini. Çar Nikolay okuyup onaylamıştı; sahnenin parasını da kendi ödedi. Buyruğu şuydu: Ölümden önceki bütün tören tamamlansın, affım ondan sonra okunsun.
 - I04 Nikolay böyle bir meydanı bilirdi. Yirmi dört yıl önce, yine aralık, tahta çıktığı gün, askerleri bir meydanda ayaklanmış, kurşunlar yanından geçmişti. Bir gece önce karısından söz istemişti: Cesur ol. Ölmek gerekirse onurla öl.
 - I05 O gün çara da hayatı geri verilmişti. O hayatla, yirmi dört yıl sonra, bu sabahı kurdu.
-- I06 Aynı sahnede, aynı sabah, bir adam yanındakine mektubu çiçeğe saklayan bir çocuğu fısıldıyordu. Çar da bir şey saklıyordu. Ama çocuk, hanım utanmasın diye saklamıştı.
+- I06 Aynı sabah, o sahnede bir adam, yanındakine bir çocuğu anlatıyordu. Mektubu çiçeğe saklayan. Çar da bir şey saklıyordu. Ama çocuk, hanım utanmasın diye saklamıştı.
 
 ## J. O gün
 - J01 Öğleden sonra, aynı hücre. Dostoyevski bir duvardan öbürüne yürüyor, bağıra bağıra şarkı söylüyordu. "Öyle mutlu bir gün daha hatırlamıyorum," diyecek sonradan.
@@ -121,23 +121,23 @@
 - K02 1866, güneşli bir ekim günü. Yirmi yaşında bir kız kapıyı çaldı: Anna. İşi, söyleneni anında yazıya geçirmekti. Çantasında yeni kalemler vardı.
 - K03 Dostoyevski'nin yine günleri sayılıydı. Ağabeyi ölmüş, borçları ona kalmıştı. Dört haftada bir roman bitirmezse, yazdıklarının hakkını yayıncıya kaptırabilirdi. Ortada tek satır yoktu.
 - K04 Yazdıracağı yerde çay söyledi, hiç tanımadığı bu kıza o sabahı anlattı. Beş dakikası kaldığını. O gün hücrede nasıl şarkı söylediğini.
-- K05 Sonra dört hafta o söyledi, Anna yazdı. Daha ilk akşam, kız yazdıklarını okurken, Dostoyevski bir kelimede onu durdurdu. "Ruletenburg mu? Ben öyle mi dedim?" "Evet, siz yazdırdınız." "Olamaz!"
+- K05 Daha ilk akşam, romanın kentine bir ad koydu: Ruletenburg. Anna yazdıklarını geri okuyunca Dostoyevski durdu. "Ben öyle mi dedim?" "Evet, siz yazdırdınız." "Olamaz!" Kendi söylediği kelimeyi unutmuştu. Kelime Anna'da duruyordu. Sonra dört hafta o söyledi, Anna yazdı.
 - K06 Roman yetişti. Dört ay sonra evlendiler.
-- K07 O günlerde eline eski bir mektup geçmişti: ağabeyine o gün yazdığı mektup. İçinde "en çok bir dakikam kalmıştı" diyordu; Anna'ya beş demişti. Yemini de oradaydı, kendi yazısıyla.
+- K07 O günlerde eline eski bir mektup geçmişti: ağabeyine o gün yazdığı mektup. İçinde "en çok bir dakikam kalmıştı" diyordu; Anna'ya beş demişti. Belki yıllar geçtikçe o bir dakika uzamıştı. Yemini de oradaydı, kendi yazısıyla.
 - K08 Tutmuş muydu?
-- K09 İki yıl sonra bir romanda cevap verdi. Budala'da bir adam, "bir tanıdığım" diye bu beş dakikayı anlatır. İkisi arkadaşlara, ikisi kendine; bu hesabı da yalnız orada okuruz. Dinleyen kız sorar: Hayatını geri vermişler işte. Ne yapmış o hayatla? Saymış mı her dakikasını?
+- K09 İki yıl sonra bir romanda cevap verdi. Budala'da bir adam, "bir tanıdığım" diye bu beş dakikayı anlatır. İkisi arkadaşlara, ikisi kendine; beş dakikayı böyle böldüğünü de yalnız o romanda okuruz. Dinleyen kız sorar: Hayatını geri vermişler işte. Ne yapmış o hayatla? Saymış mı her dakikasını?
 - K10 "Yok," der adam. "Kendisi söyledi. Hiç öyle yaşamamış. Çok, çok dakika kaybetmiş."
 - K11 Rulet masasında kaybetti. Kavgada, borçta, hastalıkta kaybetti.
-- K12 Birini daha o sahnedeyken kaybetmişti: yaz hikâyesini fısıldadığı dakikayı. O sabahı ömür boyu anlattı, hikâyeyi hiç anmadı. Unutmuş olmalı.
+- K12 Bir dakikasını daha o sahnedeyken kaybetmişti. Hani yaz hikâyesini fısıldamıştı ya. O sabahı ömür boyu anlattı, o hikâyeyi hiç anmadı. Unutmuş olmalı.
 - K13 Biz bunu Mombelli'den biliyoruz. Hani ilk üçte direğe giden. Ölümü beklerken kulağına bir hikâye fısıldandığını, yıllar sonra hâlâ hatırlıyordu.
 
 ## L. Demet
 - L01 Sana da bir dakika vermiştim. Hatırlıyor musun?
 - L02 Kolunda bir kar tanesi vardı. Kenarda bir serçe. Omuzda, kırmızı eldivenli bir çocuk. Tüfeği titreyen genç bir asker. Bir de kışın ortasında, altın bir arı.
-- L03 Sonra hayat geri geldi, ben de yeniden konuşmaya başladım. O arada hepsi bir daha geçti önünden. O şarkı söylerken serçe penceredeydi. Arı, çarın masasındaydı. Kızakta yanında oturan, o genç askerdi. Kar tanesi yine koluna kondu. Kırmızı eldivenli çocuk da o ışıklı camın arkasındaydı.
+- L03 Sonra trampet vurdu, ben de yeniden konuşmaya başladım. O arada hepsi bir daha geçti önünden. O şarkı söylerken serçe penceredeydi. Arı, çarın masasındaydı. Kızakta yanında oturan, o genç askerdi. Kar tanesi yine koluna kondu. Kırmızı eldivenli çocuk da o ışıklı camın arkasındaydı.
 - L04 Görmediysen dert etme. O da görmezdi. İnsan yaşarken sayamıyor.
 - L05 Ama bak, kaybolmamışlar. Fısıldadığı hikâyeyi Mombelli saklamış. Beş dakikayı Anna yazmış. Yeminini ağabeyi saklamış.
-- L06 Seninkiler de bende. Hani çocuk mektubu çiçeğe saklamıştı ya, ben de demetin içine koydum.
+- L06 Seninkiler de bende. Hani çocuk mektubu çiçeğe saklamıştı ya, ben de onları bir demete sakladım.
 - L07 Belki senin unuttuğun bir dakika da, şu an, birinde duruyor.
 
 ## M. Kapanış kartı (film bittikten sonra)

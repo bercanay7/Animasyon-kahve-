@@ -98,6 +98,9 @@ class Lake:
     def sis(s, p, col, a, blur, mod=None):
         """Yumuşak kenarlı saydam kat: gölge, allık, ışık."""
         q = _p(Color=renk(col, a), MaskFilter=bul(blur)); (q.setBlendMode(mod) if mod else None); s.C.drawPath(p, q)
+    def sis_g(s, p, x0, y0, x1, y1, duraklar, blur=0.):
+        """Boyunca solan yumuşak kat. duraklar: [(0-1, renk, saydamlık)]."""
+        g = skia.GradientShader.MakeLinear([(x0, y0), (x1, y1)], [renk(c, a) for _, c, a in duraklar], [u for u, _, _ in duraklar]); q = _p(Shader=g); (q.setMaskFilter(bul(blur)) if blur else None); s.C.drawPath(p, q)
     def kabart(s, p, g, blur=8., kirp=None):
         z = s.olcek(); q = _p(BlendMode=ART, MaskFilter=bul(blur)); v = abs(g)*z/HU; q.setColor4f(_c4(v if g > 0 else 0, v if g < 0 else 0, 0, 1))
         if kirp is not None: s.H.save(); s.H.clipPath(kirp, True)

@@ -30,7 +30,7 @@ def yaz_arka(b, t, cx=0., z=1., bul_=1., konak=None, gy=0., gx=420):
 def cayir_(b, cx, z=1., y=800): b.save(); b.tasi(960, 540); b.olc(z); b.tasi(-cx, -540); dizi_sar(b, f'cayir{y}', (lambda l: _cayir(l, y)), cx, z); b.restore()
 def dunya_(b, cx, z=1., cy=540): kamera(b, cx, cy, z)
 def _kusak(b): b.boya(egri([(-196, 586), (0, 606), (196, 586), (196, 626), (0, 648), (-196, 626)]), SAFRAN, h=6, kab=12, doku='kumas'); b.altin(egri([(-196, 592), (0, 612), (196, 592)], False), 2.4); [b.boya(kalem([(40+14*k, 630), (56+26*k, 700), (50+34*k, 760)], 16, 12), SAFRAN, h=4, kab=5, doku='kumas') for k in (0, 1)]
-COCUK = dict(ust=_kusak, k='cocuk', col=rgb('d5412a'), yaka='gomlek', uz=820, etek=20, pant=rgb('2f5d9e'), kb=.70, omuz=.8)
+COCUK = dict(ust=_kusak, k='cocuk', col=rgb('d5412a'), yaka='gomlek', uz=820, etek=20, pant=rgb('2f5d9e'), kb=.61, omuz=.8)
 def cocuk(b, x, y, s, yon=1, **k): adam(b, x, y, s, yon, **{**COCUK, **k})
 # ---- E01-E02
 def fisilti(t, S, gec=1):
@@ -98,6 +98,17 @@ def saklar(t, S):
     cerceve(b); return b, dict(YAZ_L)
 # ---- E06-E07
 ARI_T = lambda q: (lerp(2050, 965, sm(q, 0, 1.6))+120*math.cos(q*3.3)*sm(q, .5, 1.6)+60*math.sin(q*7.7), lerp(180, 430, sm(q, 0, 1.6))+90*math.sin(q*4.1)*sm(q, .3, 1.4)+26*math.cos(q*9))
+def _bacak(b, H, F, L1, L2, w, col, cizme, o, yon=-1):
+    """Kalçadan ayağa: diz yukarı kırılır; bot baldırın doğrultusunda."""
+    d = max(1., math.hypot(F[0]-H[0], F[1]-H[1])); k = max(1., d/(L1+L2-1)); l1, l2 = L1*k, L2*k; a_ = math.acos(max(-1., min(1., (l1*l1+d*d-l2*l2)/(2*l1*d)))); f = math.atan2(F[1]-H[1], F[0]-H[0])+yon*a_; K = (H[0]+l1*math.cos(f), H[1]+l1*math.sin(f)); v = (F[0]-K[0], F[1]-K[1]); m = math.hypot(*v)
+    b.boya(serit(ornek([H, ((H[0]+K[0])/2, (H[1]+K[1])/2), K, ((K[0]+F[0])/2, (K[1]+F[1])/2), (F[0]-v[0]/m*50*o, F[1]-v[1]/m*50*o)], 18), np.linspace(74, 44, 18)*w), col, h=6, kab=20); b.save(); b.tasi(*F); b.olc(o); bot(b, 0, 0, -math.atan2(v[0], v[1]), cizme); b.restore()
+def uzanan(b, x, y, s, u, t, yur=None, ayak=0., ifade=None):
+    """Çocuk: u 0 ayakta (ya da yürür), .45 oturdu, 1 sırtüstü. Ayaklar yerde kalır, kalça iner, sonra gövde arkaya yatar."""
+    if u <= 0: cocuk(b, x, y, s, 1, yur=yur, kol1=((-208, 440), (-170+60*math.sin(yur or 0), 620)), kol2=((206, 440), (170-60*math.sin(yur or 0), 610)), ifade=ifade); return
+    o = s*OLC; kb = COCUK['kb']; hk = 780; top = (1857-hk)*o*kb; L1, L2 = top*.53, top*.53; c = sm(u, 0, .42); z = sm(u, .36, .66); w = sm(u, .52, 1.); H = (x-lerp(0, 150, c), lerp(y-top, y-34*s, c)-10*math.sin(math.pi*c)); fx = x+lerp(6, 236, z); dr = lerp(0, .34, math.sin(math.pi*min(1, c)*.9))*(1-w)-1.50*w; nf = .008*math.sin(t*1.7)*w
+    P_, C_ = COCUK['pant'], KOMUR; _bacak(b, (H[0]+16*s, H[1]), (fx+34*s, y-10-8*z), L1, L2, s, kar(P_, (0, 0, 0), .25), kar(C_, (0, 0, 0), .2), o)
+    b.save(); b.tasi(*H); b.don(dr+nf); b.save(); b.kirp(dik(-600, -1200, 600, (COCUK['uz']+18-hk)*o*kb)); e1 = (lerp(-208, -330, w), lerp(440, 120, w)); cocuk(b, 0, top, s, 1, kol1=(e1, (lerp(-170, -150, w)-150*math.sin(math.pi*sm(u, .3, .8)), lerp(620, -40, w))), kol2=((lerp(206, 240, w), 440), (lerp(170, 200, w), 620)), ifade=ifade, basa=-.10*w+.10*math.sin(math.pi*sm(u, .1, .7))); b.restore(); b.restore()
+    _bacak(b, (H[0]-10*s, H[1]+4), (fx, y-4*z+ayak*60*z), L1, L2, s, P_, C_, o)
 def golgede(t, S):
     """Ihlamurun altı: hanım, yanında demet, otların üstünde uyur gibi yapan çocuk; altın arı; demetten düşen mektup."""
     b = Lake(S); a = s0('E06'); uz = kel('E06', 'Çocuk')-.2; r_ = s0('E07'); kv = kel('E07', 'sallamış'); d = kel('E07', 'içinden'); z = 1.02+.05*sm(t, a, s1('E07')); yaz_arka(b, t, 2600, 1.1, konak=None); cayir_(b, 2600, 1., 740); b.save(); kamera(b, 960, 540, z); ihlamur(b, 1500, 850, 1.45, 5)
@@ -105,8 +116,8 @@ def golgede(t, S):
     P1 = np.array([330., 560.]); P2 = np.array([-560., 800.]); P3 = np.array([-250+190*sl, 150+70*abs(sl)]); P = P1*(1-koy)+P2*koy; P = P*(1-kal)+P3*kal; an = lerp(lerp(.1, -1.15, koy), -.3+.9*sl, kal); bs = ari_yak = sm(t, r_+1.2, r_+1.8)
     bilek1 = P+np.array([20, 40.]); serb = koy*(1-kal); B1 = bilek1*(1-serb)+np.array([-90., 760.])*serb; dr = np.array([-128., 292.]); D1 = (dr+B1)/2+np.array([-70., 90.])
     kadin(b, X, Y, s, 1, sal=rgb('a8465a'), otur=True, kol1=(tuple(D1), tuple(B1)), kol2=((180, 480), (130, 700)), el1='tut' if serb < .5 else 'gevsek', ifade=dict(goz=(.7+.45*bs)*goz_kirp(t, 12), bak=(.75*(1-bs)-.7*bs, .1-.4*bs+1.2*bit), gul=-.3, kas=.35+.5*bs, golge=.1, agiz=.12*bs), basa=.03-.10*bs, tut=(lambda l: demetc(l, P[0], P[1], 1.75, an, t, 1., 1. if t < d else 0., kurdele=1)))
-    # çocuk uzanır
-    yat = sm(t, uz-.2, uz+1.1); gk = sm(t, kel('E06', 'gözünü'), kel('E06', 'gözünü')+.4); tk = sm(t, r_+.9, r_+1.4)*(1-sm(t, kv, kv+.4)); yk = sm(yat, .30, 1.); b.save(); (b.kirp(dik(-100, -100, 2100, lerp(1000, 1100, sm(yat, .82, 1)))) if 0 < yat < 1 else None); b.tasi(lerp(300, 900, yat), lerp(985, 962, yat)+230*math.sin(math.pi*yat)); b.don(-math.pi/2*.96*yk); cocuk(b, 0, 0, 1.12, 1, kol1=((lerp(-240, -330, yat), lerp(440, 120, yat)), (lerp(-300, -150, yat), lerp(620, -40, yat))), kol2=((240, 440), (lerp(300, 200, yat), 620)), ifade=dict(goz=lerp(.9, .07, gk)+.28*tk, gul=.25, golge=.1, bak=(.6, .3), kas=.3), basa=-.12*yat); b.restore()
+    # çocuk yürür, çömelir, oturur, arkaya uzanır
+    gel = sm(t, a-.2, uz-.35); yat = ln(t, uz-.25, uz+1.55); gk = sm(t, kel('E06', 'gözünü'), kel('E06', 'gözünü')+.4); tk = sm(t, r_+.9, r_+1.4)*(1-sm(t, kv, kv+.4)); uzanan(b, lerp(-120, 640, gel), 968, 1.06, yat, t, yur=(lerp(-120, 640, gel)/27.) if 0 < gel < 1 else None, ayak=.10*math.sin(t*2.1)*(1-sm(t, r_+.6, r_+1.2)), ifade=dict(goz=lerp(.9*goz_kirp(t, 14), .07, gk)+.28*tk, gul=.25, golge=.1, bak=(.6, .3), kas=.3))
     q = ln(t, d, d+1.1)
     if q > 0: x0, y0 = hx(-300, 120); mektup(b, lerp(x0, 1010, q)+40*math.sin(q*8)*(1-q), lerp(y0, 965, q**1.6), .80, 2.2*math.sin(q*7)*(1-q)-.15)
     otluk(b, -60, 1000, 1056, 61, 90, (30, 84), cic=9); otluk(b, 900, 1980, 1078, 62, 70, (40, 110), cic=9); b.restore()

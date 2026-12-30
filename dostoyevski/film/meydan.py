@@ -22,10 +22,18 @@ def kubbe(b, g=0., X=1140):
     """Yaldızlı kubbe; tepesi düz topuz. g: ışıma."""
     k = egri([(X-92, 304, 's'), (X-88, 230), (X-52, 164), (X, 128), (X+52, 164), (X+88, 230), (X+92, 304, 's'), (X, 314)]); b.altin(k, dolu=True, h=10); [b.cizgi(egri([(X+j*27, 304), (X+j*24, 214), (X+j*3, 132)], False), rgb('6a4212'), 2., .7, 0) for j in range(-3, 4)]; b.altin(kalem([(X, 134), (X, 96)], 12, 5), dolu=True, h=5); b.altin(daire(X, 92, 9), dolu=True, h=6)
     if g > 0: b.isik(k, (255, 200, 110), .26*g, 2); b.isik(daire(X+34, 200, 100), (255, 200, 120), .42*g, 40); b.isik(daire(X+30, 206, 150), (255, 214, 140), .30*g, 60); [b.isik(kalem([(X+j*24+4, 150+14*abs(j)), (X+j*30+6, 214), (X+j*27+4, 292)], 9-1.5*abs(j-1), 2), (255, 236, 180), .75*g*(1-.22*abs(j-1)), 3) for j in (-1, 0, 1, 2)]
+def baca(b, x, y, s=1.):
+    """Karlı tuğla baca; (x, y) ağzının ortası."""
+    b.boya(dik(x-11*s, y, x+11*s, y+46*s, 1), rgb('6b3b34'), h=4, kab=7, doku='tem', ton=(x-11*s, 0, x+11*s, 0, rgb('9a5a44'))); b.boya(dik(x-15*s, y-3*s, x+15*s, y+7*s, 2), rgb('7e4a3e'), h=4, kab=4, doku=None); b.boya(egri([(x-16*s, y-3*s), (x-9*s, y-8*s), (x, y-6*s), (x+10*s, y-9*s), (x+16*s, y-3*s), (x, y)]), (246, 248, 254), h=3, kab=4, doku=None)
+def duman_sutunu(b, x, y, h, w, t, j=0, a=1., altinli=False):
+    """Donuk havada dimdik yükselen ince duman: tek şerit, yukarı doğru genişler ve erir. Kıvrımı aşağıdan yukarı akar."""
+    n = 34; u = np.linspace(0, 1, n); X = x+w*(3+30*u**1.2)*np.sin(u*(5.2+.6*(j % 3))-t*.55+j*1.7)+w*22*u*u; Y = y-h*u; W_ = w*(7+30*u**.85)*(1+.13*np.sin(u*15-t*1.5+j*2.1)); Q = np.stack([X, Y], 1); K1, K2, K3 = rgb('e79aa2'), rgb('ffd9c4'), rgb('8a5a86'); f = lambda k: [(0, k[0], 0), (.05, k[0], k[1]*a), (.45, k[0], k[1]*.72*a), (1, k[0], 0)]
+    b.sis_g(serit(Q, W_*2.), x, y, x, y-h, f((K1, .62)), 5*w); b.sis_g(serit(Q+np.stack([-W_*.42, W_*0], 1), W_*.7), x, y, x, y-h, f((K3, .30)), 5*w); b.sis_g(serit(Q+np.stack([W_*.36, W_*0], 1), W_*.8), x, y, x, y-h, f((K2, .75)), 4*w)
+    if altinli:
+        for k, m in ((.80, 24), (.1, 19), (-.62, 15)): b.altin(egri([(X[i]+W_[i]*(k+.16*math.sin(u[i]*11-t*.9+j+k*4)), Y[i]) for i in range(2, m, 2)], False), 1.3, .55*a)
 def dumanlar(b, t, g=1.):
     """Bacalardan dimdik yükselen pembe duman (hava donuk)."""
-    for j, (x, y) in enumerate(((-180, 470), (120, 452), (420, 466), (1390, 460), (1720, 440), (2060, 462))):
-        for i in range(9): u = (i+(t*.16+j*.37) % 1)/9; b.sis(daire(x+10*math.sin(u*7+j+t*.3)+26*u, y-300*u, 13+34*u, 20+30*u), kar(rgb('ffd0bc'), rgb('e79aa2'), u), .62*g*(1-u)**.8*min(1, u*9), 9+10*u)
+    for j, (x, y) in enumerate(((-180, 470), (120, 452), (420, 466), (1390, 460), (1720, 440), (2060, 462))): duman_sutunu(b, x, y, 380+40*(j % 3), .72, t, j, .9*g)
 RENKH = [rgb(c) for c in ('5a2f2a', '2f3d5e', '4a4038', '6b3b34', '28483f', '5b4a6e', '7a5a34', '33303c', '8a3a30', '41547a')]
 def _yuzcuk(b, x, y, r, sak=.4):
     """Uzaktaki yüz: kaş, göz, burun, bazısında sakal."""

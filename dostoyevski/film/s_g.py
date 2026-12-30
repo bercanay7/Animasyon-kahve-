@@ -395,14 +395,7 @@ def kubbe_(t, S, son=False):
     b.restore(); kar_yag(b, t, 70, 47, 34, (2, 5), -20, .85); f = sm(t, t0+1.2, t0+5.) if son else 0; cer(b, t); return b, dict(ASKER_L, dikkat=.92*f if son else 0., varak=((t-t0)*150, 0) if son else (0, 0))
 def duman_(t, S):
     b = Lake(S); t0 = G0(SON_[1]); cx, cy, z = 250+14*(t-t0), 330-9*(t-t0), 2.0; b.save(); kamera(b, cx, cy, z); L_ = cx-960/z; k = min(0, L_); b.tasi(k, 0); kat(b, 'gokm', _gokm); kat(b, 'kentm', _kentm, 1.6); b.tasi(-k, 0)
-    for j, (x, y, h, w) in enumerate(((-60, 470, 420, 1.), (176, 452, 470, 1.2), (420, 466, 400, .95), (610, 470, 440, 1.05))):
-        n = 15; P_ = []
-        for i in range(n): u = ((i+(t*.62+j*.3)) % n)/n; P_.append((u, (i*7+j*5) % 11))
-        for u, k in sorted(P_, reverse=True):
-            X = x+(10+34*u)*math.sin(u*5.2+j*1.7+t*.25)+64*u*u; Y = y-6-h*u; R = (9+40*u**.8)*w; al = min(1, u*9)*(1-sm(u, .62, 1)); c0 = kar(rgb('f3b6b4'), rgb('d98a9e'), min(1, u*1.5))
-            if al < .02: continue
-            q = egri([(X+R*(1+.16*math.sin(3*a_+k))*math.cos(a_), Y+R*.86*(1+.16*math.sin(3*a_+k))*math.sin(a_)) for a_ in np.linspace(0, math.tau, 11)[:-1]]); b.sis(q, c0, .62*al, 5+10*u); b.sis(daire(X+R*.30, Y-R*.26, R*.56, R*.46), (255, 232, 206), .60*al, 4+7*u); b.sis(daire(X-R*.36, Y+R*.32, R*.5, R*.38), rgb('8a5a86'), .34*al, 4+7*u)
-            if k % 2 == 0: b.altin(egri([(X+R*(.86-.075*m)*math.cos(-1.9+.42*m+k), Y+R*(.76-.07*m)*math.sin(-1.9+.42*m+k)) for m in range(9)], False), 1.5, .75*al)
+    [(duman_sutunu(b, x, y-4, h, w, t, j, 1., True), baca(b, x, y, 1.15)) for j, (x, y, h, w) in enumerate(((-60, 462, 640, 1.), (176, 446, 700, 1.25), (420, 452, 620, .95), (610, 462, 660, 1.05)))]
     r = rg(49, 5); g_ = t-t0
     for i in range(7):                                                                     # kuş sürüsü dumanların arasından geçer
         X, Y = cx-620+175*g_+60*(i % 4)-44*(i//4)+14*r.normal(), cy-40-16*g_-30*abs(i-3)+12*math.sin(t*1.3+i); v = math.sin(t*13+i*1.9); fir(b, topla([ince([(X, Y), (X-9, Y-9*v-3), (X-20, Y-15*v)], 3.4, 12, .4), ince([(X, Y), (X+9, Y-9*v-3), (X+20, Y-15*v)], 3.4, 12, .4), kalem([(X-1, Y-3), (X+1, Y+6)], 4, 2)]), rgb('2a2238'), .95)
