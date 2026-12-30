@@ -1,6 +1,7 @@
 """Ortak dünya: önbellek, kamera, ışık halleri, kar, altın çizim, yazı, geçişler."""
 from at import *
 from saat import *
+from uyum import yaprak
 def lerp(a, b, u): return a+(b-a)*u
 def yay(t, a, b, z=1.1): u = ln(t, a, b); return 1+(z+1)*(u-1)**3+z*(u-1)**2 if u > 0 else 0.
 _ON = {}; EN_COK = 16
@@ -34,10 +35,10 @@ def kar_yag(b, t, n=120, tohum=1, hiz=60., boy=(1.5, 4.), ruz=-18., a=.9, y1=H+4
     r = rg(tohum, 400); X, Y, V, R, F = r.uniform(x0, x1, n), r.uniform(-40, y1, n), r.uniform(.6, 1.3, n), r.uniform(*boy, n), r.uniform(0, 6.3, n); L = []
     for x, y, v, q, f in zip(X, Y, V, R, F): yy = (y+40+hiz*v*t) % (y1+40)-40; xx = x0+(x-x0+ruz*v*t+14*math.sin(t*.9*v+f)) % (x1-x0); L.append(daire(xx, yy, q))
     p = topla(L); fir(b, p, (250, 250, 255), a); b.kabart(p, 1.6, 1.)
-def karyer(b, P, y1=H+60, col=SUT, golge=BUZ, tohum=1, n=9, isilti=60):
+def karyer(b, P, y1=H+60, col=SUT, golge=BUZ, tohum=1, n=9, isilti=60, sar=0):
     """Kar: P sırt noktaları; altı düz. Mavi gölgeli yumuşak tümsekler, tek tük parıltı."""
     Q = ornek(P, 60); p = yol(list(map(tuple, Q))+[(Q[-1][0], y1), (Q[0][0], y1)], True); y0 = Q[:, 1].min(); b.boya(p, col, h=3, kab=30, doku='kar', ton=(0, y0, 0, y1, kar(col, golge, .55))); b.save(); b.kirp(p); r = rg(tohum, 41)
-    for i in range(n): x = r.uniform(Q[0][0], Q[-1][0]); y = y0+(y1-y0)*((i+.6)/n)**1.2; L = r.uniform(240, 620); q = ince([(x-L, y+r.uniform(-8, 14)), (x-L*.3, y-r.uniform(6, 26)), (x+L*.4, y-r.uniform(-4, 16)), (x+L, y+r.uniform(0, 20))], r.uniform(16, 44)); b.sis(q, kar(golge, LAZUR, .22), .42, 13); q2 = skia.Path(q); q2.offset(0, -r.uniform(16, 30)); b.sis(q2, (255, 255, 252), .55, 11)
+    for i in range(n): x = r.uniform(Q[0][0], Q[-1][0]); y = y0+(y1-y0)*((i+.6)/n)**1.2; L = r.uniform(240, 620); q = ince([(x-L, y+r.uniform(-8, 14)), (x-L*.3, y-r.uniform(6, 26)), (x+L*.4, y-r.uniform(-4, 16)), (x+L, y+r.uniform(0, 20))], r.uniform(16, 44)); q2 = skia.Path(q); q2.offset(0, -r.uniform(16, 30)); [(b.save(), b.tasi(dx, 0), b.sis(q, kar(golge, LAZUR, .22), .42, 13), b.sis(q2, (255, 255, 252), .55, 11), b.restore()) for dx in ((0,) if not sar else (-sar, 0, sar))]
     for i in range(isilti): x, y = r.uniform(Q[0][0], Q[-1][0]), r.uniform(y0+20, y1); (b.altin(daire(x, y, r.uniform(.8, 1.8)), dolu=True, a=.8) if i % 3 == 0 else fir(b, daire(x, y, r.uniform(1., 2.4)), (255, 255, 255), .95))
     b.restore(); return p
 # ---- altın çizim: varak telle çizilen düşünce, u ile sırayla belirir
@@ -98,4 +99,21 @@ def nefes(b, x, y, t, s=1., yon=1, a=.5, sure=3.4, tohum=1):
     if v < .75:
         u = v/.75
         for i in range(6): q = max(0, u-.06*i); b.sis(daire(x+yon*s*(10+q*130+r.uniform(-8, 8)*u), y+s*(-q*46+14*math.sin(i*2+t)), s*(7+38*q)*(1-.06*i), s*(5+26*q)), (232, 240, 250), a*.30*math.sin(math.pi*min(1, u*1.02))*(1-.1*i), s*(5+16*q))
+def dizi_sar(b, ad, f, cx, z=1.):
+    """Yan yana dizilen sonsuz katman: f 2048 px'te bir kendini yineler (kenarlar -64 ve 1984)."""
+    for i in range(int(math.floor((cx-960/z-64)/2048)), int(math.floor((cx+960/z+64)/2048))+1): kat(b, ad, f, 1., x=2048*i, pay=64)
+def cicekli_dal(b, x, y, a, L, tohum, u=1., t=0., s=1.):
+    """Çiçek açan ince dal: u ile uzar, sonra çiçeklenir."""
+    if u <= 0: return
+    r = rg(tohum, 131); b.save(); b.tasi(x, y); b.don(a+.012*math.sin(t*1.1+tohum)); b.olc(s); v = sm(u, 0, .6); kv = r.uniform(-.16, .16); Q = ornek([(0, 0), (L*.33, L*kv), (L*.66, L*kv*1.4), (L, L*kv*.6)], 40)[:max(3, int(40*v))]; D = [kalem(Q, 9, 2.5)]; C = []
+    for i in range(9):
+        j = 5+int(i*3.7)
+        if j >= len(Q)-1: break
+        k = 1 if i % 2 else -1; l = L*r.uniform(.10, .20)*sm(v, j/40, j/40+.25); aa = k*r.uniform(.5, .95); e = Q[j]+[math.cos(aa)*l, math.sin(aa)*l]; D.append(kalem([Q[j], (Q[j]+e)/2+[0, k*4], e], 4.5, 1.6)); C += [(e, i), ((Q[j]+e)/2, i+9)]+([(Q[j], i+18)] if i % 2 else [])
+    b.boya(topla(D), rgb('5a3a2a'), h=2, kab=5, doku=None); b.altin(topla([kalem(Q-[0, 2.4], 2, .8)]), a=.8, dolu=True, h=.2)
+    for (cx, cy), i in C:
+        w = sm(u, .35+.012*i, .62+.012*i)
+        if w <= 0: continue
+        q = r.uniform(size=4); R = (15+9*q[0])*(1+1.9*(w-1)**3+.9*(w-1)**2); b.boya(yaprak(cx, cy, q[1]*6.3, R*2.3, R*.42), rgb('8fc05a'), h=1.5, kab=5, doku=None); P = topla([yaprak(cx, cy, q[2]*6.3+k*2*math.pi/5, R*1.15, R*.50) for k in range(5)]); b.boya(P, rgb('fdf3ee'), h=2.6, kab=7, doku=None, ton=('r', cx, cy, R*1.1, rgb('f2a8b4'))); b.altin(daire(cx, cy, R*.2), dolu=True, h=3); [b.altin(ince([(cx, cy), (cx+R*.55*math.cos(q[2]*6.3+.6+k*2.1), cy+R*.55*math.sin(q[2]*6.3+.6+k*2.1))], 1.4), a=.8, dolu=True) for k in range(3)]
+    b.restore()
 __all__ = [n for n in globals() if not n.startswith('__')]
