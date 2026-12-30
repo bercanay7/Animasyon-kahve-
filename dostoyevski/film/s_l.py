@@ -32,12 +32,12 @@ def geri_bak(i):
     AD = ('şarkı', 'Arı', 'Kızakta', 'Kar tanesi', 'Kırmızı')
     def f(t, S):
         a = kel('L03', AD[i]); q = t-a; u = sm(q, .0, .8)
-        if i == 0: T = kel('J01', 'bağıra')+.6+q; b, L = sarki(T, S); x, y, r = 1424+30, 480, 160
+        if i == 0: T = kel('J01', 'bağıra')+.6+q; b, L = sarki(T, S); x, y, r = 1424+44, 492, 128
         elif i == 1:
             p0, p1 = kel('I03', 'sahnenin')-.6, kel('I03', 'affım')+.9; T = p0+(p1-p0)*(.34+.05*q); b, L = tiyatro(T, S); v = ln(T, p0, p1); a0, e0 = s0('I03'), s1('I03'); z = 1.06+.08*sm(T, a0, e0); x, y, r = 960+(lerp(1840, 560, v)+70*math.sin(v*11)-980)*z, 540+(730-190*math.sin(v*math.pi)+44*math.sin(v*17)-560)*z, 150
         elif i == 2: T = kel('J04', 'Ağabeyinin')+.6+q*.6; b, L = kolda(T, S); x, y, r = 1310, 420, 300
         elif i == 3: T = kel('J04', 'Ağabeyinin')+2.7+q*.6; b, L = kolda(T, S); x, y, r = 690, 975, 130
-        else: T = kel('J04', 'Pencereleri')-.4+q*.6; b, L = evin_onu(T, S); x, y, r = 850, 560, 330
+        else: T = kel('J04', 'Pencereleri')-.4+q*.6; b, L = evin_onu(T, S); x, y, r = 940, 700, 175
         _isaret(b, x, min(y, 900) if i != 3 else 930, r, u, i, t); return b, L
     f.__name__ = f'geri{i}'; return f
 GB = [geri_bak(i) for i in range(5)]

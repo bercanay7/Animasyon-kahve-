@@ -22,11 +22,14 @@ def kapak_resmi(b, t, X, z=1.):
     """Kapağın içindeki dünya: altın kızak gece ormanından geçer. X: gidilen yol."""
     kat(b, 'gece', _gece, 1.); m = (X*.35) % 2048; b.save(); b.tasi(-m, 0); dizi_sar(b, 'tepe', _tepe, 960+m, 1.); b.restore(); m = X % 2048; b.save(); b.tasi(-m, 0); dizi_sar(b, 'onkar', _on, 960+m, 1.); b.restore()
     kizak(b, 780+30*math.sin(t*.6), 940, 1.12, t, X, yolcu=yolcu_kurye, atcol=(rgb('8a4a26'),), kos=1.)
+def kurye_ust(b, at=0, **f):
+    """Kuryenin üstü: koyu pelerin, kukuleta. Başın ortası (0,0)."""
+    PEL = rgb('2b4a78'); bust(b, 0, 0, 1., col=PEL, ic=OKRA, yaka='dik', uz=420, apolet=False, omuz=.96); bas_(b, 6, 6, 1., 1, .04, 'genc', **{**dict(golge=.5, goz=.8, bak=(.7, .1)), **f})
+    b.save(); b.tasi(0, at); a = egri([(-92, 60), (-60, -4), (10, -10), (84, -22), (96, 14), (84, 66), (30, 104), (-50, 100)]); b.boya(a, OKRA, h=9, kab=30, doku='kumas', aci=.2); [kivrim(b, P_, 10, OKRA, a, 1) for P_ in ([(-84, 40), (0, 24), (90, 8)], [(-74, 74), (0, 62), (84, 40)])]; b.restore()
+    u_ = [(116, -46, 's'), (84, -72), (10, -78), (-54, -50), (-70, 10), (-62, 74)]; k = egri([(-92, 116), (-130, 30), (-138, -80), (-116, -186), (-30, -246), (74, -222), (120, -140)]+u_); b.boya(k, PEL, h=12, kab=44, doku='kumas', aci=1.2); kivrim(b, [(-104, 60), (-116, -60), (-88, -170), (-10, -214)], 16, PEL, k, 2); b.altin(egri(u_, False), 7, .95)
 def yolcu_kurye(b):
-    """Arkada oturan kurye: koyu pelerin, kucağında kutu."""
-    PEL = rgb('2b4a78'); b.save(); b.tasi(-60, -236); b.olc(.38); bust(b, 0, 0, 1., col=PEL, ic=OKRA, yaka='dik', uz=420, apolet=False, omuz=.96); bas_(b, 6, 6, 1., 1, .04, 'genc', golge=.5, goz=.8, bak=(.7, .1))
-    a = egri([(-92, 60), (-60, -4), (10, -10), (84, -22), (96, 14), (84, 66), (30, 104), (-50, 100)]); b.boya(a, OKRA, h=9, kab=30, doku='kumas', aci=.2); [kivrim(b, P_, 10, OKRA, a, 1) for P_ in ([(-84, 40), (0, 24), (90, 8)], [(-74, 74), (0, 62), (84, 40)])]
-    u_ = [(116, -46, 's'), (84, -72), (10, -78), (-54, -50), (-70, 10), (-62, 74)]; k = egri([(-92, 116), (-130, 30), (-138, -80), (-116, -186), (-30, -246), (74, -222), (120, -140)]+u_); b.boya(k, PEL, h=12, kab=44, doku='kumas', aci=1.2); kivrim(b, [(-104, 60), (-116, -60), (-88, -170), (-10, -214)], 16, PEL, k, 2); b.altin(egri(u_, False), 7, .95); b.restore(); b.boya(dik(-44, -150, 26, -112, 5), rgb('08070a'), h=6, kab=10, doku=None); b.altin(dik(-44, -150, 26, -112, 5), 2.6)
+    """Arkada oturan kurye, kucağında kutu."""
+    b.save(); b.tasi(-60, -236); b.olc(.38); kurye_ust(b); b.restore(); b.boya(dik(-44, -150, 26, -112, 5), rgb('08070a'), h=6, kab=10, doku=None); b.altin(dik(-44, -150, 26, -112, 5), 2.6)
 def _masa_a(b):
     b.boya(tum(), rgb('0a080c'), doku='tem', ol=1.6, ton=('r', 960, 420, 1100, rgb('2c1a1c')))
     b.boya(yol([(-80, 640), (2000, 640), (2000, 1160), (-80, 1160)], True), rgb('0b0708'), doku='tem', aci=.01, ol=2., ton=(0, 640, 0, 1080, rgb('3a1f18'))); b.sis(yol([(-80, 632), (2000, 632), (2000, 650), (-80, 650)], True), (0, 0, 0), .8, 14)
