@@ -11,6 +11,18 @@ KISI = {
  'spes': _k(_t('43211a', 'a86a50', 'dba582', 'fbe6cc'), ('17100f', '35211a', '5f3e2a', 'a37850'), '6f93ad', '9a4a40', 'uzun', 'top', zayif=.5, en=2, bur=(3, -1, -2), gz=1.06, kk=1.25),
  'durov': _k(_t('432018', 'ac7054', 'dfae88', 'fbe8d0'), ('1d120d', '4a2b1a', '7c4e2e', 'bd8a58'), '7a6a48', '9c5042', 'kisa', 'kirli', zayif=.9, en=9, cu=6, bur=(5, 4, -2), gz=.92, kk=1.35),
  'momb': _k(_t('4a2418', 'ba7c5c', 'eabb94', 'fff0dc'), ('20150f', '553420', '8a5a34', 'c99860'), '6d8a5c', 'a85448', 'kisa', 'yok', biyik='ince', zayif=.3, en=-6, cu=-4, bur=(-3, -2, 2), gz=1.16, kk=1.1),
+ 'ple':  _k(_t('4e2a1c', 'be8262', 'eebe98', 'fff2de'), ('2c1a10', '6a4226', 'a06c3c', 'dcb074'), '6f8fa8', 'ac5c4c', 'dagin', 'kirli', zayif=.7, en=-4, cu=-3, bur=(-2, 0, 1), gz=1.18, kk=.9, huz=.6),
+ 'ahs':  _k(_t('42201a', 'a86c50', 'dca884', 'fae4ca'), ('120c0c', '2e1c16', '563626', '966a48'), '5a4a34', '9a4c40', 'dagin', 'top', zayif=.8, en=0, cu=2, bur=(2, 1, -1), gz=1.1, kk=1.3),
+ 'kas':  _k(_t('55281c', 'c4866a', 'f0c09c', 'fff2e2'), ('3a1a0e', '7a3a1c', 'b8602e', 'e8a060'), '7f9f8c', 'b4685a', 'kisa', 'kirli', zayif=.4, en=1, cu=-6, bur=(-4, 0, 3), gz=1.24, al=-4, ge=1),
+ 'gnl':  _k(_t('4e2620', 'bc7c66', 'ecb898', 'fdeadc'), ('4a4644', '86807a', 'b8b2a8', 'eeeae0'), '7c90a0', 'a4564a', 'kisa', 'yok', biyik='pala', zayif=0., en=20, cu=10, al=8, bur=(3, 6, 6), gz=.82, kk=1.7, yas=1.),
+ 'mis':  _k(_t('5a2e20', 'cc8e70', 'f8d0b0', 'fff8ec'), ('6a4420', 'a87838', 'd8a858', 'f8e0a0'), '6f93ad', 'b8483e', 'topuz', 'yok', zayif=0., en=8, cu=-8, bur=(-7, -4, 3), gz=1.1, kk=.6, kadin=1.),
+ 'rah':  _k(_t('4e2a20', 'b8806a', 'e8baa0', 'fcecdc'), ('5a5654', '9a9690', 'd0ccc4', 'fffaf2'), '7a90a0', 'a4605a', 'uzun', 'uzun', zayif=.5, en=6, cu=4, al=4, bur=(4, 6, 0), gz=.84, kk=1.4, yas=1.),
+ 'mihg': _k(_t('4a2418', 'b87c5e', 'ecbc96', 'fff0da'), ('33241a', '64482e', '967048', 'd2b07c'), '86a2b2', 'b4584c', 'kisa', 'yok', al=2, zayif=0., en=8, cu=-8, bur=(-3, 0, 2), gz=1.12, kk=.8, ge=4),
+ 'fedg': _k(DOSTEN, ('3a2817', '7c5c36', 'b8925a', 'f0d8a0'), '8fb0c4', 'b85c4e', 'dagin', 'yok', al=0, zayif=0., en=2, cu=-10, huz=.4, bur=(-3, -1, 0), gz=1.2, kk=.75, ge=5),
+ 'nek':  _k(_t('42201a', 'a86e52', 'dca884', 'fae4ca'), ('0f0b0d', '261a18', '48322a', '84604c'), '3f3a34', '964a40', 'kisa', 'yok', biyik='ince', zayif=.8, en=-4, cu=6, bur=(6, 3, -1), gz=.95, kk=1.1),
+ 'grg':  _k(_t('4e2a1c', 'c08464', 'f0c09a', 'fff2de'), ('3a1c10', '74401f', 'ae6c34', 'e4ac68'), '6a8f7c', 'ac5c4c', 'uzun', 'yok', zayif=.1, en=6, cu=0, bur=(0, -1, 2), gz=1.12, kk=1.),
+ 'gri':  _k(_t('4e2a20', 'b88068', 'e8bca0', 'fdf0e2'), ('4a3a22', '8a7044', 'bc9e68', 'ecd8a4'), '9fb8c4', 'a4605a', 'seyrek', 'top', zayif=1.1, en=-6, cu=4, bur=(2, 3, -1), gz=1.22, huz=1.2, kk=.8),
+ 'pet':  _k(_t('43211a', 'a86a50', 'dba582', 'fbe6cc'), ('100b0c', '281a16', '4a3024', '86604a'), '5a4030', '964840', 'kisa', 'uzun', zayif=.3, en=12, cu=4, bur=(5, 2, 0), gz=1.0, kk=1.6),
  'gard': _k(_t('4a2418', 'b87858', 'e6b48c', 'fbe8d0'), ('2a1a12', '5c3a22', '8c6038', 'c89c64'), '7a6a4a', 'a85c4c', 'kisa', 'yok', biyik='pala', zayif=0., en=15, cu=5, bur=(1, 3, 5), gz=.86, kk=1.5, yas=.6),
  'er':   _k(_t('55281c', 'c4866a', 'f0c09c', 'fff2e2'), ('4a3018', '8a6032', 'c09250', 'ecc888'), '86a88c', 'b4685a', 'kisa', 'yok', zayif=0., en=5, cu=-7, bur=(-6, -2, 4), gz=1.2, al=-8, ge=2),
  'cocuk': _k(_t('5e2e20', 'cc8c6c', 'f6c8a4', 'fff4e6'), ('3a2414', '6e4626', 'a87440', 'dcae74'), '6a8a5a', 'c0685c', 'dagin', 'yok', zayif=0., en=10, cu=-22, bur=(-13, -4, 2), gz=1.42, al=0, kk=.75, ge=7),
@@ -20,6 +32,7 @@ KISI = {
  'car': _k(_t('4a2a24', 'b88070', 'ecc2a8', 'fff4e6'), ('3a281c', '6e4e32', 'a07a4c', 'dcbc84'), '9ab4c4', 'a0544a', 'car', 'yok', biyik='car', al=8, zayif=.1, en=2, cu=4, bur=(4, -1, -2), gz=1.0, kk=1.0, yas=.5),
  'memur': _k(_t('452420', 'ac7c6c', 'e0b8a0', 'f8e8d8'), ('3c3a3a', '6e6c6a', 'a2a09a', 'dcdad0'), '6a7a80', '94544c', 'acik', 'yok', al=6, zayif=.8, en=-9, cu=6, bur=(6, 5, -3), gz=.84, yas=1.),
 }
+for _a, _b, _s, _k in (('h1', 'kas', ('2a1c12', '5a3c22', '8a6238', 'c49a60'), dict(sakal='top', en=8, cu=2)), ('h2', 'durov', ('3a3632', '6e6862', 'a09890', 'dcd4ca'), dict(biyik='pala', sakal='yok', yas=.8)), ('h3', 'mis', ('1a1010', '40241a', '70442c', 'b07e50'), dict(en=2, cu=2, gz=1.0)), ('h4', 'ple', ('4a3018', '8a6032', 'c09250', 'ecc888'), dict(sakal='uzun', en=8, gz=.9, yas=.4)), ('baba', 'mihail', ('2a1a10', '5e3e24', '906238', 'cc9c64'), dict(sakal='uzun', en=10, gz=1.0, kk=1.3))): KISI[_a] = dict(KISI[_b], sac=tuple(R_(c) for c in _s), **{})|_k
 def tutam(b, P, w, S, tohum=1, a=1., n=3, tel=.5, dip=.30, uc=.06, koyu=.35):
     """Bir saç tutamı: kökte dolgun, uçta sivri; içinde tel tel ışık."""
     Q = ornek(P, 26); u = np.linspace(0, 1, 26); W_ = w*np.clip(dip+(1-dip)*np.sin(np.pi*np.clip(u*1.25, 0, .5)), 0, 1)*np.clip(np.clip((1-u)/.55, 0, 1)**.75, .05, 1); S0, S1, S2, S3 = S; p = serit(Q, W_); fir(b, p, kar(S0, S1, 1-koyu), a); d = turev(Q); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d[:, 1], d[:, 0]], 1); r = rg(tohum, 91)
