@@ -1,11 +1,11 @@
-# Dostoyevski: senaryo (v1, 30 Aralık 2026)
+# Dostoyevski: senaryo (v2, 30 Aralık 2026)
 
-> Spoiler: kullanıcı bu dosyayı okumadan izleyecek. Olgular `KAYNAK_DOSYASI.md`.
+> Spoiler: kullanıcı bu dosyayı okumadan izleyecek. Olgular `KAYNAK_DOSYASI.md`. v2: kör okur ve bağımsız olgu denetimi işlendi.
 
 **Tek soru:** Hayatın geri verilse, her dakikasını sayar mıydın?
 **Oyun:** İzleyiciye gerçek beş dakika verilir. Son dakikada anlatıcı susar, izleyici etrafa bakar: küçük şeyler görür. Hayat geri gelince aynı şeyler sahnelerin içinden bir daha geçer, kimse fark etmez. Sonda anlatıcı bunu yüzüne vurmaz, sakladığını söyler: kaybolan dakikaları hep bir başkası saklamış.
 **Göz:** Dostoyevski'nin içi. Karşı yüz: Çar Nikolay (aynı sabahın öbür yazarı). Bağ: ağabeyi Mihail.
-**Ayna:** Öyküdeki çocuk iyi haberi (mektup) çiçeğe saklar, kadın utanmasın diye. Çar iyi haberi (af) cebe saklar, adamlar korksun diye. Anlatıcı da sonda çocuğun yaptığını yapar.
+**Ayna:** Öyküdeki çocuk iyi haberi (mektup) çiçeğe saklar, kadın utanmasın diye. Çar iyi haberi (af) saklar. Neden sakladığını anlatıcı söylemez, izleyici tamamlar. Anlatıcı da sonda çocuğun yaptığını yapar.
 
 ## A. Kutu
 - A01 Bu kutuda beş dakika var.
@@ -23,120 +23,120 @@
 
 ## B. Hücre
 - B01 Petersburg, 22 Aralık, sabahın altı buçuğu. Kalede bir hücre.
-- B02 Sekiz aydır burada. Suçu, bir toplantıda yasak bir mektubu yüksek sesle okumak.
-- B03 İnsanın elinden her şeyi alınca küçük şeyler büyüyor. Ara sıra bahçeye çıkarıyorlar, ağaçları sayıyor. Ağabeyine yazmış: "Neredeyse on yedi ağaç. Benim için koca bir mutluluk." Akşamları bir mum vermişler. "Bu da öteki mutluluk," diyor.
+- B02 Sekiz aydır burada. Başlıca suçu, bir toplantıda yasak bir mektubu yüksek sesle okumak.
+- B03 İnsanın elinden her şeyi alınca küçük şeyler büyüyor. Ara sıra bahçeye çıkarıyorlar, ağaçları sayıyor. Ağabeyine yazmış: "Neredeyse on yedi ağaç. Benim için koca bir mutluluk." On yedincisi herhalde fidandı. Akşamları bir mum vermişler, bunu da yazmış: "Bu da ikinci mutluluğum."
   - RESİM: on yedi ağaç, on yedincisi fidan.
-- B04 Bir de yazıyor. Bu karanlıkta bir yaz hikâyesi yazdı. Güneş, biçilmiş ot, on bir yaşında bir çocuk.
+- B04 Bir de yazıyor. Bu karanlıkta bir yaz hikâyesi yazdı: güneş, biçilmiş ot, on bir yaşında bir çocuk.
 - B05 O sabah koridorda ayak sesleri vardı. Kapılar açılıyor, kapanıyordu.
-- B06 Onunki de açıldı. Elbiselerini geri verdiler. Nisanda tutuklanmıştı; verdikleri nisan paltosuydu.
+- B06 Onunki de açıldı. Tutuklandığı gün üstünde ne varsa geri verdiler. Nisandı o gün; verdikleri bahar elbisesiydi.
 - B07 Dışarısı eksi yirmi.
 
 ## C. Araba
-- C01 Her birini ayrı bir arabaya bindirdiler, yanına da bir asker. Camlar buz tutmuştu, dışarısı görünmüyordu.
-- C02 Arabalardan birinde Speşnev vardı, arkadaşı. Nereye gittiklerini görmek için parmağıyla camı kazımaya başladı. Yanındaki asker yalvardı: "Yapmayın. Sonra beni döverler."
+- C01 Her birini ayrı bir arabaya bindirdiler, yanına da bir asker. Camlar buz tutmuştu, dışarısı zor seçiliyordu.
+- C02 Arabalardan birinde arkadaşı Speşnev vardı. Nereye gittiklerini görmek için parmağıyla camı kazımaya başladı. Yanındaki asker, "Yapmayın," dedi. "Sonra beni döverler."
 - C03 Speşnev elini camdan çekti.
 - C04 Yol uzadıkça uzadı. Hüküm okunacak sanıyorlardı, belki sürgün. Ölüm hiçbirinin aklına gelmemişti.
 
 ## D. Meydan
-- D01 Kapı açıldı. Kar. Ve güneş.
-- D02 Güneşi sekiz aydır görmemişlerdi. İçlerinden biri, "Beni sarhoş etti," diye yazmış.
+- D01 Kapı açıldı. Kar, ve yeni doğmuş bir güneş.
+- D02 İçlerinden biri sekiz aydır güneş görmemişti. Sarhoş gibi oldum, diye anlatır.
 - D03 Sonra birbirlerini gördüler. Yüzler erimiş, sakallar uzamıştı. Koşup sarıldılar, hepsi bir ağızdan konuşuyordu.
 - D04 At üstünde bir general geldi. "Vedalaşmak yok artık!" diye bağırdı. "Dizin bunları!"
 - D05 Halbuki vedalaşmıyorlardı. Merhaba diyorlardı.
-- D06 Meydanın ortasına, karın içine, siyah kumaş kaplı bir sahne kurulmuştu. Önünde üç direk. Yirmi kadar adamı o sahneye çıkardılar.
+- D06 Meydanın ortasına, karın içine, siyah kumaş kaplı bir sahne kurulmuştu, önünde de üç direk. Yirmi kadar adamı o sahneye çıkardılar.
 
 ## E. Yaz
-- E01 Konuşmak yasaktı. Ama yanındakine fısıldayabilirdin. Dostoyevski'nin yanına Mombelli düşmüştü, genç bir subay.
+- E01 Konuşmak yasaktı ama yanındakine fısıldayabilirdin. Dostoyevski'nin yanına Mombelli düşmüştü, genç bir subay.
 - E02 Ona ne fısıldadı, biliyor musun? Hikâyesini. Hücrede yazdığı o yaz hikâyesini.
   - RESİM: nefesinin buharı yaz bulutu olur; siyah sahnenin tahtalarından ot biter.
-- E03 Bir çocuk varmış, on bir yaşında. Yazın bir konakta misafirmiş. Herkes gülüyormuş orada. Bir hanım gülmüyormuş.
-- E04 Bir sabah hanım yolda bir mektup düşürmüş. Başkası bulsa, hayatı bitermiş. Çocuk bulmuş.
-- E05 Versem, okudu sanır, demiş. Yüzü kızarır. Vermesem, ağlayacak. Koşmuş, bir demet çiçek toplamış. Mektubu demetin içine saklamış.
-- E06 Hanım demete bakmamış bile. Yanına koymuş. Çocuk otların üstüne uzanmış, gözünü kapamış, uyuyormuş gibi yapmış.
-- E07 Derken bir arı gelmiş, altın bir arı. Hanım onu kovalamak için demeti sallamış. Mektup kucağına düşmüş.
-- E08 Çocuk gözünü daha sıkı yummuş. Kimin verdiği belli olmasın.
+- E03 Bir çocuk varmış, on bir yaşında. Yazın bir konakta misafirmiş. Orada herkes gülüyormuş, bir tek hanım gülmüyormuş.
+- E04 Bir sabah hanım yolda bir mektup düşürmüş, bir aşk mektubu. Başkası bulsa, vay hâline. Çocuk bulmuş.
+- E05 Versem, her şeyi gördüğümü anlar, demiş. Yüzü kızarır. Vermesem ağlayacak. Koşmuş, bir demet çiçek toplamış, mektubu demetin içine saklamış, öyle vermiş.
+- E06 Hanım demete bakmamış bile, yanına koymuş. Çocuk otların üstüne uzanmış, gözünü kapamış, uyuyormuş gibi yapmış.
+- E07 Derken bir arı gelmiş, altın bir arı. Hanım onu kovalamak için demeti sallamış, içinden mektup düşmüş.
+- E08 Çocuk gözünü daha sıkı yummuş. Hanım utanmasın.
 - E09 Hikâyede çocuk şöyle der: "O dakikayı hiç unutmayacağım."
 - E10 Sonunu anlatabildi mi, bilmiyoruz. Sahneye, elinde kâğıtla bir memur çıktı.
 
 ## F. Hüküm
-- F01 Memur okurken bir ara güneş vurdu. Dostoyevski öbür yanındakine, Durov'a döndü. "Olamaz," dedi. "Bizi öldürmezler."
-- F02 Durov bir şey demedi. Kenardaki yük arabasını gösterdi. Üstüne hasır örtülmüştü, altında uzun uzun bir şeyler vardı.
-- F03 Tabut.
+- F01 Memur okurken bir ara güneş vurdu. Dostoyevski öbür yanındaki arkadaşına, Durov'a döndü. "Olamaz," dedi. "Bizi öldürmezler."
+- F02 Durov bir şey demedi. Kenardaki yük arabasını gösterdi. Üstüne hasır örtmüşlerdi, altında bir şeyler vardı.
+- F03 Tabut, dediler içlerinden.
 - F04 Memur her birinin önünde durdu, her birine aynı şeyi okudu: Kurşuna dizilerek ölüm. Bir adım. Kurşuna dizilerek ölüm. Bir adım daha.
 - F05 Bitince kâğıdı katladı, yan cebine koydu, indi. Dostoyevski bunu ömür boyu unutmadı: kâğıdı cebine koyuşunu.
-- F06 Paltolarını alıp uzun beyaz gömlekler giydirdiler. Kolları yere değecek kadar uzun.
-- F07 Bir rahip önlerinden geçti. İçlerinde inanmayanlar da vardı. Hepsi eğilip haçı öptü.
+- F06 Paltolarını alıp uzun beyaz gömlekler giydirdiler, kolları ellerini örten. İçlerinden biri dayanamadı: "Şu kılığımıza bakın!"
+- F07 Bir rahip önlerinden geçti. İnanmayanlar da vardı içlerinde. Hepsi eğilip haçı öptü.
 - F08 Sonra ilk üçünü götürdüler, direklere. Mombelli de gitti. Hikâyeyi dinleyen.
 - F09 Üçer üçer alıyorlardı. Dostoyevski hesapladı: Ona sıra gelene kadar beş dakikası vardı.
-- F10 Saatine bak istersen. Başladı.
+- F10 Saatine bakabilirsin. Şimdi başlıyor.
 
 ## G. Beş dakika (tam 300 saniye: F10'un bitişinden trampete)
 - G01 İki dakika arkadaşlara.
-- G02 Bir yanında Pleşçeyev vardı. Şair, yirmi dört yaşında. Ona sarıldı. Gömleğin kolu o kadar uzundu ki, belki elini bile bulamadı. Sonra Durov'a sarıldı.
+- G02 Yakınında bir şair duruyordu, yirmi dört yaşında. Ona sarıldı. Gömleğin kolu o kadar uzundu ki, belki elini bile bulamadı. Sonra Durov'a sarıldı.
 - G03 İki dakikada ne denir?
-- G04 Yıllar sonra bir romanında yazdı: Arkadaşlarından birine, o anla hiç ilgisi olmayan bir şey sormuş. Cevabını da çok merak etmiş.
-- G05 Ne sorduğunu yazmıyor. Ben en çok onu merak ediyorum.
+- G04 Yıllar sonra bir romanında yazdı: O sırada arkadaşlarından birine, olanlarla hiç ilgisi olmayan bir şey sormuş. Cevabını da çok merak etmiş.
+- G05 Ne sorduğunu yazmıyor. Ben en çok onu merak ediyorum. Belki yarım kalmış bir kitabın sonunu sordu. Belki o atkıyı kimin ördüğünü.
 - G06 Düşünsene. Dört dakikan kalmış, sen hâlâ bir şeyi merak ediyorsun.
-- G07 Sonra Speşnev'e döndü. Hani arabada camı kazımaktan vazgeçen. Ona Fransızca, heyecanla, "Mesih'le birlikte olacağız," dedi.
-- G08 Speşnev inanmazdı. Gülümsedi. "Bir avuç toz olarak," dedi.
-- G09 Tartışmadılar. Bence ilk kez, haklı çıkmak ikisinin de umurunda değildi.
+- G07 Sonra Speşnev'e döndü. Hani arabada camı kazımaktan vazgeçen. Heyecanla, Fransızca, "Mesih'le birlikte olacağız," dedi.
+- G08 Speşnev inanmazdı. Alaycı alaycı gülümsedi. "Bir avuç toz olarak," dedi.
 - G10 İki dakika bitti.
 - G11 İki dakika kendine.
-- G12 Ne düşüneceğini önceden seçmişti. Şimdi varım. Üç dakika sonra bir şey olacağım. Biri mi, bir şey mi? Kim? Nerede? İki dakikada bunu çözecekti.
+- G12 Ne düşüneceğini önceden seçmişti. Şimdi buradayım. Üç dakika sonra ne olacağım? Biri mi, bir şey mi? Kim? Nerede? Bunu iki dakikada çözecekti.
 - G13 Çözemedi. Aklına ağabeyi geldi.
-- G14 Mihail, bir yaş büyüğü. Çocukken Petersburg'a birlikte gelmişlerdi, okumaya. Mihail yolda günde üç şiir yazıyordu. O da kafasında Venedik'te geçen bir roman kuruyordu. İkisi de Venedik'i görmemişti.
+- G14 Mihail, bir yaş büyüğü. Çocukken Petersburg'a birlikte gelmişlerdi, okumaya. Yolda Mihail günde üç şiir yazıyordu, o da kafasında Venedik'te geçen bir roman kuruyordu. İkisi de Venedik'i görmemişti.
 - G15 Mihail'in şu an hiçbir şeyden haberi yoktu. Belki çay içiyordu.
-- G16 Onu sevdiğini bilirdi. Ne kadar sevdiğini o dakika öğrendi.
-- G17 Sonra bir gece geldi aklına. Dört yıl önce, mayıs; orada mayısta gece kararmaz. Saat dört. Zil çaldı. İlk romanını okuyan iki genç, sabahı bekleyememiş. "Bu uykudan önemli," deyip boynuna atıldılar. Neredeyse ağlıyorlardı.
-- G18 O geceden sonra dört yılı olmuştu. Nereye gitti? Küslüğe, borca, hiçe.
-- G19 Ya ölmesem? Ya hayatı geri verseler? Ne sonsuz bir şey. Hepsi benim olurdu. Her dakikayı yüzyıl yapardım. Sayardım. Birini bile boşa harcamazdım.
-- G20 O kadar güzeldi ki, dayanamadı. Bir an önce vursunlar istedi.
+- G16 Ona o akşam şöyle yazacak: "Son dakikada aklımda sen vardın, yalnız sen. Seni ne kadar sevdiğimi o zaman anladım."
+- G17 Belki bir gece de geldi aklına. Dört yıl önce, mayıs; orada mayısta gece kararmaz. Saat dört. Zil çaldı. İlk romanını okuyan iki genç sabahı bekleyememiş, "Bu uykudan önemli," deyip boynuna sarıldılar. Neredeyse ağlıyorlardı.
+- G18 O gecenin üstünden dört yıl geçmişti. Ne oldu o dört yıla? Yanılarak, oyalanarak, yaşamayı beceremeyerek geçti gitti.
+- G19 Ya ölmesem? Ya hayatı geri verseler? Hepsi benim olurdu. Her dakikayı yüzyıl yapardım. Sayardım. Birini bile boşa harcamazdım.
+- G20 Bu düşünce sonunda öfkeye döndü. Bir an önce vursunlar istedi.
 - G21 Kalanı, etrafa bakmak için. Bunu ben anlatmayacağım. Sen bak.
   - RESİM (söz yok, elli saniye): kubbede ışık · pembe duman · kendi kolunda bir kar tanesi, erimiyor · sahnenin kenarında bir serçe · kalabalıkta babasının omzunda kırmızı eldivenli bir çocuk · tüfeğinin namlusu titreyen genç bir asker · siyah kumaşın üstünde altın bir arı · yine kubbe, ışık bütün boyanın altından geçer.
 
 ## H. Trampet
-- H01 (trampet) Dostoyevski eski askerdi, bu sesi tanıdı. Geri çekilme.
-- H02 Tüfekler havaya kalktı. Direktekileri çözdüler. Bir subay yeni bir kâğıt açtı: Çar canlarını bağışlıyordu. Dostoyevski'ye Sibirya. Dört yıl kürek, sonra askerlik.
-- H03 Sevindiler sanırsın. Direkten çözülen Grigoryev'in aklı orada kaldı, bir daha toparlanamadı. Biri, "Keşke vursalardı," dedi. Durov sordu: "Kim istedi bunu?"
+- H01 (trampet) Dostoyevski askerlik yapmıştı. Trampetin ne dediğini anladı: Durun.
+- H02 Tüfekler havaya kalktı. Direktekileri çözdüler. Yeni bir kâğıt okundu: Çar canlarını bağışlıyordu. Dostoyevski'ye Sibirya. Dört yıl kürek cezası, sonra askerlik.
+- H03 Sevindiler sanırsın. Direkten çözülenlerden birinin aklı orada kaldı, bir daha toparlanamadı. Biri, "Keşke vursalardı," dedi. Durov da, "Bağışlanmayı kim istedi ki?" diye sordu.
 - H04 Kenardaki arabanın hasırını kaldırdılar. Tabut değilmiş. Kendi mahkûm elbiseleriymiş.
 
 ## I. Öteki yazar
-- I01 Aralarında biri biliyordu. Kaşkin, yirmi yaşında, sahnenin tam kenarındaydı. Eğilip aşağıdaki polis şefine bir şey sordu. Adam fısıldadı: "Hepiniz bağışlanacaksınız."
+- I01 Aralarından biri biliyordu. En kenardaki, yirmi yaşında bir çocuk, eğilip aşağıdaki polis şefine sormuş, adam da fısıldamıştı: "Hepiniz bağışlanacaksınız."
 - I02 Demek ki Dostoyevski dakikalarını sayarken, birkaç adım ötede biri sonunu biliyordu.
-- I03 Çünkü bunun da bir yazarı vardı: Çar Nikolay. Direkleri, gömlekleri, töreni önceden onaylamıştı. Sahnenin parası kendi cebinden çıktı. Buyruğu da şuydu: Af, her şey ölüme hazır olunca okunsun.
-- I04 Yani o sabah, o sahnede iki hikâye vardı. Birinde bir çocuk, bir kadın utanmasın diye mektubu çiçeğe saklıyordu. Ötekinde bir çar, adamlar iyice korksun diye affı cebe saklıyordu.
-- I05 Nikolay o korkuyu tanırdı. Yirmi dört yıl önce, yine aralık, yine bir meydan. Tahta çıktığı gün askerleri ayaklanmış, kurşunlar yanından geçmişti. Bir gece önce karısına, "Ölmek gerekirse onurla ölelim," demişti.
-- I06 O gün ona da hayatı geri verilmişti. O da onunla bunu yaptı.
+- I03 Çünkü o sabahı biri önceden yazmıştı. Direkleri, gömlekleri, kimin ilk gideceğini. Çar Nikolay okuyup onaylamıştı; sahnenin parasını da kendi ödedi. Buyruğu şuydu: Ölümden önceki bütün tören tamamlansın, affım ondan sonra okunsun.
+- I04 Nikolay böyle bir meydanı bilirdi. Yirmi dört yıl önce, yine aralık, tahta çıktığı gün, askerleri bir meydanda ayaklanmış, kurşunlar yanından geçmişti. Bir gece önce karısından söz istemişti: Cesur ol. Ölmek gerekirse onurla öl.
+- I05 O gün çara da hayatı geri verilmişti. O hayatla, yirmi dört yıl sonra, bu sabahı kurdu.
+- I06 Aynı sahnede, aynı sabah, bir adam yanındakine mektubu çiçeğe saklayan bir çocuğu fısıldıyordu. Çar da bir şey saklıyordu. Ama çocuk, hanım utanmasın diye saklamıştı.
 
-## J. O akşam
-- J01 Akşam, aynı hücre. Dostoyevski bir duvardan öbürüne yürüyor, bağıra bağıra şarkı söylüyordu. Sonradan, "Öyle mutlu bir gün daha hatırlamıyorum," diyecek.
-- J02 Oturdu, ağabeyine yazdı. "Hayat bir armağan," yazdı. "Her dakika bir yüzyıl mutluluk olabilirdi." Boşa giden günlerine yandı. Kalbini temiz tutacağına, umudunu yitirmeyeceğine yemin etti.
-- J03 Bir yerinde de durup soruyor: "Sen ne yapıyordun? Bugün ne düşündün? Bizden haberin var mıydı? Bugün ne kadar soğuktu!"
-- J04 İki gün sonra, Noel gecesi, tam on ikide, ayağına ilk kez zinciri taktılar. Açık bir kızakla şehirden geçirdiler. Ağabeyinin çocukları o gece bir evde çam ağacının başındaydı. Kızak o evin önünden geçti. Pencereleri ışıl ışıldı.
-- J05 "Bana en çok orada dokundu," diye yazmış.
+## J. O gün
+- J01 Öğleden sonra, aynı hücre. Dostoyevski bir duvardan öbürüne yürüyor, bağıra bağıra şarkı söylüyordu. "Öyle mutlu bir gün daha hatırlamıyorum," diyecek sonradan.
+- J02 Oturdu, ağabeyine yazdı. "Hayat bir armağan," yazdı. "Her dakika bir yüzyıl mutluluk olabilirdi." Umudunu yitirmeyeceğine, kalbini temiz tutacağına yemin etti.
+- J03 Bir yerinde de durup soruyor: "Sen ne yapıyorsun? Bugün ne düşündün? Bizden haberin var mı? Bugün ne kadar soğuktu!"
+- J04 İki gün sonra, Noel gecesi, tam on ikide, ayağına ilk kez zinciri taktılar. Açık bir kızakla şehirden geçirdiler. Ağabeyinin çocukları o gece bir evde, çam ağacının başında toplanmıştı. Kızak o evin önünden geçti. Pencereleri ışıl ışıldı.
+- J05 "O evin önünde içime acı bir hüzün çöktü," diye yazmış.
 
 ## K. On yedi yıl sonra
-- K01 Buradan on yedi yıl atlıyorum.
-- K02 1866, ekim, güneşli bir gün. Yirmi yaşında bir kız kapıyı çaldı: Anna. Çantasında yeni kalemler. Söyleneni anında yazıya geçirmek işiydi.
-- K03 Dostoyevski'nin yine günleri sayılıydı. Ağabeyi ölmüş, borçlarını o üstlenmişti. Kasımın birine bir roman yetişecekti. Yetişmezse, yazdıklarının hakkı elinden gidebilirdi. Dört haftası vardı, ortada tek satır yoktu.
-- K04 Oturup yazdıracağı yerde, çay içerken, hiç tanımadığı bu kıza o sabahı anlattı. Beş dakikası kaldığını. O gece nasıl şarkı söylediğini.
-- K05 Tuhaf olan şu: Ağabeyine, o gün, "En çok bir dakikam vardı," diye yazmıştı. Kıza beş dedi. Yedi yıl sonra bir yazısında en az on diyecek. O dakika, içinde büyüyordu.
-- K06 Bir şey daha söyledi. Ağabeyine yazdığı mektup yeni eline geçmişti, yeğeni getirmişti. Kendi yazısıyla, kendi yemini.
-- K07 Tutmuş muydu? İki yıl sonra bir romanda cevap verdi. Orada bir adam, "bir tanıdığım" diye, bu beş dakikayı anlatır: ikisi arkadaşlara, ikisi kendine. Dinleyen kız sorar: E, hayatı geri vermişler işte. Ne yapmış onunla, saymış mı? "Yok," der adam. "Kendisi söyledi. Hiç öyle yaşamamış. Çok, çok dakika kaybetmiş."
-- K09 Rulet masasında kaybetti. Kavgada, borçta kaybetti. Birini de daha o sahnedeyken kaybetmişti. Yaz hikâyesini fısıldadığı dakikayı. O sabahı ömür boyu anlattı, onu hiç anlatmadı. Unutmuş.
-- K10 Biz nereden biliyoruz? Mombelli saklamış.
-- K11 Anna da saklıyordu. O ilk gün, yazdıklarını yüksek sesle okurken Dostoyevski bir kelimede durdurdu. "Ben öyle mi dedim?" "Evet," dedi kız, "siz yazdırdınız." "Olamaz!"
-- K12 Dört ay sonra evlendiler. On dört yıl, onun söyleyip unuttuklarını yazdı.
+- K01 On yedi yıl atlıyorum.
+- K02 1866, güneşli bir ekim günü. Yirmi yaşında bir kız kapıyı çaldı: Anna. İşi, söyleneni anında yazıya geçirmekti. Çantasında yeni kalemler vardı.
+- K03 Dostoyevski'nin yine günleri sayılıydı. Ağabeyi ölmüş, borçları ona kalmıştı. Dört haftada bir roman bitirmezse, yazdıklarının hakkını yayıncıya kaptırabilirdi. Ortada tek satır yoktu.
+- K04 Yazdıracağı yerde çay söyledi, hiç tanımadığı bu kıza o sabahı anlattı. Beş dakikası kaldığını. O gün hücrede nasıl şarkı söylediğini.
+- K05 Sonra dört hafta o söyledi, Anna yazdı. Bir gün kız yazdıklarını okurken bir kelimede durdurdu. "Ben öyle mi dedim?" "Evet, siz yazdırdınız." "Olamaz!"
+- K06 Roman yetişti. Dört ay sonra evlendiler.
+- K07 O günlerde eline eski bir mektup geçmişti: ağabeyine o gün yazdığı mektup. İçinde "en çok bir dakikam kalmıştı" diyordu; Anna'ya beş demişti. Yemini de oradaydı, kendi yazısıyla.
+- K08 Tutmuş muydu?
+- K09 İki yıl sonra bir romanda cevap verdi. Budala'da bir adam, "bir tanıdığım" diye bu beş dakikayı anlatır. İkisi arkadaşlara, ikisi kendine; bu hesabı da yalnız orada okuruz. Dinleyen kız sorar: Hayatını geri vermişler işte. Ne yapmış o hayatla? Saymış mı her dakikasını?
+- K10 "Yok," der adam. "Kendisi söyledi. Hiç öyle yaşamamış. Çok, çok dakika kaybetmiş."
+- K11 Rulet masasında kaybetti. Kavgada, borçta, hastalıkta kaybetti.
+- K12 Birini daha o sahnedeyken kaybetmişti: yaz hikâyesini fısıldadığı dakikayı. O sabahı ömür boyu anlattı, hikâyeyi hiç anmadı. Unutmuş olmalı.
+- K13 Biz bunu Mombelli'den biliyoruz. Hani ilk üçte direğe giden. Ölümü beklerken kulağına bir hikâye fısıldandığını, yıllar sonra hâlâ hatırlıyordu.
 
 ## L. Demet
 - L01 Sana da bir dakika vermiştim. Hatırlıyor musun?
-- L02 Kolunda bir kar tanesi vardı. Kenarda bir serçe. Omuzda bir çocuk. Tüfeği titreyen genç bir asker. Bir de kışın ortasında, altın bir arı.
-- L03 Sonra hayat geri geldi, ben yine anlatmaya başladım, sen de dinledin. Hepsi bir daha geçti önünden. Serçe hücrenin penceresine kondu, o şarkı söylerken. Genç asker kızakta yanında oturuyordu. Kırmızı eldivenli çocuk o ışıklı camın arkasındaydı. Arı çarın masasındaydı.
-- L04 Görmediysen dert etme. O da görmedi. Yaşarken sayılmıyor.
-- L05 Ama bak, kaybolmamışlar. Birini Mombelli saklamış. Beşini Anna. Yeminini ağabeyi.
-- L06 Seninkiler de bende. Demetin içine koydum.
-- L07 Belki senin unuttuğun bir dakika da şu an birinde duruyor.
-- L08 Kutuda biraz daha zaman var. Onu ben anlatmayacağım. Başını kaldır, etrafına bak.
+- L02 Kolunda bir kar tanesi vardı. Kenarda bir serçe. Omuzda, kırmızı eldivenli bir çocuk. Tüfeği titreyen genç bir asker. Bir de kışın ortasında, altın bir arı.
+- L03 Sonra hayat geri geldi, ben de yeniden konuşmaya başladım. O arada hepsi bir daha geçti önünden. O şarkı söylerken serçe penceredeydi. Arı, çarın masasındaydı. Kızakta yanında oturan, o genç askerdi. Kar tanesi yine koluna kondu. Kırmızı eldivenli çocuk da o ışıklı camın arkasındaydı.
+- L04 Görmediysen dert etme. O da görmezdi. İnsan yaşarken sayamıyor.
+- L05 Ama bak, kaybolmamışlar. Fısıldadığı hikâyeyi Mombelli saklamış. Beş dakikayı Anna yazmış. Yeminini ağabeyi saklamış.
+- L06 Seninkiler de bende. Hani çocuk mektubu çiçeğe saklamıştı ya, ben de demetin içine koydum.
+- L07 Belki senin unuttuğun bir dakika da, şu an, birinde duruyor.
 
 ## M. Kapanış kartı (film bittikten sonra)
-- M01 Kutu sende kalsın. Yenisini getirdiğimde kapıyı çalayım istersen, abone ol.
+- M01 Kutu sende kalsın. Yenisini getirdiğimde kapını çalayım istersen, abone ol.

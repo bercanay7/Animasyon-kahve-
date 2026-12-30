@@ -11,7 +11,8 @@
 Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise resimdi. Yöntemi okuyan merkez doğru cümleleri kurup boş kâğıda kahverengi figürler çizdi. Bu yüzden bu sefer sıra şöyle: **önce `kanal/ornek/` içindeki üç resme bak**, sonra `kanal/FILM_YONTEMI.md` 3b'yi oku, ancak ondan sonra Ankara'nın malzemesini düşün.
 
 ## Şu an
-- **Son biten film: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Kullanıcı izledi, beğendi: Truva'dan sonra ikinci. Eksik bulduğu tek şey Zweig'daki karakter derinliği (`kanal/DERSLER.md` "Dışarıdan bir göz"). Annesi henüz izlemedi, hatırlatılmaz. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu seçilmedi.
+- **Son biten film: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Kullanıcı izledi, beğendi: Truva'dan sonra ikinci. Eksik bulduğu tek şey Zweig'daki karakter derinliği (`kanal/DERSLER.md` "Dışarıdan bir göz"). Annesi henüz izlemedi, hatırlatılmaz. Ses çekimleri ve ana görüntü bu merkezin ortamında. 
+- **Yapımdaki film: Dostoyevski, 22 Aralık 1849 sabahı** (`dostoyevski/`, dal `video/dostoyevski`; kullanıcı 30 Aralık'ta "Olsun" dedi). Metin yazıldı, kör okur ve olgu denetimi geçti; lake minyatürü üslubu ve deneme sahnesi yapılıyor. Seslendirme için kredi onayı henüz alınmadı.
 - **Bir önceki: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
 - Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı, Ankara Savaşı. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
 

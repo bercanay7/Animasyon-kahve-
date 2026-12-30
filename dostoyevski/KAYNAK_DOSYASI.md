@@ -39,7 +39,7 @@ Tarihler Rusya'nın o günkü takvimiyle (22 Aralık 1849 = 3 Ocak 1850). Kısal
 | I | Töreni çar onayladı; sahnenin parası "из комнатной его величества суммы"; af ancak her şey hazır olunca okunacak | VOL; buyruğun metni pek çok yerde alıntı, birincil belge bulunamadı | Denetçi baksın |
 | I | 14 Aralık 1825: tahta çıkarken ayaklanma, kurşunlar; bir gece önce karısına "gerekirse onurla ölelim" | VOL (imparatoriçenin günlüğü) | |
 | J | Hücrede bağıra bağıra şarkı; "öyle mutlu bir gün daha hatırlamam" | ANNA | |
-| J | "Hayat armağandır… her dakika bir yüzyıl mutluluk olabilirdi"; yemin; "Bugün ne düşündün? Bizi biliyor muydun? Bugün ne kadar soğuktu!" | M22 | |
+| J | "Hayat armağandır… her dakika bir yüzyıl mutluluk olabilirdi"; yemin; "Sen ne yapıyorsun? Bugün ne düşündün? Bizden haberin var mı? Bugün ne kadar soğuktu!" | M22 | |
 | J | Noel gecesi tam on ikide ilk zincir; açık kızak; ağabeyinin evinin ve çocukların bulunduğu ışıklı evin önünden geçiş; "acı bir hüzün" | M54 | Kızakta yanında bir jandarma |
 | K | Ekim 1866: Anna 20 yaşında, stenograf; güneşli gün; plan bile yok; ağabeyinin borçları; 1 Kasım; tuzak sözleşme | ANNA | |
 | K | Tanıştığı gün çayda anlattı: beş dakika, şarkı, mektubu yeğeninin yeni getirdiği | ANNA | Yemini o mektupta |
@@ -48,8 +48,15 @@ Tarihler Rusya'nın o günkü takvimiyle (22 Aralık 1849 = 3 Ocak 1850). Kısal
 | K | Rulet | mektuplar, ANNA | |
 | K | Evlenme 15 Şubat 1867; on dört yıl | ANNA | |
 
+## Olgu denetiminin eklediği (30 Aralık, bağımsız)
+- Af buyruğunun resmî metni: *Русский инвалид*, 24 Aralık 1849 polis gazetesinin aktarması: "по совершении всех обрядов, предшествующих смертной казни, объявить, что Государь Император дарует им жизнь" (MİL içinde). Töreni Çernışev ile Şulgin yazdı, çar 21 Aralık'ta onayladı; ilk üçün adı projede yazılı (rushist.com 3933). Sahnenin parası için tek kaynak VOL.
+- Nikolay'ın karısına sözü: "обещай мне проявить мужество и, если придется, умереть с честью" (VOL, imparatoriçenin günlüğü, 13'ünü 14'üne bağlayan gece).
+- Miller, Dostoyevski'nin "yalnız mistik bir korku" duyduğunu da aktarır; film *Budala* ile ANNA'yı izler.
+- Lvov'un notu Fransızca sözü hükmün okunmasından hemen sonraya koyar; film onu iki dakikanın içine alır.
+- "Каковы мы в этих одеяниях!" AHŞ. Roman 4–29 Ekim 1866'da yazdırıldı (ANNA).
+
 ## Uydurduklarımız (açıklamada "canlandırma" diye yazılır)
-Gömleğin kolunun ele engel olması, kar tanesi, serçe, omuzdaki çocuk, eli titreyen genç asker, altın arının öyküden çıkıp gezmesi. Mihail'in o sabah ne yaptığı "belki" ile söylenir.
+Gömleğin kolunun ele engel olması, kar tanesi, serçe, omuzdaki çocuk, eli titreyen genç asker, altın arının öyküden çıkıp gezmesi. 1845 gecesinin o an aklına gelmesi ve arkadaşına ne sorduğu "belki" iledir. Mihail'in o sabah ne yaptığı "belki" ile söylenir.
 
 ## Adresler
 rvb.ru/dostoevski (c. 2, 12, 14, 15) · az.lib.ru Ahşarumov · philolog.petrsu.ru/agdost (Anna) · agitclub.ru/hist/narod/bunt/bel/dostoevsky.htm (Miller'den bölüm) · booksite.ru … sbor_stat/100–103.htm (Volgin) · unknown-dostoevsky.ru 1594924371.pdf · ilibrary.ru (*Budala*)
