@@ -90,6 +90,12 @@ def ilk_uc(t, S):
         v = ln(u, d*.6, .72+d*.6); X, Y = lerp(1330-10*i, DIREK[2-i][0]-46, v), lerp(870+22*i, DIREK[2-i][1]+8, v); yr = X/9. if 0 < v < 1 else None; dn = sm(t, m-.1, m+.4)*(1-sm(t, s1('F08')+.2, s1('F08')+.8)) if k == 'momb' else 0
         adam(b, X-62, Y-6, .335, 1, 'er' if i else 'gard', ASKER, 'dik', ic=NAR, apolet=False, uz=1350, yur=yr, baslik=kasket, kol1=((-226, 500), (-120, 720)), kol2=((230, 500), (190, 720))); gomlekli(b, k, X, Y, .34, -1 if dn > .5 else 1, t, yur=yr if dn < .5 else None, ifade=dict(goz=1.0, bak=(.6, -.1), kas=.4*dn))
     b.restore(); kar_yag(b, t, 120, 37, 60, (2, 5), -30, .9); cerceve(b); return b, dict(ASKER_L)
+def mombelli_gider(t, S):
+    """F08 yakın: Mombelli önümüzden geçer; Dostoyevski'nin omzunun üstünden bir kez geri bakar."""
+    b = Lake(S); a = kel('F08', 'Mombelli'); w = (t-a+.6)/3.6; X = lerp(520, 1560, sm(w, -.25, 1.15)); yn, gk, u = cevir(t, a+.75, 1); yn2, gk2, u2 = cevir(t, a+2.35, -1); don_ = t > a+1.55; yn, gk = (yn2, gk2) if don_ else (yn, gk); geri = u*(1-(u2 if don_ else 0)); q = 9*math.sin(t*6.6); arka_s(b, t, lerp(900, 1010, sm(w, 0, 1)), 520, 1.5, kub=-900, gx=-900)
+    for dx, k, s_ in ((-560, 'er4', 1.16), (520, 'gard', 1.16)): bust(b, X+dx, 430+8*math.sin(t*6.6+dx), s_, 1, ASKER, NAR, None, KISI[k]['ten'], yaka='dik', uz=900, apolet=False); bas_(b, X+dx+4, 434+8*math.sin(t*6.6+dx), s_, 1, 0, k, golge=.4, goz=.8, bak=(.7, 0)); b.save(); b.tasi(X+dx+4, 434+8*math.sin(t*6.6+dx)); b.olc(s_); kasket(b); b.restore()
+    gbust(b, X, 430+q, 1.42, 1, ten=KISI['momb']['ten'], uz=900); b.save(); b.tasi(X+4, 434+q); b.olc(abs(yn), 1); bas_(b, 0, 0, 1.42, math.copysign(1, yn), .03, 'momb', golge=.3, goz=1.05*gk*goz_kirp(t, 11), bak=(.7, lerp(-.05, .12, geri)), kas=.25+.4*geri, gul=.18*geri); b.restore(); nefes(b, X+150, 560, t, 1.2, a=.6, tohum=5)
+    v = sm(t, a-.2, a+1.2); sirt(b, 300, 560, 1.9, KETEN, .02, keten=True, uz=700); ense(b, 300, 560, 1.9, .03+.09*v, 'dos'); kar_yag(b, t, 90, 39, 56, (2, 6), -30, .9); cerceve(b); return b, dict(ASKER_L)
 def mahkumg(b, i, x, y, s, yon, t, **k): gomlekli(b, i, x, y, s, yon, t, **k)
 def saat_(t, S):
     """F09-F10: sayar; çerçevenin altın teli tam boy parlar, saat o olur."""
@@ -99,4 +105,5 @@ def saat_(t, S):
 def kalemle_yol(m, r): return dik(m, m, W-m, H-m, r)
 def cizgi_yol(m, r, w): return skia.Op(dik(m-w/2, m-w/2, W-m+w/2, H-m+w/2, r), dik(m+w/2, m+w/2, W-m-w/2, H-m-w/2, r), skia.PathOp.kDifference_PathOp)
 from s_d import _sahnem_
-PLAN = [('olamaz', s0('F01')-.8, olamaz, dict(sure=1.1, aci=3.)), ('araba_b', kel('F02', 'Kenardaki')+.3, araba_b, dict(sure=.9, merkez=(1300, 620), en=440)), ('hukum', s0('F04')-.7, hukum, dict(sure=1.1, merkez=(960, 700), en=440)), ('cebe', s0('F05')-.5, cebe, dict(sure=.9, merkez=(1200, 500), en=440)), ('gomlek', s0('F06')-.6, gomlek, dict(sure=1.0, aci=1.4)), ('hac', s0('F07')-.6, hac, dict(sure=1.0, aci=.2)), ('ilk_uc', s0('F08')-.6, ilk_uc, dict(sure=1.1, aci=.2)), ('saat', s0('F09')-.7, saat_, dict(sure=1.1, merkez=(960, 500), en=440))]
+from sirt import *
+PLAN = [('olamaz', s0('F01')-.8, olamaz, dict(sure=1.1, aci=3.)), ('araba_b', kel('F02', 'Kenardaki')+.3, araba_b, dict(sure=.9, merkez=(1300, 620), en=440)), ('hukum', s0('F04')-.7, hukum, dict(sure=1.1, merkez=(960, 700), en=440)), ('cebe', s0('F05')-.5, cebe, dict(sure=.9, merkez=(1200, 500), en=440)), ('gomlek', s0('F06')-.6, gomlek, dict(sure=1.0, aci=1.4)), ('hac', s0('F07')-.6, hac, dict(sure=1.0, aci=.2)), ('ilk_uc', s0('F08')-.6, ilk_uc, dict(sure=1.1, aci=.2)), ('mombelli_gider', kel('F08', 'Mombelli')-.35, mombelli_gider, None), ('saat', s0('F09')-.7, saat_, dict(sure=1.1, merkez=(960, 500), en=440))]

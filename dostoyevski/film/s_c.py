@@ -19,7 +19,7 @@ def _araba_govde(b, tohum, cam, surucu):
     sus(b, -40, -200, .55, .1, 1, 2.6, .8); sus(b, 168, -200, .55, math.pi-.1, -1, 2.6, .8)
     # sürücü yeri
     if surucu:
-        b.boya(egri([(214, -250, 's'), (330, -262, 's'), (350, -206), (330, -150), (226, -150)]), rgb('241a1c'), h=6, kab=16); b.altin(egri([(214, -250), (330, -262), (350, -206), (330, -150)], False), 2.2, .8); b.save(); b.kirp(dik(214, -640, 460, -150)); b.tasi(262, -362); b.olc(.36); arabaci(b, tohum); b.restore()
+        b.boya(egri([(214, -250, 's'), (330, -262, 's'), (350, -206), (330, -150), (226, -150)]), rgb('241a1c'), h=6, kab=16); b.altin(egri([(214, -250), (330, -262), (350, -206), (330, -150)], False), 2.2, .8); b.save(); b.kirp(dik(214, -640, 460, -150)); b.tasi(262, -330); b.olc(.285); arabaci(b, tohum); b.restore()
         q = egri([(212, -222, 's'), (262, -238), (322, -226), (356, -200), (358, -166, 's'), (336, -148), (230, -144, 's')]); b.boya(q, rgb('5c2420'), h=7, kab=22, doku='kumas', aci=.2, ton=(0, -284, 0, -146, rgb('2e1418'))); kivrim(b, [(250, -230), (300, -200), (316, -152)], 9, rgb('5c2420'), q, 1); kivrim(b, [(292, -230), (336, -204), (344, -160)], 8, rgb('5c2420'), q, 1); b.altin(q, 1.8, .6); fir(b, egri([(212, -226), (262, -244), (324, -230), (318, -220), (262, -232), (214, -214)]), rgb('c9b090'), .9)
 def araba(b, x, y, s=1., t=0., yol_=0., tohum=1, fener=1., cam=None, surucu=True, atlar=1, adim=1.):
     """Kapalı kira arabası, sağa gider. (x,y) arka tekerin yere bastığı yer. yol_: gidilen px (tekerler, atlar)."""
@@ -48,16 +48,19 @@ def buz_cerceve(b, u, tohum=5):
     r = rg(tohum, 21); C = []
     for i in range(46): k = r.integers(4); q = r.random(); x, y, a = ((30, 40+q*1000, 0), (1890, 40+q*1000, math.pi), (40+q*1840, 1050, -math.pi/2), (700+q*1180, 30, math.pi/2))[k]; ks = min(1., abs(q-.5)*2.0+.25); C += don_kristal(x, y, r.uniform(120, 260)*ks*sm(u, .3*r.random(), .6+.4*r.random()), a+r.uniform(-.5, .5), r)
     fir(b, topla(C), rgb('dcebf6'), .85); b.kabart(topla(C), 1.4, .9)
+def _icerde(b):
+    """Binen iki kişinin buzlu camdaki karaltısı."""
+    for x, y, r in ((50, -240, 13), (84, -244, 14)): b.sis(daire(x, y, r, r*1.3), (14, 18, 34), .75, 4); b.sis(daire(x, y+48, r*2., 30), (14, 18, 34), .75, 5)
 def avlu(t, S):
     """Eşik: arkası sıcak, önü eksi yirmi. Bahar paltosuyla çıkar; arabalar sırayla dizilir."""
     b = Lake(S); a = s0('B07')-1.4; c = s0('C01'); u = sm(t, a+.2, c+3.0); gz = sm(t, c+.6, c+6.); z = 1.75*math.exp(math.log(1.45)*(1-sm(t, a, s1('B07')))-math.log(1.75)*sm(t, s1('B07')+.1, c+3.)); cx, cy = max(966/z, lerp(420, 960, sm(t, s1('B07')+.1, c+3.))), lerp(lerp(600, 690, sm(t, a+.4, s1('B07'))), 545, sm(t, s1('B07')+.1, c+3.)); b.save(); kamera(b, cx, cy, z); kat(b, 'avlu', _avlu, 1.5); kat(b, 'avlukar', _avlu_kar, 1.4); b.isik(yol([(140, 826), (360, 826), (460, 960), (150, 990)], True), (255, 170, 80), .16, 22)
-    x = lerp(250, 500, u); y = lerp(838, 880, u)+40*sm(t, c+1.3, c+2.2)
-    if t < c+3.15: b.save(); b.kirp(dik(-400, 0, 3000, 1100 if t < c+2.35 else 884)); adam(b, x, y, .44, 1, 'dos', BAHAR, 'devrik', boyun=NAR, uz=1180, pant=rgb('3d4356'), yur=(x-250)/19. if 0 < u < 1 else None, kol1=((-150, 520), (40, 470)), kol2=((170, 500), (30, 540)), el1='tut', el2='tut', ifade=dict(golge=.3, goz=.75*goz_kirp(t, 5), kas=.2, cat=.2), egil=.05+.012*math.sin(t*21)*(t < c)); adam(b, x-lerp(70, 112, sm(t, a, s1('B07'))), y-12, .455, 1, 'gard', ASKER, 'dik', ic=NAR, apolet=False, uz=1350, yur=(x-250)/19.+1 if 0 < u < 1 else None, kol1=((-226, 500), (-120, 720)), kol2=((230, 500), (190, 720)), ifade=dict(golge=.3), baslik=kasket); nefes(b, x+40, y-370, t, .9, a=.8, tohum=2, sure=1.9); b.restore()
+    x = lerp(250, 520, u); y = lerp(838, 884, u); bin_ = sm(t, c+3.3, c+3.9)                   # kapının önüne yürür, araba önlerinde durur, ayaklar basamağa kalkar
+    if t < c+3.95: b.save(); b.kirp(dik(-400, 0, 3000, lerp(1100, 850, bin_))); adam(b, x, y+14, .405, 1, 'dos', BAHAR, 'devrik', boyun=NAR, uz=1180, pant=rgb('3d4356'), yur=(x-250)/19. if 0 < u < 1 else None, kol1=((-150, 520), (40, 470)), kol2=((170, 500), (30, 540)), el1='tut', el2='tut', ifade=dict(golge=.3, goz=.75*goz_kirp(t, 5), kas=.2, cat=.2), egil=.05+.012*math.sin(t*21)*(t < c)); adam(b, x-lerp(70, 112, sm(t, a, s1('B07'))), y+4, .415, 1, 'gard', ASKER, 'dik', ic=NAR, apolet=False, uz=1350, yur=(x-250)/19.+1 if 0 < u < 1 else None, kol1=((-226, 500), (-120, 720)), kol2=((230, 500), (190, 720)), ifade=dict(golge=.3), baslik=kasket); nefes(b, x+38, y-326, t, .9, a=.8*(1-bin_), tohum=2, sure=1.9); b.restore()
     # arabalar soldan girip sırayla durur
     T = s1('C01'); ad = [(c-.4, c+3.1), (c+4.0, c+6.9), (T-.1, T+2.4)]; PX = lambda q: 1350*sum((lambda v: v*v*(3-2*v))(ln(q, *k)) for k in ad); hiz = PX(t+.03)-PX(t)
     for i in range(3):                                                                   # arabalar tek sıra: kapıda durur, birini alır, yol verir
         x = -1000-300*(1-sm(t, c-.4, c+2.))-1350*i+PX(t)
-        if -1300 < x < 2200: araba(b, x, 1024, 1.36, t, PX(t)/1.36, 3+i, atlar=1, adim=min(1, hiz/7))
+        if -1300 < x < 2200: araba(b, x, 1024, 1.36, t, PX(t)/1.36, 3+i, atlar=1, adim=min(1, hiz/7), cam=_icerde if i == 0 and t > c+3.6 else None)
     b.restore(); kar_yag(b, t, 170, 7, 120, (1.6, 5.), -130, .95); buz_cerceve(b, sm(t, s0('B07')-.2, s1('B07')+.5)*(1-sm(t, c+1., c+3.))); cerceve(b)
     return b, dict(harman(GECE_L, GUN_L, .45), noktalar=[(960+(250-cx)*z, 540+(660-cy)*z, 220, 420*z, (1.5, .9, .4))])
 # ---- cam
