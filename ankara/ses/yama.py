@@ -16,3 +16,7 @@ def yer(k, s, n=0): return [i for i, w in enumerate(soz(k)) if w[0] == s][n]
 if __name__ == '__main__':
     a = yer('i3_a', 'Derken'); c = yer('i3_a', 'Ama'); dizi('i3_c', [('i3_a', 0, a-1, 0, 0), ('i4_b', 0, len(soz('i4_b'))-1, .35, 0), ('i3_a', c, len(soz('i3_a'))-1, .12, 0)])
     a = yer('b_a', 'geçti.'); c = yer('b_a', 'Oğulları'); i = yer('b4_b', 'O'); dizi('b_b', [('b_a', 0, a, 0, 0), ('b4_b', i, len(soz('b4_b'))-1, .12, 0), ('b_a', c, len(soz('b_a'))-1, .10, 0)])
+def cumle_degis(vo, cikis, k, a, b, t0):
+    """Bitmiş ses yolunda tek cümleyi başka çekimden koyar: k çekiminin a..b saniyesi, filmin t0'ına. Bayezid'in adı F01'de f_b'den gelir ("Ba-"; f_a "Be-" diyordu): cumle_degis(vo_son, vo_son2, 'f_b', .03, 2.95, 208.99)"""
+    import wave; w = wave.open(vo); p = w.getparams(); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, p.nchannels).copy(); y = dalga(k)[int(a*SR):int(b*SR)].copy(); n = int(.012*SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); i = int(t0*SR)
+    x[i:i+len(y)] = np.clip(y[:, None]*32767, -32768, 32767).astype('<i2'); w = wave.open(cikis, 'wb'); w.setparams(p); w.writeframes(x.tobytes()); w.close()

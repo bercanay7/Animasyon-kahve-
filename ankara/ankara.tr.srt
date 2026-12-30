@@ -1042,10 +1042,10 @@ O gece onu...
 Bu sefer sen söyle.
 
 239
-00:16:12,250 --> 00:16:14,980
+00:16:14,150 --> 00:16:16,880
 Geriye bir düğme kaldı, o da sende.
 
 240
-00:16:15,120 --> 00:16:18,950
+00:16:17,020 --> 00:16:20,850
 Zaman Kuryesi'ne abone ol,
 sana bir soru daha getireyim.
