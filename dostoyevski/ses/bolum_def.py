@@ -38,12 +38,12 @@ def e_(o):
     x = o+s0('E08'); akor(('F3', 'C4', 'A4', 'E5'), x-.4, 5., .045, atak=1.6, birak=2.); kalp(x+.4, .05); kalp(x+1.5, .05); kalp(x+2.6, .045); r = o+s0('E09'); ezgi(YAZ, r-.2, .56, 0, 8, g=.13); vals(YAZ_A, r-.2, .56, 0, 3, .05)
     s = o+s0('E10'); ruzgar(s-1.2, 8, .13, 220, 1200, 45, .9); koro('D2', s, 6, .09, atak=1.6); uultu(s, 6.2, .03, 46); kagit_s(o+kel('E10', 'elinde kâğıtla'), .9, .06, .3); [adim_tas(o+kel('E10', 'Sahneye')+.42*i, .10, .7-.1*i, .3) for i in range(5)]
 def f_(o):
-    a = o+s0('F01'); e = o+s0('F09'); ruzgar(a-1, e-a, .10, 200, 1200, 51, .8); uultu(a, e-a-4, .018, 52); mir(a-.4, 2.6, .028, .5, 128, 53); g = o+kel('F01', 'güneş'); akor(('Bb2', 'F3', 'D4', 'F4'), g-.4, 4.4, .05, atak=1.); k = o+kel('F01', '"Olamaz'); P_('D4', k, .09); P_('A4', k+.6, .08)
+    a = o+s0('F01'); e = o+s0('F09'); ruzgar(a-1, e-a, .10, 200, 1200, 51, .8); uultu(a, e-a-4, .018, 52); mir(a-.4, 2.6, .014, .5, 128, 53); g = o+kel('F01', 'güneş'); akor(('Bb2', 'F3', 'D4', 'F4'), g-.4, 4.4, .05, atak=1.); k = o+kel('F01', '"Olamaz'); P_('D4', k, .09); P_('A4', k+.6, .08)
     b = o+kel('F02', 'Kenardaki'); yayli('D3', b-.4, 6.8, .035, -.3, atak=1.6); yayli('Eb3', b+1.6, 5., .024, .3, atak=2.); ruzgar(b, 4.4, .06, 600, 2400, 54); T = o+s0('F03'); P_('D2', T+.05, .24, -.1, .5); gum(T+.05, .26); P_('A1', T+.1, .14, .1, .5)
     c = o+s0('F04')
     for w in ('Memur', 'her birine', 'Kurşuna', 'ölüm', 'Kurşuna dizilerek ölüm. Bir adım daha'):
         t = o+kel('F04', w); adim_tas(t+.1, .16, .2, .35); adim_tas(t+.55, .12, .15, .35)
-    mir(c+1.2, 3., .034, .3, 128, 55); [vurus(o+kel('F04', w)-.05, .20, .5) for w in ('Bir adım', 'Bir adım daha')]; koro('D2', c, 9.2, .10, atak=2.); koro('Ab2', o+kel('F04', 'Kurşuna'), 5, .05, .2, atak=1.6)
+    mir(c+1.2, 3., .017, .3, 128, 55); [vurus(o+kel('F04', w)-.05, .20, .5) for w in ('Bir adım', 'Bir adım daha')]; koro('D2', c, 9.2, .10, atak=2.); koro('Ab2', o+kel('F04', 'Kurşuna'), 5, .05, .2, atak=1.6)
     d = o+s0('F05'); kagit_s(d+.05, 1., .12, .2); kagit_s(d+.9, .5, .08, .2); kumas(o+kel('F05', 'yan cebine'), .7, .09, .2); P_('D2', o+kel('F05', 'yan cebine')+.55, .14); [(kumas(o+kel('F05', 'koydu')+.35+.42*i, .16, .06, .25), vurus(o+kel('F05', 'koydu')+.40+.42*i, .05, .1)) for i in range(2)]; z = o+s0('F05')+4.; P_('D4', z, .08); P_('C#4', z+1.1, .08); P_('Bb3', z+2.2, .08); [adim_tas(o+kel('F05', 'indi')-.2+.33*i, .10*.8**i, .4+.1*i, .3) for i in range(4)]
     f = o+s0('F06'); [kumas(f+.2+.55*i, .8, .08, -.5+.2*i) for i in range(6)]; akor(('G2', 'D3', 'Bb3'), f, 4.4, .035, atak=1.5); akor(('A2', 'E3', 'C#4'), f+4.2, 4.4, .035, atak=1.5); L = o+kel('F06', '"Şu'); [mir(L-.7+.16*i, .5, .05, -.2, 170, 57+i) for i in range(3)]
     h = o+s0('F07'); can(h-.2, .10, 'D3', .3, 7.); koro('D3', h, 6.4, .06, -.3, atak=1.6); koro('A3', h+.6, 5.6, .045, .3, atak=1.8); [adim_tas(h+.4+.62*i, .06, -.5+.12*i, .3) for i in range(8)]

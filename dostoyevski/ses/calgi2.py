@@ -29,7 +29,7 @@ def cello(n, t, s, g=.08, p=0., y=.4, atak=.05):
 def ari_s(t, s, g=.05, p0=-.6, p1=.6, f=176):
     """Tombul bir arı: yuvarlak, sıcak vızıltı; yaklaşır, uzaklaşır."""
     m = int(s*SR); u = np.linspace(0, 1, m); w = lambda n, a: np.convolve(np.interp(np.arange(m), np.linspace(0, m, int(s*n)+3), rg.normal(0, a, int(s*n)+3)), np.ones(1200)/1200, 'same'); ph = 2*np.pi*np.cumsum(f*(1+w(5, .03)-.04*(u-.5)))/SR
-    x = sum(np.sin(k*ph+k*k)*a for k, a in ((1, .8), (2, 1.), (3, .40), (4, .16), (5, .06)))*(1+w(14, .22)); z = np.sin(np.pi*u)**1.5*.18; ef(x*z*np.cos(u*np.pi/2), t, g, p0, .12); ef(x*z*np.sin(u*np.pi/2), t, g, p1, .12)
+    x = sum(np.sin(k*ph+k*k)*a for k, a in ((1, 1.), (2, .72), (3, .20), (4, .05)))*(1+w(14, .22)); z = np.sin(np.pi*u)**1.5*.14; ef(x*z*np.cos(u*np.pi/2), t, g, p0, .12); ef(x*z*np.sin(u*np.pi/2), t, g, p1, .12)
 def kanat_s(t, s=.6, g=.05, p=0., hz_=15):
     """Küçük kuşun kanat çırpışı: yumuşak, art arda hava vuruşları."""
     for i in range(int(s*hz_)): m = int(.045*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 380, 1900, 1)*np.sin(np.pi*u)**2, t+i/hz_, g*np.sin(np.pi*(i+.7)/(s*hz_+.6))**.5, p, .12)
@@ -37,7 +37,7 @@ def trampet(t, s, g=.2, d=.062, art=0.):
     """Kılıf gibi gergin: sürekli vuruş."""
     q = t; i = 0
     while q < t+s:
-        m = int(.16*SR); u = np.arange(m)/SR; k = (q-t)/s; ef((bant(gur(m), 1600, 7800)*np.exp(-u*30)*.8+np.sin(2*np.pi*(182+60*np.exp(-u*60))*u)*np.exp(-u*32))*.8, q, g*(1+art*k)*(1.25 if i % 8 == 0 else rg.uniform(.6, .85)), rg.uniform(-.12, .12), .5); q += d*rg.uniform(.94, 1.06); i += 1
+        m = int(.16*SR); u = np.arange(m)/SR; k = (q-t)/s; ef((bant(gur(m), 1100, 4600)*np.exp(-u*24)*.62+(np.sin(2*np.pi*(176+60*np.exp(-u*60))*u)+.45*np.sin(2*np.pi*281*u+1)*np.exp(-u*12)+.25*np.sin(2*np.pi*402*u+2)*np.exp(-u*20))*np.exp(-u*24)*.9)*zarf(m, .0015, .05)*.50, q, g*(1+art*k)*(1.25 if i % 8 == 0 else rg.uniform(.6, .85)), rg.uniform(-.12, .12), .85); q += d*rg.uniform(.94, 1.06); i += 1
 def vurus(t, g=.3, y=.5): m = int(.7*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(62+70*np.exp(-u*34))*u)*np.exp(-u*7)+.35*bant(gur(m), 90, 700)*np.exp(-u*26), t, g, 0, y)          # büyük davul
 def kalp(t, g=.16): vurus(t, g, .1); vurus(t+.24, g*.6, .1)
 def kagit_s(t, s=.7, g=.06, p=0.):

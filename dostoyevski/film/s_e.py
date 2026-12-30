@@ -95,7 +95,7 @@ def saklar(t, S):
     b = Lake(S); a = kel('E05', 'mektubu'); v = kel('E05', 'öyle'); yaz_arka(b, t, 2300, 1.6); cayir_(b, 2300, 1.6, 800); b.sis(tum(), rgb('fff0c4'), .22, 1); mk = sm(t, a-.1, a+1.1); g = sm(t, v-.2, v+1.1); X, Y = lerp(860, 1090, g), lerp(790, 740, g)+4*math.sin(t*2); el_ = lerp(0, -.12, 1-g)
     kol(b, [(2060, 960), (1640, 900), (lerp(1560, X+96, sm(g, .1, .8)), lerp(900, Y+40, sm(g, .1, .8)))], 210, 130, KREM, 'tut' if g > .75 else 'acik', 1.5, ten=KISI['hanim']['ten'], yon=-1, tohum=8, ela=math.pi+.1); demetc(b, X, Y, 2.5, el_, t, 1., mk); e = 1-sm(t, a+.9, a+1.5); w = sm(g, .8, 1.)
     kol(b, [(-120, 1010), (360, 940), (X-64-330*w, Y+66+90*w)], 210, 136, rgb('d5412a'), 'tut' if w < .1 else 'acik', 1.55, tohum=6)
-    if e > 0: xm, ym = X+lerp(-200, 4, mk)*2.5, Y+lerp(-250, -112, mk)*2.5; k = lerp(420, 0, sm(t, a-.7, a-.2)) if t < a else 0; kol(b, [(-200, 330), (xm-430-520*(1-e)-k, ym+110-200*(1-e)), (xm-190-520*(1-e)-k, ym+30-200*(1-e))], 180, 118, rgb('d5412a'), 'tut' if e > .9 else 'acik', 1.35, tohum=9)
+    if e > 0: xm, ym = X+lerp(-200, 4, mk)*2.5, Y+lerp(-250, -112, mk)*2.5; k = lerp(420, 0, sm(t, a-.7, a-.2)) if t < a else 0; kol(b, [(-200, 330), (xm-440-520*(1-e)-k, ym-34-200*(1-e)), (xm-190-520*(1-e)-k, ym+30-200*(1-e))], 180, 118, rgb('d5412a'), 'tut' if e > .9 else 'acik', 1.35, tohum=9)
     cerceve(b); return b, dict(YAZ_L)
 # ---- E06-E07
 ARI_T = lambda q: (lerp(2050, 965, sm(q, 0, 1.6))+120*math.cos(q*3.3)*sm(q, .5, 1.6)+60*math.sin(q*7.7), lerp(180, 430, sm(q, 0, 1.6))+90*math.sin(q*4.1)*sm(q, .3, 1.4)+26*math.cos(q*9))
