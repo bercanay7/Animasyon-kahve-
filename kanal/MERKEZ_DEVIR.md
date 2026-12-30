@@ -11,9 +11,9 @@
 Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise resimdi. Yöntemi okuyan merkez doğru cümleleri kurup boş kâğıda kahverengi figürler çizdi. Bu yüzden bu sefer sıra şöyle: **önce `kanal/ornek/` içindeki üç resme bak**, sonra `kanal/FILM_YONTEMI.md` 3b'yi oku, ancak ondan sonra Ankara'nın malzemesini düşün.
 
 ## Şu an
-- **Yapımdaki film: Ankara Savaşı 1402 ve sonrası.** Dal `video/ankara`, klasör `ankara/`. `ankara/uretim_plani.md`'nin başındaki "Yeniden başlangıç" bölümü geçerli olandır. Kaynaklar okundu (`KAYNAK_DOSYASI.md`), senaryo v2 var ve iyi; görsel dünya sıfırdan kurulacak. Pilot ve kredi sorusu yok.
-- **Son biten film: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
-- Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
+- **Son biten film: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi; annesine de izletmesi istendi. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu seçilmedi.
+- **Bir önceki: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
+- Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı, Ankara Savaşı. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
 
 ## Kullanıcı
 - Türkçe ve kısa yazar, kısa cevap ister; sohbette teknik terim, dosya adı ve uzun rapor istemez. Zayıf ve denetlenemeyen yer açıkça söylenir. Mesaj en çok bir soruyla biter.
@@ -35,7 +35,7 @@ Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise res
 1. **Çernobil 3 Ocak'ta yayınlanacak.** Kullanıcının dört Milliyet sayfasına bakması bekleniyor (`cernobil/yayin.md`).
 2. **Pazar analizi** her pazar 10:42 (İstanbul), yeni merkeze bağlı. Son analiz 27 Aralık (`analiz/`); 3 Ocak'ta tahmin PZ1 sınanır (videolar arası en az 72 saat).
 3. **Yayın düzeni (28 Aralık, kullanıcının sözü):** ocak sonuna kadar her gün, sonra iki günde bir; günler `VIDEO_OLCUM_TAKIBI.md`'den okunur. **O dosyada 28 Aralık'ta yazan sıra:** Medici 29 Aralık 20:00, Çernobil 3 Ocak, Şehrazat 6 Ocak, Arakne 8 Ocak, Don Kişot 10 Ocak, Lale 12 Ocak. Atlantis, Simurg ve Küçük Deniz Kızı'nın günü belli değil.
-4. **Neon ve Carbon** (`izle` becerisi) son beş filmi izlemedi: kota 29 Aralık'a kadar dolu, giriş de bu ortamlarda yok. Ankara filminde gerekirse kullanıcıdan giriş istenir.
+4. **Neon ve Carbon** (`izle` becerisi) 29 Aralık'ta yeniden açıldı, Ankara'nın bütününü izledi. Medici, Don Kişot, Atlantis, Simurg ve Küçük Deniz Kızı izletilmedi.
 5. **Depoda ham anlatım sesleri var** (eski filmlerin `vo/` klasörleri); depo herkese açık, kural ham ses girmez diyor. Kullanıcıya söylenmedi. Silmek geçmişi de temizlemeyi gerektirir; onaysız dokunulmaz.
 6. İsteğe bağlı: "Balıkçı ne dedi?" adlı kısa video fikri. The Sandman ve öteki GPT videoları denetimden geçmedi (`GPT_DEVIR.md`). Odysseia durdu, kullanıcı söylemeden açılmaz.
 7. Eski açık işler: `kanal/ISTEKLER.md`.

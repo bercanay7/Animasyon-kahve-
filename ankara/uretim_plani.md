@@ -7,7 +7,7 @@
 ## Yeniden başlangıç (28 Aralık akşamı; geçerli olan bu bölümdür)
 Kullanıcı ilk denemenin karelerini görünce yönü beğenmedi: "şu an olduğu konumu sevmedim", "Sen bence böyle yapmazdın." Görsel dünya sıfırdan kurulur.
 - **Kalan:** `KAYNAK_DOSYASI.md` (olgular), senaryo v2'nin sözü ve oyunu (söylenmeyen kelime), nefes yerleri, tek nefes fikri. Metin güçlü; yine de yapan isterse değiştirir.
-- **Giden:** Siyah Kalem yolu mürekkep, boş aharlı kâğıt, iri başlı kısa figürler, RESİM satırlarının mürekkebe bağlı olanları. Kod `ilk_deneme/` klasöründe yalnız bakmak için duruyor; üstüne kurulmaz, film bitince silinir.
+- **Giden:** Siyah Kalem yolu mürekkep, boş aharlı kâğıt, iri başlı kısa figürler, RESİM satırlarının mürekkebe bağlı olanları. Kodu film bitince silindi (30 Aralık); git geçmişinde duruyor (88e5a12a).
 - Neden olmadığı resimle: `kanal/ornek/ankara_ilk_deneme.jpg` ile `kanal/ornek/alti_film_kareler.jpg` yan yana; açıklaması `kanal/FILM_YONTEMI.md` 3b.
 
 **Önceki merkezin fikri (ben olsam buradan başlardım; kural değil, tek karede sınanır, daha iyisi varsa bırakılır): otağ bezi.**
