@@ -190,7 +190,7 @@ def j4(b, t):
             b.kat(al)
             eg = sm(t, t_kaybol()-.46, t_kaybol()-.10) if kim == 'musa' else 0.             # tahtırevana eğilip biner
             X -= 74*ku*yo*-1; bk = bakis(t, kim)
-            if ku < 1: b.save(); b.tasi(X, Y-150*eg); b.olc(1-.42*ku-.14*eg, 1-.42*ku-.56*eg); b.kat(1-sm(ku, .35, .65)); boydan(b, kim, 0, 0, .84, yo, ifade=dict(bak=(.85, lerp(0, .95, bk)), goz=lerp(1.04, .56, bk)*kirp_goz(t, 535.2, 543.9, 546.9), cat=(.3 if kim == 'musa' else .1)-.5*sm(t, z_('J11')-.8, z_('J11')), kas=.2+.3*sm(t, z_('J11')-.8, z_('J11'))), bas=.10*bk, t=t, faz=t*7, yur=yr if kim == 'musa' else 0); b.restore(); b.restore()
+            if ku < 1: b.save(); b.tasi(X, Y-150*eg); b.olc(1-.42*ku-.14*eg, 1-.42*ku-.56*eg); b.kat(1-sm(ku, .35, .65)); boydan(b, kim, 0, 0, .84, yo, ifade=dict(bak=(.85, lerp(0, .95, bk)), goz=lerp(1.04, .56, bk)*kirp_goz(t, 535.2, 543.9, 546.9), cat=(.3 if kim == 'musa' else .1)-.5*sm(t, z_('J11')-.8, z_('J11')), kas=.2+.3*sm(t, z_('J11')-.8, z_('J11'))), bas=.10*bk, t=t, faz=t*7, yur=yr if kim == 'musa' else 0); (dikis5(b, (-66, -318), (-86, -282), 30, 1.05, 60) if kim == 'musa' and YT[0] is not None else None); b.restore(); b.restore()
             if ku > 0: b.save(); b.tasi(X, Y); b.olc(.86+.14*ku); b.kat(sm(ku, .35, .65)); cocuk(b, kim, 0, 0, .60, yo, ifade=dict(bak=(.7, lerp(.85, -.05, gl_)), gul=1.2+1.4*gl_, goz=lerp(.8, 1.3, gl_)*kirp_goz(t, 537.1)), t=t, bas=.10*(1-gl_), kol1=((-28, 72), (30, 104)), kol2=((36, 72), (74, 92))); b.restore(); b.restore()
             b.restore()
         if ku > .05: b.kat(ku) if ku < 1 else None; s_cd.kitap(b, 1357, 868, .62*(.7+.3*ku), 0, 1, 0, h=96); (b.restore() if ku < 1 else None)

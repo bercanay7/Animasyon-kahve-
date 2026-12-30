@@ -37,7 +37,7 @@ def giy(b, t):
         b.ip(egri([(1078, 446), ((1078+nx)/2, (446+ny)/2+16*(1-c)), (nx, ny)], False), rgb('8a3418'), 5, 1., 60, .7) if ge > .93 or d >= 1 else None; igne(b, nx+14, ny-6, 58, 2.3, 7, h=170); kol(b, [(xs-128, 760), (xs-150, 850), (nx+44, ny+26)], 92, 54, C['kaf'], h=182, ten=C['y']['ten'], els=2.0, a=-2.2)
     # eller
     el = sm(t, k-.55, k-.2)*(1-sm(t, K8('geçirdi', True)-.05, K8('geçirdi', True)+.42))
-    if el > 0: b.kat(sm(el, 0, .10)); [kol(b, [(960+s_*236, 790), (960+s_*lerp(262, 360, sm(el, 0, .5)), lerp(1000, 640, el)), (960+s_*lerp(250, 118, el), lerp(1150, 446+y, el))], 118, 70, KIM['musa']['kaf'], h=130, ten=KIM['musa']['y']['ten'], els=2.2, a=-1.2 if s_ > 0 else -1.9) for s_ in (-1, 1)]; b.restore()
+    if el > 0: b.kat(sm(el, 0, .10)); [kol(b, [(960+s_*236, 790), (960+s_*lerp(262, 360, sm(el, 0, .5)), lerp(1000, 640, el)), (960+s_*lerp(250, 118, el), lerp(1150, 446+y, el))], 118, 70, KIM['musa']['kaf'], h=130, ten=KIM['musa']['y']['ten'], els=2.2, a=-1.2 if s_ > 0 else -1.9) for s_ in (-1, 1)]; ex, ey = 960-lerp(262, 360, sm(el, 0, .5)), lerp(1000, 640, el); dikis5(b, (lerp(724, ex, .42), lerp(790, ey, .42)), (lerp(724, ex, .92), lerp(790, ey, .92)), 74, 1.9, 60); b.restore()          # dikiş aynı kolda
     b.restore()
 GIY_L = isik_((-.45, -.66, .60), (1.14, .86, .60), (.27, .25, .31), (.12, .08, .05), [(960, 520, 420, 760, (.42, .27, .13))], (900, 300, 1400, ((255, 216, 150), (180, 120, 70), (50, 40, 50)), (0, .42, 1), .55), 1.04, ruz=.2)
 # ---- 2. ordugâh

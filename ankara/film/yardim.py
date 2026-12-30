@@ -76,4 +76,9 @@ def kar_yagisi(b, t, n=90, tohum=3, a=1., r0=5, r1=15, hiz=110, ruz=40, dantel=.
         if q > r1*(1-dantel*.5): kar_tanesi(b, x, y, q*1.3, t*.5*(f-.5)+f*3)
         else: p.addCircle(x, y, q*.42)
     b.parca(p, rgb('f6f4ee'), 'kece', 16, 4, 3, a=a)
+DIK_ = rgb('8a3418')
+def dikis5(b, a, c, w, k=1., h=80, n=5):
+    """Saruca'nın o akşamki dikişi, küçük boyda: a'dan c'ye kolun üst yüzünde n kısa ilmek."""
+    dx, dy = c[0]-a[0], c[1]-a[1]; L = math.hypot(dx, dy); nx, ny = -dy/L*w/2, dx/L*w/2
+    for i in range(n): u = (i+.5)/n; x, y = a[0]+dx*u, a[1]+dy*u; b.kordon(yol([(x-nx, y-ny), (x+nx, y+ny)]), DIK_, 4.6*k, h=h, met=0)
 __all__ = [n for n in globals() if not n.startswith('__')]

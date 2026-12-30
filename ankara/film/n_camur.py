@@ -56,11 +56,6 @@ def dovus(b, t):
         if 0 < w < 1: ox = X+(210 if yo > 0 else -210); [b.isik(serit(ornek([(ox+30*math.cos(k*1.05), 560+30*math.sin(k*1.05)), (ox+(60+130*w)*math.cos(k*1.05), 560+(60+130*w)*math.sin(k*1.05))], 5), 7*(1-w)+1), (255, 236, 170), .95*(1-w), 1.5) for k in range(6)]
     [bulut(b, 460+230*i+40*math.sin(t*1.3+i), 1040-(i % 3)*34, .44+.1*(i % 2), kar(rgb('b89a62'), rgb('dcc79a'), (i*.37) % 1), .9, 'kece', tohum=i+360, ic=rgb('eedcb4'), h=130, n=6) for i in range(6)]; b.restore()
 def gx(q): s_ = K1('saplandı'); return kd(q, (Tc()-.4, 700), (s_-.55, 2330), (s_-.1, 2520), (s_+.4, CX_), (s_+99, CX_))
-DIK_ = rgb('8a3418')
-def dikis5(b, a, c, w, k=1., h=80, n=5):
-    """Saruca'nın o akşamki dikişi, küçük boyda: a'dan c'ye kolun üst yüzünde n kısa ilmek."""
-    dx, dy = c[0]-a[0], c[1]-a[1]; L = math.hypot(dx, dy); nx, ny = -dy/L*w/2, dx/L*w/2
-    for i in range(n): u = (i+.5)/n; x, y = a[0]+dx*u, a[1]+dy*u; b.kordon(yol([(x-nx, y-ny), (x+nx, y+ny)]), DIK_, 4.6*k, h=h, met=0)
 def MKOL(b, x, y): b.save(); b.tasi(x, y); b.olc(.92); dikis5(b, (-84, -382), (-110, -336), 30, 1.15, 60); b.restore()          # ayaktaki Musa'nın kolundaki dikiş
 def at_binek(b, t, u, bat, el=0., yum=0., sagis=0.):
     """Çamurdaki at. u: sırması sökülür, düz beze iner."""
