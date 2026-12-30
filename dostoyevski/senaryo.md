@@ -94,7 +94,9 @@
   - RESİM (söz yok, elli saniye): kubbede ışık · pembe duman · kendi kolunda bir kar tanesi, erimiyor · sahnenin kenarında bir serçe · kalabalıkta babasının omzunda kırmızı eldivenli bir çocuk · tüfeğinin namlusu titreyen genç bir asker · siyah kumaşın üstünde altın bir arı · yine kubbe, ışık bütün boyanın altından geçer.
 
 ## H. Trampet
-- H01 (trampet) Dostoyevski askerlik yapmıştı. Trampetin ne dediğini anladı: Durun.
+> Söz başlamadan trampet vurur.
+
+- H01 Dostoyevski askerlik yapmıştı. Trampetin ne dediğini anladı: Durun.
 - H02 Tüfekler havaya kalktı. Direktekileri çözdüler. Yeni bir kâğıt okundu: Çar canlarını bağışlıyordu. Dostoyevski'ye Sibirya. Dört yıl kürek cezası, sonra askerlik.
 - H03 Sevindiler sanırsın. Direkten çözülenlerden birinin aklı orada kaldı, bir daha toparlanamadı. Biri, "Keşke vursalardı," dedi. Durov da, "Bağışlanmayı kim istedi ki?" diye sordu.
 - H04 Kenardaki arabanın hasırını kaldırdılar. Tabut değilmiş. Kendi mahkûm elbiseleriymiş.
