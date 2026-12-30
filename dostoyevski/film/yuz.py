@@ -7,7 +7,7 @@ def _t(*c): return tuple(R_(q) for q in c)
 AL0 = -15      # alın payı: üç eş bölüme yaklaşsın diye tepe aşağı alınır
 KISI = {
  'dos':  _k(DOSTEN, ('3a2817', '7c5c36', 'b8925a', 'f0d8a0'), '8fb0c4', 'a4564a', 'seyrek', 'kirli', al=1, zayif=1., en=-3, huz=1., bur=(1, 2, 0), gz=1.),
- 'genc': _k(DOSTEN, ('3a2817', '7c5c36', 'b8925a', 'f0d8a0'), '8fb0c4', 'a4564a', 'seyrek', 'yok', al=0, zayif=.35, huz=.7, bur=(1, 2, 0), gz=1.02),
+ 'genc': _k(DOSTEN, ('3a2817', '7c5c36', 'b8925a', 'f0d8a0'), '8fb0c4', 'a4564a', 'seyrek', 'yok', al=0, zayif=0., huz=.25, bur=(1, 2, 0), gz=1.02),
  'yasli': _k(DOSTEN, ('3a2817', '755a38', 'a88a5c', 'e4d2a6'), '8fb0c4', 'a4564a', 'acik', 'uzun', al=6, zayif=.9, huz=1., en=-2, bur=(1, 2, 0), gz=.92, yas=1.),
  'spes': _k(_t('43211a', 'a86a50', 'dba582', 'fbe6cc'), ('17100f', '35211a', '5f3e2a', 'a37850'), '6f93ad', '9a4a40', 'uzun', 'top', zayif=.5, en=2, bur=(3, -1, -2), gz=1.06, kk=1.25),
  'durov': _k(_t('432018', 'ac7054', 'dfae88', 'fbe8d0'), ('1d120d', '4a2b1a', '7c4e2e', 'bd8a58'), '7a6a48', '9c5042', 'kisa', 'kirli', zayif=.9, en=9, cu=6, bur=(5, 4, -2), gz=.92, kk=1.35),
