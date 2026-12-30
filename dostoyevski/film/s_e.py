@@ -26,7 +26,7 @@ def _cayir(b, y=800, tohum=201):
 def yaz_arka(b, t, cx=0., z=1., bul_=1., konak=None, gy=0., gx=420):
     """cx: dünyada kameranın ortası; uzak katlar yavaş kayar. b kamerasız gelir."""
     kat(b, f'ygok{gx}', lambda l: _ygok(l, gx)); [bulut(b, ((x+t*v-cx*.06+500) % 2900)-500, y, s, k, bul_) for x, y, s, k, v in ((300, 330, .8, 3, 6), (1050, 220, 1.05, 5, 9), (1750, 360, .7, 8, 5), (2350, 250, .9, 11, 8))]
-    kx = 960+(cx-960)*.30; b.save(); b.tasi(960, 700); b.olc(1+(z-1)*.5); b.tasi(-kx, -700+gy*.5); dizi_sar_(b, 'yufuk', _yufuk, kx, 1.); (kat(b, 'konak', _konak, 1.4, x=konak, pay=0) if konak is not None else None); b.restore()
+    kx = 960+(cx-960)*.30; b.save(); b.tasi(960, 700); b.olc(1+(z-1)*.5); b.tasi(-kx, -700+gy*.5); dizi_sar(b, 'yufuk', _yufuk, kx, 1.); (kat(b, 'konak', _konak, 1.4, x=konak, pay=0) if konak is not None else None); b.restore()
 def cayir_(b, cx, z=1., y=800): b.save(); b.tasi(960, 540); b.olc(z); b.tasi(-cx, -540); dizi_sar(b, f'cayir{y}', (lambda l: _cayir(l, y)), cx, z); b.restore()
 def dunya_(b, cx, z=1., cy=540): kamera(b, cx, cy, z)
 def _kusak(b): b.boya(egri([(-196, 586), (0, 606), (196, 586), (196, 626), (0, 648), (-196, 626)]), SAFRAN, h=6, kab=12, doku='kumas'); b.altin(egri([(-196, 592), (0, 612), (196, 592)], False), 2.4); [b.boya(kalem([(40+14*k, 630), (56+26*k, 700), (50+34*k, 760)], 16, 12), SAFRAN, h=4, kab=5, doku='kumas') for k in (0, 1)]
