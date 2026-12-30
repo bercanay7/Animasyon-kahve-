@@ -11,6 +11,7 @@ def g_(o):
     for k in (1, 2, 3, 4): [kutu('D5', G(60*k-.6+.34*i), .11, -.3+.2*i, .8, 2.2) for i in range(5-k)]; P_('D2', G(60*k-.6), .11)
     # 0-25 arkadaşlara: kış ezgisi ağır, tek tek
     q = .92; ezp(KIS, G(1.2), q, 0, 17, .085, 0, .25); vals(KIS_A, G(1.2), q, 0, 8, .055); h = o+kel('G02', 'sarıldı'); [kumas(h+.3*i, .8, .05, -.2+.2*i) for i in range(2)]; [mir(h+.2+.4*i, 1.6, .022, -.3+.6*i, 112+20*i, 80+i) for i in range(2)]; kumas(o+kel('G02', 'Sonra Durov'), .8, .05, .2); yayli('A3', G(4), 9, .022, -.2, atak=2.5); yayli('F3', G(12), 11, .022, .2, atak=2.5)
+    nd = o+s0('G03')-5.9; [mir(nd+x+y, .3, .03, p, f, 170+i, False) for i, (x, y, p, f) in enumerate(((1.2, 0, -.3, 108), (1.2, .06, .3, 134), (2.7, 0, -.3, 110), (2.7, .06, .3, 130)))]; [nefes_s(nd+3.7+.33*i, .045*.85**i, -.2+.4*(i % 2), .3) for i in range(7)]
     # 25-31 soru: boşluk
     a = o+s0('G03'); P_('E4', a+1.7, .09); P_('A4', a+2.3, .09); P_('G4', a+3.4, .08)
     # 31-73 merak: çimdikli, hafif, hep yükselen soru

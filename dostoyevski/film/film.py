@@ -6,7 +6,7 @@ def plan():
     global _P
     if _P is None: _P = sorted([p for n in BOLUM for p in importlib.import_module('s_'+n).PLAN], key=lambda p: p[1])
     return _P
-YAKLAS = dict(golgede=(1., 1.05, 1100, 640), cebe=(1.0, 1.06, 960, 560), kucak2=(1.0, 1.10, 900, 480), soru=(1.0, 1.08, 960, 470), soru2=(1.02, 1.12, 960, 470), dusunce2=(1.0, 1.07, 960, 500), cay=(1.0, 1.05, 960, 520), yuzler=(1.0, 1.05, 960, 480), soz=(1.0, 1.08, 960, 520), dikte=(1.0, 1.05, 960, 520), mombelli=(1.0, 1.06, 960, 500), kayip=(1.0, 1.06, 960, 500))
+YAKLAS = dict(golgede=(1., 1.05, 1100, 640), cebe=(1.0, 1.06, 960, 560), kucak2=(1.0, 1.06, 900, 480), soru=(1.0, 1.08, 960, 470), soru2=(1.02, 1.12, 960, 470), dusunce2=(1.0, 1.07, 960, 500), cay=(1.0, 1.05, 960, 520), yuzler=(1.0, 1.05, 960, 480), soz=(1.0, 1.08, 960, 520), dikte=(1.0, 1.05, 960, 520), mombelli=(1.0, 1.06, 960, 500), kayip=(1.0, 1.06, 960, 500))
 def ciz_(i, t, S):
     """Planı çizer; duran planda bütün resim çok yavaş yaklaşır, çerçeve yerinde kalır."""
     P = plan(); ad, b0, f, g = P[i]; e = P[i+1][1] if i+1 < len(P) else SONU; k = YAKLAS.get(ad); YAK['z'] = (k[0]+(k[1]-k[0])*sm(t, b0, e+1.2), k[2], k[3]) if k else None
