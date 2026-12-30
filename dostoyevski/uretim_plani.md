@@ -67,3 +67,11 @@ Tek gözün söylediği:
 - Yeni planlar: `soru_y` ve `cevap_y` (iki dostun tek tek yüzü, söz yok), Speşnev bölümü meydanın öbür yanından (`ayna`), `namlu`, `kucak1`. Sessiz dakikanın her resminde artık küçük bir olay olur: serçe kubbeye konar, sürü dumandan geçer, kar tanesi damlaya döner, serçe uçar, arı kalkar.
 - Söz: K05 Anna'nın anılarındaki gerçek kelimeyle ("Ruletenburg"); bir dakika sonra gelen ruleti hazırlar.
 - Ses: gıcırtı takılmalı tahta, arı yuvarlak harmonik, hücredeki ses kaynak-süzgeç (gırtlak + ağız boşluğu) oldu.
+
+## 30 Aralık, dördüncü tur (iki gözün listesi, kaba film 4 → 5)
+- Kara silme geçişi yalnız yer ve zaman değişince; aynı yerin iki kadrajı arasında sert kesme (çift pozlama gibi duran erimeler kalktı).
+- Baştan yapılan planlar: kucak yakından (`sarilis`), çarın kolları ve kordonu (`ik`, `kusak`), tepeden meydan (`kusbakisi`; çarın maket masasıyla kafiyeli), Mombelli'nin omuz üstünden gidişi, dikte (geniş → yakın → geniş), Budala (iki baş arasında küçük altın dünya, beş nokta söylendiği gibi paylaşılır, sonra dakikalar kum olur), duman (`duman_sutunu`: donuk havada dimdik tek şerit), çocuğun oturup uzanması (`uzanan`).
+- 9:19'daki sekiz saniyelik sözsüz boşluk artık bir olay: `sayar`. Dakikalar boş yenine konar, dudağıyla sayar, biri kayar, düşürmeden yakalar; öfkeyle hepsi saçılır. Bitiş kartında serçe kutuya konar, kapı aralanır.
+- Söz: K05 (kelimeyi Anna geri okur), K07 ("belki yıllar geçtikçe o bir dakika uzamıştı"), K09 (paylaşımı yalnız romandan bildiğimiz), K12, I06, L06 sadeleşti. Toplam 10.677 harf; iki çekim yaklaşık 10.700 kredi.
+- Ses: "rahatsız eden fısıltı" denilen yerlerin çoğu fısıltı değil, nefes ve kar adımıymış; gürültüyle yapılan her ses 2–3 kHz üstünde kısıldı. Kurşunlar uzaktan boğuk, çay şırıltısı kalktı, hücredeki şarkı "bağıra" derken yükselir.
+- Yanlış çıkan bulgular: "hiç bir / hikaye" yazımı (metinde yok).
