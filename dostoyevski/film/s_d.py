@@ -12,7 +12,7 @@ def kapidan(t, S):
     cerceve(b); return b, harman(dict(ASKER_L, noktalar=[(1300, 420, 260, 900, (1.0, .72, .40))]), GUN_L, .9*w)
 def gunes_yuz(t, S):
     """D02: sekiz aydır güneş görmemiş yüz; gözünü yumar, tenin altından altın geçer."""
-    b = Lake(S); a = s0('D02'); m = kel('D02', 'Sarhoş'); g = sm(t, a+.6, m+1.4); s_ = sm(t, m-.2, m+.6)*(1-.4*sm(t, s1('D02'), s1('D02')+1)); b.save(); kamera(b, 1500+30*g, 500, 1.65); meydan_arka(b, t, 1500, 1.65, gun=1.+.5*g); b.restore(); q = .06*math.sin((t-m)*2.1)*s_; x, y = 640+22*math.sin((t-m)*2.1)*s_, 520; bust(b, x-10, y+4, 1.95, 1, rgb('4a4a5e'), SUT, uz=700, a=q*.4)
+    b = Lake(S); a = s0('D02'); m = kel('D02', 'Sarhoş'); g = sm(t, a+.6, m+1.4); s_ = sm(t, m-.2, m+.6)*(1-.4*sm(t, s1('D02'), s1('D02')+1)); b.save(); kamera(b, 1500+30*g, 500, 1.65); meydan_arka(b, t, 1500, 1.65, gun=1.+.5*g, kub=-900); b.restore(); q = .06*math.sin((t-m)*2.1)*s_; x, y = 640+22*math.sin((t-m)*2.1)*s_, 520; bust(b, x-10, y+4, 1.95, 1, rgb('4a4a5e'), SUT, uz=700, a=q*.4)
     bas_(b, x, y, 1.95, 1, -.10*g+q, 'ahs', isik=1, golge=.15, goz=lerp(.8, .06, g) if t > a+.4 else .8, kas=.35*g, gul=.5*s_, agiz=.12*s_, bak=(.8, -.1)); yz = daire(x+44, y+10, 150, 190); b.incelt(yz, .60*g, 90); b.isik(yz, (255, 190, 110), .16*g, 60); nefes(b, x+190, y+130, t, 1.7, a=.6, tohum=5); kar_yag(b, t, 40, 6, 60, (2, 6), -40, .8); cerceve(b)
     return b, dict(ASKER_L, noktalar=[(1500, 380, 320, 1100, (1.5*(.7+.5*g), 1.0*(.7+.5*g), .52))], ort=(.30, .30, .42))
 def sarilan(b, A, B, x, y, s, t, u, col_a, col_b, boy_a=None, iz=0., yakab='devrik'):

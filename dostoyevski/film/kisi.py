@@ -34,7 +34,9 @@ def el(b, x, y, a=0., s=1., yon=1, poz='gevsek', ten=DOSTEN, once=None, isik=-1)
     parmak(F[4], 18, 4); b.restore()
 def kol(b, P, w0, w1, col, elp='gevsek', els=.95, ela=None, yon=1, ten=DOSTEN, manset=None, once=None, katn=4, tohum=1, kirp=None, altin=True):
     """Omuz, dirsek, bilek; ucunda el. Dirsekte katlar toplanır."""
-    Q = ornek(P, 40); u = np.linspace(0, 1, 40); w = w0+(w1-w0)*u; w = w*(1+.06*np.exp(-((u-.5)/.12)**2)); p = skia.Op(serit(Q, w), daire(Q[0][0], Q[0][1], w0*.5), skia.PathOp.kUnion_PathOp); d = Q[-1]-Q[-4]; a = math.atan2(d[1], d[0]) if ela is None else ela
+    Q = ornek(P, 40); u = np.linspace(0, 1, 40); w = w0+(w1-w0)*u; w = w*(1+.06*np.exp(-((u-.5)/.12)**2)); p = skia.Op(serit(Q, w), daire(Q[0][0], Q[0][1], w0*.5), skia.PathOp.kUnion_PathOp); D1, D2 = Q[4:-4]-Q[:-8], Q[8:]-Q[4:-4]; B_ = np.abs(np.arctan2(D1[:, 0]*D2[:, 1]-D1[:, 1]*D2[:, 0], (D1*D2).sum(1))); je = int(np.argmax(B_))+4
+    if B_.max() > 1.1: p = skia.Op(p, daire(Q[je][0], Q[je][1], w[je]*.53), skia.PathOp.kUnion_PathOp)
+    d = Q[-1]-Q[-4]; a = math.atan2(d[1], d[0]) if ela is None else ela
     e = Q[-1]+[math.cos(a)*-6, math.sin(a)*-6]
     if elp: el(b, e[0], e[1], a, els, yon, elp, ten, once)
     d_ = turev(Q); d_ /= np.maximum(np.hypot(d_[:, 0], d_[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d_[:, 1], d_[:, 0]], 1); r = rg(tohum, 7)

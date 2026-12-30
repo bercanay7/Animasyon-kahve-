@@ -40,15 +40,15 @@ def car_(b, x, y, s, t, yas=1., **f): bust(b, x, y, s, 1, LACI, NAR, None, KISI[
 def el_uzan(b, x, y, u, poz='tut', X0=430): kol(b, [(X0, 700), (lerp(X0+60, (X0+x)/2, u), 900), (x-24, y)], 190, 120, LACI, poz, 1.25, ten=KISI['car']['ten'], tohum=7, manset=SUT)
 def tiyatro(t, S):
     """I03: çar o sabahı dizer. Kâğıdı onaylar, mührü basar. Masadan altın bir arı geçer."""
-    b = Lake(S); a = s0('I03'); d = kel('I03', 'Direkleri'); o = kel('I03', 'Çar'); p_ = kel('I03', 'sahnenin'); m = kel('I03', 'affım'); e = s1('I03'); z = 1.06+.08*sm(t, a, e); b.save(); kamera(b, 980, 560, z); kat(b, 'calisma', _calisma); u = .02+.98*ln(t, a+.4, o+.3); ku = sm(t, o-.2, o+.6); mu = sm(t, m-.4, m-.15); kk = sm(t, m+1.1, m+2.2); bk = sm(t, m+.2, m+1.); car_(b, 400, 400+3*math.sin(t*1.3), 1.34, t, a=.10-.10*bk, bak=(.6-.1*bk, .7-.6*bk), goz=(.62+.25*bk)*goz_kirp(t, 71)); kat(b, 'masa_c', _masa_c); mum(b, 1740, 900, 1.05, t, boy=130); oyuncak(b, t, u, sm(t, e-1.5, e))
+    b = Lake(S); a = s0('I03'); d = kel('I03', 'Direkleri'); o = kel('I03', 'Çar'); p_ = kel('I03', 'sahnenin'); m = kel('I03', 'affım'); e = s1('I03'); z = 1.06+.08*sm(t, a, e); b.save(); kamera(b, 980, 560, z); kat(b, 'calisma', _calisma); u = .02+.98*ln(t, a+.4, o+.3); ku = sm(t, o-.2, o+.6); mu = sm(t, m-.4, m-.15); kk = sm(t, m+1.1, m+2.2); bk = sm(t, m+.2, m+1.); sh = 330*sm(u, .52, .66)*(1-ku)+230*sm(t, o+.1, o+.8)*(1-sm(t, m+1.3, m+2.6)); car_(b, 400+sh, 400+3*math.sin(t*1.3), 1.34, t, a=.10-.10*bk, bak=(.6-.1*bk, .7-.6*bk), goz=(.62+.25*bk)*goz_kirp(t, 71)); kat(b, 'masa_c', _masa_c); mum(b, 1740, 900, 1.05, t, boy=130); oyuncak(b, t, u, sm(t, e-1.5, e))
     if ku < .99:                                                                          # dizen el
-        w = u; tx, ty = (880, 850) if w < .16 else (730+37*min(8, (w-.16)/.045), 800) if w < .60 else (1270+88*min(2, (w-.62)/.07), 860); el_uzan(b, tx-20+0*ku, ty-10-30*abs(math.sin(t*5))-260*ku, 1)
+        w = u; tx, ty = (880, 850) if w < .16 else (730+37*min(8, (w-.16)/.045), 800) if w < .60 else (1270+88*min(2, (w-.62)/.07), 860); el_uzan(b, tx-20+0*ku, ty-10-30*abs(math.sin(t*5))-260*ku, 1, X0=430+sh)
     if ku > 0:                                                                            # onay kâğıdı
         y0 = lerp(-420, 0, ku); b.save(); b.tasi(1130+lerp(0, 1100, sm(kk, .25, 1)), 560+y0); b.don(-.05); kagit(b, [(-250, -190), (250, -190), (250, 200), (-250, 200)], 77, satir=10, yazili=.8); im = sm(t, o+.8, o+2.); (b.cizgi(egri([(20, 120), (60, 84), (76, 150), (110, 96), (128, 140), (200, 108)][:max(2, int(6*im)+1)], False), LACI, 6, 1, 1) if im > .1 else None)
         if mu > 0: muhur(b, -150, 140, lerp(1.9, 1.15, mu), .1)
         b.restore()
-        if im < 1 and im > 0: xx, yy = 1150+190*im, 560+110+20*math.sin(im*16); kol(b, [(430, 720), (760, 930), (xx-30, yy+20)], 190, 120, LACI, 'kalem', 1.2, ten=KISI['car']['ten'], tohum=7, manset=SUT); tuy(b, xx+30, yy-20)
-        elif 0 < mu and kk < .3: h = 150*(1-mu)+240*sm(t, m-.1, m+.6); kol(b, [(430, 720), (720, 860-h*.6), (980-60, 660-h)], 190, 120, LACI, 'tut', 1.2, ten=KISI['car']['ten'], tohum=7, manset=SUT)
+        if im < 1 and im > 0: xx, yy = 1150+190*im, 560+110+20*math.sin(im*16); kol(b, [(430+sh, 720), (640+sh, 930), (xx-30, yy+20)], 190, 120, LACI, 'kalem', 1.2, ten=KISI['car']['ten'], tohum=7, manset=SUT); tuy(b, xx+30, yy-20)
+        elif 0 < mu and kk < .3: h = 150*(1-mu)+240*sm(t, m-.1, m+.6); kol(b, [(430+sh, 720), (640+sh*.6, 890-h*.6), (980-60, 660-h)], 190, 120, LACI, 'tut', 1.2, ten=KISI['car']['ten'], tohum=7, manset=SUT)
     # arı: masanın altın gezgini
     q = ln(t, p_-.6, m+.9)
     if 0 < q < 1: f = lambda v: (lerp(1840, 560, v)+70*math.sin(v*11), 730-190*math.sin(v*math.pi)+44*math.sin(v*17)); iz = [f(max(0, q-.10+.10*i/24)) for i in range(25)]; ari(b, 0, 0, .001, t, iz=iz); x, y = f(q); b.save(); b.tasi(x, y); b.olc(-1, 1); ari(b, 0, 0, 1.15, t, .1*math.sin(t*4)); b.restore()
