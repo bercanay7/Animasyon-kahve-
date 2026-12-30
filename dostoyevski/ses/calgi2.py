@@ -9,6 +9,8 @@ def uultu(t, s, g=.05, tohum=3, p=.6, yukari=1.):
 def mir(t, s, g=.05, p=0., f0=118, tohum=1, fis_=False):
     """Bir kişinin mırıltısı: sözü yok, ezgisi var. fis_: fısıltı."""
     r = np.random.default_rng(tohum); q = t
+    if fis_:                                                                              # fısıltı: tek solukta dalgalanan yumuşak hava; hece başı sert değil, tizi kısık
+        m = int(s*SR); h = np.interp(np.arange(m), np.linspace(0, m, int(s*7)+4), r.uniform(.12, 1, int(s*7)+4)); h = np.convolve(h, np.ones(1600)/1600, 'same'); n = gur(m); x = bant(n, 520, 1100, 1)+.55*bant(n, 1200, 2100, 1); ef(alcak(x, 2400)*h*zarf(m, .3, .5), t, g*.30, p, .3); return
     while q < t+s:
         d = r.uniform(.11, .24); m = int(d*SR); u = np.arange(m)/SR; f = f0*r.uniform(.88, 1.16)*(1-.12*u/d); a, b = r.choice([310, 420, 560, 680]), r.choice([900, 1250, 1700, 2100]); n = gur(m)
         x = n if fis_ else 2*((np.cumsum(np.full(m, f))/SR) % 1)-1+.08*n; ef((bant(x, a*.8, a*1.2)+.6*bant(x, b*.88, b*1.12)+(.12*bant(n, 1900, 3000, 1) if fis_ else 0))*np.sin(np.pi*u/d)**(1.3 if fis_ else .7), q, g*(.36 if fis_ else 1)*r.uniform(.6, 1), p, .2); q += d*r.uniform(.9, 1.15)+(.25 if r.random() < .13 else 0)
@@ -34,7 +36,7 @@ def vurus(t, g=.3, y=.5): m = int(.7*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi
 def kalp(t, g=.16): vurus(t, g, .1); vurus(t+.24, g*.6, .1)
 def kagit_s(t, s=.7, g=.06, p=0.):
     m = int(s*SR); k = np.interp(np.arange(m), np.linspace(0, m, int(s*38)+3), rg.uniform(0, 1, int(s*38)+3)**2.4); ef(bant(gur(m), 1400, 9000)*k*np.sin(np.pi*np.linspace(0, 1, m))**.5, t, g, p, .15)
-def kumas(t, s=.8, g=.05, p=0.): m = int(s*SR); k = np.interp(np.arange(m), np.linspace(0, m, 9), rg.uniform(.2, 1, 9)); ef(bant(gur(m), 350, 3200)*k*np.sin(np.pi*np.linspace(0, 1, m))**1.2, t, g, p, .15)
+def kumas(t, s=.8, g=.05, p=0.): m = int(s*SR); k = np.interp(np.arange(m), np.linspace(0, m, 9), rg.uniform(.2, 1, 9)); ef(bant(gur(m), 260, 1900)*np.convolve(k, np.ones(2400)/2400, 'same')*np.sin(np.pi*np.linspace(0, 1, m))**1.6, t, g*.8, p, .2)
 def muhur_s(t, g=.25, p=0.): m = int(.35*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(94+50*np.exp(-u*50))*u)*np.exp(-u*22)+.4*bant(gur(m), 300, 1800)*np.exp(-u*55), t, g, p, .3)
 def cekic(t, g=.2, p=0.):
     m = int(1.6*SR); u = np.arange(m)/SR; ef(sum(w*np.sin(2*np.pi*f*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((742, 1, 5), (1267, .8, 7), (2113, .7, 9), (3391, .5, 14), (5120, .3, 22))))*.35+bant(gur(m), 1200, 6000)*np.exp(-u*90), t, g, p, .7)
@@ -49,7 +51,7 @@ def tikirti(t, s, g=.05, p=0., d=.085):
 def bilya(t, s, g=.07):
     """Rulet: dönen top, yavaşlar, zıplar, oturur."""
     m = int(s*SR); u = np.linspace(0, 1, m); w = np.sin(2*np.pi*np.cumsum(5.2*(1-.75*u))/SR); ef(bant(gur(m), 700, 3600)*(.55+.45*w)*(1-u)**.5*np.minimum(1, u*12), t, g, 0, .2); ef(bant(gur(m), 1500, 5200)*(.5-.5*w)*(1-u)**.8*np.minimum(1, u*12)*.6, t, g, .5, .2); q = t+s*.78; d = .20
-    while d > .03: ef(bant(gur(int(.03*SR)), 1800, 7000)*np.exp(-np.linspace(0, 6, int(.03*SR))), q, g*2.2*(d/.2)**.5, .1, .3); q += d; d *= .78
+    while d > .03: ef(bant(gur(int(.04*SR)), 700, 3200)*np.exp(-np.linspace(0, 6, int(.04*SR))), q, g*1.5*(d/.2)**.5, .1, .35); q += d; d *= .78
 def tahta(t, g=.2, p=0., n=1, d=.34):
     """Kapıya vurmak."""
     for i in range(n): m = int(.22*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(176+60*np.exp(-u*70))*u)*np.exp(-u*30)+.5*np.sin(2*np.pi*412*u)*np.exp(-u*48)+.4*bant(gur(m), 500, 3000)*np.exp(-u*80), t+i*d, g*(1-.12*(i % 2)), p, .5)
