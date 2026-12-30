@@ -66,7 +66,7 @@ def dusen(t, S):
     p = (t-a+.8); s_ = .84*math.exp(-.125*max(0, p)); xw = 930+36*p+10*s_*math.sin(t*3.2); yw = 716+250*s_*1.0; kadin(b, xw, yw, s_, 1, arka=True, sal=rgb('a8465a'), sala=.05*math.sin(t*3.2), kol1=((-190, 500), (-70, 700)), kol2=((180, 500), (60, 680)), ifade=dict(goz=.6, bak=(.4, .6), gul=-.3), basa=.05)
     q = ln(t, d-.35, d+1.5); al = sm(t, v+.1, v+.9); kx, ky = 1000, 930
     if q > 0: x = lerp(950, kx, q)+70*math.sin(q*9)*(1-q); y = lerp(820, ky, q**1.4); s = lerp(.34, 1.05, q); b.sis(daire(x+6, ky+36, 100*s*q, 18*q), rgb('7a5a30'), .5*q*(1-al), 10); mektup(b, lerp(x, 1010, al), lerp(y, 610, al), s*(1+.35*al), 1.9*math.sin(q*8)*(1-q)*.6-.12*(1-al)+.10*al)
-    if al > 0 or t > v-.5: w = sm(t, v-.5, v+.15); X, Y = lerp(lerp(120, 890, w), 860, al), lerp(lerp(560, 930, w), 616, al); kol(b, [(-140, 260), (340, lerp(420, 560, w)), (X-70, Y-40*(1-al))], 190, 122, rgb('d5412a'), 'tut' if w > .95 else 'acik', 1.35, tohum=5)
+    if al > 0 or t > v-.5: w = sm(t, v-.5, v+.15); X, Y = lerp(lerp(-160, 890, w), 860, al), lerp(lerp(1130, 930, w), 616, al); kol(b, [(-200, 1190), (lerp(120, 380, w), lerp(1150, 1010-110*al, w)), (X-70, Y+10*(1-al))], 168, 112, rgb('d5412a'), 'tut' if w > .95 else 'acik', 1.35, tohum=5)
     b.restore() if False else None; otluk(b, -40, 520, 1080, 51, 36, (60, 170), cic=5); otluk(b, 1420, 1960, 1080, 52, 36, (60, 170), cic=5); cerceve(b); return b, dict(YAZ_L)
 # ---- E05
 def dusun(t, S):
@@ -96,16 +96,16 @@ def saklar(t, S):
     if e > 0: xm, ym = X+lerp(-200, 4, mk)*2.5, Y+lerp(-250, -112, mk)*2.5; k = lerp(420, 0, sm(t, a-.7, a-.2)) if t < a else 0; kol(b, [(-200, 330), (xm-430-520*(1-e)-k, ym+110-200*(1-e)), (xm-190-520*(1-e)-k, ym+30-200*(1-e))], 180, 118, rgb('d5412a'), 'tut' if e > .9 else 'acik', 1.35, tohum=9)
     cerceve(b); return b, dict(YAZ_L)
 # ---- E06-E07
-ARI_T = lambda q: (lerp(2050, 1330, sm(q, 0, 1.6))+170*math.cos(q*3.3)*sm(q, .5, 1.6)+60*math.sin(q*7.7), lerp(180, 470, sm(q, 0, 1.6))+110*math.sin(q*4.1)*sm(q, .3, 1.4)+26*math.cos(q*9))
+ARI_T = lambda q: (lerp(2050, 1060, sm(q, 0, 1.6))+130*math.cos(q*3.3)*sm(q, .5, 1.6)+60*math.sin(q*7.7), lerp(180, 430, sm(q, 0, 1.6))+90*math.sin(q*4.1)*sm(q, .3, 1.4)+26*math.cos(q*9))
 def golgede(t, S):
     """Ihlamurun altı: hanım, yanında demet, otların üstünde uyur gibi yapan çocuk; altın arı; demetten düşen mektup."""
-    b = Lake(S); a = s0('E06'); uz = kel('E06', 'Çocuk'); r_ = s0('E07'); kv = kel('E07', 'sallamış'); d = kel('E07', 'içinden'); z = 1.02+.05*sm(t, a, s1('E07')); yaz_arka(b, t, 2600, 1.1, konak=None); cayir_(b, 2600, 1., 740); b.save(); kamera(b, 960, 540, z); ihlamur(b, 1500, 850, 1.45, 5)
+    b = Lake(S); a = s0('E06'); uz = kel('E06', 'Çocuk')-.2; r_ = s0('E07'); kv = kel('E07', 'sallamış'); d = kel('E07', 'içinden'); z = 1.02+.05*sm(t, a, s1('E07')); yaz_arka(b, t, 2600, 1.1, konak=None); cayir_(b, 2600, 1., 740); b.save(); kamera(b, 960, 540, z); ihlamur(b, 1500, 850, 1.45, 5)
     koy = sm(t, a+.3, a+1.5); kal = sm(t, kv-.7, kv-.1); bit = sm(t, d+1.6, d+2.4); sl = math.sin((t-kv)*13)*sm(t, kv-.2, kv)*(1-sm(t, kv+1.1, kv+1.5)); X, Y, s = 1290, 985, 1.08; hx = lambda px, py: (X+px*s*OLC, Y+(py-960)*s*OLC)
     P1 = np.array([330., 560.]); P2 = np.array([-560., 800.]); P3 = np.array([-250+190*sl, 150+70*abs(sl)]); P = P1*(1-koy)+P2*koy; P = P*(1-kal)+P3*kal; an = lerp(lerp(.1, -1.15, koy), -.3+.9*sl, kal); bs = ari_yak = sm(t, r_+1.2, r_+1.8)
     bilek1 = P+np.array([20, 40.]); serb = koy*(1-kal); B1 = bilek1*(1-serb)+np.array([-90., 760.])*serb; dr = np.array([-128., 292.]); D1 = (dr+B1)/2+np.array([-70., 90.])
     kadin(b, X, Y, s, 1, sal=rgb('a8465a'), otur=True, kol1=(tuple(D1), tuple(B1)), kol2=((180, 480), (130, 700)), el1='tut' if serb < .5 else 'gevsek', ifade=dict(goz=(.7+.45*bs)*goz_kirp(t, 12), bak=(.75*(1-bs)-.7*bs, .1-.4*bs+1.2*bit), gul=-.3, kas=.35+.5*bs, golge=.1, agiz=.12*bs), basa=.03-.10*bs, tut=(lambda l: demetc(l, P[0], P[1], 1.75, an, t, 1., 1. if t < d else 0., kurdele=1)))
     # çocuk uzanır
-    yat = sm(t, uz-.2, uz+1.1); gk = sm(t, kel('E06', 'gözünü'), kel('E06', 'gözünü')+.4); tk = sm(t, r_+.9, r_+1.4)*(1-sm(t, kv, kv+.4)); b.save(); b.tasi(lerp(300, 900, yat), lerp(985, 962, yat)); b.don(-math.pi/2*.96*yat); cocuk(b, 0, 0, 1.12, 1, kol1=((lerp(-240, -330, yat), lerp(440, 120, yat)), (lerp(-300, -150, yat), lerp(620, -40, yat))), kol2=((240, 440), (lerp(300, 200, yat), 620)), ifade=dict(goz=lerp(.9, .07, gk)+.28*tk, gul=.25, golge=.1, bak=(.6, .3), kas=.3), basa=-.12*yat); b.restore()
+    yat = sm(t, uz-.2, uz+1.1); gk = sm(t, kel('E06', 'gözünü'), kel('E06', 'gözünü')+.4); tk = sm(t, r_+.9, r_+1.4)*(1-sm(t, kv, kv+.4)); yk = sm(yat, .30, 1.); b.save(); (b.kirp(dik(-100, -100, 2100, lerp(1000, 1100, sm(yat, .82, 1)))) if 0 < yat < 1 else None); b.tasi(lerp(300, 900, yat), lerp(985, 962, yat)+230*math.sin(math.pi*yat)); b.don(-math.pi/2*.96*yk); cocuk(b, 0, 0, 1.12, 1, kol1=((lerp(-240, -330, yat), lerp(440, 120, yat)), (lerp(-300, -150, yat), lerp(620, -40, yat))), kol2=((240, 440), (lerp(300, 200, yat), 620)), ifade=dict(goz=lerp(.9, .07, gk)+.28*tk, gul=.25, golge=.1, bak=(.6, .3), kas=.3), basa=-.12*yat); b.restore()
     q = ln(t, d, d+1.1)
     if q > 0: x0, y0 = hx(-300, 120); mektup(b, lerp(x0, 1010, q)+40*math.sin(q*8)*(1-q), lerp(y0, 965, q**1.6), .80, 2.2*math.sin(q*7)*(1-q)-.15)
     otluk(b, -60, 1000, 1056, 61, 90, (30, 84), cic=9); otluk(b, 900, 1980, 1078, 62, 70, (40, 110), cic=9); b.restore()

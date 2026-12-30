@@ -12,13 +12,16 @@ def trampet(t, S):
     """H01: ilk vuruş. Derinin üstünde kar sıçrar; arkada o, sesi tanır."""
     b = Lake(S); a = s0('H01'); T = t-a; son_ = max([v for v in VUR if v <= T], default=-9); d = T-son_; vu = math.exp(-d*9) if d >= 0 else 0; n = sum(v <= T for v in VUR); an = sm(t, kel('H01', 'Trampetin'), kel('H01', 'Trampetin')+1.); du = sm(t, kel('H01', 'Durun')-.1, kel('H01', 'Durun')+.5); arka_s(b, t, 760, 520, 1.6, kub=-900); q = 2*math.sin(t*1.5)-7*vu*(1-an); X = 640; z = 1.45+.06*an
     gbust(b, X, 440+q, z, 1, ten=KISI['dos']['ten'], uz=800); bas_(b, X+8, 444+q, z, 1, .05-.05*an, 'dos', golge=.3, goz=(.75+.45*an)*goz_kirp(t, 4), bak=(.85, .55-.35*an), kas=.2+.55*an, agiz=.05+.13*du); nefes(b, X+200, 560, t, 1.4, a=.5+.4*du, tohum=3)
+    DX, DY = 1480, 250; bas_a = 2*math.sin(t*1.5); bust(b, DX, DY+bas_a, 1.12, -1, ASKER, NAR, None, KISI['er3']['ten'], yaka='dik', uz=560, apolet=False); bas_(b, DX-5, DY+4+bas_a, 1.12, -1, .06+.05*vu*(1-an), 'er3', golge=.35, goz=.55*goz_kirp(t, 61), bak=(.4, .9-.5*du), kas=.1, gul=-.1); b.save(); b.tasi(DX-5, DY+4+bas_a); b.olc(-1.12, 1.12); b.don(.06+.05*vu*(1-an)); kasket(b); b.restore(); EL = []
+    for k in (0, 1):                                                                       # trampetçinin elleri: çubuk inince alçalır
+        us = ((n+k) % 2); y_ = us*min(1, d*7) if d >= 0 and us else us if us else .15*min(1, max(0, d)*4); hx, hy = ((DX-150, 470-58*y_), (DX+196, 470-58*y_))[k]; EL.append((hx, hy, y_)); bkol(b, DX, DY+bas_a, 1.12, -1, 1 if k == 0 else -1, ((290, 440), (-300, 440))[k], ((DX-hx-4)/1.12, (hy-DY-bas_a)/1.12) if k == 0 else ((DX-hx+30)/1.12, (hy-DY-bas_a)/1.12), ASKER, None, tohum=4+k)
     b.save(); b.tasi(1330, 700+5*vu); b.olc(1.12); onbp(b, 'tambur', _tambur, -470, -140, 470, 470)
     if vu > .02: b.isik(daire(0, 0, 300, 74), (255, 226, 170), .5*vu, 30)
     r = rg(71, n)
     for i in range(40): x0 = r.uniform(-330, 330); vy = r.uniform(240, 620); dd = max(0, d); h = vy*dd-900*dd*dd; h = max(0, h); fir(b, daire(x0*(1+.35*dd), r.uniform(-66, 66)-h, r.uniform(3, 7.5)), (252, 252, 255), .95)
     for k in (0, 1): # bagetler
-        us = ((n+k) % 2); y_ = lerp(-10, -190, us*min(1, d*7) if d >= 0 else us) if us else lerp(-4, -40, min(1, d*4)); b.save(); tx, ty = (-70+150*k, y_); b.boya(kalem([(tx, ty), (tx+(150 if k else -120), ty-150), (tx+(330 if k else -250), ty-330)], 15, 24), rgb('8a4a28'), h=6, kab=9, doku=None); b.boya(daire(tx, ty, 17, 14), rgb('7a3a20'), h=6, kab=9, doku=None); b.restore()
-    b.restore(); [kol(b, P, 170, 120, ASKER, 'tut', 1.25, ten=KISI['er']['ten'], yon=yn, tohum=4+i, manset=NAR) for i, (P, yn) in enumerate((([(1020, -60), (980, 110), (1048+0*vu, 316-14*vu)], 1), ([(1960, 60), (1800, 160), (1712, 318-14*vu)], -1)))]
+        us = ((n+k) % 2); y_ = lerp(-10, -190, us*min(1, d*7) if d >= 0 else us) if us else lerp(-4, -40, min(1, d*4)); b.save(); tx, ty = (-70+150*k, y_); hx, hy = (EL[k][0]-1330)/1.12, (EL[k][1]-700-5*vu)/1.12; b.boya(kalem([(tx, ty), ((tx+hx)/2, (ty+hy)/2), (hx+(hx-tx)*.10, hy+(hy-ty)*.10)], 13, 20), rgb('8a4a28'), h=6, kab=9, doku=None); b.boya(daire(tx, ty, 17, 14), rgb('7a3a20'), h=6, kab=9, doku=None); b.restore()
+    b.restore(); [el(b, hx+(26 if k else -26), hy-20, 1.9 if k else 1.2, 1.12, -1 if k else 1, 'tut', KISI['er3']['ten']) for k, (hx, hy, _) in enumerate(EL)]
     kar_yag(b, t, 90, 61, 56, (2, 6), -30, .9); cerceve(b, .0001 if T < 4.2 else max(.0001, sm(t, a+4.2, a+5.6))); return b, dict(ASKER_L, dikkat=.5*(1-sm(T, 0, .5)))
 def havaya(t, S):
     """H02a: nişan bozulur, namlular göğe kalkar; direktekilerin ipi çözülür."""

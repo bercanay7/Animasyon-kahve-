@@ -68,4 +68,8 @@ def kagit(b, P, tohum=1, col=SUT, yazili=1., satir=8, murek=rgb('2a2030'), a=1.,
             e = min(son, u+r.uniform(.04, .13)); m = max(3, int((e-u)*70)); L.append(yol([f(u+(e-u)*j/m, v+.018*math.sin(j*2.3+i)*r.uniform(.4, 1.3)) for j in range(m+1)])); u = e+.022
     if L: b.cizgi(topla(L), murek, max(1.2, np.hypot(*(P[3]-P[0]))/150), .85*a, 0)
     b.altin(yol([P[3], P[0], P[1]]), 1.1, .35*a)
+def kanat(b, x0, x1, y0, y1, u, sol=True):
+    """Kapı kanadı menteşesinde bize doğru döner (u 0 kapalı, 1 açık): b.save() ile b.restore() arasında çizilen kapıyı büker."""
+    th = u*math.radians(76); c, s = math.cos(th), math.sin(th)*.11*(x1-x0); X = x0+(x1-x0)*c if sol else x1-(x1-x0)*c; m = skia.Matrix(); K = [skia.Point(x0, y0), skia.Point(x1, y0), skia.Point(x1, y1), skia.Point(x0, y1)]
+    m.setPolyToPoly(K, [skia.Point(x0, y0), skia.Point(X, y0-s), skia.Point(X, y1+s), skia.Point(x0, y1)] if sol else [skia.Point(X, y0-s), skia.Point(x1, y0), skia.Point(x1, y1), skia.Point(X, y1+s)]); b.ekle(m)
 __all__ = [n for n in globals() if not n.startswith('__')]
