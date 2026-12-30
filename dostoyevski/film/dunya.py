@@ -36,8 +36,8 @@ def cevir(t, t0, y0=1, d=.42):
 # ---- kar
 def kar_yag(b, t, n=120, tohum=1, hiz=60., boy=(1.5, 4.), ruz=-18., a=.9, y1=H+40, x0=-60, x1=W+60):
     r = rg(tohum, 400); X, Y, V, R, F = r.uniform(x0, x1, n), r.uniform(-40, y1, n), r.uniform(.6, 1.3, n), r.uniform(*boy, n), r.uniform(0, 6.3, n); L = []
-    for x, y, v, q, f in zip(X, Y, V, R, F): yy = (y+40+hiz*v*t) % (y1+40)-40; xx = x0+(x-x0+ruz*v*t+14*math.sin(t*.9*v+f)) % (x1-x0); L.append(daire(xx, yy, q))
-    p = topla(L); fir(b, p, (250, 250, 255), a); b.kabart(p, 1.6, 1.)
+    for x, y, v, q, f in zip(X, Y, V, R, F): yy = (y+40+hiz*v*t) % (y1+40)-40; xx = x0+(x-x0+ruz*v*t+14*math.sin(t*.9*v+f)) % (x1-x0); q *= min([sm(math.hypot(xx-X_, yy-Y_)/R_, .88, 1.16) for X_, Y_, R_ in b.yuz if R_ > 70] or [1.]); q > .25 and L.append(daire(xx, yy, q))
+    if L: p = topla(L); fir(b, p, (250, 250, 255), a); b.kabart(p, 1.6, 1.)
 def karyer(b, P, y1=H+60, col=SUT, golge=BUZ, tohum=1, n=9, isilti=60, sar=0):
     """Kar: P sırt noktaları; altı düz. Mavi gölgeli yumuşak tümsekler, tek tük parıltı."""
     Q = ornek(P, 60); p = yol(list(map(tuple, Q))+[(Q[-1][0], y1), (Q[0][0], y1)], True); y0 = Q[:, 1].min(); b.boya(p, col, h=3, kab=30, doku='kar', ton=(0, y0, 0, y1, kar(col, golge, .55))); b.save(); b.kirp(p); r = rg(tohum, 41)

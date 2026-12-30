@@ -5,7 +5,7 @@ SIYAHK = rgb('1a1722')
 def _gokm(b):
     """Şafak: tepede lacivert, ufukta altın gül."""
     b.boya(tum(), rgb('2b4a86'), doku='tem', aci=.02, ol=2.4, ton=(0, 0, 0, 620, rgb('f3b48c'))); b.sis(daire(1450, 560, 1200, 220), rgb('ffd9a0'), .55, 110); r = rg(17, 4)
-    for i in range(15): x, y, L_ = r.uniform(-100, W), 70+27*i+r.uniform(-10, 10), r.uniform(260, 700); p = ince([(x, y), (x+L_*.3, y-10), (x+L_*.7, y+6), (x+L_, y-4)], 13+i*.8); b.sis(p, kar(rgb('9fb0d8'), rgb('ffc6a0'), i/14), .5, 7); b.altin(ince([(x+10, y+6), (x+L_*.5, y+4), (x+L_-20, y+4)], 2.4), a=.5+.4*i/14, dolu=True, h=1)
+    for i in range(15): x, y, L_ = r.uniform(-100, W), 70+27*i+r.uniform(-10, 10), r.uniform(260, 700); p = ince([(x, y), (x+L_*.3, y-10), (x+L_*.7, y+6), (x+L_, y-4)], 13+i*.8); b.sis(p, kar(rgb('9fb0d8'), rgb('ffc6a0'), i/14), .5, 7); b.altin(ince([(x+10, y+6), (x+L_*.5, y+4), (x+L_-20, y+4)], 1.8), a=.20+.16*i/14, dolu=True, h=1)
 def gunes(b, x=1560, y=470, r=74, g=1.):
     b.sis(daire(x, y, r*3.4), rgb('ffcf80'), .55*g, 70); b.altin(daire(x, y, r), dolu=True, h=7); b.isik(daire(x, y, r), (255, 176, 80), .55*g, 3); b.isik(daire(x, y, r*2.6), (255, 170, 90), .22*g, 60)
 def _kentm(b):
@@ -70,7 +70,7 @@ def korkuluk_a(b):
 DIREK = [(1500, 926), (1640, 946), (1780, 966)]
 def direk(b, x, y, s=1.):
     """Düz, kolsuz direk."""
-    b.sis(daire(x+30*s, y, 46*s, 9*s), rgb('40588a'), .5, 7); p = egri([(x-13*s, y+4, 's'), (x-12*s, y-110*s), (x-13*s, y-226*s, 's'), (x, y-228*s), (x+13*s, y-226*s, 's'), (x+12*s, y-110*s), (x+13*s, y+4, 's')]); b.boya(p, rgb('4a3a38'), h=8, kab=12, doku='tem', aci=1.57, ton=(x-13*s, 0, x+13*s, 0, rgb('7a6258'))); fir(b, dik(x-14*s, y-233*s, x+14*s, y-227*s, 2*s), (232, 230, 240)); b.sis(egri([(x-34*s, y+6), (x-16*s, y-8), (x, y-13), (x+18*s, y-8), (x+36*s, y+6), (x, y+12)]), rgb('f2f0f8'), .95, 3)
+    b.sis(daire(x+30*s, y, 46*s, 9*s), rgb('40588a'), .5, 7); p = egri([(x-13*s, y+4, 's'), (x-12*s, y-110*s), (x-13*s, y-226*s, 's'), (x, y-228*s), (x+13*s, y-226*s, 's'), (x+12*s, y-110*s), (x+13*s, y+4, 's')]); b.boya(p, rgb('4a3a38'), h=8, kab=12, doku='tem', aci=1.57, ton=(x-13*s, 0, x+13*s, 0, rgb('7a6258'))); fir(b, egri([(x-11*s, y-226*s), (x-8*s, y-231*s), (x, y-233*s), (x+8*s, y-231*s), (x+11*s, y-226*s)]), (232, 230, 240)); b.sis(egri([(x-34*s, y+6), (x-16*s, y-8), (x, y-13), (x+18*s, y-8), (x+36*s, y+6), (x, y+12)]), rgb('f2f0f8'), .95, 3)
 def meydan_arka(b, t, cx=960, z=1., g=0., gun=1., dum=1., kub=None, gx=None):
     """Gök → kent → halk → askerler → kar. b kamera uygulanmış gelir. Uzak kat kenara gelince durur. kub: kubbenin ekrandaki yeri (başın arkasına düşmesin), gx: güneşinki."""
     L_, R_x = cx-960/z, cx+960/z; k = min(0, L_)+max(0, R_x-W) if R_x-L_ <= W else 0; dx = (cx+(kub-960)/z-1140) if kub is not None else k; b.save(); b.tasi(k, 0); kat(b, 'gokm', _gokm, 1.); gunes(b, (cx+(gx-960)/z-k) if gx is not None else 1560, g=gun); b.restore()
@@ -86,7 +86,7 @@ def kapson_arka(b):
     p = egri([(-60, 108), (-120, 120), (-178, 178), (-186, 250), (-140, 292), (-80, 262), (-40, 200)]); b.boya(p, kar(KETEN, GECE, .12), h=8, kab=36, doku='duz'); kivrim(b, [(-90, 130), (-140, 190), (-130, 270)], 14, KETEN, p, 0)
 def kapson(b):
     """Başa ve gözlere inen yuvarlak bez başlık."""
-    p = egri([(-96, 150), (-122, 40), (-128, -70), (-104, -168), (-30, -222), (56, -210), (104, -140), (112, -40), (104, 40), (92, 120), (40, 150), (-30, 166)]); b.boya(p, KETEN, h=12, kab=60, doku='duz', ton=(-60, -200, 80, 160, kar(KETEN, GECE, .30))); [kivrim(b, P, w, KETEN, p, 0) for P, w in (([(-60, -170), (-96, -40), (-76, 130)], 16), ([(20, -190), (-10, -40), (10, 140)], 14), ([(80, -130), (72, -10), (70, 120)], 12))]
+    K_ = rgb('bdb4ac'); p = egri([(-150, 214), (-158, 130), (-128, 40), (-140, -50), (-112, -136), (-30, -170), (62, -156), (120, -92), (126, 0), (112, 70), (142, 150), (132, 220), (60, 246), (-40, 250)]); b.boya(p, K_, h=12, kab=60, doku='kumas', aci=.3, ton=(-60, -200, 80, 200, kar(K_, GECE, .34))); b.sis(egri([(-130, 60), (0, 96), (118, 74), (112, 112), (0, 136), (-134, 104)]), rgb('5a5068'), .5, 14); [kivrim(b, P, w, K_, p, 0) for P, w in (([(-128, 60), (-40, 104), (30, 78)], 16), ([(116, 72), (40, 120), (-30, 128)], 14), ([(-70, -130), (-96, -50), (-84, 30)], 14), ([(70, -120), (60, -40), (84, 40)], 12), ([(-90, 130), (-100, 180), (-80, 232)], 14), ([(40, 140), (60, 190), (50, 236)], 14))]
 def gomlekli(b, i, x, y, s, yon=1, t=0., bas_ort=False, **k):
     """Beyaz uzun gömlek: kolları elleri örter."""
     kk = MAHKUM[i % len(MAHKUM)][0] if isinstance(i, int) else i; k.setdefault('kol1', ((-200, 540), (-150, 800))); k.setdefault('kol2', ((196, 540), (170, 800))); ifd = dict(golge=.2, goz=round(goz_kirp(t, (i if isinstance(i, int) else 1)+3)*4)/4, kas=.3); ifd.update(k.pop('ifade', {})); adam(b, x, y, s, yon, kk, KETEN, 'gomlek', uz=1560, etek=40, pant=rgb('3d4356'), el1=None, el2=None, w0=128, ifade=ifd, baslik=kapson if bas_ort else None, once=kapson_arka, **k)

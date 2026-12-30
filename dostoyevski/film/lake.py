@@ -56,6 +56,7 @@ def kalemle(p, w, uc=skia.Paint.kRound_Cap): p.setStyle(skia.Paint.kStroke_Style
 class Lake:
     """Beş tuval: C boya (alfa: örtme), H yükseklik (R yukarı, G aşağı), A altın çizgi (R), E kendi ışığı, D dikkat (R: boyanın inceldiği yer)."""
     def __init__(s, S=1., w=W, h=H, saydam=False):
+        s.yuz = []                                                                              # ekrandaki başlar: kar önlerinden değil arkalarından geçer
         s.S, s.w, s.h = S, w, h; s.q = q = (max(1, int(round(w*S))), max(1, int(round(h*S)))); I = lambda ct: skia.Surface.MakeRaster(skia.ImageInfo.Make(*q, ct, skia.kPremul_AlphaType))
         s.yu = [I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_F16_ColorType), I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_8888_ColorType)]; s.k = [y.getCanvas() for y in s.yu]; s.C, s.H, s.A, s.E, s.D = s.k
         for c in s.k: c.clear(0); c.scale(S, S)

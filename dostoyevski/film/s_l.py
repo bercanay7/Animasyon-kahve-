@@ -27,7 +27,7 @@ def bes_sey(t, S):
 # ---- L03: aynı yerlere bir daha bakmak
 def _isaret(b, x, y, r, u, i, t):
     """Sahnede gözden kaçan yer: çevre kararır, altın halka oturur; köşede hangi resim olduğu."""
-    R = lerp(900, r, u); d = skia.Path(); d.addRect(skia.Rect.MakeLTRB(-60, -60, W+60, H+60)); b.sis(skia.Op(d, daire(x, y, R), skia.PathOp.kDifference_PathOp), LAKE, .66*u, 26); b.altin(daire(x, y, R), 8, u); b.altin(daire(x, y, R+14), 2.4, .8*u); b.isik(daire(x, y, R*.9), (255, 210, 130), .10*u, 40)
+    R = lerp(900, r, u); CE = (lambda q: dik(x-(R+q)*.98, y-(R+q), x+(R+q)*.98, y+(R+q)*1.12, 46)) if i == 2 else (lambda q: daire(x, y, R+q)); d = skia.Path(); d.addRect(skia.Rect.MakeLTRB(-60, -60, W+60, H+60)); b.sis(skia.Op(d, CE(0), skia.PathOp.kDifference_PathOp), LAKE, .66*u, 26); b.altin(CE(0), 8, u); b.altin(CE(14), 2.4, .8*u); b.isik(CE(-.1*R), (255, 210, 130), .10*u, 40)     # yüzün çevresi köşeli: yuvarlağı hale gibi okunuyordu
 def geri_bak(i):
     AD = ('şarkı', 'Arı', 'Kızakta', 'Kar tanesi', 'Kırmızı')
     def f(t, S):

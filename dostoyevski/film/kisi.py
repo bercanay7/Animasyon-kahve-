@@ -1,10 +1,11 @@
 """Kişiler: giysi, el, kol, ayakta gövde. Yüz: yuz.py. Yüz sağa bakar (yon=-1 aynalar)."""
 from yuz import *
 # ---- kumaş
+def acikmi(c): return min(c) > 150                                                          # beyaz keten: gölgesi siyah değil, mor-mavi
 def kivrim(b, P, w, col, kirp=None, n=3, sol=1, a=.8, ara=5.5, h=5):
     """Kat: ince koyu çizgi, bir yanında eriyen gölge, öbür yanında ışık ve oluğa koşut incelen altın teller."""
     if kirp is not None: b.save(); b.kirp(kirp)
-    Q = ornek(P, 30); d = turev(Q); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d[:, 1], d[:, 0]], 1)*sol; b.sis(ince(Q[::3]-N_[::3]*w*.30, w*.95), kar(col, (6, 4, 10), .75), .50, w*.24); b.sis(ince(Q[::3]+N_[::3]*w*.55, w*.55), kar(col, (255, 240, 215), .45), .42, w*.20); fir(b, ince(P, max(2.2, w*.17), 26, .8), kar(col, (8, 4, 10), .78), .95); b.kabart(ince(Q[::3]+N_[::3]*w*.5, w*.7), h*.8, w*.3)
+    Q = ornek(P, 30); d = turev(Q); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d[:, 1], d[:, 0]], 1)*sol; ak = acikmi(col); b.sis(ince(Q[::3]-N_[::3]*w*.30, w*.95), kar(col, (52, 46, 84) if ak else (6, 4, 10), .60 if ak else .75), .50, w*.24); b.sis(ince(Q[::3]+N_[::3]*w*.55, w*.55), kar(col, (255, 240, 215), .45), .42, w*.20); fir(b, ince(P, max(2.2, w*(.10 if ak else .17)), 26, .8), kar(col, (56, 48, 82), .72) if ak else kar(col, (8, 4, 10), .78), .75 if ak else .95); b.kabart(ince(Q[::3]+N_[::3]*w*.5, w*.7), h*.8, w*.3)
     for i in range(n): k = .07*i; q = Q[int(30*k):int(30*(1-k*1.6))]; b.altin(kalem(q+N_[int(30*k):int(30*(1-k*1.6))]*(w*.42+ara*(i+.3)), 2.2, .5, 18), a=a*(1-.18*i), dolu=True, h=.25)
     if kirp is not None: b.restore()
 def kumas(b, p, col, h=10, kab=50, isikli=None, a=1.):
@@ -41,8 +42,9 @@ def kol(b, P, w0, w1, col, elp='gevsek', els=.95, ela=None, yon=1, ten=DOSTEN, m
     if elp: el(b, e[0], e[1], a, els, yon, elp, ten, once)
     d_ = turev(Q); d_ /= np.maximum(np.hypot(d_[:, 0], d_[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d_[:, 1], d_[:, 0]], 1); r = rg(tohum, 7)
     if manset: q = serit(Q[36:]+d_[36:]*10, w[36:]*.86); b.boya(q, manset, h=6, kab=8, doku='duz')
-    b.boya(p, col, h=9, kab=w0*.8, doku='kumas', aci=1.2, ol=.8); b.save(); b.kirp(p); b.sis(serit(Q+N_*w[:, None]*.36, w*.42), (6, 4, 6), .55, w0*.10); b.sis(serit(Q-N_*w[:, None]*.24, w*.26), kar(col, (255, 240, 215), .40), .6, w0*.09); b.restore()
-    for i in range(katn): j = int(40*(.36+.075*i+r.uniform(-.02, .02))); j = min(37, j); k = -1 if i % 2 else 1; A_ = Q[j]+N_[j]*w[j]*.52*k; B_ = Q[min(39, j+int(5+3*r.random()))]-N_[j]*w[j]*.18*k; M_ = (A_+B_)/2+d_[j]*w[j]*-.10; kivrim(b, [A_, M_, B_], w[j]*.20, col, p, 3 if altin else 0, sol=1 if k > 0 else -1, a=.7, ara=4.5, h=3)
+    ak = acikmi(col); b.boya(p, col, h=9, kab=w0*.8, doku='duz' if ak else 'kumas', aci=0 if ak else 1.2, ol=1 if ak else .8); b.save(); b.kirp(p); b.sis(serit(Q+N_*w[:, None]*.36, w*.42), kar(col, (52, 46, 88), .62) if ak else (6, 4, 6), .55, w0*.10); b.sis(serit(Q-N_*w[:, None]*.24, w*.26), kar(col, (255, 240, 215), .40), .6, w0*.09); b.restore()
+    ic_ = float(np.sign(D1[je-4, 0]*D2[je-4, 1]-D1[je-4, 1]*D2[je-4, 0])) or 1.; bk = B_.max() > .35; j0 = je if bk else 18                     # katlar dirseğin iç yanından yelpaze gibi açılır, birbirini kesmez
+    for i in range(katn): o_ = i-(katn-1)/2; j = int(np.clip(j0+o_*2.2+r.uniform(-.5, .5), 2, 36)); j2 = int(np.clip(j0+o_*(6.5 if bk else 4.6)+(0 if bk else 5), 3, 38)); A_ = Q[j]+N_[j]*w[j]*.50*ic_; B_ = Q[j2]-N_[j2]*w[j2]*(.20-.05*abs(o_))*ic_; M_ = (A_+B_)/2+(d_[j]*w[j]*.05*o_); kivrim(b, [A_, M_, B_], w[j]*.17, col, p, 3 if altin else 0, sol=ic_*(1 if o_ > 0 else -1), a=.6, ara=4.5, h=3)
     for i in range(2): j0 = 2+8*i; kivrim(b, [Q[j0]+N_[j0]*w[j0]*(.1+.18*i), Q[j0+7]+N_[j0+7]*w[j0]*(.15+.12*i), Q[j0+13]+N_[j0+13]*w[j0]*.05], w0*.13, col, p, 3 if altin else 0, a=.6, ara=4.5, h=3)
     if altin: b.altin(ince((Q-N_*w[:, None]*.485)[6:], 1.8, 30), a=.55, dolu=True, h=.2); b.altin(kalem(Q[34:]*0+np.linspace(Q[38]-N_[38]*w[38]*.5, Q[38]+N_[38]*w[38]*.5, 6), 2.4, 2.4, 8), a=.8, dolu=True)
     return e, a
@@ -78,7 +80,7 @@ def bust(b, x, y, s=1., yon=1, col=FEROZ, ic=SUT, boyun=None, ten=DOSTEN, tohum=
                 if altin: tara(b, [L_[1], L_[2], L_[3]], [L_[8], L_[8], L_[7]], 11, None, 1.3, .5, tohum+k, (.35, .7), .01, .5)
         if yaka == 'dik':
             q = E((-70, 116), (-30, 150), (10, 158), (46, 146), (64, 112), (70, 156), (30, 192), (-24, 198), (-78, 166)); b.boya(q, ic, h=8, kab=16); b.altin(egri([(-76, 164), (-24, 196), (30, 190), (69, 156)], False), 3., .9); b.altin(egri([(-68, 120), (-30, 152), (10, 160), (46, 148), (62, 116)], False), 2.4, .9)
-            for i in range(6): b.altin(daire(6, 238+58*i, 8), dolu=True, h=5); b.sis(daire(9, 243+58*i, 9), (0, 0, 0), .4, 3)
+            for i in range(max(0, min(6, int((uz-36-238)//58)+1))): b.altin(daire(6, 238+58*i, 8), dolu=True, h=5); b.sis(daire(9, 243+58*i, 9), (0, 0, 0), .4, 3)
             b.sis(egri([(10, 200), (16, uz), (22, uz), (20, 200)]), (0, 0, 0), .5, 3)
             for k in (-1, 1) if not apolet else (): q = E((k*112, 190), (k*196*o, 216), (k*204*o, 238), (k*118, 214)); b.boya(q, ic, h=4, kab=8); b.altin(q, 1.8, .6)
             for k in (-1, 1) if apolet else (): q = E((k*110, 192), (k*204*o, 222), (k*222*o, 262), (k*190*o, 262), (k*116, 222)); b.boya(q, kar(ALTIN, UMBER, .35), h=8, kab=10); tara(b, [(k*112, 196), (k*200*o, 226)], [(k*118, 222), (k*216*o, 262)], 22, None, 2., .9, 5+k, (.9, 1.1), 0., .3)
@@ -94,8 +96,8 @@ def bas_(b, x, y, s=1., yon=1, a=0., k='dos', **kw):
     q = {n: (tuple(round(v*24)/24 for v in w) if n in ('bak',) else round(w*20)/20 if isinstance(w, float) else w) for n, w in kw.items()}; z = b.olcek()*b.S*s; z = max(.08, round(z*24)/24*1.04) if z < 1.2 else round(z*8)/8+.125; an = (k, z, tuple(sorted(q.items(), key=str)))
     if an not in _BON:
         if len(_BON) > 90: _BON.pop(next(iter(_BON)))
-        l = Lake(z, 300, 420, saydam=True); l.tasi(140, 220); bas(l, 0, 0, 1., 1, 0., k, **q); _BON[an] = l.resim()
-    b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); b.tasi(-140, -220); b.koy(_BON[an], 0, 0, z); b.restore()
+        l = Lake(z, 400, 500, saydam=True); l.tasi(200, 240); bas(l, 0, 0, 1., 1, 0., k, **q); _BON[an] = l.resim()
+    b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); b.tasi(-200, -240); b.koy(_BON[an], 0, 0, z); m = b.C.getTotalMatrix(); p_ = m.mapXY(200, 230); b.yuz.append((p_.x()/b.S, p_.y()/b.S, 128*b.olcek())); b.restore()
 _PON = {}
 def onbp(b, anahtar, f, x0, y0, x1, y1, a=1.):
     """Yerel parça önbelleği: f(l) çizimi (x0,y0)-(x1,y1) kutusunda bir kez çizilir, o anki ölçekte basılır."""
@@ -114,7 +116,7 @@ def adam(b, x, y, s=1., yon=1, k='dos', col=FEROZ, yaka='devrik', ic=SUT, boyun=
     b.save(); b.tasi(x, y); b.olc(s*OLC*yon, s*OLC*kb); b.tasi(0, -1857)                     # kb < 1: gövde kısalır, baş aynı kalır (çocuk)
     f = yur if yur is not None else 0.; g = 0. if yur is None else 1.; zp = -10*abs(math.sin(f))*g; b.tasi(0, zp)
     for i in ((1, 0) if math.cos(f) > 0 else (0, 1)):
-        q = f+math.pi*i; dx = 190*math.sin(q)*g+(-64 if i == 0 else 58)*(1-g*.7); ka = max(0, math.cos(q))*g*70; an = (.25*math.sin(q))*g; X0 = -60 if i == 0 else 56; p = serit(ornek([(X0, uz-160), (X0+(dx-X0)*.5+ka*.5, (uz+1560)/2), (dx, 1560-ka)], 12), np.linspace(150, 100, 12)); b.boya(p, kar(pant, (0, 0, 0), .25*i), h=6, kab=50); bot(b, dx-8, 1857-ka-zp, -an*.8+(.35 if ka > 20 else 0), kar(cizme, (0, 0, 0), .2*i))
+        q = f+math.pi*i; dx = 190*math.sin(q)*g+(-64 if i == 0 else 58)*(1-g*.7); ka = max(0, math.cos(q))*g*70; an = (.25*math.sin(q))*g; X0 = -60 if i == 0 else 56; ba = -an*.8+.35*sm(ka, 0, 40); hx, hy = dx-8, 1857-ka-zp; kx, ky = hx+262*math.sin(ba), hy-262*math.cos(ba); p = serit(ornek([(X0, uz-160), (X0+(kx-X0)*.5+ka*.5, (uz+ky)/2), (kx, ky)], 14), np.linspace(150, 84, 14)); b.boya(p, kar(pant, (0, 0, 0), .25*i), h=6, kab=50); bot(b, hx, hy, ba, kar(cizme, (0, 0, 0), .2*i))
     b.save(); b.tasi(0, 640); b.don(egil); b.tasi(0, -640); c2 = kolr or col
     if kol2: kol(b, [(170, 296), kol2[0], kol2[1]], w0, 82, kar(c2, (6, 4, 8), .28), el2, .95, tohum=5)
     if once: once(b)
