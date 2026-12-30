@@ -20,10 +20,11 @@ def madalyon(b, i, x, y, r, t, u=1., g=0.):
     if u <= 0: return
     q = r*sm(u); O = daire(x, y, q); b.sis(daire(x+6, y+10, q), (0, 0, 0), .5, 14); b.save(); b.kirp(O); _esya(b, i, x, y, r/196., t); b.restore(); b.altin(O, 8, 1); b.altin(daire(x, y, max(2, q-13)), 2.2, .9); (b.isik(daire(x, y, q*1.12), (255, 196, 100), .30*g, 30) if g > 0 else None)
 def _lake_z(b): b.boya(tum(), LAKE, doku='duz'); b.sis(daire(960, 520, 900, 480), rgb('241418'), .8, 200); [sus(b, X, Y, 1.5, a_, k, 2.6, .5) for X, Y, a_, k in ((150, 170, .5, 1), (1770, 170, math.pi-.5, -1), (150, 920, -.5, -1), (1770, 920, math.pi+.5, 1))]
+def _lake_b(b): b.boya(tum(), LAKE, doku='duz'); b.sis(daire(960, 520, 900, 480), rgb('241418'), .8, 200)
 L2T = lambda: [kel('L02', w) for w in ('Kolunda', 'Kenarda', 'Omuzda', 'Tüfeği', 'Bir de')]
 def bes_sey(t, S):
     """L02: beş küçük resim, siyah lakede altın çerçeveli."""
-    b = Lake(S); T = L2T(); a = s0('L02'); e = s1('L02'); kat(b, 'lake_z', _lake_z); [madalyon(b, i, *MAD[i], RAD, t, ln(t, T[i]-.15, T[i]+.65), (1-sm(t, T[i]+.6, T[i]+1.8))) for i in range(5)]; cerceve(b); return b, LAKEL(t, a, e)
+    b = Lake(S); T = L2T(); a = s0('L02'); e = s1('L02'); kat(b, 'lake_b', _lake_b); [madalyon(b, i, *MAD[i], RAD, t, ln(t, T[i]-.15, T[i]+.65), (1-sm(t, T[i]+.6, T[i]+1.8))) for i in range(5)]; cerceve(b); return b, LAKEL(t, a, e)
 # ---- L03: aynı yerlere bir daha bakmak
 def _isaret(b, x, y, r, u, i, t):
     """Sahnede gözden kaçan yer: çevre kararır, altın halka oturur; köşede hangi resim olduğu."""
@@ -34,18 +35,18 @@ def geri_bak(i):
         a = kel('L03', AD[i]); q = t-a; u = sm(q, .0, .8)
         if i == 0: T = kel('J01', 'bağıra')+.6+q; b, L = sarki(T, S); x, y, r = 1424+44, 492, 128
         elif i == 1:
-            p0, p1 = kel('I03', 'sahnenin')-.6, kel('I03', 'affım')+.9; T = p0+(p1-p0)*(.34+.05*q); b, L = tiyatro(T, S); v = ln(T, p0, p1); a0, e0 = s0('I03'), s1('I03'); z = 1.06+.08*sm(T, a0, e0); x, y, r = 960+(lerp(1840, 560, v)+70*math.sin(v*11)-980)*z, 540+(730-190*math.sin(v*math.pi)+44*math.sin(v*17)-560)*z, 150
+            p0, p1 = kel('I03', 'sahnenin')-.6, kel('I03', 'affım')+.9; T = p0+(p1-p0)*(.34+.05*q); b, L = tiyatro(T, S); v = ln(T, p0, p1); a0, e0 = s0('I03'), s1('I03'); X_, Y_, z = tiyatro.ari; x, y, r = 960+(X_-980)*z, 540+(Y_-560)*z, 150
         elif i == 2: T = kel('J04', 'Ağabeyinin')+.6+q*.6; b, L = kolda(T, S); x, y, r = 1310, 420, 300
-        elif i == 3: T = kel('J04', 'Ağabeyinin')+2.7+q*.6; b, L = kolda(T, S); x, y, r = 690, 975, 130
+        elif i == 3: T = kel('J04', 'Ağabeyinin')+2.7+q*.6; b, L = kolda(T, S); x, y, r = 770, 850, 130
         else: T = kel('J04', 'Pencereleri')-.4+q*.6; b, L = evin_onu(T, S); x, y, r = 940, 700, 175
-        _isaret(b, x, min(y, 900) if i != 3 else 930, r, u, i, t); return b, L
+        _isaret(b, x, min(y, 900), r, u, i, t); return b, L
     f.__name__ = f'geri{i}'; return f
 GB = [geri_bak(i) for i in range(5)]
 geri0, geri1, geri2, geri3, geri4 = GB
 def gormezdi(t, S):
     """L04: başı önde yürür; altın küçük şeyler yanından geçer, görmez."""
     b = Lake(S); a = s0('L04'); e = s1('L04'); y = kel('L04', 'İnsan'); cx = 600+(t-a+1)*150; kat(b, 'geceg', _geceg); b.save(); b.tasi(960, 540); b.olc(1.12); b.tasi(-960, -600); dizi_sar_(b, 'evler', _evler, cx*.7, 1.6); dizi_sar_(b, 'cadde_kar', _cadde_kar, cx, 1.6); b.restore(); X = 700
-    for i, (x0, yy, r) in enumerate(((1250, 900, 1), (1750, 330, 4), (2250, 760, 0), (2700, 930, 1), (3150, 300, 4))):
+    for i, (x0, yy, r) in enumerate(((1250, 900, 1), (1750, 330, 4), (2250, 760, 0), (2700, 930, 0), (3150, 300, 4))):
         x = x0-(t-a+1)*168; g = .5+.5*math.sin(t*2+i)
         if not -200 < x < W+200: continue
         b.isik(daire(x, yy, 90), (255, 200, 110), .30+.12*g, 30); (serce(b, x, yy+30, 1.05, -1, t, i) if r == 1 else ari(b, x, yy, 1.3, t, 0) if r == 4 else kristal(b, x, yy, 46, 1, .2))
@@ -61,12 +62,12 @@ def saklayanlar(t, S):
         if i == 0: demetc(b, xx, yy+20, 1.05, .05, t, 1., 1., bas_n=1)
         elif i == 1: kagit(b, [(xx-110, yy-120), (xx+110, yy-120), (xx+120, yy+40), (xx-120, yy+40)], 97, satir=6); [b.altin(daire(xx-64+32*j, yy-150, 9), dolu=True, a=g, h=5) for j in range(5)]
         else: kagit(b, [(xx-104, yy-130), (xx+104, yy-130), (xx+112, yy+40), (xx-112, yy+40)], 98, satir=7, col=rgb('e6cc98'), murek=rgb('6a4a2c')); ciz(b, [egri([(xx, yy-60), (xx-16, yy-92), (xx-52, yy-98), (xx-70, yy-72), (xx-56, yy-38), (xx, yy+8), (xx+56, yy-38), (xx+70, yy-72), (xx+52, yy-98), (xx+16, yy-92), (xx, yy-60)], False)], g, 5, 1)
-        el_c = c; kol(b, [(X-150*yn, Y+340), (X-140*yn, yy+130), (xx-50*yn, yy+44)], 124, 80, el_c, 'tut', .95, ten=KISI[k]['ten'], yon=yn, tohum=5+i); b.restore(); b.altin(G, 7, 1); b.altin(egri([(x-256, 960, 's'), (x-256, 334), (x-180, 182), (x, 115), (x+180, 182), (x+256, 334), (x+256, 960, 's')]), 2.2, .85); b.restore() if u < 1 else None; b.restore()
+        P1, P2 = (([(X-150, Y+340), (X-150, yy+140), (xx-46, yy+66)], [(X+176, Y+350), (X+190, yy+150), (xx+52, yy+88)]) if i == 0 else ([(X-150*yn, Y+340), (X-196*yn, yy+90), (xx-116*yn, yy+(10 if i == 1 else -20))], [(X+160*yn, Y+350), (X+214*yn, yy+110), (xx+118*yn, yy+(16 if i == 1 else 30))])); [kol(b, P_, 124, 80, c, 'tut', (1.0, .92, 1.10)[i], ten=KISI[k]['ten'], yon=yn*k_, tohum=5+i+4*k_, omz=True) for P_, k_ in ((P2, -1), (P1, 1))]; b.restore(); b.altin(G, 7, 1); b.altin(egri([(x-256, 960, 's'), (x-256, 334), (x-180, 182), (x, 115), (x+180, 182), (x+256, 334), (x+256, 960, 's')]), 2.2, .85); b.restore() if u < 1 else None; b.restore()
     cerceve(b); return b, dict(LAKEL(t, a, s1('L05')), kr=(1.08, .96, .78), ort=(.42, .38, .38))
 def demet_(t, S):
     """L06: çocuk mektubu çiçeğe saklamıştı; senin beş küçük şeyin de aynı demette."""
     b = Lake(S); a = s0('L06'); h = kel('L06', 'Hani'); d = kel('L06', 'ben de'); e = s1('L06'); kat(b, 'lake_z', _lake_z); z = 1.02+.07*sm(t, a, e+1); b.save(); kamera(b, 960, 540, z); g = sm(t, d-.6, e); b.isik(daire(960, 470, 460, 360), (255, 180, 90), .10+.14*g, 130); mk = sm(t, h+.2, h+1.6); demetc(b, 960, 840, 2.75, .02*math.sin(t*.9), t, 1., mk, bas_n=1, kurdele=1)
-    HD = [(700, 300), (1240, 420), (860, 210), (1130, 230), (980, 420)]; r_ = [.40, .42, .44, .42, .40]
+    HD = [(600, 330), (1330, 330), (800, 176), (1130, 176), (1400, 560)]; r_ = [.42, .42, .44, .42, .42]
     for i in (0, 1, 2, 3, 4):
         (b.altin(ince([(960+6*(i-2), 800), (lerp(960, HD[i][0], .55)+18*(i-2), 600), HD[i]], 7, 40), dolu=True, a=.9*sm(t, d-.2+.30*i, d+.8+.30*i), h=3) if t > d-.2+.30*i else None)
         t0 = a-.4+.16*i; u = ln(t, t0, t0+.7); v = sm(t, d-.5+.30*i, d+.7+.30*i); x0, y0 = MAD[i]; x0 = lerp(960, x0, 1.12); x, yy = lerp(x0, HD[i][0], v), lerp(y0, HD[i][1], v)-120*math.sin(math.pi*v); madalyon(b, i, x, yy, RAD*lerp(.62, r_[i], v), t, u, .6*math.sin(math.pi*v)) if u > 0 else None

@@ -25,7 +25,7 @@ def omuzdan(b, A, B, x, y, s, t, u, col_a, col_b, boy_a=None, iz=0., ifade=None,
 def merhaba(t, S):
     """D03: tanıyamadan bakış, sonra kucak. Arkada başka kucaklaşmalar."""
     b = Lake(S); a = s0('D03'); u = sm(t, kel('D03', 'Koşup')-.5, kel('D03', 'Koşup')+.8); tn = sm(t, a-.6, kel('D03', 'Koşup')-.4); z = lerp(1.22, 1.32, sm(t, a, s1('D03')+.5)); b.save(); kamera(b, 900, 560, z); meydan_arka(b, t, 900, z, kub=1285); b.restore()
-    for (i, j, x, y, s, d) in ((3, 6, 330, 1010, .60, .5), (4, 7, 1610, 1000, .58, .1), (8, 9, 1310, 960, .50, .8)):
+    for (i, j, x, y, s, d) in ((6, 8, 330, 1010, .60, .5), (4, 9, 1610, 1000, .58, .1), (7, 3, 1310, 960, .50, .8)):
         v = sm(t, a+.6+d, a+2.0+d); L_ = lerp(250, 42, v); f = (1-v)*250/30 if 0 < v < 1 else None; mahkum(b, i, x-L_, y, s, 1, t, yur=f, kol1=((-120, 520), (lerp(60, 250, v), 500)), kol2=((230, 460), (330, 420)), ifade=dict(gul=.6), egil=.06*v); mahkum(b, j, x+L_, y+4, s, -1, t, yur=f, kol1=((-120, 520), (lerp(60, 250, v), 480)), kol2=((230, 460), (330, 420)), ifade=dict(gul=.6), egil=.06*v)
     omuzdan(b, 'dos', 'durov', 900, 440, 1.36, t, lerp(0, .22, tn)*(1-u)+u, BAHAR, rgb('6a4438'), NAR, ifade=dict(goz=lerp(.8+.45*tn, .12, sm(u, .75, 1)), kas=.75*tn*(1-u)+.35, gul=.75*sm(tn, .4, 1), agiz=.35*sm(tn, .5, 1)*(1-u), bak=(.55, .05))); nefes(b, lerp(1330, 1040, u), 540, t, 1.1, yon=-1, a=.6*(1-.6*u), tohum=6); kar_yag(b, t, 90, 8, 80, (2, 6), -50, .9); cerceve(b)
     return b, dict(ASKER_L, noktalar=[(1560, 300, 320, 1000, (.75, .5, .26))])

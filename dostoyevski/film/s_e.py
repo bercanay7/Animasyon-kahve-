@@ -38,12 +38,13 @@ def fisilti(t, S, gec=1):
     b = Lake(S); a = s0('E01'); e = s1('E02'); u = sm(t, kel('E02', 'Hücrede'), e+1.1); f = sm(t, a+2., a+3.) if gec else 1.; z = 1.55+.05*sm(t, a, e); b.save(); kamera(b, 700, 470, z); meydan_arka(b, t, 700, z); b.restore(); (yd, gd, _), (ym, gm, _) = (cevir(t, a+1.55, -1), cevir(t, a+1.95, 1)) if gec else ((1, 1., 1), (-1, 1., 1)); T = t-a; yan = 1-sm(T, 1.5, 2.1) if gec else 0.
     if gec and T < 3.2: from s_g import er_bust; X = 640+520*(T+.7); er_bust(b, X, 500+9*abs(math.sin(T*5.6)), 1.05, 1, t, kim='gard', goz=.75*goz_kirp(t, 12), bak=(.2, .25), kas=-.2, agiz=0., allik=.4)
     if u > 0: b.sis(tum(), rgb('8fd0ee'), .72*u, 1); b.sis(dik(-100, 620, W+100, H+60), rgb('9cc452'), .5*u, 60)
+    if u > 0:                                                                              # bulutlar başların arkasında açılır
+        for i, (dx, dy, s, k) in enumerate(((980, 170, 1.15, 5), (1580, 190, 1.2, 3), (400, 190, 1.15, 8), (1010, 50, 1.25, 11))): v = sm(u, .06*i, .62+.1*i); bulut(b, lerp(966, dx, sm(v, .45, 1)), lerp(585, dy, v), s*(.05+.95*sm(v, .1, 1)), k, a=min(1, v*3.2))
     x1, x2 = 690, 1240; dd = kel('E02', 'Hikâyesini'); ko = 1-sm(t, e-.1, e+.2); kn = (sm(t, a+2.6, a+2.9)*(1-sm(t, s1('E01')-.2, s1('E01')))*.5+sm(t, s0('E02'), s0('E02')+.2)*ko)*(.5+.5*math.sin(t*11.3))*(.6+.4*math.sin(t*4.1)); q = 3*math.sin(t*1.5)
     bust(b, x2, 470-q*.5, 1.5, -1, rgb('4d6a4a'), NAR, None, KISI['momb']['ten'], yaka='dik', uz=700); bas_(b, x2-6, 474-q*.5, 1.5, ym, (-.05-.07*f)*(1-yan), 'momb', golge=.3, goz=(1.-.2*f)*goz_kirp(t, 9)*gm, bak=(.55*f-.75*yan*sm(T, .2, .5), .15), kas=.1+.4*sm(t, dd-.1, dd+.5), gul=.35*sm(t, dd, dd+.8), agiz=.05)
     bust(b, x1, 480+q, 1.5, 1, BAHAR, SUT, NAR, uz=700); bas_(b, x1+8+16*f, 484+q, 1.5, yd, .02+.10*f, 'dos', golge=.35, goz=(.85-.2*f)*goz_kirp(t, 4)*gd, bak=(.8*f-.75*yan*(1-sm(T, .3, .7)), .1), agiz=.28*max(0, kn), gul=.3*sm(t, dd-.2, dd+.6), kas=.25)
     nefes(b, x1+150, 560, t, 1.4, a=.8*(1-u), tohum=3)
-    if u > 0:                                                                              # buhar → bulut; tahta → çayır
-        for i, (dx, dy, s, k) in enumerate(((980, 170, 1.15, 5), (1580, 190, 1.2, 3), (400, 190, 1.15, 8), (1010, 50, 1.25, 11))): v = sm(u, .06*i, .62+.1*i); bulut(b, lerp(966, dx, sm(v, .45, 1)), lerp(585, dy, v), s*(.05+.95*sm(v, .1, 1)), k, a=min(1, v*3.2))
+    if u > 0:                                                                              # tahta → çayır
         for i, (yy, n, by) in enumerate(((1010, 70, (60, 170)), (1070, 60, (90, 230)))): v = sm(u, .15+.1*i, .95); b.save(); b.tasi(0, (1-v)*300); otluk(b, -40, W+40, yy, 31+i, n, by, cic=9); b.restore()
     kar_yag(b, t, int(60*(1-u)), 21, 60, (2, 6), -30, .9*(1-u)) if u < .98 else None; cerceve(b); return b, harman(dict(ASKER_L), YAZ_L, u)
 # ---- E03

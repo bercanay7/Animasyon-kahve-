@@ -17,9 +17,7 @@ def biliyor(t, S):
     b.boya(dik(620+dx, 960, W+1400, H+60), SIYAHK, h=8, kab=30, doku='kumas'); b.altin(yol([(620+dx, 962), (W+1400, 962)]), 4, .9)
     b.save(); b.tasi(X, 960); b.don(-.24*eg); b.tasi(-X, -960); gbust(b, X, 480+q, 1.32, -1, ten=KISI['kas']['ten'], uz=520); bas_(b, X-6, 484+q, 1.32, -1, -.10+.16*eg, 'kas', golge=.2, goz=1.1*goz_kirp(t, 44), bak=(.6, .5), kas=.4+.5*sm(t, e-.8, e), agiz=.25*k0+.14*sm(t, e-.4, e+.3), gul=.5*sm(t, e-.3, e+.6)); b.restore()
     P = X-690; bust(b, P, 760-q*.5, 1.32, 1, rgb('2f4a44'), NAR, None, KISI['polis']['ten'], yaka='dik', uz=500); bas_(b, P+6, 764-q*.5, 1.32, 1, -.16, 'polis', golge=.25, goz=.8*goz_kirp(t, 45), bak=(.8, -.5), agiz=.24*kn, kas=.2); b.save(); b.tasi(P+6, 764-q*.5); b.olc(1.32); b.don(-.16); polis_kasket(b); b.restore()
-    w = sm(t, f+.9, e-.2)*(1-.8*sm(t, g, g+1.))
-    if w > 0:
-        for i in range(3): Q = [(P+118+j*(X-160-P-118)/9, 830-(830-560)*(j/9)**1.2+(12+4*i)*math.sin(j*1.25+t*4+i*2)*math.sin(math.pi*j/9)) for j in range(10)]; m = max(2, int(10*w)); b.altin(ince(Q[:m], 3.2-.8*i), a=.70*min(1, w*2), dolu=True, h=1)
+    for n_ in range(2 if kn > 0 else 0): nefes(b, P+150+40*n_, 838-30*n_, t+n_*.7, 1.1, a=.5, tohum=11+n_)
     if u > 0:                                                                              # birkaç adım ötede
         X2 = 760-1500*(1-u); gbust(b, X2, 500+q, 1.62, 1, ten=KISI['dos']['ten'], uz=800); say = max(0, math.sin((t-g)*3.1)); bas_(b, X2+8, 504+q, 1.62, 1, .02, 'dos', golge=.4, goz=.75*goz_kirp(t, 4), bak=(.4, -.35), kas=.35, agiz=.07*say); nefes(b, X2+215, 620, t, 1.5, a=.7*u, tohum=3)
     kar_yag(b, t, 90, 66, 46, (2, 6), -30, .9); cerceve(b, 1 if u <= 0 else 1-.62*u); return b, dict(ASKER_L)
@@ -65,7 +63,7 @@ def tiyatro(t, S):
         elif kk < .9: h = 150*(1-mu)*sm(t, m-1.4, m-.5)+110*sm(t, m-.1, m+.5); uzan(lerp(1010, 1046, sm(t, m-1.4, m-.5)), 908-h+14*(1-sm(t, m-1.4, m-.5)), 'tut' if t > m-1.2 else 'gevsek')
     # arı: masanın altın gezgini
     q = ln(t, p_-.6, p_+3.4); AX, AY = 400+sh+1.30*150, YC+1.30*186
-    if q > 0: qe = q*q*(3-2*q); f = lambda v: (lerp(1500, AX, v)+90*math.sin(v*9.4)*(1-v), lerp(430, AY, v)-120*math.sin(v*math.pi)+40*math.sin(v*15)*(1-v)); iz = [f(max(0, qe-.10+.10*i/24)) for i in range(25)]; (ari(b, 0, 0, .001, t, iz=iz) if q < 1 else None); x, y = f(qe); b.save(); (b.kirp(dik(-200, -200, 1330 if q < .10 else 2200, 1300)) if q < .10 else None); b.tasi(x, y); b.olc(-1, 1); ari(b, 0, 0, .95, t if q < .97 or (t % 2.6) < .35 else 0., .1*math.sin(t*4)*(q < 1)); b.restore()
+    if q > 0: qe = q*q*(3-2*q); f = lambda v: (lerp(1500, AX, v)+90*math.sin(v*9.4)*(1-v), lerp(430, AY, v)-120*math.sin(v*math.pi)+40*math.sin(v*15)*(1-v)); iz = [f(max(0, qe-.10+.10*i/24)) for i in range(25)]; (ari(b, 0, 0, .001, t, iz=iz) if q < 1 else None); x, y = f(qe); b.save(); (b.kirp(dik(-200, -200, 1330 if q < .10 else 2200, 1300)) if q < .10 else None); tiyatro.ari = (x, y, z); b.tasi(x, y); b.olc(-1, 1); ari(b, 0, 0, .95, t if q < .97 or (t % 2.6) < .35 else 0., .1*math.sin(t*4)*(q < 1)); b.restore()
     b.restore(); cerceve(b); return b, dict(MASA_L, noktalar=[(1740, 640, 200, 640, (1.2, .8, .4))])
 def isyan(t, S):
     """I04a: başka bir aralık meydanı; saflar, kurşunlar altın çizgi. Genç çar atının üstünde."""
@@ -74,7 +72,7 @@ def isyan(t, S):
         for i in range(16-2*s): x = 1000+62*i+30*(s % 2); y = 770+66*s; askercik(b, x, y, .92+.12*s, tuf=1)
     sic = 22*ce*math.exp(-max(0, t-k)*2.)*math.sin((t-k)*20) if t > k else 0; suvari(b, t, 'cargenc', LACI, rgb('8a5a3a'), kusakli=True, xr=452+sic, bas=-.12*ce, a=-.02-.05*ce, pant=rgb('e8e4e0'), ifade=dict(goz=(.85+.3*ce)*goz_kirp(t, 72), bak=(.9, .05), kas=.2+.5*ce, golge=.3)); r = rg(31, 4)
     for i in range(12):
-        t0 = k-.15+.20*i+.1*r.random(); q = ln(t, t0, t0+.34); Y = r.uniform(170, 700); (b.altin(ince([(lerp(1700, -300, q)+520, Y-14), (lerp(1700, -300, q), Y)], 6), dolu=True, h=2, a=.95) if 0 < q < 1 else None); f = ln(t, t0-.05, t0+.5); (b.isik(daire(1180+520*r.random(), 750+90*r.random(), 26+60*f, 20+46*f), (255, 210, 140), .8*(1-f), 12) if 0 < f < 1 else None)
+        t0 = k-.15+.20*i+.1*r.random(); q = ln(t, t0, t0+.34); Y = r.uniform(170, 700); (b.altin(ince([(lerp(1700, -300, q)+190, Y-5), (lerp(1700, -300, q), Y)], 5), dolu=True, h=2, a=.8) if 0 < q < 1 else None); kx, kk_ = r.uniform(620, 1100), ln(t, t0+.16, t0+.75); ([b.sis(daire(kx+(j-2)*22*kk_, 905+40*(i % 3)-(70-9*(j-2)**2)*math.sin(math.pi*kk_), 9+8*kk_), (250, 251, 255), .9*(1-kk_), 3) for j in range(5)] if 0 < kk_ < 1 else None); f = ln(t, t0-.05, t0+.5); (b.isik(daire(1180+520*r.random(), 750+90*r.random(), 26+60*f, 20+46*f), (255, 210, 140), .8*(1-f), 12) if 0 < f < 1 else None)
     [b.sis(daire(1100+140*i+30*t % 60, 620-14*math.sin(t+i), 130, 60), (226, 222, 236), .34*ce, 40) for i in range(6)]; kar_yag(b, t, 90, 67, 60, (2, 6), -40, .9); cerceve(b); return b, dict(ASKER_L)
 def soz(t, S):
     """I04b: bir gece önce, mum ışığında karısı. Eller."""

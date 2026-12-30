@@ -21,8 +21,8 @@ def cerceve(b, kalan=1., al=.95, m=20, boya=True, u0=0.):
         r = 30-e; x0, y0, x1, y1 = m+8+e, m+8+e, W-m-8-e, H-m-8-e; p = skia.Path(); X = W/2; p.moveTo(X, y0); p.lineTo(x1-r, y0); p.arcTo(skia.Rect.MakeLTRB(x1-2*r, y0, x1, y0+2*r), -90, 90, False); p.lineTo(x1, y1-r); p.arcTo(skia.Rect.MakeLTRB(x1-2*r, y1-2*r, x1, y1), 0, 90, False); p.lineTo(x0+r, y1); p.arcTo(skia.Rect.MakeLTRB(x0, y1-2*r, x0+2*r, y1), 90, 90, False); p.lineTo(x0, y0+r); p.arcTo(skia.Rect.MakeLTRB(x0, y0, x0+2*r, y0+2*r), 180, 90, False); p.lineTo(X, y0)
         if kalan >= 1: b.altin(p, w, al*c)
         else:
-            b.altin(p, w*.6, al*c*.16); q = skia.PathMeasure(p, False); L = q.getLength(); s_ = skia.Path(); q.getSegment(L*(1-kalan), L, s_, True); b.altin(s_, w*1.25, al*c)
-            if e == 0 and kalan > 0: P = q.getPosTan(L*(1-kalan))[0]; b.isik(daire(P.x(), P.y(), 5), (255, 214, 130), .95, 2.5); b.isik(daire(P.x(), P.y(), 26), (255, 176, 80), .40, 12)
+            b.altin(p, w*.6, al*c*.16); q = skia.PathMeasure(p, False); L = q.getLength(); s_ = skia.Path(); q.getSegment(L*(1-kalan), L, s_, True); b.altin(s_, w*(2.1 if e == 0 else 1.25), al*c)
+            if e == 0 and kalan > 0: P = q.getPosTan(L*(1-kalan))[0]; b.isik(daire(P.x(), P.y(), 46), (255, 176, 80), .55, 16); b.altin(daire(P.x(), P.y(), 9), dolu=True, h=6); b.isik(daire(P.x(), P.y(), 8), (255, 226, 150), .9, 3)
 def alev(b, x, y, s=1., t=0., guc=1.):
     """Mum alevi: t ile titrer."""
     k = 1+.05*math.sin(t*11)+.04*math.sin(t*17.3+1); e = 5*math.sin(t*2.3)+3*math.sin(t*5.1+2); b.save(); b.tasi(x, y); b.olc(s); p = egri([(-9, 2), (-12, -14), (-7+e*.2, -38*k), (e, -66*k, 's'), (8+e*.3, -36*k), (12, -14), (8, 2), (0, 7)])

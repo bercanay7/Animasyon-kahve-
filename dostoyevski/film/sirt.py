@@ -30,8 +30,8 @@ def sirt(b, x, y, s, col, a=0., yaka='devrik', uz=760, keten=False, boyun=None):
 def sirt_kol(b, x, y, s, u, col, ten, kup=None, tohum=4, a=0.):
     """Karşıdakinin kolları iki yandan sırta dolanır; u 0-1. Kol gövdenin kenarından çıkar, gerisi gövdenin arkasındadır. kup: elini örten boş yen."""
     b.save(); b.tasi(x, y); b.olc(s); b.don(a); e = 1-u
-    for yn, P in ((-1, [(-248, 352), (-150, 340), (-62, 306)]), (1, [(252, 300), (160, 338), (58, 374)])):
-        dx = yn*330*e; ac = kup and yn > 0; P = [(372, 268), (318, 408), (176, 372), (64, 384)] if ac else P; b.save(); (None if ac else b.kirp(egri(SIRT(900, 2)))); Q = [(q[0]+dx, q[1]+30*e) for q in P]; b.sis(kalem([(q[0], q[1]+26) for q in Q], 100, 84), (10, 8, 18), .22 if ac else .40, 16)
+    for yn, P in ((-1, [(-470, 372), (-310, 366), (-170, 346), (-62, 306)]), (1, [(470, 276), (310, 300), (170, 338), (58, 374)])):
+        dx = yn*330*e; ac = kup and yn > 0; P = [(372, 268), (318, 408), (176, 372), (64, 384)] if ac else P; b.save(); (None if ac else b.kirp(egri(SIRT(900, 2)))); Q = [(q[0]+dx, q[1]+30*e) for q in P]; b.sis(kalem([(q[0], q[1]+26) for q in Q], 100, 84), (10, 8, 18), .50 if ac else .40, 16)
         e_, an = kol(b, Q, 128 if ac else 112, 92, col, None if kup else 'acik', .95, yon=-yn, ten=ten, tohum=tohum+yn, manset=None if kup else SUT)
         if kup: kup(b, Q, an)
         b.restore()
