@@ -90,7 +90,7 @@ def adim_kar(t, g=.2, p=0., y=.12):
 def adim_tas(t, g=.2, p=0., y=.8): m = int(.22*SR); u = np.arange(m)/SR; ef(bant(gur(m), 120, 900)*np.exp(-u*42)+.5*bant(gur(m), 1500, 4200)*np.exp(-u*90)+.6*np.sin(2*np.pi*78*u)*np.exp(-u*30), t, g, p, y)
 def kapi_s(t, g=.4, p=0., y=.7): m = int(.9*SR); u = np.arange(m)/SR; ef(sum(np.sin(2*np.pi*f*u)*np.exp(-u*d)*w for f, d, w in ((58, 9, 1), (93, 13, .7), (141, 19, .4)))+bant(gur(m), 90, 900)*np.exp(-u*26)*.9+bant(gur(m), 1800, 5200)*np.exp(-u*60)*.25, t, g, p, y)
 def surgu(t, g=.2, p=0., y=.5):
-    for dt, f in ((0, 1900), (.11, 2500), (.16, 1500)): m = int(.3*SR); u = np.arange(m)/SR; ef(sum(np.sin(2*np.pi*f*r*u)*np.exp(-u*(22+9*i)) for i, r in enumerate((1, 1.63, 2.41)))*.3+bant(gur(m), 900, 5000)*np.exp(-u*80), t+dt, g*(.7 if dt else 1), p, y)
+    for dt, f in ((0, 1900), (.11, 2500), (.16, 1500)): m = int(.3*SR); u = np.arange(m)/SR; ef(alcak(sum(np.sin(2*np.pi*f*.62*r*u+i)*np.exp(-u*(26+11*i)) for i, r in enumerate((1, 1.63, 2.41)))*.24+bant(gur(m), 420, 2200)*np.exp(-u*70)*1.1, 2600), t+dt, g*.72*(.7 if dt else 1), p, y)
 def gicir(t, s=.8, g=.1, p=0., f=230, y=.4):
     """Tahta gıcırtısı: kısa takılmalar, tahtanın kendi rezonansıyla; keskin değil, kuru."""
     m = int(s*SR); r = np.random.default_rng(int(t*10) % 9973); x = np.zeros(m); q = .02
@@ -105,7 +105,7 @@ def kalem_s(t, s, g=.04, p=.2):
             if q > t+s-.1: break
             d = rg.uniform(.05, .12); m = int(d*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 1500, 4200, 1), 3600)*np.sin(np.pi*u)**1.4, q, g*.42*rg.uniform(.45, 1), p, .15); q += d+rg.uniform(.01, .05)
         q += rg.uniform(.22, .55)
-def buz_kazi(t, s=.3, g=.14, p=-.1): m = int(s*SR); u = np.linspace(0, 1, m); k = np.interp(np.arange(m), np.linspace(0, m, 14), rg.uniform(.3, 1, 14)); ef(alcak(bant(gur(m), 1100, 4600, 1), 4200)*k*np.sin(np.pi*u)**1.2, t, g*.62, p, .2)
+def buz_kazi(t, s=.3, g=.14, p=-.1): m = int(s*SR); u = np.linspace(0, 1, m); k = np.interp(np.arange(m), np.linspace(0, m, 14), rg.uniform(.3, 1, 14)); ef(alcak(bant(gur(m), 700, 2500, 1), 2400)*k*np.sin(np.pi*u)**1.2, t, g*.52, p, .2)
 def nal_kar(t, g=.2, p=0., y=.15): m = int(.2*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(70+30*np.exp(-u*40))*u)*np.exp(-u*24)+.5*bant(gur(m), 300, 1800)*np.exp(-u*40), t, g*rg.uniform(.8, 1.1), p, y)
 def at_yur(t, s, d=.30, g=.13, p0=0., p1=0., e=None):
     for i in range(int(s/d)): nal_kar(t+i*d+(.03 if i % 2 else 0), g*(e(i*d/s) if e else 1), p0+(p1-p0)*i*d/s)
@@ -115,7 +115,9 @@ def at_nefes(t, g=.12, p=0.): m = int(.8*SR); u = np.linspace(0, 1, m); ef(alcak
 def pirilti(t, g=.03, p=0., n=6, ust='A6'): [kutu(mid(ust)+q, t+i*.055, g*(1-.08*i), p+.1*i, .8, 1.6) for i, q in enumerate((0, 5, 8, 12, 17, 20)[:n])]
 def nefes_s(t, g=.05, p=0., s=1.1): m = int(s*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 380, 1300, 1), 1900)*np.sin(np.pi*u**.7)**2, t, g*.8, p, .15)
 def gum(t, g=.4, f=58, s=2.0, y=.4): m = int(s*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(f+22*np.exp(-u*16))*u)*np.exp(-u*2.6)+.3*alcak(gur(m), 130)*np.exp(-u*7), t, g, 0, y)
-def fis(t, s=.9, g=.06, p=0., a=500, b=4500, us=1.6): m = int(s*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), a, b)*np.sin(np.pi*u**us)**2, t, g, p, .35)
+def fis(t, s=.9, g=.06, p=0., a=500, b=4500, us=1.6):
+    """Geçiş soluğu: yumuşak girer, tepesi kısık; hışırtı değil hava."""
+    s *= 1.15; m = int(s*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), a*.7, min(b, 2300)*.8, 1), 2100)*np.sin(np.pi*u**(.6*us+.4))**2.4, t-.08*s, g*.95, p, .4)
 # ---- ezgi (nota, vuruş); 3/4
 KIS = [('D5', 2), ('E5', 1), ('F5', 2), ('A4', 1), ('G4', 1.5), ('A4', .5), ('Bb4', 1), ('A4', 3), ('F5', 2), ('E5', 1), ('D5', 1.5), ('C#5', .5), ('D5', 1), ('E5', 1), ('Bb4', 1), ('C#5', 1), ('D5', 3)]
 KIS_A = [('D3', 'A3', 'F4'), ('F3', 'A3', 'D4'), ('G2', 'D3', 'Bb3'), ('A2', 'E3', 'C#4'), ('Bb2', 'F3', 'D4'), ('G2', 'D3', 'Bb3'), ('A2', 'G3', 'C#4'), ('D3', 'A3', 'F4')]

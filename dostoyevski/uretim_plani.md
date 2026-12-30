@@ -75,3 +75,12 @@ Tek gözün söylediği:
 - Söz: K05 (kelimeyi Anna geri okur), K07 ("belki yıllar geçtikçe o bir dakika uzamıştı"), K09 (paylaşımı yalnız romandan bildiğimiz), K12, I06, L06 sadeleşti. Toplam 10.677 harf; iki çekim yaklaşık 10.700 kredi.
 - Ses: "rahatsız eden fısıltı" denilen yerlerin çoğu fısıltı değil, nefes ve kar adımıymış; gürültüyle yapılan her ses 2–3 kHz üstünde kısıldı. Kurşunlar uzaktan boğuk, çay şırıltısı kalktı, hücredeki şarkı "bağıra" derken yükselir.
 - Yanlış çıkan bulgular: "hiç bir / hikaye" yazımı (metinde yok).
+
+## 30 Aralık, beşinci tur (Neon'un beşinci izlemesi, kaba film 5 → 6)
+- Yön tutarlılığı: vedalaşmanın üç planında da Dostoyevski solda, arkadaşı sağda; sahnenin iki yanında da basamak var (yandan, tepeden ve çarın maketinde aynı).
+- Hareket: yürüyen ayak basarken yere göre kaymaz, gövde adım açıkken alçalır (`adam`); çocuk kollarını iki yana açmadan sallar; Mihail bardağı dudağına götürüp yudumlar; Speşnev'in eli toz uçunca iner.
+- Biçim: idam gömleğinin inen eteği kıvrımlı kenarla biter, omuzdan dışarı taşmaz. Çarın iki kolu masaya dirsekten yaslanır. Kırmızı eldivenli çocuk beresiyle, üstünde karla pencerede. Yaşlı Mombelli'nin kayış gibi duran favorisi kalktı. Serçe ve arı küçüldü.
+- `yalniz` erime yerine sert kesmeyle girer (iki yüz üst üste biniyordu).
+- Söz: K09'da kızın sorusu tırnak içinde. I03 ve I04 bilerek tırnaksız: gerçek kişiler.
+- Ses: geçiş solukları, sürgü, cam kazıma ve tüfek halkası 2,5 kHz üstünde 6–15 dB indi; hücredeki şarkı hızlandı ve bir ton yükseldi (yasa benziyordu); 11:06'daki oyuncu pizzicato bir oktav inip seyreldi.
+- Yanlış çıkan bulgular: "hikaye" yazımı (metinde yok), üst üste binen altyazı (yalnız izletme kopyasının erimesi).

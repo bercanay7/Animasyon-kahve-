@@ -46,8 +46,12 @@ def zincir_s(t, s=.8, g=.06, p=0.):
 def tufek(t, g=.12, p=0.): ef(bant(gur(int(.05*SR)), 900, 5000)*np.exp(-np.linspace(0, 6, int(.05*SR))), t, g, p, .4); m = int(.2*SR); u = np.arange(m)/SR; ef((np.sin(2*np.pi*1820*u)+.6*np.sin(2*np.pi*2870*u))*np.exp(-u*38)*.5, t+.015, g, p, .4)
 def tikirti(t, s, g=.05, p=0., d=.085):
     """Titreyen tüfeğin kayış halkası."""
-    q = t
-    while q < t+s: m = int(.05*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*rg.uniform(3000, 3900)*u)*np.exp(-u*85), q, g*rg.uniform(.3, 1)*np.sin(np.pi*(q-t)/s)**.5, p, .15); q += d*rg.uniform(.6, 1.5)
+    q = t; F = 1480.                                                                       # titreme dalga dalga gelir: birkaç hızlı değme, sonra duraklama
+    while q < t+s:
+        for j in range(int(rg.integers(3, 8))):
+            if q >= t+s: break
+            m = int(.09*SR); u = np.arange(m)/SR; f = F*rg.uniform(.96, 1.05); x = sum(w*np.sin(2*np.pi*f*r*u+i)*np.exp(-u*(48+26*i)) for i, (r, w) in enumerate(((1, .5), (1.59, .4), (2.31, .22))))+.7*bant(gur(m), 500, 2400)*np.exp(-u*130); ef(alcak(x, 3000), q, g*.62*rg.uniform(.35, 1)*np.sin(np.pi*(q-t)/s)**.5, p, .2); q += d*rg.uniform(.55, 1.15)
+        q += rg.uniform(.16, .46)
 def bilya(t, s, g=.07):
     """Rulet: dönen top, yavaşlar, zıplar, oturur."""
     m = int(s*SR); u = np.linspace(0, 1, m); w = np.sin(2*np.pi*np.cumsum(5.2*(1-.75*u))/SR); ef(bant(gur(m), 420, 1500, 1)*(.55+.45*w)*(1-u)**.5*np.minimum(1, u*4), t, g, 0, .2); ef(bant(gur(m), 900, 2200, 1)*(.5-.5*w)*(1-u)**.8*np.minimum(1, u*4)*.45, t, g, .5, .2); q = t+s*.78; d = .20
