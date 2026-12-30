@@ -33,6 +33,9 @@ KISI = {
  'memur': _k(_t('452420', 'ac7c6c', 'e0b8a0', 'f8e8d8'), ('3c3a3a', '6e6c6a', 'a2a09a', 'dcdad0'), '6a7a80', '94544c', 'acik', 'yok', al=6, zayif=.8, en=-9, cu=6, bur=(6, 5, -3), gz=.84, yas=1.),
 }
 for _a, _b, _s, _k in (('h1', 'kas', ('2a1c12', '5a3c22', '8a6238', 'c49a60'), dict(sakal='top', en=8, cu=2)), ('h2', 'durov', ('3a3632', '6e6862', 'a09890', 'dcd4ca'), dict(biyik='pala', sakal='yok', yas=.8)), ('h3', 'mis', ('1a1010', '40241a', '70442c', 'b07e50'), dict(en=2, cu=2, gz=1.0)), ('h4', 'ple', ('4a3018', '8a6032', 'c09250', 'ecc888'), dict(sakal='uzun', en=8, gz=.9, yas=.4)), ('baba', 'mihail', ('2a1a10', '5e3e24', '906238', 'cc9c64'), dict(sakal='uzun', en=10, gz=1.0, kk=1.3))): KISI[_a] = dict(KISI[_b], sac=tuple(R_(c) for c in _s), **{})|_k
+for _a, _b, _g in (('cargenc', 'car', dict(yas=0., al=0, biyik=None, gz=1.08, kk=.9)), ('aleks', 'hanim', dict(goz=R_('6f93ad'), sac=tuple(R_(c) for c in ('4a2e18', '8a5e34', 'c08c4e', 'f0cc8c'))))): KISI[_a] = {k_: v_ for k_, v_ in dict(KISI[_b], **_g).items() if v_ is not None}
+KISI['kiz'] = dict(KISI['cocuk'], stil='topuz', kadin=.8, sac=tuple(R_(c) for c in ('5a3818', 'a87838', 'dca858', 'fae4a4')))
+KISI['mombe'] = dict(KISI['momb'], sac=tuple(R_(c) for c in ('5a5654', '96928c', 'ccc8c0', 'fbf6ee')), yas=1., zayif=.6, en=4, biyik='pala', gz=1.02)
 def tutam(b, P, w, S, tohum=1, a=1., n=3, tel=.5, dip=.30, uc=.06, koyu=.35):
     """Bir saç tutamı: kökte dolgun, uçta sivri; içinde tel tel ışık."""
     Q = ornek(P, 26); u = np.linspace(0, 1, 26); W_ = w*np.clip(dip+(1-dip)*np.sin(np.pi*np.clip(u*1.25, 0, .5)), 0, 1)*np.clip(np.clip((1-u)/.55, 0, 1)**.75, .05, 1); S0, S1, S2, S3 = S; p = serit(Q, W_); fir(b, p, kar(S0, S1, 1-koyu), a); d = turev(Q); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N_ = np.stack([-d[:, 1], d[:, 0]], 1); r = rg(tohum, 91)

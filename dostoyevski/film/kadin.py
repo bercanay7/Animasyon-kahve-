@@ -42,7 +42,7 @@ def demetc(b, x, y, s=1., a=0., t=0., u=1., mek=0., n=15, bas_n=0, kurdele=1.):
     def c(j): i = O[j]; w = -.74+1.48*i/(n-1); v = sm(u*n-j, 0, 1.4); b.save(); b.don(w); cicek(b, 0, 30, (.98+.2*math.sin(i*2.3)-.22*(j/n))*1.12, 6*i+(0, 3, 1, 4, 2, 5)[j % 6], v, t); b.restore()
     if u > .02: b.boya(topla([kalem([(0, 20), (-math.sin(w)*30, 80), (-math.sin(w)*62, 146-abs(w)*20)], 5.5, 4) for w in np.linspace(-.8, .8, max(2, int(8*u)))]), rgb('4c7a34'), h=2, kab=4, doku=None)
     for j in range(int(n*.55)): c(j)
-    if mek > 0: b.save(); b.kirp(dik(-400, -500, 400, 10)); mektup(b, lerp(-200, 4, mek), lerp(-250, -112, mek), .80, lerp(.05, 1.32, sm(mek, .3, 1))); b.restore()
+    if mek > 0: b.save(); b.kirp(dik(-400, -500, 400, 10)); mektup(b, lerp(-200, 4, mek), lerp(-250 if bas_n == 0 else -200, -112, mek), .80, lerp(.05, 1.32, sm(mek, .3, 1))); b.restore()
     for j in range(int(n*.55), n): c(j)
     if kurdele: q = egri([(-20, 14), (0, 20), (20, 14), (22, 34), (0, 42), (-22, 34)]); b.boya(q, NAR, h=5, kab=8, doku=None)
     b.restore()
