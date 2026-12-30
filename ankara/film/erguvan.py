@@ -10,7 +10,7 @@ def erguvan(b, x, y, s=1., ac=1., tohum=1, t=0., yon=1, golge_=True):
     yer = [(P, float(u)) for P in D for u in np.linspace(.25, 1., 7)]+[(G, u) for u in (.62, .78, .92)]
     for i, (P, u) in enumerate(yer):
         q = ornek(P, 30)[int(29*u)]; a = sm(ac*1.6-u*.6+.15*r.uniform(-1, 1)); R = r.uniform(26, 40)
-        if a <= .02: r.uniform(0, 1, 6); continue
+        if a <= .02: r.integers(0, 3); r.uniform(-9, 9); r.uniform(-12, 8); continue      # açmış çiçekle aynı sayıda çekilir, yoksa öbürleri açılırken yer değiştirir
         c = ERG[int(r.integers(0, 3))]; X, Y = q[0]+r.uniform(-9, 9), q[1]+r.uniform(-12, 8); m = 11; k = egri([(X+R*a*(1+.20*math.sin(j*2.4+i))*math.cos(j*2*math.pi/m), Y+R*.84*a*(1+.20*math.cos(j*1.9+i))*math.sin(j*2*math.pi/m)) for j in range(m)]); b.parca(k, c, 'kadife', 14+i % 7, 12*a+2, 11*a); p = skia.Path(); rr = _r(402, tohum, i)
         for j in range(9): v = R*a*math.sqrt(rr.random())*.92; w = rr.uniform(0, 6.283); p.addPath(yaprak(X+v*math.cos(w), Y+.84*v*math.sin(w), rr.uniform(0, 6.283), 13*a+2, 4.6*a+.6))
         p.setFillType(skia.PathFillType.kWinding); b.parca(p, kar(c, (255, 226, 250), .42), 'atlas', 19+i % 7, 3, 3)

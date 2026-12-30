@@ -67,3 +67,7 @@
 - **Köşe yarıçapı değişen pencere:** yuvarlak dikdörtgenin uzaklık formülünde iç derinlik terimi yoksa yarıçap sıfıra giderken resim yarı saydam olur (`gecisler.pencere`).
 - **Hangi dilimin değiştiği tahmin edilmez.** Eski ve yeni kodun kareleri küçük boyda özetlenip karşılaştırılınca yeniden çizilecek dilimler kendiliğinden çıkar.
 - **Dış izleyici saniyede bir kare görür.** Sallanan eli "havada duran el" diye okudu. Hızlı ve küçük hareket ona güvenerek denetlenmez, ama tek karede bile doğru okunacak kadar geniş çizilir.
+- **Düzelttim demek, filmde düzeldi demek değil.** Son çizimden sonra aynı tarama yeniden yapılınca kodu düzelmiş ama dilimi çizilmemiş bir yer ve gözden kaçmış beş kusur daha çıktı. Tarama her çizimden sonra baştan yapılır, eski listeyle karşılaştırılır.
+- **Tarama listesinin sonuna kadar gidilir.** Araç varsayılan olarak ilk 24 adayı yazar; "25'e indi" sandım, gerçekte 235'ti (`--n 300`).
+- **Kaynayan resim ayrı kusurdur.** Kütahya avlusunda düşen yaprakların biri fazladan rastgele sayı çektiği için bütün ağaç her karede yeniden diziliyordu. Bunu `araclar/denetim/titreme.py` bulur. Rastgele sayılar koşuldan önce çekilir.
+- **Kabartma payı yüksek verilince doku silinir** (`HU` = 64 sınırı). Taht bir sahnede h=26, ötekinde h=80 idi; kesmesiz geçişte tek karede başka bir taht oldu.
