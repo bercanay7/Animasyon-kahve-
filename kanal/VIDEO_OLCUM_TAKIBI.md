@@ -356,3 +356,112 @@ Studio yayın listesi 30 Aralık öğle kontrolünde Medici ve Cem Sultan public
 - Atlantis: 14 Ocak 2027 18:00 TSİ planı; public olduğunda yaklaşık 48s 16 Ocak 18:15, 7g 21 Ocak 18:15.
 - Simurg: 16 Ocak 2027 18:00 TSİ planı; public olduğunda yaklaşık 48s 18 Ocak 18:15, 7g 23 Ocak 18:15.
 - Dinamik kapak pilotu: Theodora (30 Aralık), Filozoflar (1 Ocak) ve Atlantis planlanan yayınlarında deney durumu, görünür varyant metrikleri ve toplam erişim ayrı izlenecek; Simurg klasik A/B. Dinamik kişiselleştirmeyi kazanan seçen klasik A/B ile karıştırma. İlk ara değerlendirme 3 ve 10 Ocak; veri yetersizse sonuç çıkarmama. Henüz yayınlanmamış videolar için performans ölçümü yoktur.
+
+
+## 30 Aralık 2026 — Cem Sultan 48s birikimli anlık ölçüm (18:20–18:24 TSİ)
+
+| Video (ID) | Yaş | Views | Gösterim | TO % | AVD | APV % | 0:30 | Abone dışı | Browse / Suggested / Search (views %) | A/B | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---:|---:|---|---|---|---|---|---|
+| Cem Sultan (LP7-kZfU9Tg) | ~48s20dk | 80 | 1214 | 1,7 | 4:58 | ~45,6 | ~50–55% (0:26–0:33) | %41,7 views / %35,6 WT, 28–29 Aralık | 78,8 / 12,5 / — | sürüyor | Tarih | İktidar, etik |
+
+Kaynak: Studio public 28 Aralık 18:00 TSİ, HD, A/B running, Notices —; Since published / Advanced Traffic source Total. Reach kartı yuvarlak 1,2K gösterim ve %1,6 TO (işlem farkı); Advanced kesin 1214 ve %1,7 kaydedildi. 2,2 saat WT, +0 abone, 3 beğeni, 0 paylaşım. Kayan 48h 69 views, ilk 48s değildir. İlk kesin24s 850/53 → ~48s20dk 1214/80 (+364/+27); anlık 852/53 → 1214/80 (+362/+27). AVD 4:53→4:58; süreye göre hedef içinde, TO düşük.
+
+| Kaynak | ~24s20dk gösterim | ~48s20dk gösterim | Δ | TO % | Views | AVD |
+|---|---:|---:|---:|---:|---:|---:|
+| Browse features | 160 | 338 | +178 | 3,0 | 63 | 5:02 |
+| Suggested videos | 667 | 844 | +177 | 1,0 | 10 | 6:20 |
+| Search | 12 | 14 | +2 | 0 | — | — |
+| Total | 852 | 1214 | +362 | 1,7 | 80 | 4:58 |
+
+Suggested gösterim payı %69,5; tıklama düşük, izleyen 10 view uzun süre kalıyor. Reach hunisi ayrı işlenmiş kapsam: ~1,0K gösterim, %1,9 TO, 20 engaged views from impressions, 5:53 AVD, 2,0 saat gösterim kaynaklı WT (~7 sn/gösterim, yaklaşık; gerçek öneri puanı değil). Content suggesting this video 10 Suggested views içinde sinema (Oscar, Eyes Wide Shut), Kurtlar Vadisi, İran temalı film ve Lisa çeviri gibi farklı başlıklar birer view; bunlar sadece tıklanmış referrer, tüm gösterim yerleşimleri veya yanlış kitle kanıtı değil. Studio WT ve views×AVD değerleri yuvarlama/işleme kapsamında tutarsız göründüğünden ham ekrandaki değerler ayrı kaydedildi.
+
+### Yeni / geri dönen kitle (28–29 Aralık, ilk iki takvim günü; kesin 48s değil)
+
+| Segment | Gösterim | TO % | Views | AVD | WT payı % |
+|---|---:|---:|---:|---:|---:|
+| Yeni | 876 | 0,8 | 7 | 3:42 | 14,2 |
+| Geri dönen | 199 | 6,5 | 33 | 5:07 | 55,5 |
+| Total | 1075 | 1,9 | 72 | 4:58 | 100 |
+
+Kaynak Advanced New and Returning Viewers Custom 28–29 Aralık. 32 view segment satırlarında açıklanmıyor, sıfır/yanlış gruba atama yok; gösterim toplamı eşleşiyor. Yeni kitle %81,5 gösterim ve yalnız 7 sınıflandırılmış view, fakat AVD 3:42 Truva/Şahmeran yeni kitle AVD'sinden yüksek. Dönen TO güçlü, yeni TO düşük. Abonelik ayrımı (aynı Custom dönem): 42 abone view (%58,3) / 30 abone dışı (%41,7), AVD 4:53 / 5:08, abone dışı WT %35,6. Abone dışı ile yeni izleyici aynı değil. Advanced Content aynı 28–29 Aralık: 72 views, 16 unique viewers tahmini; 80 güncel birikimli view ile doğrudan bölünmez, UV ayrı işleme/gecikme ve küçük örneklem, sonraki ölçümde güncellenecek.
+
+### Gerçek tutma eğrisi ve 29 Aralık AI kör testinin karşılaştırması
+
+Studio Advanced Audience retention Since published, işlenmiş 73 view (segment tablosu), 4:48 / %44,1. Yeni izleyici retention çizgisi gösterilmiyor (—), geri dönen çizgi 34 view / 4:48 / %44,2. Tüm izleyici hover noktaları (eşik kesin saniye değil, en yakın ölçüm noktası; örneklem çok küçük): 0:26 %55, 0:33 %50; 3:18 %55→3:25 %50; 4:11 %45→4:31 %40; 5:50 %35→5:57 %40; 6:43 ve 6:56 %40; 7:42 ve 7:49 %35. Erken ilk yarım dakikada güçlü düşüş (hedef %65–75 altında). 3:25 ve 4:31 civarı yaklaşık 5'er puan düşüş, kör testteki merak kapanışı ihtimaliyle uyumlu ama doğal düşüş veya az örneklem de olabilir. Ressam bölümünde 6:43–6:56 varsayılan dip görülmedi, 5:57 küçük yükseliş; 7:42–7:49 düz. Kör AI test sentetik, gerçek izleyici verisi ayrı. 7g 4 Ocak yeniden kontrol ve yeni segment varsa karşılaştır.
+
+Bekleyen kontrol: Theodora (30 Aralık) Public ve Dynamic Thumbnails running, Notices — doğrulandı; henüz sonuç çıkarmaya veri yok. Son Soru ilk 7g ve Theodora yayın sonrası gözlem akşam 20:15, Medici 48s 31 Aralık 20:15. Mevcut video, test, paket ve takvim değiştirilmedi.
+
+
+## 30 Aralık 2026 — Son Soru 7g, yeni Medici 24s ve Theodora ilk gözlem (20:20–20:24 TSİ)
+
+Studio video listesi: Son Soru (pdyt33T20RE) 23 Aralık Public, A/B Test running, Notices —; yeni Medici (GX3PU-BoRGs) 29 Aralık Public, A/B Test running, Notices —; Theodora (Uxy-6WQHBVU) 30 Aralık Public, Dynamic Thumbnails running, Notices —. Takvim doğrulandı; yayımlanmamış içeriklere performans kaydı yok.
+
+### Son Soru — kesin ilk 7 gün
+
+| Video (ID) | Views | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---:|---:|---|---|
+| Son Soru (pdyt33T20RE) | 132 | 926 | 3,4 | 1:26 | 37,9 | Edebiyat | Bilimkurgu, felsefe |
+
+Kaynak: Studio Advanced → First 7 days video performance, 23 Aralık 20:00 TSİ planlı/gerçekleşen yayın, ilk hafta penceresi doldu. Ayrı Since published yaklaşık 7g22dk: 132 views, 926 gösterim/%3,4 (Overview kartı 927/%3,3, küçük işleme farkı), 1,0saat WT, +1 abone, 6 beğeni, 0 paylaşım. Intro %65,0 (işlenmiş retention 1:26/%37); abone dışı WT %40,8, tekil izleyici kartı 33 (işleme gecikmesi, canlı views ile doğrudan bölme yok). A/B sürüyor.
+
+| Kaynak | Gösterim | TO % | Views | AVD |
+|---|---:|---:|---:|---:|
+| Browse features | 529 | 2,5 | 104 | 1:03 |
+| Suggested videos | 269 | 1,9 | 6 | 1:43 |
+| YouTube search | 26 | 19,2 | 8 | 1:08 |
+| Kanal sayfaları | 101 | 7,9 | 11 | 1:43 |
+| Total | 926 | 3,4 | 132 | 1:26 |
+
+Browse/Suggested/Search görüntüleme payları %78,8 / %4,5 / %6,1. İlk 24s eski kesin 448 gösterim → ~48s21dk 646 → ilk7g 926: +198 ikinci güne, +280 sonraki yaklaşık beş güne; 85→132 views (+47). CTR %4,7 → %3,9 → %3,4; Intro %72,4→%65,0, 48s AVD 1:23→1:26. İlk hafta önceki geniş kanal medyanı 278 views altında; CTR ve Intro çalışma hedefi alt bandında, APV kısa uzun-video için görece zayıf. Dağıtım durmadı ancak yavaşladı; kısa süre ve kategori ayrımı, küçük kaynak örneklemi.
+
+**Yeni/geri dönen, Custom 23–29 Aralık (7 takvim günü; kesin 168s ile eşanlamlı değil):**
+
+| Segment | Gösterim | TO % | Views | AVD | WT payı % |
+|---|---:|---:|---:|---:|---:|
+| Yeni | 606 | 2,2 | 73 | 1:13 | 27,1 |
+| Geri dönen | 319 | 5,6 | 59 | 1:31 | 73,0 |
+| Total | 925 | 3,4 | 132 | 1:26 | — |
+
+Yeni izleyici gösterim payı %65,5, views %55,3; CTR farkı belirgin; iki kitlenin AVD farkı 18 saniye. Kitle ayrımı abone ayrımı değildir. İlk iki takvim günü teşhis tablosuyla bu 7 günlük pencere birleştirilmez. Görünür kaynak bazında az sayıda tıklama ve işleme farkları var; WT satırları doğrudan views×AVD ile uyuşmasa da Studio'nun ham değerleri korunur.
+
+### Yeni Medici — kesin ilk 24 saat (tanısal ek, 48s değil)
+
+| Video (ID) | Views | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---:|---:|---|---|
+| Fatih Sultan Mehmed ve İstanbul'a Kaçan Katil (GX3PU-BoRGs) | 87 | 1639 | 0,7 | 5:00 | 25,9 | Tarih | İktidar, etik |
+
+Studio Advanced → First 24 hours video performance, 29 Aralık 20:00 TSİ yayın. Ayrı Since published yaklaşık 24s23dk: 87 views, 1651 gösterim, %0,7, 5:00 AVD, 1,8saat WT, +0 abone. Browse 352 gösterim/%2,3 TO/72 views/5:31 AVD; Suggested 1280/%0,2/8/4:06; Search 14/%0/2/—; Browse/Suggested/Search views payları %82,8/%9,2/%2,3. Suggested gösterim payı %77,5 ve tıklama zayıf; 8 view küçük örnek. İlk gün 1639 gösterim son-altı 768,5 medyanını geçiyor fakat önceki 22'nin 3312,5 medyanı altında; toplam TO %0,7 çalışma hedefi altında. Yaklaşık CTR×genel AVD 2,1sn/gösterim, gerçek öneri puanı değil. Intro/retention ve kitle ayrımı henüz işlenmemiş; 48. saat 31 Aralık 20:15 ve 7g 5 Ocak 20:15 kontrolünde 0:45/1:02/6:55 olası geçişleri değerlendir, ölçülmeden dip diyerek yorumlama.
+
+### Theodora — ilk ~2s24dk gözlemi (48s/7g değil)
+
+Public 30 Aralık 18:00 TSİ planı ile uyumlu, dinamik başlık+kapak çalışıyor. Since published kartı: 18 views, 155 gösterim, %0,7 TO, 1:29 AVD (~%16), 0,2saat WT, 0 abone. Browse views %72, Notifications %16 (yuvarlak). Kanal listesinde daha eski 8 views; farklı işleme kapsamı. Kalıcılık ve kitle verisi henüz yok; çok erken ve az örnek, dinamik sistemin etkisini ölçmek için yetersiz. Yayın sonrası 48s 1 Ocak 18:15, 7g 6 Ocak 18:15. 3/10 Ocak deney değerlendirmesi bekliyor.
+
+**Bekleyen ölçümler:** Son Soru ilk7g ve Medici ilk24s tamamlandı. 31 Aralık'ta Kırmızı Başlıklı Kız uzun ve Short ilk7g, Medici 48s; Theodora 48s 1 Ocak; Kavalcı 31 Aralık 20:00 planı. Mevcut yayınlar, kapaklar ve deneyler değiştirilmedi.
+
+
+## 31 Aralık 2026 — Kırmızı Başlıklı Kız Short ilk 7 gün (12:15 TSİ kontrolü)
+
+### Shorts — kesin ilk 7 gün
+
+| Short (ID) | Views | AVD | APV % | Küçük resim gösterimi | Küçük resim TO % | Engaged views / stayed / akış gösterimi (kesin 7g) | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) | 1690 | 0:19 | 60,5 | 669 | 5,5 | — / — / — | Mitoloji/masal | Halk masalları |
+
+Kaynak: Studio Advanced → First 7 days video performance, 24 Aralık 12:00 TSİ planlı yayın, Public/Notices — ve 0:33 süre Studio listesinde doğrulandı. Kesin ilk 24s raporu bu kontrolde 1592 views (önceki 1597, işleme düzeltmesi), ilk 7g 1690; ilk güne yaklaşık %94,2'si düşüyor. 48s eski anlık 1647 views; sonraki beş gün yaklaşık +43 (farklı işleme anları). 16 önceki Shorts ilk hafta medyanı 1355,5 (27 Aralık), bu Short yaklaşık %24,7 üstünde. Küçük resim gösterimi/TO, Shorts akışı gösterimi değildir. Kesin 7g raporunda Engaged/Stayed/Akış gösterimi seçenekleri sunulmadı.
+
+Ayrı Since published kartları: 707 engaged views, %47,5 stayed / %52,6 swiped (yuvarlama), 0:19 AVD (işlenmiş retention kartı 0:20 / %60), 4,7 saat, +1 abone, 10 beğeni, 0 paylaşım. Studio liste 1689 views ve Advanced son işlenmiş 28g (2–29 Aralık) 1680 views; eşit 7g raporuyla küçük işleme farkları olabilir. Reach views payı Shorts feed %91,4 / arama %6,0 / Browse %1,2 / kanal sayfası %0,8 / diğer %0,6. Akış gösterimi adedi görünmedi. Kayan son 48s 14 views (arama %85, akış %14), ilk 48s değildir. Since published Unique viewers tahmini 674; Watch behavior yeni %95, ara sıra gelen %4, düzenli %0 (yuvarlak, işlenmiş ayrı kapsam). Tekil kişi ve views farklı sayım ve pencere. Shorts dağıtımının büyük kısmı ilk gün; daha sonra az da olsa arama trafiği var, kanalın tamamı için ceza/dağıtım sonucu çıkarılamaz.
+
+### Son Soru — 30 Aralık akşamı ayrıntılı kalıcılık (önceki 7g kaydına ek)
+
+Studio Advanced Audience retention, Since published, 30 Aralık ~20:32 TSİ. Ayrı işlenmiş eğrinin yakın zaman noktaları:
+
+| Zaman | Tüm izleyiciler % | Yeni % | Geri dönen % |
+|---|---:|---:|---:|
+| 0:11 | 75,6 | 75,0 | 75,9 |
+| 0:14 | 73,2 | 58,3 | 79,3 |
+| 0:16 | 68,3 | 50,0 | 75,9 |
+| 0:30 | 65,9 | 41,7 | 75,9 |
+
+İlk 7g raporu 132 views, ayrı kitle tablosu yeni 73/dönen 59; eğri paydası daha küçük olabilir. 11–16 saniyede yeni kitle 25 yüzde puan kaybederken geri dönen yaklaşık sabit; 0:30 farkı 34,2 puan. Bu, hook sonrasındaki geçişi/bağlamı yeni izleyici için daha anlaşılır kılma hipotezi; kesin nedensellik değildir. Mevcut video değiştirilmedi; yeni üretimlerde 10–20. saniye bağımsız novice testi önerisi. Bercan'a önceki akşam bildirildi.
+
+**Bekleyen ölçümler:** Kırmızı Başlıklı Kız Short 7g tamam. Uzun Kırmızı Başlıklı Kız 31 Aralık 18:15, Medici 48s ve Kavalcı yayın doğrulaması 20:15, Theodora 48s 1 Ocak 18:15. Studio'da Ocak takvimi doğrulandı; yeni planlanan tarih için 18 Ocak yayın doğrulaması, 20 Ocak 18:15 ilk 48s, 25 Ocak 18:15 ilk 7g kontrolü yapılacak; yayınlanmadan özel video ID/metrik yok. Diğer takvim, paket ve deneylere müdahale edilmedi.
