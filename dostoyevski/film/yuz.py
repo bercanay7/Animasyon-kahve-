@@ -49,7 +49,7 @@ def tutam(b, P, w, S, tohum=1, a=1., n=3, tel=.5, dip=.30, uc=.06, koyu=.35):
 def cz(b, P, w=3., col=(40, 20, 16), a=.95): fir(b, ince(P, w, 24, .6), col, a)
 def bas(b, x, y, s=1., yon=1, a=0., k='dos', goz=1., bak=(0., 0.), kas=0., cat=0., agiz=0., gul=0., don=0., isik=1, golge=.5, tohum=3, allik=.30, kc=None, yas_=0.):
     """isik: ışığın geldiği yan (1 yüzün baktığı yan, -1 arka). golge: karşı yanın koyulaşması 0-1. don: başın dönüşü (-1 öne, 1 yana)."""
-    K = dict(KISI[k]) if isinstance(k, str) else k; T0, T1, T2, T3 = K['ten']; S = K['sac']; S0, S1, S2, S3 = S; d = 8*don; ag = agiz; zy = K.get('zayif', 0.); al, en, cu, (bb, bk_, bt), gz, kk, yas, kad = (K.get(n, v) for n, v in (('al', 0), ('en', 0), ('cu', 0), ('bur', (0, 0, 0)), ('gz', 1.), ('kk', 1.), ('yas', 0.), ('kadin', 0.))); al += AL0
+    K = dict(KISI[k]) if isinstance(k, str) else dict(k); K['_gul'] = gul; T0, T1, T2, T3 = K['ten']; S = K['sac']; S0, S1, S2, S3 = S; d = 8*don; ag = agiz; zy = K.get('zayif', 0.); al, en, cu, (bb, bk_, bt), gz, kk, yas, kad = (K.get(n, v) for n, v in (('al', 0), ('en', 0), ('cu', 0), ('bur', (0, 0, 0)), ('gz', 1.), ('kk', 1.), ('yas', 0.), ('kadin', 0.))); al += AL0
     b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); si = b.sis; E = lambda *P: egri(P); z = b.olcek()*b.S; L = min(1.9, max(1., (1.15/max(.05, z))**.55)); KN = kar(T0, (16, 8, 10), .45); c_ = cu+16*ag
     sac_arka(b, K, tohum)
     # kulak
@@ -87,7 +87,7 @@ def bas(b, x, y, s=1., yon=1, a=0., k='dos', goz=1., bak=(0., 0.), kas=0., cat=0
         else: si(egri([(gx-gw*.9, gy-9), (gx, gy-14), (gx+gw*.9, gy-8), (gx, gy+3)]), T2, .8, 4); cz(b, [(gx-gw-3, gy+2), (gx-gw*.35, gy+8), (gx+gw*.4, gy+8), (gx+gw+1, gy+1)], 4.6*L, (28, 13, 14), 1.); cz(b, [(gx-gw*.9, gy-7), (gx, gy-12), (gx+gw*.9, gy-7)], 1.8*L, T0, .5)
         if zy+yas > .25: cz(b, [(gx-gw*.72, gy+13), (gx-gw*.05, gy+18), (gx+gw*.65, gy+14)], 2.*L, T0, .30+.30*min(1, zy+yas)); si(egri([(gx-gw*.7, gy+9), (gx, gy+13), (gx+gw*.6, gy+9), (gx, gy+16)]), T0, .20*min(1.4, zy+yas), 2.5)
     # kaşlar
-    ky, ct = -11*kas, 12*cat; hz = K.get('huz', 0.)*(1-min(1, 1.3*cat))
+    ky, ct = -11*kas, 12*cat; hz = K.get('huz', 0.)*(1-min(1, 1.3*cat))*(1-min(1, max(0, gul)))
     for j, (P, w) in enumerate((([(-44, -28+ky*.4+2*hz), (-24, -43+ky+2*hz), (4, -48+ky+ct*.4-2*hz), (29+d*.8, -41+ky*.6+ct-5*hz)], 10.), ([(47+d*1.1, -41+ky*.6+ct-5*hz), (61+d*1.2, -49+ky+ct*.3-1*hz), (79+d*1.1, -39+ky*.7+2*hz)], 8.4))): Q = ornek(P, 20); u = np.linspace(0, 1, 20) if j == 0 else np.linspace(1, 0, 20); p = serit(Q, w*kk*np.clip(np.clip(u/.62, 0, 1)**.8, .06, 1)*np.clip((1-u)/.10+.35, 0, 1)); fir(b, p, kar(S0, S1, .30), .95); (fir(b, demet(P, [(q[0]+4, q[1]-3*kk) for q in P], 12, rg(tohum, 40+j), .01, (.7, 1.2), .4, (1., 1.6)), S2, .55) if z > .5 and j == 0 else None)
     if cat > .2: cz(b, [(35+d, -40), (38+d, -52), (36+d, -66)], 2.6*L, T0, .8*cat); cz(b, [(44+d, -42), (46+d, -52), (45+d, -62)], 2.*L, T0, .6*cat)
     ya = max(yas, yas_, .7*max(0, kas))
@@ -96,7 +96,7 @@ def bas(b, x, y, s=1., yon=1, a=0., k='dos', goz=1., bak=(0., 0.), kas=0., cat=0
     cz(b, [(49+d, -36), (47+d*1.1, -22), (51.5+d*1.2+bk_, -4), (tp[0]-3.5, tp[1]-13)], 1.7*L, kar(KN, T1, .30), .8); cz(b, [(50+d*1.2+bk_, -8), (tp[0]-1, tp[1]-9), (tp[0]+2, tp[1]+1), (tp[0]-6, tp[1]+11), (tp[0]-18, tp[1]+13)], 2.5*L, kar(KN, T0, .45), .92); cz(b, [(tp[0]-31, tp[1]-3), (tp[0]-37, tp[1]+6), (tp[0]-31, tp[1]+14), (tp[0]-21, tp[1]+12)], 3.*L, KN, .9); fir(b, egri([(tp[0]-24, tp[1]+10), (tp[0]-15, tp[1]+8), (tp[0]-12, tp[1]+12), (tp[0]-21, tp[1]+14)]), (40, 16, 14), .85)
     if zy+yas > .3 and K['sakal'] in ('yok', 'kirli'): cz(b, [(24+d, 40), (12, 54), (6, 72)], 2.2*L, T0, .35+.35*min(1, yas+zy*.4))
     # ağız
-    ax, ay = 38+d*1.1, 68+3*ag+cu*.4; gg = 5*gul; D = K['dudak']; gw = 21+1.5*gul-3*kad
+    ax, ay = 38+d*1.1, 68+3*ag+cu*.4; gg = (9 if gul > 0 else 5)*gul; D = K['dudak']; gw = 21+1.5*gul-3*kad
     if ag > .06:
         q = egri([(ax-gw, ay-gg*.8, 's'), (ax-6, ay-5), (ax+4, ay-3.5), (ax+gw*.85, ay-gg*.6, 's'), (ax+10, ay+10+22*ag), (ax-8, ay+10+22*ag)]); b.boya(q, (52, 16, 16), doku=None); b.save(); b.kirp(q); fir(b, egri([(ax-16, ay-8), (ax+16, ay-8), (ax+14, ay-1+2*ag), (ax-14, ay-1+2*ag)]), (236, 224, 202)); si(egri([(ax-12, ay+10+16*ag), (ax, ay+5+16*ag), (ax+12, ay+10+16*ag), (ax, ay+22+24*ag)]), (172, 70, 62), .95, 2.5); b.restore(); cz(b, [(ax-gw-3, ay-gg), (ax-6, ay-6), (ax+4, ay-4.5), (ax+gw*.85+3, ay-gg*.8)], 3.6*L, (66, 22, 20)); cz(b, [(ax-13, ay+10+17*ag), (ax, ay+13+23*ag), (ax+12, ay+10+17*ag)], 4.4*L, D, .95)
     else:
@@ -170,6 +170,7 @@ def sakal(b, K, tohum, d, c, ax, ay, L):
         fir(b, egri([(ax-14, ay+4, 's'), (ax, ay+5), (ax+13, ay+3, 's'), (ax, ay+11)]), kar(K['dudak'], (30, 10, 10), .1), .95); bi = bi or 'dolu'
     if bi:
         n, g, u_, w = {'dolu': (4, 32, 14, 12), 'pala': (4, 44, 8, 13), 'ince': (3, 33, 11, 6), 'car': (3, 34, -6, 9)}[bi]
+        gu = max(0, K.get('_gul', 0)); g += 4*gu                                                   # gülünce bıyığın ucu yukarı kalkar, yakın yan daha çok
         for v in _dizi(n):
-            tutam(b, [(ax+2, ay-17+6*v), (ax-10, ay-12+7*v), (ax-g*.75, ay-3+u_*.5+4*v), (ax-g, ay-2+u_*(.7+.5*v))], w, S, tohum+250+int(v*40), n=2); tutam(b, [(ax+4, ay-17+6*v), (ax+13, ay-12+7*v), (ax+g*.62, ay-4+u_*.5+4*v), (ax+g*.84, ay-3+u_*(.7+.5*v))], w*.9, S, tohum+270+int(v*40), n=2)
+            tutam(b, [(ax+2, ay-17+6*v), (ax-10, ay-12+7*v), (ax-g*.75, ay-3+u_*.5+4*v-9*gu), (ax-g, ay-2+u_*(.7+.5*v)-20*gu)], w, S, tohum+250+int(v*40), n=2); tutam(b, [(ax+4, ay-17+6*v), (ax+13, ay-12+7*v), (ax+g*.62, ay-4+u_*.5+4*v-4*gu), (ax+g*.84, ay-3+u_*(.7+.5*v)-9*gu)], w*.9, S, tohum+270+int(v*40), n=2)
 __all__ = [n for n in globals() if not n.startswith('__')]

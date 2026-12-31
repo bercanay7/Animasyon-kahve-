@@ -79,7 +79,7 @@ def tiyatro(t, S):
         car_kol(b, XC, YC, 1.30, -1, lerp(388, 500, ln(lx, 461, 690))+.2*max(0, lx-690), lerp(764, 792, ln(lx, 461, 690)), lx, ly, 'acik' if t > m+.95 else 'tut' if t > m-1.35 else 'gevsek', 5, ela=.22 if t > m+.95 else .12)
         R = [(o+.3, 1050, 836, 0), (o+.65, 1050, 836, 0), (o+1.1, 972, 858, 20), (o+1.5, 884, 936, 10), (o+2.6, 1084, 936, 0), (o+3.4, 1062, 874, 16)]; rx, ry = yurut(t, R); ry += 9*math.sin(im*16) if 0 < im < 1 else 0; car_kol(b, XC, YC, 1.30, 1, 1200+.32*(rx-1040), 812, rx+50, ry-16, 'kalem' if el_ else 'tut', 7, ela=2.85)
         if el_: tuy(b, rx-6, ry-12, lerp(1.12, .25, sm(t, o+1.1, o+1.5))+.22*sm(t, o+2.6, o+3.4))
-        q = ln(t, p_-.6, p_+3.4); AX, AY = XC+1.30*150, YC+1.30*186                                 # arı: masanın altın gezgini
+        q = ln(t, p_-.6, p_+3.4); AX, AY = 1545, 812                                                # arı: masanın altın gezgini, sonunda oyuncakların yanına konar
         if q > 0: qe = q*q*(3-2*q); f = lambda v: (lerp(2060, AX, v)+90*math.sin(v*9.4)*(1-v), lerp(742, AY, v)-34*math.sin(v*math.pi)+22*math.sin(v*15)*(1-v)); iz = [f(max(0, qe-.10+.10*i/24)) for i in range(25)]; (ari(b, 0, 0, .001, t, iz=iz) if q < 1 else None); x, y = f(qe); b.save(); tiyatro.ari = (x+20, y-12, z); b.tasi(x, y); b.olc(-1, 1); ari(b, 0, 0, .95, t if q < .97 or (t % 2.6) < .35 else 0., .1*math.sin(t*4)*(q < 1)); b.restore()
     b.restore(); cerceve(b); return b, dict(MASA_L, noktalar=[(215 if t >= kes else 1740, 640, 200, 640, (1.2, .8, .4))])
 def isyan(t, S):

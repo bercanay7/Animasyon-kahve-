@@ -24,7 +24,8 @@ def _lake_b(b): b.boya(tum(), LAKE, doku='duz'); b.sis(daire(960, 520, 900, 480)
 L2T = lambda: [kel('L02', w) for w in ('Kolunda', 'Kenarda', 'Omuzda', 'Tüfeği', 'Bir de')]
 def bes_sey(t, S):
     """L02: beş küçük resim, siyah lakede altın çerçeveli."""
-    b = Lake(S); T = L2T(); a = s0('L02'); e = s1('L02'); kat(b, 'lake_b', _lake_b); [madalyon(b, i, *MAD[i], RAD, t, ln(t, T[i]-.15, T[i]+.65), (1-sm(t, T[i]+.6, T[i]+1.8))) for i in range(5)]; cerceve(b); return b, LAKEL(t, a, e)
+    b = Lake(S); T = L2T(); a = s0('L02'); e = s1('L02'); g0 = kel('L03', 'O arada'); kat(b, 'lake_b', _lake_b); b.save(); kamera(b, 960, 545, 1+.05*sm(t, e-.4, g0+2.6)); ge = lambda i: max(0, 1-abs(t-(g0+.15+.42*i))/.55)          # "hepsi bir daha geçti": ışık birinden ötekine
+    [madalyon(b, i, *MAD[i], RAD*(1+.05*ge(i)), t, ln(t, T[i]-.15, T[i]+.65), max(1-sm(t, T[i]+.6, T[i]+1.8), 1.5*ge(i))) for i in range(5)]; b.restore(); cerceve(b); return b, LAKEL(t, a, e)
 # ---- L03: aynı yerlere bir daha bakmak
 def _isaret(b, x, y, r, u, i, t):
     """Sahnede gözden kaçan yer: çevre kararır, altın halka oturur; köşede hangi resim olduğu."""

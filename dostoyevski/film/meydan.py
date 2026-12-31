@@ -79,7 +79,7 @@ def korkuluk_a(b):
 DIREK = [(1500, 926), (1640, 946), (1780, 966)]
 def direk(b, x, y, s=1.):
     """Düz, kolsuz direk."""
-    b.sis(daire(x+30*s, y, 46*s, 9*s), rgb('40588a'), .5, 7); p = egri([(x-13*s, y+4, 's'), (x-12*s, y-110*s), (x-13*s, y-226*s, 's'), (x, y-228*s), (x+13*s, y-226*s, 's'), (x+12*s, y-110*s), (x+13*s, y+4, 's')]); b.boya(p, rgb('4a3a38'), h=8, kab=12, doku='tem', aci=1.57, ton=(x-13*s, 0, x+13*s, 0, rgb('7a6258'))); fir(b, egri([(x-11*s, y-226*s), (x-8*s, y-231*s), (x, y-233*s), (x+8*s, y-231*s), (x+11*s, y-226*s)]), (232, 230, 240)); b.sis(egri([(x-34*s, y+6), (x-16*s, y-8), (x, y-13), (x+18*s, y-8), (x+36*s, y+6), (x, y+12)]), rgb('f2f0f8'), .95, 3)
+    b.sis(daire(x+30*s, y, 46*s, 9*s), rgb('40588a'), .5, 7); p = egri([(x-18*s, y+4, 's'), (x-17*s, y-110*s), (x-18*s, y-226*s, 's'), (x, y-228*s), (x+18*s, y-226*s, 's'), (x+17*s, y-110*s), (x+18*s, y+4, 's')]); b.boya(p, rgb('4a3a38'), h=8, kab=12, doku='tem', aci=1.57, ton=(x-18*s, 0, x+18*s, 0, rgb('7a6258'))); fir(b, egri([(x-16*s, y-226*s), (x-11*s, y-232*s), (x, y-234*s), (x+11*s, y-232*s), (x+16*s, y-226*s)]), (232, 230, 240)); b.sis(egri([(x-34*s, y+6), (x-16*s, y-8), (x, y-13), (x+18*s, y-8), (x+36*s, y+6), (x, y+12)]), rgb('f2f0f8'), .95, 3)
 def meydan_arka(b, t, cx=960, z=1., g=0., gun=1., dum=1., kub=None, gx=None):
     """Gök → kent → halk → askerler → kar. b kamera uygulanmış gelir. Uzak kat kenara gelince durur. kub: kubbenin ekrandaki yeri (başın arkasına düşmesin), gx: güneşinki."""
     L_, R_x = cx-960/z, cx+960/z; k = min(0, L_)+max(0, R_x-W) if R_x-L_ <= W else 0; dx = (cx+(kub-960)/z-1140) if kub is not None else k; b.save(); b.tasi(k, 0); kat(b, 'gokm', _gokm, 1.); gunes(b, (cx+(gx-960)/z-k) if gx is not None else 1560, g=gun); b.restore()

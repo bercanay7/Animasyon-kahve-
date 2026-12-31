@@ -26,7 +26,10 @@ def main(vo, fon, cik):
     for i, (a, b) in Z.items():
         m = (T > a) & (T < b); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); d = min(0, s-PAY-y); G[(T > a-.15) & (T < b+.1)] = d; rap.append((s-y, i, d))
     ust = np.median([L(pv[(T > a) & (T < b)].mean()) for a, b in Z.values()])+BOSLUK; kp = np.convolve(px, np.ones(8)/8, 'same'); G = np.minimum(G, np.minimum(0, ust-L(kp)-0))                              # boşlukta sözden en çok BOSLUK dB yüksek
-    ker = np.hanning(9)[1:-1]; G = np.convolve(np.pad(G, 3, 'edge'), ker/ker.sum(), 'valid'); X = X*(10**(np.interp(tt, T, G)/20)).astype(np.float32)[:, None]; mix = X+v[:, None]*np.float32(.7071)
+    ker = np.hanning(9)[1:-1]; G = np.convolve(np.pad(G, 3, 'edge'), ker/ker.sum(), 'valid'); X = X*(10**(np.interp(tt, T, G)/20)).astype(np.float32)[:, None]
+    sb = butter(4, [300, 4000], 'bandpass', fs=SR, output='sos'); bg = lambda x: (sosfilt(sb, x, axis=0)**2).reshape(len(x), -1).mean(1)[:int(h*SR)*len(px)].reshape(-1, int(h*SR)).mean(1); vb, xb = (np.convolve(q, np.ones(5)/5, 'same') for q in (bg(v*np.float32(.7071)), bg(X)))   # sözcük sözcük: konuşma bandında üstünlük 10 dB'nin altına inerse yatak o hecede en çok 6 dB çekilir
+    ik = np.where(vb > np.percentile(vb[vb > 1e-7], 75)*.05, np.clip(10-10*np.log10(np.maximum(vb, 1e-12)/np.maximum(xb, 1e-10)), 0, 6), 0); ik = np.max([np.roll(ik, j) for j in range(-2, 4)], 0); ke = np.hanning(11)[1:-1]; ik = np.convolve(ik, ke/ke.sum(), 'same'); X = X*(10**(-np.interp(tt, T, ik)/20)).astype(np.float32)[:, None]
+    mix = X+v[:, None]*np.float32(.7071)
     k = HEDEF-L(guc(mix).mean())+1
     for _ in range(4):
         y = np.concatenate([mix*np.float32(10**(k/20)), np.zeros((144, 2), np.float32)]); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'aresample=192000,alimiter=limit={10**((TEPE-.25)/20):.4f}:attack=3:release=70:level=false,aresample={SR},atrim=start_sample=144', '-c:a', 'pcm_s16le', cik], input=y.astype('<f4').tobytes(), check=True); I, P, RA = ebur(cik)
