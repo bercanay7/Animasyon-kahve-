@@ -12,7 +12,7 @@ Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise res
 
 ## Şu an
 - **Ondan önceki: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Kullanıcı izledi, beğendi: Truva'dan sonra ikinci. Eksik bulduğu tek şey Zweig'daki karakter derinliği (`kanal/DERSLER.md` "Dışarıdan bir göz"). Annesi henüz izlemedi, hatırlatılmaz. Ses çekimleri ve ana görüntü bu merkezin ortamında. 
-- **Son biten film: Dostoyevski, 22 Aralık 1849 sabahı** (31 Aralık, `main`; `dostoyevski/`). Teslim kopyası hazırlanıyor, kullanıcıya henüz gönderilmedi; spoiler verilmez. Zweig'daki karakter derinliği isteği bu filmde sınanıyor. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu kullanıcıyla konuşulacak.
+- **Son biten film: Dostoyevski, 22 Aralık 1849 sabahı** (31 Aralık, `main`; `dostoyevski/`). Kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi; spoiler verilmez. Zweig'daki karakter derinliği isteği bu filmde sınanıyor. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu kullanıcıyla konuşulacak.
 - **Daha önce: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
 - Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı, Ankara Savaşı, Dostoyevski. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
 

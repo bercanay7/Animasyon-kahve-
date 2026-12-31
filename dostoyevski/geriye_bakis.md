@@ -33,3 +33,5 @@
 ## Çekim ve teslim
 - **Uzun çekim iki saatlik süre sınırına çarpıyor.** 273 dilimlik film iki parçada çizildi; dilimler `.tamam` işaretiyle kaldığı yerden sürüyor. Çizim `skia` olan ortamla başlatılır (`/root/.venv-cam/bin/python`), sistem python'uyla açılmıyor.
 - **Teslim kopyası, dış izleyicinin son okumasından önce kodlanmaz.** Bir kez boşuna başlatıldı.
+- **Kapaklar 1280×720 teslim edilir;** 1920 boyunda çizilince teslim denetiminden kalıyor (`kapak.py` ölçek .6667).
+- **Donuk plan denetimi 60 karelik filmde her ağır planı donuk sanıyor** (51 aralık). 12 kareye indirilmiş kopyada ikiye düştü, ikisi de bilerek duran an.
