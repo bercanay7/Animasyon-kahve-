@@ -119,3 +119,12 @@ Neon'a yalnız değişen on üç parça verildi. En kötü üçü doğruydu, dü
 - Ayrıca: çocuk eldivenini gerçekten sallıyor (küçük boyda yumruk gibi okunuyordu), üçüncü pencerenin yüzüne altın süs binmiyor, buharda yazılan satırlar perdeye taşmıyor. İlk trampet vuruşu, arı ve kâğıt hışırtısı biraz daha kısıldı.
 - **Geçilenler:** pencere bölmesinin haç gibi okunması (çift kanat, üç yatay bölme), kapanıştaki duvar ile manzaranın birleşmemesi (duvar köşesi böyle), sahne geçişlerindeki koyu halka. Kesitin ortasından başlayan ya da biten parçalar için yazılan ses itirazları filmde yok.
 - Atlama taraması: plan içindeki bilinen kesmelerden başka iz yok.
+
+### Seslendirme (31 Aralık)
+Kullanıcının onayı: "Olur" (iki çekim, en çok 12.000 kredi). Harcanan: 10.964 + düzeltme parçaları 480 = **11.444 kredi**. Kalan 556 yalnız bu filmin zorunlu düzeltmesi için.
+- Whisper 24 çekimi metinle karşılaştırdı, Neon aynı çekimleri kör dinledi (hangisinin a, hangisinin b olduğu gizli). İkisinin ortak bulguları: b_b "Abine", "Yanımdaki"; e_a "vay halime"; f_b "Meynur"; h_b "yanımdakine". Bu çekimler elendi. Seçim: `ses/secim.json`.
+- **"Karlı" iki çekimde de "kârlı" okunmuştu.** Whisper bunu göremez, Neon duydu, ölçüm doğruladı: k'nin patlaması 2,8 kHz (kâğıt gibi), doğru "kar"da 1,6 kHz. "Karla kaplı" diye yeniden okutuldu, 1,5 kHz.
+- **[quietly] ve [softly] ilk cümleyi fısıltıya düşürüyor,** sonraki cümlede ses 10–13 dB sıçrıyordu (G01, G12, L01). Üçü [calmly] ile yeniden okundu.
+- "Budala'da bir adam" bağlaç gibi vurgulanıyordu; cümle "…cevap verdi: Budala. Orada bir adam" oldu, adı ilk kez duyan için de daha açık.
+- Süre 18:09. Beş dakika yine tam 300 saniye (T0 = F10'un sonu, 355,85). Planların hepsi yeni saate kendiliğinden oturdu; boyu %30'dan çok değişen plan yok.
+- Karışım: `ses/miks.py` (söz satır satır aynı düzeyde, yatak sözün 13 dB altında, −14 LUFS).
