@@ -72,7 +72,7 @@ O son elli saniyede ne gördün? Bir tanesini yaz, ama sonunu anlatma.
 dostoyevski, fyodor dostoyevski, budala, petraşevski, 1849, petersburg, rus edebiyatı, dostoyevski hayatı, dostoyevski idam, suç ve ceza, edebiyat, tarih, animasyon, zaman kuryesi
 
 ## Kapaklar
-- Asıl: `kapak/kapak_A.jpg`, yazısı "5 DAKİKA KALDI"
+- Asıl: `kapak/kapak_A.jpg`, yazısı "SIRA ONDA"
 - İkinci: `kapak/kapak_B.jpg`, yazısı "SÖZÜNÜ TUTTU MU?"
 - Üçüncü: `kapak/kapak_C.jpg`, yazısı "BİRİ BİLİYORDU"
 

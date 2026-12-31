@@ -19,8 +19,8 @@ def gom(b, x, y, s, yon, k, **q):
 def A(S):
     """Çerçevenin teli beşte bire inmiş; beyaz gömlekli adam bize bakar."""
     b = Lake(S); arka_s(b, 3., 1260, 420, 1.7, kub=-900, gx=-900); b.sis(dik(-60, -60, 1180, H+60), (8, 8, 26), .72, 160); X = 1530
-    [(direk(b, 930+125*i, 1010, 1.75)) for i in range(3)]; gom(b, X, 560, 2.05, -1, 'dos'); bas_(b, X-10, 566, 2.05, -1, .02, 'dos', golge=.18, isik=1, goz=1.12, bak=(-.15, -.05), kas=.75, agiz=.06); b.isik(daire(X+170, 470, 240, 330), (255, 180, 90), .28, 110)
-    kar_yag(b, 5., 90, 47, 40, (3, 9), -20, .9); metin(b, '5 DAKİKA', 80, 490, 400, SAR); metin(b, 'KALDI', 80, 880, 420); cerceve(b, .2, 1., 22); return b, dict(ASKER_L, kr=(1.12, 1.0, .86), ort=(.40, .42, .54))
+    [(direk(b, 990+128*i, 1010, 1.75)) for i in range(3)]; gom(b, X, 560, 2.05, -1, 'dos'); bas_(b, X-10, 566, 2.05, -1, .02, 'dos', golge=.18, isik=1, goz=1.12, bak=(-.15, -.05), kas=.75, agiz=.06); b.isik(daire(X+170, 470, 240, 330), (255, 180, 90), .28, 110)
+    kar_yag(b, 5., 90, 47, 40, (3, 9), -20, .9); metin(b, 'SIRA', 84, 500, 500); metin(b, 'ONDA', 84, 940, 500, SAR); cerceve(b, .2, 1., 22); return b, dict(ASKER_L, kr=(1.12, 1.0, .86), ort=(.40, .42, .54))
 def B(S):
     """Söz veren genç, on yedi yıl sonraki yaşlı; arada dökülen altın dakikalar."""
     b = Lake(S); b.boya(tum(), LAKE, doku='duz'); b.sis(daire(960, 560, 900, 520), rgb('43201a'), .9, 200); X1, X2 = 420, 1500

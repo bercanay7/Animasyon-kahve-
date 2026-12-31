@@ -1,0 +1,6 @@
+{
+  "srt": "dostoyevski.tr.srt",
+  "kapaklar": ["kapak/kapak_A.jpg", "kapak/kapak_B.jpg", "kapak/kapak_C.jpg"],
+  "basliklar": ["Dostoyevski'nin Son Beş Dakikası", "Dostoyevski O Gün Ne Söz Verdi?", "22 Aralık 1849: Dostoyevski'nin İdam Sabahı"],
+  "kapak_yazilari": ["SIRA ONDA", "SÖZÜNÜ TUTTU MU?", "BİRİ BİLİYORDU"]
+}
