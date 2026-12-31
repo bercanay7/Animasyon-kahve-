@@ -20,6 +20,8 @@ def main(vo, fon, cik):
     o = np.median(list(R.values())); K = np.zeros(len(pv))
     for i, (a, b) in Z.items(): K[(T > a-.12) & (T < b+.35)] = np.clip((o-R[i])*.75, -4, 5)
     K = np.convolve(K, np.ones(3)/3, 'same'); tt = (np.arange(n)+.5)/SR; v *= (10**(np.interp(tt, T, K-18.5-o)/20)).astype(np.float32)          # söz: −18,5 (tek kanal)
+    e = guc(v); r_ = np.arange(-2, 3); e = L(np.convolve(e, np.ones(4)/4, 'same')); m = -18.5; ka = np.where((e > m-19) & (e < m-4), np.minimum((m-4-e)*.55, 5.), 0)             # cümle sonunda alçalan sözcük telefonda duyulsun: en çok 5 dB kalkar
+    ka = np.convolve(ka, np.hanning(9)[1:-1]/np.hanning(9)[1:-1].sum(), 'same'); v *= (10**(np.interp(tt, T, ka)/20)).astype(np.float32)
     pv = guc(np.stack([v, v], 1)*.7071); px = guc(X); G = np.zeros(len(px)); rap = []
     for i, (a, b) in Z.items():
         m = (T > a) & (T < b); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); d = min(0, s-PAY-y); G[(T > a-.15) & (T < b+.1)] = d; rap.append((s-y, i, d))

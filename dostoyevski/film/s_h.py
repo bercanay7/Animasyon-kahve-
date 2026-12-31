@@ -65,7 +65,7 @@ def yuzler(t, S):
     for i, k in enumerate(('gri', 'keske', 'durov')):
         X = 700+900*i-cx*900/760; q = 2.5*math.sin(t*1.4+i)
         if not -400 < X < W+400: continue
-        kn = 0 if i == 0 else (sm(t, kel('H03', '"Keşke'), kel('H03', '"Keşke')+.15)*(1-sm(t, kel('H03', 'dedi')-.1, kel('H03', 'dedi'))) if i == 1 else sm(t, kel('H03', '"Bağış'), kel('H03', '"Bağış')+.15)*(1-sm(t, kel('H03', 'diye')-.1, kel('H03', 'diye')))); kn *= max(0, .5+.5*math.sin(t*11.5))*(.6+.4*math.sin(t*4.1)); s = 1.55; gbust(b, X, 480+q, s, 1, ten=KISI[k]['ten'], uz=800); bas_(b, X+8, 484+q, s, 1, (.02, .10, -.03)[i], k, golge=(.55, .4, .3)[i], goz=(1.25, .62*goz_kirp(t, 51), .9*goz_kirp(t, 52))[i], bak=((.0, -.05), (.3, .7), (.8, -.1))[i], kas=(.55, .35, .1)[i], cat=(0, .1, .5)[i], agiz=(.08, .30*kn, .32*kn)[i], gul=(-.1, -.4, -.35)[i])
+        kn = 0 if i == 0 else (sm(t, kel('H03', '"Keşke'), kel('H03', '"Keşke')+.15)*(1-sm(t, kel('H03', 'dedi')-.1, kel('H03', 'dedi'))) if i == 1 else sm(t, kel('H03', '"Bağış'), kel('H03', '"Bağış')+.15)*(1-sm(t, kel('H03', 'diye')-.1, kel('H03', 'diye')))); kn *= max(0, .5+.5*math.sin(t*11.5))*(.6+.4*math.sin(t*4.1)); s = 1.55; gbust(b, X, 480+q, s, 1, ten=KISI[k]['ten'], uz=800); bas_(b, X+8, 484+q, s, 1, (.02, .10, -.03)[i], k, golge=(.55, .4, .3)[i], goz=(1.25, .62*goz_kirp(t, 51), .9*goz_kirp(t, 52))[i], bak=((.0, -.05), (.3, .7), (.8, -.1))[i], kas=(.55, .35, .1)[i], cat=(0, .1, .5)[i], agiz=(.08, .44*kn, .46*kn)[i], gul=(-.1, -.4, -.35)[i])
         if i: nefes(b, X+190, 600+q, t, 1.4, a=.6, tohum=3+i)
     kar_yag(b, t, 90, 64, 40, (2, 6), -30, .9); cerceve(b); return b, dict(ASKER_L)
 def hasir(t, S):
