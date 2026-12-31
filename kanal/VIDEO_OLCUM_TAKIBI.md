@@ -437,3 +437,31 @@ Studio Advanced → First 24 hours video performance, 29 Aralık 20:00 TSİ yay�
 Public 30 Aralık 18:00 TSİ planı ile uyumlu, dinamik başlık+kapak çalışıyor. Since published kartı: 18 views, 155 gösterim, %0,7 TO, 1:29 AVD (~%16), 0,2saat WT, 0 abone. Browse views %72, Notifications %16 (yuvarlak). Kanal listesinde daha eski 8 views; farklı işleme kapsamı. Kalıcılık ve kitle verisi henüz yok; çok erken ve az örnek, dinamik sistemin etkisini ölçmek için yetersiz. Yayın sonrası 48s 1 Ocak 18:15, 7g 6 Ocak 18:15. 3/10 Ocak deney değerlendirmesi bekliyor.
 
 **Bekleyen ölçümler:** Son Soru ilk7g ve Medici ilk24s tamamlandı. 31 Aralık'ta Kırmızı Başlıklı Kız uzun ve Short ilk7g, Medici 48s; Theodora 48s 1 Ocak; Kavalcı 31 Aralık 20:00 planı. Mevcut yayınlar, kapaklar ve deneyler değiştirilmedi.
+
+
+## 31 Aralık 2026 — Kırmızı Başlıklı Kız Short ilk 7 gün (12:15 TSİ kontrolü)
+
+### Shorts — kesin ilk 7 gün
+
+| Short (ID) | Views | AVD | APV % | Küçük resim gösterimi | Küçük resim TO % | Engaged views / stayed / akış gösterimi (kesin 7g) | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) | 1690 | 0:19 | 60,5 | 669 | 5,5 | — / — / — | Mitoloji/masal | Halk masalları |
+
+Kaynak: Studio Advanced → First 7 days video performance, 24 Aralık 12:00 TSİ planlı yayın, Public/Notices — ve 0:33 süre Studio listesinde doğrulandı. Kesin ilk 24s raporu bu kontrolde 1592 views (önceki 1597, işleme düzeltmesi), ilk 7g 1690; ilk güne yaklaşık %94,2'si düşüyor. 48s eski anlık 1647 views; sonraki beş gün yaklaşık +43 (farklı işleme anları). 16 önceki Shorts ilk hafta medyanı 1355,5 (27 Aralık), bu Short yaklaşık %24,7 üstünde. Küçük resim gösterimi/TO, Shorts akışı gösterimi değildir. Kesin 7g raporunda Engaged/Stayed/Akış gösterimi seçenekleri sunulmadı.
+
+Ayrı Since published kartları: 707 engaged views, %47,5 stayed / %52,6 swiped (yuvarlama), 0:19 AVD (işlenmiş retention kartı 0:20 / %60), 4,7 saat, +1 abone, 10 beğeni, 0 paylaşım. Studio liste 1689 views ve Advanced son işlenmiş 28g (2–29 Aralık) 1680 views; eşit 7g raporuyla küçük işleme farkları olabilir. Reach views payı Shorts feed %91,4 / arama %6,0 / Browse %1,2 / kanal sayfası %0,8 / diğer %0,6. Akış gösterimi adedi görünmedi. Kayan son 48s 14 views (arama %85, akış %14), ilk 48s değildir. Since published Unique viewers tahmini 674; Watch behavior yeni %95, ara sıra gelen %4, düzenli %0 (yuvarlak, işlenmiş ayrı kapsam). Tekil kişi ve views farklı sayım ve pencere. Shorts dağıtımının büyük kısmı ilk gün; daha sonra az da olsa arama trafiği var, kanalın tamamı için ceza/dağıtım sonucu çıkarılamaz.
+
+### Son Soru — 30 Aralık akşamı ayrıntılı kalıcılık (önceki 7g kaydına ek)
+
+Studio Advanced Audience retention, Since published, 30 Aralık ~20:32 TSİ. Ayrı işlenmiş eğrinin yakın zaman noktaları:
+
+| Zaman | Tüm izleyiciler % | Yeni % | Geri dönen % |
+|---|---:|---:|---:|
+| 0:11 | 75,6 | 75,0 | 75,9 |
+| 0:14 | 73,2 | 58,3 | 79,3 |
+| 0:16 | 68,3 | 50,0 | 75,9 |
+| 0:30 | 65,9 | 41,7 | 75,9 |
+
+İlk 7g raporu 132 views, ayrı kitle tablosu yeni 73/dönen 59; eğri paydası daha küçük olabilir. 11–16 saniyede yeni kitle 25 yüzde puan kaybederken geri dönen yaklaşık sabit; 0:30 farkı 34,2 puan. Bu, hook sonrasındaki geçişi/bağlamı yeni izleyici için daha anlaşılır kılma hipotezi; kesin nedensellik değildir. Mevcut video değiştirilmedi; yeni üretimlerde 10–20. saniye bağımsız novice testi önerisi. Bercan'a önceki akşam bildirildi.
+
+**Bekleyen ölçümler:** Kırmızı Başlıklı Kız Short 7g tamam. Uzun Kırmızı Başlıklı Kız 31 Aralık 18:15, Medici 48s ve Kavalcı yayın doğrulaması 20:15, Theodora 48s 1 Ocak 18:15. Studio'da Ocak takvimi doğrulandı; yeni planlanan tarih için 18 Ocak yayın doğrulaması, 20 Ocak 18:15 ilk 48s, 25 Ocak 18:15 ilk 7g kontrolü yapılacak; yayınlanmadan özel video ID/metrik yok. Diğer takvim, paket ve deneylere müdahale edilmedi.
