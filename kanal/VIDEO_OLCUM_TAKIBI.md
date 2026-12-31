@@ -465,3 +465,54 @@ Studio Advanced Audience retention, Since published, 30 Aralık ~20:32 TSİ. Ayr
 İlk 7g raporu 132 views, ayrı kitle tablosu yeni 73/dönen 59; eğri paydası daha küçük olabilir. 11–16 saniyede yeni kitle 25 yüzde puan kaybederken geri dönen yaklaşık sabit; 0:30 farkı 34,2 puan. Bu, hook sonrasındaki geçişi/bağlamı yeni izleyici için daha anlaşılır kılma hipotezi; kesin nedensellik değildir. Mevcut video değiştirilmedi; yeni üretimlerde 10–20. saniye bağımsız novice testi önerisi. Bercan'a önceki akşam bildirildi.
 
 **Bekleyen ölçümler:** Kırmızı Başlıklı Kız Short 7g tamam. Uzun Kırmızı Başlıklı Kız 31 Aralık 18:15, Medici 48s ve Kavalcı yayın doğrulaması 20:15, Theodora 48s 1 Ocak 18:15. Studio'da Ocak takvimi doğrulandı; yeni planlanan tarih için 18 Ocak yayın doğrulaması, 20 Ocak 18:15 ilk 48s, 25 Ocak 18:15 ilk 7g kontrolü yapılacak; yayınlanmadan özel video ID/metrik yok. Diğer takvim, paket ve deneylere müdahale edilmedi.
+
+
+## 31 Aralık 2026 — Kırmızı Başlıklı Kız uzun, kesin ilk 7 gün (18:15 kontrolü, Studio ~18:22–18:24 TSİ)
+
+| Video (ID) | Views | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---:|---:|---|---|
+| Kırmızı Başlıklı Kız'ı Kim Kurtardı? (oNeF0O9N_WU) | 193 | 2035 | 2,3 | 2:53 | 32,0 | Mitoloji/masal | Halk masalları, edebiyat |
+
+Kaynak Studio Advanced → First 7 days video performance, 24 Aralık 18:00 TSİ public (9:01, Notices —, aktif test görünmüyor). Ayrı Since published ~7g22dk anlık kaynak tablosu aynı toplamları gösteriyor; 3,7 saat WT, +0 abone, 8 beğeni, 0 paylaşım, %88,9 likes vs dislikes. İşlenmiş Engagement kartı 2:53/%32,0, 0:30 **%61,1**; önceki 48s %58,0. Audience kartı 46 tahmini tekil izleyici, son iki gün işleme taralı; 193 canlı views ile doğrudan oranlama yok; Watch behavior yetersiz veri. İlk kesin 24s önceki kayıt 665 gösterim/94 views/%4,2/2:17; 48s19dk 1098/136/%3,2/2:44 ve ilk7g 2035/193/%2,3/2:53. 48s→7g +937 gösterim/+57 views; ortalama izleme yükselmiş, CTR düşmüş. 193, eski ilk7g 21 uzun kanal medyanı 278'in %30,6 altında. 9dk hedef %40–50 APV ve %65–75 intro altında; kategori/süre/yüzey ve küçük örneklem unutulmamalı.
+
+| Trafik kaynağı (Since published) | Gösterim | TO % | Views | AVD |
+|---|---:|---:|---:|---:|
+| Browse features | 788 | 3,1 | 142 | 2:26 |
+| Suggested videos | 1128 | 1,3 | 27 | 2:53 |
+| YouTube search | 22 | 4,6 | 2 | 2:16 |
+| Kanal sayfaları | 83 | 7,2 | 8 | 5:55 |
+| Related Shorts | — | — | 4 | 1:34 |
+| Total | 2035 | 2,3 | 193 | 2:53 |
+
+Browse/Suggested/Search views %73,6/%14,0/%1,0. 48s→7g eş kapsamlı anlık kaynak gösterimi Browse 625→788 (+163), Suggested 412→1128 (+716), Search 15→22 (+7). Ek gösterim ağırlıklı Suggested; tıklama %1,7→%1,3, AVD 2:03→2:53 (9→27 view; az örnek). Browse %3,4→%3,1; AVD 2:05→2:26. Dağıtım sıfır değil, fakat genişlemenin etkinliği sınırlı.
+
+### Yeni / geri dönen ve abonelik — 24–30 Aralık (7 takvim günü, kesin 168s değil)
+
+| Segment | Gösterim | TO % | Views | AVD | WT payı % |
+|---|---:|---:|---:|---:|---:|
+| Yeni | 1371 | 1,2 | 82 | 1:39 | 16,4 |
+| Geri dönen | 542 | 5,4 | 106 | 3:03 | 69,8 |
+| Total | 2031 | 2,3 | 193 | 2:53 | 100 |
+
+118 gösterim ve 5 views segment satırlarında açıklanmıyor; sıfır ya da gruplara paylaştırma yok. 24–27 Aralık önceki işlenmiş kümülatif tabloya göre yeni gösterimler 1069→1371, TO %1,5→%1,2, AVD 1:36→1:39; geri dönen 494→542/%5,9→%5,4/3:09→3:03. Abonelik ayrımı aynı Custom: 103 abone view (%53,4), 90 abone dışı (%46,6; WT %24,4), AVD 3:28 vs 1:52. Yeni kitle/abone dışı aynı kavram değil. Abone dışı izlenme oranı 48s ayrı işlenmiş %46,9'a yakın; izleme süresi payı %18,8→%24,4 artmış, video sadece abonelere gösteriliyor denemez.
+
+Advanced retention (Since uploaded, işlenmiş 23–30 Aralık: 193 view, 82 yeni/106 dönen, APV %18,5/%34,0; prepublication tarihin varlığı nedeniyle kesin public saat penceresi değil, grafik paydası daha küçük olabilir). Hover yakın zaman noktaları:
+
+| Zaman | Yeni % | Geri dönen % |
+|---|---:|---:|
+| 0:11 | 75,0 | 76,1 |
+| 0:16 | 65,0 | 58,7 |
+| 0:27 | 65,0 | 58,7 |
+| 0:44 | 60,0 | 63,0 |
+| 1:00 | 50,0 | 60,9 |
+| 1:17 | 35,0 | 58,7 |
+| 1:27 | 35,0 | 56,5 |
+| 2:00 | 30,0 | 56,5 |
+
+İlk 0:27'ye kadar yeni kitle geri dönenlerden belirgin kötü değil; 0:44 (Gılgamış'ın kırlangıcı bölümü başı) →1:17 yeni −25 puan, dönen −4,3. Bu, hikâye değişiminde yeni izleyicinin bağlam/merak kaybetmesi hipotezi; düşük örneklem, zaman noktaları yaklaşık, nedensellik veya yanlış kitle kanıtı değil. Son Soru'daki 11–16s farklı bir risk; bütün açılışları aynı reçeteye zorlamama.
+
+### Shorts → uzun film tanısal gözlem
+
+24 Aralık 18:47 TSİ tarihli sohbet kaydında dört Short'a ana film Related Video olarak bağlandığı doğrulandı; hepsinin ayrı yayın anları/bağlantıya maruziyetleri farklı olabilir. Uzun film Studio Traffic source, Since published 24–31 Aralık (~7g22dk) **Related Shorts: 4 views, 1:34 AVD, 0,1 saat WT**; toplam 193 view içinde %2,1 (uzun film görüntüleme payı, dönüşüm oranı değil). Bağlama saati ile film başlangıcı arasında 47dk var; kaynak tablosu bu farkı ayrıştırmıyor. Related Shorts kaynağında klasik thumbnail imps/TO —, bu veriden belirli bir Short'un tıklaması, linki kaç kişinin gördüğü veya kişi sayısı çıkarılamaz. Ayrı Short ilk7g 1690 views ve işlenmiş tahmini 674 UV (~%95 yeni); farklı pencereler ve dört Short olduğu için bu paydalarla dönüşüm hesaplanmaz. Bir miktar dikey/Related Shorts kaynaklı erişim gerçek; anlamlı ölçek veya kitle transferi henüz kanıtlanmadı. Kaynak tanımları [Studio reach](https://support.google.com/youtube/answer/9314355), [related video](https://support.google.com/youtube/answer/14075157). 3 Ocak teşhisinde yeniden bağlama müdahalesi yapmadan değerlendirilir.
+
+**Bekleyen ölçümler:** Uzun ve Short Kırmızı Başlıklı Kız 7g tamamlandı. Medici 48s ve Kavalcı yayın doğrulaması bugün 20:15, Theodora 48s 1 Ocak 18:15; Medusa Short ilk7g 1 Ocak 12:15. Mevcut videolar, yayınlar, bağlantılar ve deneyler değiştirilmedi.
