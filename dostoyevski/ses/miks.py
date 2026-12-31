@@ -2,7 +2,7 @@
 Söz satır satır aynı düzeye gelir; yatak sözün altında en az PAY dB kalır (gerekirse yalnız o satırda iner). Sessizlik kaldırılmaz (loudnorm yok)."""
 import sys, os, wave, re, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D+'/../film'); from saat import Z, SONU
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D+'/../film'); from saat import Z, SONU, kel
 SR = 48000; HEDEF, TEPE, PAY, BOSLUK = -14., -1.2, 13., 2.
 def k_agirlik(x):                                                                          # BS.1770
     for b, a in (([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585]), ([1., -2., 1.], [1, -1.99004745483398, .99007225036621])): x = lfilter(b, a, x, axis=0)
@@ -22,13 +22,17 @@ def main(vo, fon, cik):
     K = np.convolve(K, np.ones(3)/3, 'same'); tt = (np.arange(n)+.5)/SR; v *= (10**(np.interp(tt, T, K-18.5-o)/20)).astype(np.float32)          # söz: −18,5 (tek kanal)
     e = guc(v); r_ = np.arange(-2, 3); e = L(np.convolve(e, np.ones(4)/4, 'same')); m = -18.5; ka = np.where((e > m-19) & (e < m-4), np.minimum((m-4-e)*.55, 5.), 0)             # cümle sonunda alçalan sözcük telefonda duyulsun: en çok 5 dB kalkar
     ka = np.convolve(ka, np.hanning(9)[1:-1]/np.hanning(9)[1:-1].sum(), 'same'); v *= (10**(np.interp(tt, T, ka)/20)).astype(np.float32)
+    fk = np.where((T > kel('I01', '"Hepiniz')-.1) & (T < Z['I01'][1]+.1), 6.5, 0); v *= (10**(np.interp(tt, T, np.convolve(fk, np.ones(5)/5, 'same'))/20)).astype(np.float32)             # fısıldanan tek cümle filmin düğümü: telefonda duyulsun
     pv = guc(np.stack([v, v], 1)*.7071); px = guc(X); G = np.zeros(len(px)); rap = []
     for i, (a, b) in Z.items():
         m = (T > a) & (T < b); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); d = min(0, s-PAY-y); G[(T > a-.15) & (T < b+.1)] = d; rap.append((s-y, i, d))
+    S_ = list(Z.items())
+    for (_, (a, b)), (_, (c, e_)) in zip(S_, S_[1:]):
+        if 0 < c-b < 2.4: m = (T >= b) & (T <= c); G[m] = np.interp(T[m], [b, c], [G[T < b][-1], G[T > c][0]])              # kısa arada yatak yerinde kalır
     ust = np.median([L(pv[(T > a) & (T < b)].mean()) for a, b in Z.values()])+BOSLUK; kp = np.convolve(px, np.ones(8)/8, 'same'); G = np.minimum(G, np.minimum(0, ust-L(kp)-0))                              # boşlukta sözden en çok BOSLUK dB yüksek
     ker = np.hanning(9)[1:-1]; G = np.convolve(np.pad(G, 3, 'edge'), ker/ker.sum(), 'valid'); X = X*(10**(np.interp(tt, T, G)/20)).astype(np.float32)[:, None]
     sb = butter(4, [300, 4000], 'bandpass', fs=SR, output='sos'); bg = lambda x: (sosfilt(sb, x, axis=0)**2).reshape(len(x), -1).mean(1)[:int(h*SR)*len(px)].reshape(-1, int(h*SR)).mean(1); vb, xb = (np.convolve(q, np.ones(5)/5, 'same') for q in (bg(v*np.float32(.7071)), bg(X)))   # sözcük sözcük: konuşma bandında üstünlük 10 dB'nin altına inerse yatak o hecede en çok 6 dB çekilir
-    ik = np.where(vb > np.percentile(vb[vb > 1e-7], 75)*.05, np.clip(10-10*np.log10(np.maximum(vb, 1e-12)/np.maximum(xb, 1e-10)), 0, 6), 0); ik = np.max([np.roll(ik, j) for j in range(-2, 4)], 0); ke = np.hanning(11)[1:-1]; ik = np.convolve(ik, ke/ke.sum(), 'same'); X = X*(10**(-np.interp(tt, T, ik)/20)).astype(np.float32)[:, None]
+    ik = np.where(vb > np.percentile(vb[vb > 1e-7], 75)*.05, np.clip(10-10*np.log10(np.maximum(vb, 1e-12)/np.maximum(xb, 1e-10)), 0, 6), 0); ik = np.max([np.roll(ik, j) for j in range(-2, 4)], 0); ke = np.hanning(21)[1:-1]; ik = np.convolve(ik, ke/ke.sum(), 'same'); X = X*(10**(-np.interp(tt, T, ik)/20)).astype(np.float32)[:, None]
     mix = X+v[:, None]*np.float32(.7071)
     k = HEDEF-L(guc(mix).mean())+1
     for _ in range(4):
