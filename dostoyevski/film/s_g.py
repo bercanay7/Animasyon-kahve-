@@ -152,15 +152,16 @@ MY = [(420, '1846'), (780, '1847'), (1140, '1848'), (1500, '1849')]
 def _mum_oda(b): b.boya(tum(), rgb('2c2238'), doku='kumas', aci=1.5, ton=(0, 0, 0, 900, rgb('1c1626'))); [b.altin(egri([(60+130*i, 60+120*j), (76+130*i, 40+120*j), (92+130*i, 60+120*j), (76+130*i, 84+120*j)], True), 1.6, .32) for j in range(7) for i in range(15)]; b.boya(dik(-60, 800, W+60, H+60), rgb('4a2c22'), h=8, kab=24, doku='tem', aci=.01, ton=(0, 800, 0, 1080, rgb('2a1812'))); b.altin(yol([(-60, 802), (W+60, 802)]), 3, .8)
 def dort_mum(t, S):
     """G18: dört yıl, dört mum. Her biri ötekinden önce biter."""
-    b = Lake(S); d = kel('G18', 'Ne oldu'); e = s1('G18'); kat(b, 'mum_oda', _mum_oda); no = []; dt = (e+.5-d)/4
+    b = Lake(S); d = kel('G18', 'Ne oldu'); e = s1('G18'); b.save(); b.tasi(0, -106); b.boya(dik(-60, 1080, W+60, 1300), rgb('3a2018'), h=3, kab=20, doku='tem', aci=.02); kat(b, 'mum_oda', _mum_oda);            # yıllar iki satır altyazının üstünde kalsın
+    no = []; dt = (e+.5-d)/4
     for j, (x, yy) in enumerate(MY):
         t0 = d+dt*j-.1; u = ln(t, t0, t0+dt); s_ = 1-sm(t, t0+dt-.12, t0+dt+.12); boy = lerp(200, 62, u**.85); yan = sm(t, t0-.5, t0) if j else 1.; b.isik(daire(x, 800-boy*1.9, 250, 230), (255, 160, 70), .20*s_, 90); b.sis(daire(x+6, 834, 110, 16), (10, 6, 10), .5, 10)
         if u > .05: b.boya(egri([(x-34-40*u, 822), (x-10, 806-8*u), (x+30+34*u, 820), (x+20+46*u, 834), (x-20, 838), (x-30-38*u, 834)]), rgb('e8cfa0'), h=5, kab=10, doku='duz')
         mum(b, x, 822, 1.9, t+j*1.7, boy, guc=max(.0, s_), samdan=False) if s_ > .02 else (b.save(), b.boya(egri([(x-30, 822, 's'), (x-28, 786), (x, 776), (x+28, 788), (x+30, 822, 's')]), rgb('d8b98a'), h=7, kab=20, doku='duz'), b.cizgi(yol([(x, 780), (x+3, 760)]), rgb('1a1210'), 5, .9), b.restore())
         w = ln(t, t0+dt, t0+dt+2.6)
         if 0 < w < 1: [b.sis(daire(x+4+34*math.sin(k*.5+t*1.6)*(k/16.), 754-26*k*min(1, w*2.4), 9+2.2*k), (196, 190, 214), .34*(1-w)*(1-k/17.), 8) for k in range(16)]
-        yazi(b, yy, x, 955, 84, 1., lerp(.25, 1., s_)); (no.append((x, 790-boy*1.9, 170, 720, (1.25*s_, .74*s_, .32*s_))) if s_ > .01 else None)
-    cer(b, t); return b, dict(key=(-.3, -.5, .8), kr=(.42, .38, .50), ort=(.26, .22, .32), noktalar=no, cila=.2, cx=1500, esik=.92, kos=.5)
+        yazi(b, yy, x, 955, 84, 1., lerp(.25, 1., s_)); (no.append((x, 684-boy*1.9, 170, 720, (1.25*s_, .74*s_, .32*s_))) if s_ > .01 else None)
+    b.restore(); cer(b, t); return b, dict(key=(-.3, -.5, .8), kr=(.42, .38, .50), ort=(.26, .22, .32), noktalar=no, cila=.2, cx=1500, esik=.92, kos=.5)
 CUVAL = rgb('7d766c')
 def cuval(b, katli=False):
     """Kaba, kül rengi çuval; ağzı bükülmüş, tepesi yuvarlak yığılır. (0,0) başın ortası."""
