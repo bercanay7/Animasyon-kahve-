@@ -516,3 +516,51 @@ Advanced retention (Since uploaded, işlenmiş 23–30 Aralık: 193 view, 82 yen
 24 Aralık 18:47 TSİ tarihli sohbet kaydında dört Short'a ana film Related Video olarak bağlandığı doğrulandı; hepsinin ayrı yayın anları/bağlantıya maruziyetleri farklı olabilir. Uzun film Studio Traffic source, Since published 24–31 Aralık (~7g22dk) **Related Shorts: 4 views, 1:34 AVD, 0,1 saat WT**; toplam 193 view içinde %2,1 (uzun film görüntüleme payı, dönüşüm oranı değil). Bağlama saati ile film başlangıcı arasında 47dk var; kaynak tablosu bu farkı ayrıştırmıyor. Related Shorts kaynağında klasik thumbnail imps/TO —, bu veriden belirli bir Short'un tıklaması, linki kaç kişinin gördüğü veya kişi sayısı çıkarılamaz. Ayrı Short ilk7g 1690 views ve işlenmiş tahmini 674 UV (~%95 yeni); farklı pencereler ve dört Short olduğu için bu paydalarla dönüşüm hesaplanmaz. Bir miktar dikey/Related Shorts kaynaklı erişim gerçek; anlamlı ölçek veya kitle transferi henüz kanıtlanmadı. Kaynak tanımları [Studio reach](https://support.google.com/youtube/answer/9314355), [related video](https://support.google.com/youtube/answer/14075157). 3 Ocak teşhisinde yeniden bağlama müdahalesi yapmadan değerlendirilir.
 
 **Bekleyen ölçümler:** Uzun ve Short Kırmızı Başlıklı Kız 7g tamamlandı. Medici 48s ve Kavalcı yayın doğrulaması bugün 20:15, Theodora 48s 1 Ocak 18:15; Medusa Short ilk7g 1 Ocak 12:15. Mevcut videolar, yayınlar, bağlantılar ve deneyler değiştirilmedi.
+
+
+## 31 Aralık 2026 — Yeni Medici 48s birikimli anlık ölçüm (20:19–20:22 TSİ)
+
+| Video (ID) | Yaş | Views | Gösterim | TO % | AVD | APV % | 0:30 % | Abone dışı (29–30 Aralık) | Browse / Suggested / Search (views %) | A/B | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+| Fatih Sultan Mehmed ve İstanbul'a Kaçan Katil (GX3PU-BoRGs) | ~48s19dk | 115 | 3260 | 0,6 | 5:29 | ~28,3 | 53,3 | %44,8 views, %17,1 WT | 80,0 / 11,3 / 1,7 | 3 varyant, sürüyor | Tarih | İktidar, etik |
+
+Kaynak: Studio Since published Advanced Traffic source Total. Overview 29 Aralık 20:00 TSİ gerçek yayın başlangıcı, 31 Aralık 20:19 TSİ 115 views, 3,5 saat WT, +0 abone; kayan 48h 110 views ilk 48s değildir. Engagement ~20:21 TSİ 3 beğeni, 0 paylaşım; ayrı işlenmiş retention 6:02/%31,2, intro %53,3 (kümülatif AVD 5:29 üzerinden APV yaklaşık %28,3). Audience 18 tahmini tekil izleyici, son iki gün işleme taralı, canlı 115 view ile bölme yok; Watch behavior yetersiz veri. A/B üç başlık/kapak Running, Notices —, public doğrulandı. 24s önceki kesin 1639/87/%0,7/5:00 → 48s19dk 3260/115/%0,6/5:29; +1621 gösterim/+28 views (işleme farkı olabilir). İlk gün eş kapsamlı anlık 1651→3260 (+1609). İlk 48 saatte öneri dağıtımı durmuş değil, tıklama/intro zayıf; süreye göre AVD değerlendirilmelidir. Önceki tarih ve Medici eski sürüm ayrımı korunuyor.
+
+| Trafik kaynağı | ~24s23dk gösterim | ~48s19dk gösterim | Δ | TO % | Views | AVD |
+|---|---:|---:|---:|---:|---:|---:|
+| Browse features | 352 | 428 | +76 | 2,8 | 92 | 5:26 |
+| Suggested videos | 1280 | 2797 | +1517 | 0,3 | 13 | 3:44 |
+| YouTube search | 14 | 18 | +4 | 0 | 2 | — |
+| Total | 1651 | 3260 | +1609 | 0,6 | 115 | 5:29 |
+
+Suggested gösterim payı %85,8 (önceki %77,5); +1517 ek gösterim, +5 Suggested view, %0,2→%0,3 TO. Browse +76 gösterim ve +20 views, %2,3→%2,8 TO; Suggested'dan görece yüksek. Kaynak bazında views ve impression kaynaklı tıklama aynı sayı değil. Reach kartı ayrı işlenmiş huni ~2,5K gösterim/%0,6/15 engaged views from impressions/4:58/1,2 saat WT; yuvarlak ~1,7 sn/gösterim, gerçek öneri puanı değil. Content suggesting this video kartındaki tıklanmış önerilerde dizi, Aykız ve İstanbul'un Fethi gibi farklı bağlamlar; tüm gösterim yerleşimleri veya yanlış kitle kanıtı değil. 13 view küçük örnek. WT ve views×AVD ham değerleri işlem/yuvarlama farkları taşıyabiliyor.
+
+### Yeni / geri dönen kitle (Custom 29–30 Aralık, ilk iki takvim günü, kesin 48s değil)
+
+| Segment | Gösterim | TO % | Views | AVD | WT payı % |
+|---|---:|---:|---:|---:|---:|
+| Yeni | 2260 | 0,4 | 32 | 3:03 | 9,9 |
+| Geri dönen | 301 | 2,3 | 43 | 6:16 | 42,2 |
+| Total | 2561 | 0,6 | 105 | 6:14 | 100 |
+
+Yeni kitle gösterim payı %88,2, 30 view sınıflandırılmış segmentlerde açıklanmıyor; yeni kitle ile abone dışı farklı kavram. Aynı işlenmiş 29–30 Aralık Subscription status: abone 58 view (%55,2), 8:03 AVD ve %82,9 WT; abone dışı 47 view (%44,8), 2:56 AVD ve %17,1 WT. Cem Sultan ilk iki takvim günü yeni 876 gösterim/%0,8/3:42, dönen 199/%6,5/5:07; Medici yeni kitlede daha fazla gösterim, daha düşük tıklama ve AVD; içerik süreleri/talep farklı, her iki videoda az örnek ve kitle/kapak/konu karışan etkiler. Truva/Şahmeran'ın ilk 48s gösterimlerine göre Medici daha geniş test alıyor; bu veriler tek başına kanal genelinde ceza iddiasını desteklemez, platform içi dağıtım nedeni kesin değil.
+
+### Kalıcılık — ayrı işlenmiş grafik
+
+Advanced Audience retention, Since uploaded 27–30 Aralık (kesin public saat kapsamı değil), 106 view, 6:02/%31,2. Geri dönen segment 44 view, 5:50/%30,2; yeni segment çizgisi ve değerleri —. Hover yakın zaman etiketleri:
+
+| Zaman | Tüm izleyiciler % | Geri dönen % |
+|---|---:|---:|
+| 0:23 | 60 | 64,3 |
+| 0:35 | 50 | — |
+| 0:47 | 50 | 50 |
+| 0:59 | 45 | 50 |
+| 1:10 | 45 | — |
+| 1:34 | 45 | 50 |
+| 6:39 | 25 | 28,6 |
+| 6:50 | 25 | 28,6 |
+| 7:14 | 25 | 28,6 |
+
+0:45 vaat çevresinde ilk yarım dakikanın ardından düşüş yavaşlıyor; 0:47→0:59 5 puan, 1:02 civarı ani ek kırılma yok; 6:55 ana konuya geçiş çevresinde her iki görülebilir eğri düz. Bu nedenle tahmin edilen 6:55 düşüşü şu an desteklenmiyor. İlk 30s %53,3 hedef altı, yeni segment özelinde kesin düşüş konumu bilinmiyor. Yeni kitle retention işlenirse 7g tekrar. Yeni/geri dönen kalıcılık verisi ayrı zaman ve payda. Hiçbir başlık/kapak değiştirilmedi.
+
+**Yayın ve bekleyen ölçümler:** Fareli Köyün Kavalcısı (y8w0XqHUXxc, 4:43) 31 Aralık 20:00 TSİ public, HD, A/B running, Notices —, Türkçe altyazı doğrulandı; sabit yorum ayrı görevde doğrulandı. İlk48s 2 Ocak 20:15, 7g 7 Ocak 20:15. Medici 48s tamamlandı, 7g 5 Ocak 20:15. Medusa Short 1 Ocak 12:15 ilk7g, Theodora 1 Ocak 18:15 48s; yeni eklenen planlı yayın 20 Ocak 18:00, gerçek public sonrası 22 Ocak 18:15 48s, 27 Ocak 18:15 7g. Özel taslağın ID veya metrikleri yazılmadı. Filozoflar ve diğer takvim değişmedi; Shorts listesinde son yayın 25 Aralık Medusa, özel Pandora/Orfeus hariç tutuldu.
