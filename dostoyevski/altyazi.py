@@ -34,7 +34,7 @@ def parcala(m):
         else: O.append((a, e))
     return O
 # elle bölünen cümleler: ekran | ekran, satır / satır
-ELLE = {}
+ELLE = {'E04': 'Bir sabah hanım yolda|bir mektup düşürmüş, bir aşk mektubu.|Başkası bulsa, vay hâline.|Çocuk bulmuş.'}          # tek satır: yerdeki mektup görünsün
 RAKAM = set('üç yüz iki'.split()); _I = None
 def tirnak(x): return re.sub(r'"([^"]*)"', '“\\1”', x)
 ts = lambda t: (lambda q: f'{q//3600000:02d}:{q//60000 % 60:02d}:{q//1000 % 60:02d},{q % 1000:03d}')(int(round(max(0, t)*1000)))

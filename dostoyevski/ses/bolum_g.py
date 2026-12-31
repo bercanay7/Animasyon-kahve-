@@ -52,7 +52,7 @@ def son_dakika(o):
     """Söz de eşlik de yok: her şeyin kendi sesi ve tek notası. Notalar sönmez, üst üste biner."""
     G = lambda s: o+T0+s; A = list(zip(NOTA, SON_)); c = [G(s) for _, s in A]
     for i, (ad, s) in enumerate(A):
-        t = G(s)+.35; kutu(NOTA[ad], t, .22, -.2+.06*i, 1., 5.); kutu(mid(NOTA[ad])-12, t+.02, .10, .1, 1., 5.); yayli(mid(NOTA[ad])-12, t+.1, G(300.2)-t-.5, .013+.0015*i, -.6+.17*i, atak=2.4, birak=.25, parlak=.8)
+        t = G(s)+.35; g_ = (.10, .12, .14, .16, .175, .19, .205, .22)[i]; kutu(NOTA[ad], t, g_, -.2+.06*i, 1., 5.); kutu(mid(NOTA[ad])-12, t+.02, g_*.45, .1, 1., 5.); yayli(mid(NOTA[ad])-12, t+.1, G(300.2)-t-.5, .013+.0015*i, -.6+.17*i, atak=2.4, birak=.25, parlak=.8)
     [yayli(n, G(a), 300.-a, g, p, atak=4., birak=.25) for n, a, g, p in (('F2', 267, .03, -.3), ('C3', 279, .028, .3), ('F3', 285, .026, 0))]
     can(c[0]+1.4, .035, 'A3', .3, 7.); fis(c[1]+.2, 5., .030, -.4, 200, 1300, 1.); tane_s(c[2]+1.1, .05); nefes_s(c[2]+2.8, .05, -.1, 1.8)
     [kus(c[3]+a, .055, p, n) for a, p, n in ((.5, -.4, 2), (2.0, -.1, 3), (3.9, .3, 2))]; [cekic(c[3]+.88+1.28*i, .022, -.3+.3*i) for i in range(2)]; kumas(c[3]+3.7, .4, .03, .2); kanat_s(c[3]+4.9, .9, .046, .5, y=.75); kanat_s(c[0]+2.1, 1.0, .026, .3, y=.9); fis(c[0]+3.2, 1.3, .03, .2, 400, 2200, .6); kanat_s(c[0]+5.6, .9, .024, -.3, y=.9); [kanat_s(c[1]+1.1+.5*i, .5, .016, -.6+.2*i, 6, .8) for i in range(7)]; [kutu(n_, c[2]+4.9+.13*i, .035, .1, .9, 2.) for i, n_ in enumerate(('C7', 'F6'))]; ruzgar(c[4], 6, .03, 500, 1800, 95); [kumas(c[4]+.8+1.21*i, .4, .022, .2) for i in range(4)]; nefes_s(c[4]+1.7, .035, .25, .7); nefes_s(c[4]+3.6, .035, .2)

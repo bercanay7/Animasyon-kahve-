@@ -81,7 +81,7 @@ def hac_yakin(t, S):
     b = Lake(S); a = kel('F07', 'Hepsi'); e = sm(t, kel('F07', 'eğilip')-.25, kel('F07', 'haçı')+.15)*(1-.75*sm(t, s1('F07')+.15, s1('F07')+.9)); q = 3*math.sin(t*1.5); arka_s(b, t, 1150, 520, 1.9+.03*(t-a), kub=-900); X, Y = 1250, 420+q
     gbust(b, 1790, 470-q, 1.5, -1, ten=KISI['durov']['ten'], uz=800); bas_(b, 1784, 474-q, 1.5, -1, .04, 'durov', golge=.45, goz=.7*goz_kirp(t, 51), bak=(.8, .35), kas=.4)
     gbust(b, X-24*e, Y+52*e, 1.74, -1, ten=KISI['spes']['ten'], uz=900, a=-.05*e); bas_(b, X-30-104*e, Y+4+116*e, 1.74, -1, .02+.30*e, 'spes', golge=.35, goz=lerp(.85, .06, sm(e, .15, .8))*goz_kirp(t, 27), bak=(.75, .55), kas=.25+.3*e, gul=0.)
-    hx, hy = 640+36*sm(t, a-.6, a+.5)+66*e+3*math.sin(t*1.1), 905-26*e+3*math.sin(t*1.7); cx_, cy_ = hx+92, hy-196; b.sis(daire(cx_+16, cy_+40, 110, 170), (14, 12, 30), .35, 40)
+    hx, hy = 640+36*sm(t, a-.6, a+.5)+164*e+3*math.sin(t*1.1), 905-26*e+3*math.sin(t*1.7); cx_, cy_ = hx+92, hy-196; b.sis(daire(cx_+16, cy_+40, 110, 170), (14, 12, 30), .35, 40)
     kol(b, [(-260, 1160), (120, 1130), (hx-60, hy+26)], 330, 230, rgb('241f2c'), None, 1., tohum=5)
     for P_, w_ in (([(cx_, cy_-128), (cx_, cy_+190)], 25), ([(cx_-70, cy_-48), (cx_+70, cy_-48)], 23), ([(cx_-34, cy_+44), (cx_+34, cy_+62)], 17)): b.altin(kalem(P_, w_, w_), dolu=True, h=9)
     el(b, hx-30, hy+22, -.10, 2.35, 1, 'tut', KISI['rah']['ten']); kar_yag(b, t, 70, 39, 60, (2, 6), -30, .9); cerceve(b); return b, dict(ASKER_L)

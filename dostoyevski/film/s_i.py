@@ -104,10 +104,10 @@ def oyun_atli(b):
 def ayni_sabah(t, S):
     """I05: masadaki meydandan kendini, atlı oyuncağı kaldırır; ışıkta çevirir, atlı direğe döner; onu kendi yerine diker."""
     b = Lake(S); a = s0('I05'); hy = kel('I05', 'O hayatla'); s_ = kel('I05', 'bu sabahı'); kon = kel('I05', 'kurdu'); e = s1('I05'); tut_ = a+.75; X = 1446; ac = sm(t, tut_+.1, tut_+1.7); gr = sm(t, s_-.7, kon-.1); z = lerp(lerp(1.95, 1.36, ac), 1.12, gr)+.06*sm(t, kon, e+.8); cx, cy = lerp(lerp(1392, 1238, ac), 1100, gr), lerp(lerp(796, 500, ac), 552, gr); b.save(); kamera(b, cx, cy, z); kat(b, 'calisma', _calisma, 1.7); YC = 322+3*math.sin(t*1.3); ge = sm(t, kon+.4, kon+1.4); XC = 1130-30*ge
-    hx, h_ = yurut(t, [(a-.6, X+180, 716, 0), (tut_, X+26, 800, 0), (tut_+.12, X+26, 800, 0), (hy-.3, X-34, 486, 0), (s_-.5, X-38, 492, 0), (kon, X+26, 838, 26), (kon+.4, X+26, 836, 0), (kon+1.4, X+90, 834, 30)]); d_ = math.pi*sm(t, hy+.1, kel('I05', 'yirmi')+1.); dir = math.cos(d_) < 0; kal = sm(t, tut_, hy-.3)*(1-sm(t, s_-.5, kon)); tasi = tut_ <= t < kon
+    hx, h_ = yurut(t, [(a-.6, X+180, 716, 0), (tut_, X+26, 800, 0), (tut_+.12, X+26, 800, 0), (hy-.3, X+24, 428, 0), (s_-.5, X+20, 434, 0), (kon, X+26, 838, 26), (kon+.4, X+26, 836, 0), (kon+1.4, X+90, 834, 30)]); d_ = math.pi*sm(t, hy+.1, kel('I05', 'yirmi')+1.); dir = math.cos(d_) < 0; kal = sm(t, tut_, hy-.3)*(1-sm(t, s_-.5, kon)); tasi = tut_ <= t < kon
     car_(b, XC, YC, 1.30, t, a=.13-.12*kal-.05*ge, bak=(lerp(.75, .95, kal), lerp(.75, .22, kal)), goz=(.6+.22*kal+.06*ge)*goz_kirp(t, 71), kas=-.1+.25*kal); kat(b, 'masa_c', _masa_c, 1.7); mum(b, 1806, 900, 1.05, t, boy=130); oyuncak(b, t, .70, sm(t, s_, e), dk=(1, 1, float(t >= kon))); car_kol(b, XC, YC, 1.30, -1, XC-372, 800, XC-300, 884, 'gevsek', 5, ela=.35)
     ox, oy = (hx-26, h_+30) if tasi else (X, 830); b.sis(daire(X+6, 978, 46 if t < kon-.02 and not tasi else 14, 6), (0, 0, 0), .5*(1-kal), 4)
-    ex, ey, bx, by, poz = lerp(hx+120, 1560, kal), lerp(748, 838, kal), hx+34, h_-8, 'tut' if tut_-.12 < t < kon+.42 else 'gevsek'
+    ex, ey, bx, by, poz = lerp(hx+120, 1628, kal), lerp(748, 842, kal), hx+34, h_-8, 'tut' if tut_-.12 < t < kon+.42 else 'gevsek'
     def nesne():
         b.save(); b.tasi(ox, oy); b.don(.05*math.sin(t*2.1)*kal); b.olc(max(.06, abs(math.cos(d_))), 1.)
         if dir: b.boya(dik(-7, -12, 7, 112, 3), rgb('5a4038'), h=6, kab=7, doku='tem', aci=1.5)
