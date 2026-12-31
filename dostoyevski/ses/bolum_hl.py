@@ -23,6 +23,7 @@ def j_(o):
         for i, (n, d) in enumerate(E):
             q = .40*(1+.09*np.sin(k_*.9)+(.22 if d >= 2 else 0)); g = (.085 if t < S_ else .125)*(1+.16*np.sin(k_*.55)); k_ += 1
             if t < e+.2: cello(mid(n)-22, t, d*q*.86, g*(.8 if t > e-.8 else 1), .30*np.sin((t-a)*1.1), .62, .075 if d < 2 else .11); t += d*q
+    akor(('F2', 'C3', 'A3'), e-.2, 1.8, .034, atak=.7, birak=2.4)                         # şarkı bıçak gibi kesilmesin: son ses taş odada söner
     T_ = np.arange(a-1.2, e+.3, .01); w_ = ((T_-a+1.2)/5.2) % 2; u_ = np.where(w_ < 1, w_, 2-w_); fz = np.abs(np.gradient(765-365*np.cos(np.pi*u_)))/52; f_ = np.cumsum(fz)//np.pi      # adımlar görüntüdeki ayaktan
     for i in np.nonzero(np.diff(f_) > 0)[0]: adim_tas(T_[i], .05+.02*rg.random(), .5*np.sin((T_[i]-a)*1.1), .8)
     S = o+kel('J01', 'bağıra'); kus(S+.5, .028, .5, 2); kus(S+2.3, .024, .5, 3); isaret('serce', S+.6, .08)
