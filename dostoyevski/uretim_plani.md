@@ -135,3 +135,14 @@ Neon'un her iddiası karede ya da ölçümde sınandı.
 - **Üst üste binen olaylar:** 11:38–12:54 ve 14:02–14:40'ta cümle araları açıldı (I02–I06, K02–K04; toplam +5,8 sn). Kullanıcının Medici'deki yorgunluğunun nedeni tam buydu. Süre 18:15; üç yüz saniye değişmedi.
 - **Ses:** cümle sonundaki yüklemler ortalamanın 8–15 dB altına düşüyordu; `miks.py` sözcük sözcük en çok 5 dB kaldırıyor. İki kişinin aynı anda mırıldanması yarıya indi. Hücredeki şarkı bıçak gibi kesilmiyor, son sesi odada sönüyor.
 - **Geçilenler:** arabaya kimsenin binmemesi (uzak kapıdan biniyorlar, camda beliriyorlar), sarılmadaki yeşil kol (iki kol da kahverengi), çözülmeyen ipler (düşüyorlar), trampetin sözü bastırması (ölçümde söz önde), kapanıştaki abone çağrısı (kullanıcının isteği).
+
+### Onuncu tur: bütün film ikinci kez, sesiyle (31 Aralık)
+Neon hikâyeyi ve son düşünceyi eksiksiz anlattı; bağ kurduğu iki kişi yine Dostoyevski ve Mombelli. Yaklaşık yüz iddianın karede ya da ölçümde tutanları düzeltildi:
+- **Yüz sözü tutmuyordu:** "heyecanla" ve "alaycı alaycı gülümsedi" denirken iki yüz de durgundu. Gülüş artık ağız kenarını daha çok kaldırıyor, bıyığın ucu da kalkıyor, gülerken hüzünlü kaş düzeliyor (`yuz.py`, bütün filme yarar).
+- **"Arı, çarın masasındaydı"** derken arı omuz hizasındaydı; masaya, oyuncakların yanına konuyor.
+- **Yetişen romanın adı hiç geçmiyordu:** ikisi sicimli desteyi tutuyor, etikette altınla "Kumarbaz". Söz değişmedi, kredi harcanmadı; birkaç dakika sonraki rulet de böylece yerini buluyor.
+- **Direkler küçük boyda şapka gibi okunuyordu** (başın tam arkasında, baş kadar genişti): bir buçuk kat genişledi. · Eldiven camda daha geniş sallanıyor. · Beş madalyonun durgun sekiz saniyesinde "hepsi bir daha geçti" denince ışık birinden ötekine geçiyor. · Dört mumun yılları altyazının üstüne alındı.
+- **Ses:** trampetin ve kişnemenin sözü bastırdığı iddiası ölçümde tutmadı. Ama aynı ölçüm başka yerlerde müziğin sözcüklere fazla yaklaştığını gösterdi: konuşma bandında 0,2 saniyelik pencerelerin en kötü %5'inde üstünlük 2 dB idi. `miks.py` o hecelerde yatağı en çok 6 dB çekiyor, şimdi 7,6 dB.
+- **Durgun iki yer:** kapı önü ve iki mektup sahnesinde sallanan dal gölgesi; donuk kare taraması temiz.
+- **Kapak A'nın yazısı "5 DAKİKA KALDI"dan "SIRA ONDA"ya döndü:** başlık zaten beş dakikayı söylüyor, kapak onu yinelemesin, yeni soru sorsun.
+- **Geçilenler:** yoktan beliren başlıklar (askerin elinde), çözülmeyen ipler (ayaklarına düşüyor), sözsüz dakikanın uzunluğu ve beş dakikanın bekleyişleri (filmin oyunu), kol ve omuz çiziminin kukla gibi durması (üslup; en zayıf yer olarak geriye bakışta yazılı), kapanıştaki abone çağrısı (kullanıcının isteği).

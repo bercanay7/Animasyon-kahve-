@@ -29,7 +29,7 @@ Bölümler
 
 Kaynaklar
 Dostoyevski'nin mektupları: 27 Ağustos 1849, 22 Aralık 1849 ve 1854 (rvb.ru)
-F. M. Dostoyevski, Küçük Kahraman (1849) ve Budala (1868)
+F. M. Dostoyevski, Küçük Kahraman (1849), Kumarbaz (1866) ve Budala (1868)
 F. M. Dostoyevski, Bir Yazarın Günlüğü, 1873, Ocak 1876, Ocak 1877
 D. D. Ahşarumov, Bir Petraşevskicinin Notları (o sabah meydandaydı)
 Orest Miller, Yaşamöyküsü İçin Belgeler, 1883 (Dostoyevski, Speşnev, Mombelli ve Kaşkin'den dinledikleri)

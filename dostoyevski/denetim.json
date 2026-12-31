@@ -1,6 +1,26 @@
 {
   "srt": "dostoyevski.tr.srt",
-  "kapaklar": ["kapak/kapak_A.jpg", "kapak/kapak_B.jpg", "kapak/kapak_C.jpg"],
-  "basliklar": ["Dostoyevski'nin Son Beş Dakikası", "Dostoyevski O Gün Ne Söz Verdi?", "22 Aralık 1849: Dostoyevski'nin İdam Sabahı"],
-  "kapak_yazilari": ["SIRA ONDA", "SÖZÜNÜ TUTTU MU?", "BİRİ BİLİYORDU"]
+  "kapaklar": [
+    "kapak/kapak_A.jpg",
+    "kapak/kapak_B.jpg",
+    "kapak/kapak_C.jpg"
+  ],
+  "basliklar": [
+    "Dostoyevski'nin Son Beş Dakikası",
+    "Dostoyevski O Gün Ne Söz Verdi?",
+    "22 Aralık 1849: Dostoyevski'nin İdam Sabahı"
+  ],
+  "kapak_yazilari": [
+    "SIRA ONDA",
+    "SÖZÜNÜ TUTTU MU?",
+    "BİRİ BİLİYORDU"
+  ],
+  "sapmalar": {
+    "video_bicim": "60 kare bilerek: kullanıcı 60 kareyi 22 Aralık isteğinde seçmişti; çerçevede yürüyen ışık noktası ve kar 60 karede akıcı (uretim_plani.md)",
+    "konusmasiz_ses": "sözsüz yerler filmin oyunu: 10:10-10:55 (yaklaşık elli saniye, sözsüz dakika), 6:37, 7:05 ve 7:32 dolayındaki bekleyişler beş dakikanın gerçek süresi; son on saniye kapanış kartı"
+  },
+  "alt_bant": {
+    "durum": "GEÇTİ",
+    "kanit": "31 Aralık: 283 altyazının her biri kendi karesinin üstüne basılıp bakıldı. Örtülen tek yazı dört mumun altındaki yıllardı (9:32), rakamlar altyazının üstüne alındı. Hiçbir yüz, ad ya da rakam örtülmüyor; kutunun ve iki madalyonun alt kenarına değen üç satır (16:45, 17:03, 17:45) önemli bir şeyi kapatmıyor."
+  }
 }
