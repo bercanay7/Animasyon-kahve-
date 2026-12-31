@@ -17,10 +17,14 @@ def esle(q, w):
     for s in SOZ[q].split(): n = len(SAY.get(s, s).split()); o.append([s, w[i][1], w[i+n-1][2]]); i += n
     assert i == len(w), (q, i, len(w)); return o
 def sessiz(x, a, b):
-    """İki sözcük arasındaki en sessiz an. Kesim buradan yapılır: ortadan kesince son ünsüz sonraki satırın başına düşüyordu (“gönderdile … r”)."""
-    n = int(.02*SR); L = np.arange(int(max(0, a)*SR), max(int(max(0, a)*SR)+1, int(b*SR)-n), 240); E = np.array([(x[i:i+n]**2).mean() for i in L]); i = L[np.where(E <= max(E.min()*1.5, 1e-7))[0]]; k = 1
-    while k < len(i) and i[k]-i[k-1] <= 240: k += 1
-    return (i[:k][k//2]+n/2)/SR          # ilk sessizliğin ortası
+    """İki sözcük arasındaki EN UZUN sessizliğin ortası; kesim buradan yapılır. İlk sessizlik alınınca "gitti"nin iki t'si arasından kesiyordu ("git … ti")."""
+    n = int(.02*SR); L = np.arange(int(max(0, a)*SR), max(int(max(0, a)*SR)+1, int(b*SR)-n), 240); E = np.array([(x[i:i+n]**2).mean() for i in L]); V = E <= max(E.min()*4, 1e-6); en = (0, int(E.argmin()), int(E.argmin())); i = 0
+    while i < len(V):
+        j = i
+        while j < len(V) and V[j]: j += 1
+        if j-i > en[0]: en = (j-i, i, j-1)
+        i = j+1
+    return (L[(en[1]+en[2])//2]+n/2)/SR
 def giris(x, a, b):
     """Kaydın başındaki tıkırtıyı atlar: 60 ms süren ilk sesin başı."""
     n = 240; E = [np.sqrt((x[i:i+n]**2).mean()) > .0025 for i in range(int(a*SR), int((b+.6)*SR), n)]; return next((a+i*n/SR for i in range(len(E)-12) if all(E[i:i+12])), a)

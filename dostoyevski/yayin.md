@@ -1,6 +1,6 @@
 # Dostoyevski'nin son beş dakikası: yayın paketi
 
-> **Taslak (30 Aralık).** Bölüm dakikaları ve süre, seslendirme bitince gerçek saatten yazılacak. "İzledikten sonra oku" ve "Yorumlarda sorulursa" filmin oyununu açık eder.
+> Süre 18:09. "İzledikten sonra oku" ve "Yorumlarda sorulursa" filmin oyununu açık eder; önce filmi izle.
 
 ## Başlık
 - **Asıl:** Dostoyevski'nin Son Beş Dakikası (kapak A ile)
@@ -13,7 +13,19 @@
 O beş dakikayı bu filmde gerçekten beş dakika olarak bulacaksın. Saatine bakabilirsin.
 
 Bölümler
-(seslendirmeden sonra)
+0:00 Siyah kutu
+0:45 Kalede bir hücre
+1:33 Erken çalınan kapı
+2:39 Meydan
+3:29 Hücrede yazılan öykü
+4:27 Hüküm
+5:55 Beş dakika
+10:55 Trampet
+11:37 Perdenin arkası
+12:54 Kardeşe mektup
+14:02 Anna'nın defteri
+15:30 Budala
+16:41 Kutunun içi
 
 Kaynaklar
 Dostoyevski'nin mektupları: 27 Ağustos 1849, 22 Aralık 1849 ve 1854 (rvb.ru)
@@ -70,5 +82,5 @@ dostoyevski, fyodor dostoyevski, budala, petraşevski, 1849, petersburg, rus ede
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil**.
 4. Daha fazla göster: "Yapay zeka kullanımı": **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → verdiğim dosya. Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: (dakikalar seslendirmeden sonra) **Abone ol** ve **Video** ("İzleyiciye en uygun"), kapanış resminin sağındaki gece göğüne.
+6. Bitiş ekranı: 17:55 ile 18:09 arası. **Abone ol** ve **Video** ("İzleyiciye en uygun"), kapanış resminin sağındaki gece göğüne.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

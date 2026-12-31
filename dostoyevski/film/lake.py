@@ -61,6 +61,7 @@ class Lake:
         s.S, s.w, s.h = S, w, h; s.q = q = (max(1, int(round(w*S))), max(1, int(round(h*S)))); I = lambda ct: skia.Surface.MakeRaster(skia.ImageInfo.Make(*q, ct, skia.kPremul_AlphaType))
         s.yu = [I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_F16_ColorType), I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_8888_ColorType), I(skia.kRGBA_8888_ColorType)]; s.k = [y.getCanvas() for y in s.yu]; s.C, s.H, s.A, s.E, s.D = s.k
         for c in s.k: c.clear(0); c.scale(S, S)
+        s.dolu = [True]*5 if saydam else [True, True, False, False, False]                      # A, E, D tuvali hâlâ simsiyahsa üstüne siyah basılmaz (kare aynı, süre kısa)
         s.yak = YAK['z'] if YAK['z'] and not saydam and (w, h) == (W, H) else None
         if s.yak: z, x, y = s.yak; [(c.translate(x, y), c.scale(z, z), c.translate(-x, -y)) for c in s.k]
         if not saydam: s.C.clear(renk(LAKE)); [c.clear(skia.ColorBLACK) for c in (s.A, s.E, s.D)]
@@ -75,7 +76,7 @@ class Lake:
     def sabit(s): [c.setMatrix(skia.Matrix.Scale(s.S, s.S)) for c in s.k]
     def olcek(s): m = s.C.getTotalMatrix(); return math.sqrt(abs(m.getScaleX()*m.getScaleY()-m.getSkewX()*m.getSkewY()))/s.S
     def _duz(s, p, a):                                                                      # boya altındaki altın çizgiyi ve ışığı örter
-        if s.ort: q = _p(Color=skia.Color(0, 0, 0, int(255*a))); [c.drawPath(p, q) for c in (s.A, s.E, s.D)]
+        if s.ort: q = _p(Color=skia.Color(0, 0, 0, int(255*a))); [s.k[n].drawPath(p, q) for n in (2, 3, 4) if s.dolu[n]]
     ort = True
     # ---- boya
     def boya(s, p, col, a=1., doku='tem', aci=0., ol=1., ton=None, blur=0., h=0., kab=0., kay=(0., 0.), dok=1., yum=False):
@@ -108,21 +109,23 @@ class Lake:
         if kirp is not None: s.H.restore()
     def cizgi(s, p, col, w=2., a=1., h=.35):
         """Fırça çizgisi (boya)."""
-        z = s.olcek(); s.C.drawPath(p, kalemle(_p(Color=renk(col, a)), w)); q = kalemle(_p(Color=skia.Color(0, 0, 0, int(255*a))), w); (s.A.drawPath(p, q) if s.ort else None)
+        z = s.olcek(); s.C.drawPath(p, kalemle(_p(Color=renk(col, a)), w)); q = kalemle(_p(Color=skia.Color(0, 0, 0, int(255*a))), w); (s.A.drawPath(p, q) if s.ort and s.dolu[2] else None)
         if h: q = kalemle(_p(BlendMode=ART, MaskFilter=bul(max(.4, w*.3))), w); q.setColor4f(_c4(h*z/HU*a*2, 0, 0, 1)); s.H.drawPath(p, q)
     def altin(s, p, w=1.6, a=1., dolu=False, h=.6):
         """Varak çizgi (ya da dolu yüzey): boyanın üstünde metal."""
-        z = s.olcek(); q = _p(Color=skia.Color(255, 0, 0, int(255*a))); (None if dolu else kalemle(q, w)); s.A.drawPath(p, q)
+        s.dolu[2] = True; z = s.olcek(); q = _p(Color=skia.Color(255, 0, 0, int(255*a))); (None if dolu else kalemle(q, w)); s.A.drawPath(p, q)
         if h: q = _p(BlendMode=ART); (q.setMaskFilter(bul(1.2, KIC)) if dolu else kalemle(q, w)); q.setColor4f(_c4(h*z/HU*a, 0, 0, 1)); s.H.drawPath(p, q)
     def isik(s, p, col, a=1., blur=0.):
-        q = _p(Color=renk(col, a), BlendMode=ART); (q.setMaskFilter(bul(blur)) if blur else None); s.E.drawPath(p, q)
+        s.dolu[3] = True; q = _p(Color=renk(col, a), BlendMode=ART); (q.setMaskFilter(bul(blur)) if blur else None); s.E.drawPath(p, q)
     def incelt(s, p, a=1., blur=20.):
         """Bu yerde boya incelir, altından varak görünür."""
-        s.D.drawPath(p, _p(Color=skia.Color(int(255*a), 0, 0, 255), BlendMode=ART, MaskFilter=bul(blur)))
+        s.dolu[4] = True; s.D.drawPath(p, _p(Color=skia.Color(int(255*a), 0, 0, 255), BlendMode=ART, MaskFilter=bul(blur)))
     def koy(s, im, x=0., y=0., S=1., a=1.):
-        for c, i in zip(s.k, im):
+        for n, (c, i) in enumerate(zip(s.k, im)):
             if i is None: continue
-            i, ox, oy, duz = i if isinstance(i, tuple) else (i, 0, 0, None)
+            i, ox, oy, duz, siyah = i if isinstance(i, tuple) else (i, 0, 0, None, False)
+            if siyah and not s.dolu[n]: continue
+            if not siyah: s.dolu[n] = True
             c.save(); c.translate(x, y); c.scale(1/S, 1/S)
             if duz is not None: c.drawRect(skia.Rect.MakeXYWH(ox, oy, *i), _p(Color=skia.Color(*duz), Alphaf=a*duz[3]/255))
             else: c.drawImage(i, ox, oy, SO, skia.Paint(Alphaf=a))
@@ -134,8 +137,8 @@ class Lake:
             g = d[..., 3] > 0; X = np.flatnonzero(g.any(0)); Y = np.flatnonzero(g.any(1))
             if not len(X): o.append(None); continue
             x0, x1, y0, y1 = max(0, X[0]-1), min(g.shape[1], X[-1]+2), max(0, Y[0]-1), min(g.shape[0], Y[-1]+2); k = d[y0:y1, x0:x1]; q = k[0, 0]
-            if n != 1 and q[3] == 255 and x0 == 0 and y0 == 0 and (k == q).all(): o.append(((int(x1), int(y1)), 0, 0, tuple(int(v) for v in q))); continue
-            im = y.makeImageSnapshot(); o.append((im if k.shape == d.shape else im.makeSubset(skia.IRect.MakeLTRB(int(x0), int(y0), int(x1), int(y1))), int(x0), int(y0), None))
+            if n != 1 and q[3] == 255 and x0 == 0 and y0 == 0 and (k == q).all(): o.append(((int(x1), int(y1)), 0, 0, tuple(int(v) for v in q), n > 1 and not q[:3].any())); continue
+            im = y.makeImageSnapshot(); o.append((im if k.shape == d.shape else im.makeSubset(skia.IRect.MakeLTRB(int(x0), int(y0), int(x1), int(y1))), int(x0), int(y0), None, n > 1 and not k[..., :3].any()))
         return o
     def dizi(s):
         w, h = s.q; o = []
@@ -187,10 +190,11 @@ def _isla(C, HG, h, hb, A, E, D, V, key, KR, no, NR, ort, dik_, S, vx, vy, vol, 
         for x in range(ww):
             x0 = max(x-1, 0); x1 = min(x+1, ww-1); gx = (h[y, x1]-h[y, x0])*.5; gy = (h[y1, x]-h[y0, x])*.5; il = 1/math.sqrt(gx*gx+gy*gy+1); nx = -gx*il; ny = -gy*il; nz = il
             a = C[y, x, 3]/255.; r = C[y, x, 0]/255.; g = C[y, x, 1]/255.; b = C[y, x, 2]/255.; r *= r; g *= g; b *= b
-            au = A[y, x, 0]/255.; d = min(1., dik_+D[y, x, 0]/255.)
-            ix = int((x/S+vx)*vol) % vn; iy = int((y/S+vy)*vol) % vn; lgx = V[iy, ix, 0]; lgy = V[iy, ix, 1]; lt = V[iy, ix, 2]; le = V[iy, ix, 3]
-            ln_ = 1/math.sqrt(lgx*lgx+lgy*lgy+1); vnx = -lgx*ln_; vny = -lgy*ln_; vnz = ln_
-            anx = nx*.8+vnx*.55; any_ = ny*.8+vny*.55; anz = max(.2, nz); il = 1/math.sqrt(anx*anx+any_*any_+anz*anz); anx *= il; any_ *= il; anz *= il
+            au = A[y, x, 0]/255.; d = min(1., dik_+D[y, x, 0]/255.); k = a*(1-.86*d); u = 1-k; fl = u > 1e-4; fa = au > .003          # altı görünmeyen boyada varak, varaksız yerde altın hesaplanmaz
+            if fl or fa:
+                ix = int((x/S+vx)*vol) % vn; iy = int((y/S+vy)*vol) % vn; lgx = V[iy, ix, 0]; lgy = V[iy, ix, 1]; lt = V[iy, ix, 2]; le = V[iy, ix, 3]
+                ln_ = 1/math.sqrt(lgx*lgx+lgy*lgy+1); vnx = -lgx*ln_; vny = -lgy*ln_; vnz = ln_
+                anx = nx*.8+vnx*.55; any_ = ny*.8+vny*.55; anz = max(.2, nz); il = 1/math.sqrt(anx*anx+any_*any_+anz*anz); anx *= il; any_ *= il; anz *= il
             ao = 1/(1+.05*max(0., hb[y, x]-h[y, x])/S)
             R = ort[0]*ao*(1-.25*ny); G = ort[1]*ao*(1-.25*ny); B = ort[2]*ao*(1-.25*ny)
             LR = ort[0]*.55; LG = ort[1]*.55; LB = ort[2]*.55; AR = ort[0]*.8; AG = ort[1]*.8; AB = ort[2]*.8
@@ -201,14 +205,16 @@ def _isla(C, HG, h, hb, A, E, D, V, key, KR, no, NR, ort, dik_, S, vx, vy, vol, 
                     if f <= 0: continue
                     il = 1/dz; lx *= il; ly *= il; lz *= il; kr = NR[i-1, 0]*f; kg = NR[i-1, 1]*f; kb = NR[i-1, 2]*f
                 di = max(0., (nx*lx+ny*ly+nz*lz+.15)/1.15); R += di*kr; G += di*kg; B += di*kb
+                if not (fl or fa): continue
                 hx = lx; hy = ly; hz = lz+1; il = 1/math.sqrt(hx*hx+hy*hy+hz*hz); hx *= il; hy *= il; hz *= il
-                q = max(0., vnx*hx+vny*hy+vnz*hz); sp = .30*q**6+1.6*q**40+2.4*q**220; LR += sp*kr; LG += sp*kg; LB += sp*kb
-                q = max(0., anx*hx+any_*hy+anz*hz); sp = .45*q**5+1.5*q**28+2.2*q**160; AR += sp*kr; AG += sp*kg; AB += sp*kb
-            tb = (1+.16*lt)*(1-.45*le); LR *= tb*1.02; LG *= tb*.60; LB *= tb*.185
-            mx = max(r, max(g, b))+.02; k = a*(1-.86*d); tr = (1-a)+a*(.12+.88*r/mx)*(.30+.90*math.sqrt(mx)); tg = (1-a)+a*(.12+.88*g/mx)*(.30+.90*math.sqrt(mx)); t_b = (1-a)+a*(.12+.88*b/mx)*(.30+.90*math.sqrt(mx))
-            q0 = r*R*(k/max(a, 1e-3)); q1 = g*G*(k/max(a, 1e-3)); q2 = b*B*(k/max(a, 1e-3)); u = 1-k
-            q0 += LR*tr*u*1.25; q1 += LG*tg*u*1.25; q2 += LB*t_b*u*1.25
-            if au > .003: q0 = q0*(1-au)+au*AR*1.04; q1 = q1*(1-au)+au*AG*.63; q2 = q2*(1-au)+au*AB*.215
+                if fl: q = max(0., vnx*hx+vny*hy+vnz*hz); sp = .30*q**6+1.6*q**40+2.4*q**220; LR += sp*kr; LG += sp*kg; LB += sp*kb
+                if fa: q = max(0., anx*hx+any_*hy+anz*hz); sp = .45*q**5+1.5*q**28+2.2*q**160; AR += sp*kr; AG += sp*kg; AB += sp*kb
+            q0 = r*R*(k/max(a, 1e-3)); q1 = g*G*(k/max(a, 1e-3)); q2 = b*B*(k/max(a, 1e-3))
+            if fl:
+                tb = (1+.16*lt)*(1-.45*le); LR *= tb*1.02; LG *= tb*.60; LB *= tb*.185
+                mx = max(r, max(g, b))+.02; ss = a*(.30+.90*math.sqrt(mx)); tr = (1-a)+(.12+.88*r/mx)*ss; tg = (1-a)+(.12+.88*g/mx)*ss; t_b = (1-a)+(.12+.88*b/mx)*ss
+                q0 += LR*tr*u*1.25; q1 += LG*tg*u*1.25; q2 += LB*t_b*u*1.25
+            if fa: q0 = q0*(1-au)+au*AR*1.04; q1 = q1*(1-au)+au*AG*.63; q2 = q2*(1-au)+au*AB*.215
             if cila > 0:                                                                   # cila: yüzeyde kayan geniş pencere yansıması
                 w = (x+.42*y)/S-cx; v = math.exp(-(w/150.)**2)+.55*math.exp(-((w-330.)/70.)**2); v *= cila*(.75+.25*nz); q0 += v*.050; q1 += v*.055; q2 += v*.066
             e0 = E[y, x, 0]/255.; e1 = E[y, x, 1]/255.; e2 = E[y, x, 2]/255.

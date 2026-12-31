@@ -19,21 +19,26 @@ ELLER = {
  'parmak': ([(0, -23), (32, -31), (62, -30), (74, -10), (70, 20), (40, 30), (0, 22)], [[(58, 22), (80, 24), (72, 34)], [(64, 10), (92, 11), (84, 24)], [(66, -5), (97, -4), (90, 10)], [(66, -20), (108, -23), (146, -24)], [(22, -20), (50, -22), (76, -12)]]),
  'kalem': ([(0, -23), (32, -30), (64, -28), (74, -8), (68, 20), (38, 30), (0, 22)], [[(56, 22), (76, 34), (66, 42)], [(62, 14), (88, 28), (76, 38)], [(66, 0), (98, 14), (104, 34)], [(62, -20), (98, -14), (116, 16)], [(20, -22), (56, -30), (92, 2)]]),
 }
+def yan(Q, N, W, a):
+    """Parmağın bir yanı; sıkı kıvrımda parmağın kendi içine düşen noktalar atılır."""
+    E = Q+N; i = np.arange(len(Q)); d = np.hypot(E[:, None, 0]-Q[None, :, 0], E[:, None, 1]-Q[None, :, 1])-W[None]*.47+np.where(abs(i[:, None]-i[None]) < 4, 99, 0); return E[a:][d.min(1)[a:] > 0]
 def el(b, x, y, a=0., s=1., yon=1, poz='gevsek', ten=DOSTEN, once=None, isik=-1):
-    """Bilek (0,0), parmaklar +x. once(b): parmakların altında kalan nesne (tutulan şey)."""
-    T0, T1, T2, T3 = ten; A, F = ELLER[poz]; b.save(); b.tasi(x, y); b.don(a); b.olc(s, s*yon); si = b.sis
-    p = egri(A)
-    def parmak(P, w, k):
-        Q = ornek(P, 24); W_ = np.array([w*(1.02-.10*u+.07*math.sin(u*9.)) for u in np.linspace(0, 1, 24)]); W_[-5:] *= (.98, .93, .83, .66, .36); q = serit(Q, W_); b.boya(q, T0, h=5, kab=w*.7, doku=None, yum=True); b.save(); b.kirp(q); si(serit(Q+[0, isik*w*.10], W_*.72), T1, .95, w*.12); si(serit(Q[1:-1]+[0, isik*w*.18], W_[1:-1]*.40), T2, .9, w*.11); si(daire(Q[-2][0], Q[-2][1]+isik*w*.1, w*.26), PEMBE, .35, 2); b.restore(); kontur(b, [Q[2]+[0, w*.5], Q[12]+[0, w*.52], Q[21]+[0, w*.4]], 1.6, T0, .8)
-        for j in (9, 16): si(egri([Q[j]+[-1.5, -w*.3], Q[j]+[1.5, -w*.3], Q[j]+[1.5, w*.2], Q[j]+[-1.5, w*.2]]), T0, .30, 1.2)
+    """Bilek (0,0), parmaklar +x. once(b): parmakların altında kalan nesne (tutulan şey). Zemin yüzle aynı ten tonudur. Avuç ve parmaklar tek parça kabarır; parmaklar sırayla, kökü çizgisiz boyanır (kök çizilirse kesik kutu gibi duruyordu)."""
+    T0, T1, T2, T3 = ten; A, F = ELLER[poz]; b.save(); b.tasi(x, y); b.don(a); b.olc(s, s*yon); si = b.sis; Z = kar(T1, T2, .56); G = kar(T0, T1, .62); C = kar(T0, T1, .18); p = egri(A); U = p; PR = []
+    for k, w in enumerate((14.5, 16.5, 17, 16.5, 18)):
+        Q = ornek(F[k], 24); u = np.linspace(0, 1, 24); W_ = w*(1.02-.10*u+.07*np.sin(u*9.)); W_[-5:] *= (.98, .94, .86, .72, .46); t = np.gradient(Q, axis=0); t /= np.hypot(t[:, 0], t[:, 1])[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1)*W_[:, None]/2
+        q = serit(Q, W_); PR.append((w, Q, W_, q, np.concatenate([yan(Q, N, W_, 6 if k < 4 else 8), Q[-1:]+t[-1]*w*.10, yan(Q, -N, W_, 4 if k < 4 else 3)[::-1]]))); U = skia.Op(U, q, skia.PathOp.kUnion_PathOp)
     if poz in ('tut', 'kalem') and once: once(b)
-    parmak(F[0], 14.5, 0); parmak(F[1], 16.5, 1)
-    b.boya(p, T0, h=5, kab=40, doku=None, yum=True); b.save(); b.kirp(p); si(egri([(q[0]*.92+3, q[1]*.78+isik*3) for q in A]), T1, .95, 6); si(egri([(8, isik*16), (40, isik*22), (70, isik*16), (62, 2), (20, 4)]), T2, .85, 6)
-    for i in range(3): si(ince([(30, 12-11*i), (52, 11-12*i), (72, 10-13*i)], 5), T0, .22, 2.2)
+    [b.boya(serit(Q, W_+2.8), C, h=3, kab=w*.5, doku=None) for w, Q, W_, _, _ in PR]; b.boya(U, Z, h=5, kab=24, doku=None, yum=True)
+    b.save(); b.kirp(p); si(egri([(0, 34), (44, 44), (86, 30), (80, 12), (40, 19), (0, 9)]), G, .66, 7); si(egri([(8, isik*17), (40, isik*23), (70, isik*17), (62, 1), (20, 3)]), kar(T2, T3, .40), .7, 7); si(egri([(-4, -26), (10, -28), (10, 26), (-4, 26)]), G, .5, 5)
+    for i in range(3): si(ince([(30, 12-11*i), (52, 11-12*i), (72, 10-13*i)], 4), G, .30, 2.2)
+    b.restore(); kontur(b, [A[1], (54, -33), A[2]], 1.5, C, .7); kontur(b, [A[-1], A[-2], A[-3]], 1.8, C, .8)
+    for k, (w, Q, W_, q, E_) in enumerate(PR):
+        si(serit(Q[3:], W_[3:]), Z, 1., 1.2); si(daire(Q[2][0], Q[2][1], w*.62), Z, .9, 4); b.save(); b.kirp(q); si(serit((Q-[0, isik*w*.42])[4:], W_[4:]*.44), G, .72, w*.13); si(serit(Q[4:-1]+[0, isik*w*.16], W_[4:-1]*.34), kar(T2, T3, .45), .75, w*.12); si(daire(Q[-2][0], Q[-2][1]+isik*w*.1, w*.34), PEMBE, .42, 2.4)
+        for j in (10, 16): si(egri([Q[j]+[-1.4, -w*.34], Q[j]+[1.4, -w*.34], Q[j]+[1.4, w*.1], Q[j]+[-1.4, w*.1]]), G, .5, 1.2)
+        b.restore(); fir(b, ince(E_, 1.7, 40, .5), C, .85)
+        if k < 4: si(daire(Q[0][0]+4, Q[0][1]-1, 6, 4.6), kar(T2, T3, .4), .5, 3)
     b.restore()
-    parmak(F[2], 17, 2); parmak(F[3], 16.5, 3)
-    for i in range(4): q = F[i][0]; si(daire(q[0]+4, q[1], 6, 5), T2, .45, 3)
-    parmak(F[4], 18, 4); b.restore()
 def kol(b, P, w0, w1, col, elp='gevsek', els=.95, ela=None, yon=1, ten=DOSTEN, manset=None, once=None, katn=4, tohum=1, kirp=None, altin=True, omz=False):
     """Omuz, dirsek, bilek; ucunda el. Dirsekte katlar toplanır."""
     Q = ornek(P, 40); u = np.linspace(0, 1, 40); w = w0+(w1-w0)*u; w = w*(1+.06*np.exp(-((u-.5)/.12)**2)); w = w*(.34+.66*np.sin(np.pi/2*np.clip(u/.20, 0, 1))) if omz else w; p = serit(Q, w) if omz else skia.Op(serit(Q, w), daire(Q[0][0], Q[0][1], w0*.5), skia.PathOp.kUnion_PathOp); D1, D2 = Q[4:-4]-Q[:-8], Q[8:]-Q[4:-4]; B_ = np.abs(np.arctan2(D1[:, 0]*D2[:, 1]-D1[:, 1]*D2[:, 0], (D1*D2).sum(1))); je = int(np.argmax(B_))+4
