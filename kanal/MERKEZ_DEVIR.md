@@ -11,10 +11,10 @@
 Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise resimdi. Yöntemi okuyan merkez doğru cümleleri kurup boş kâğıda kahverengi figürler çizdi. Bu yüzden bu sefer sıra şöyle: **önce `kanal/ornek/` içindeki üç resme bak**, sonra `kanal/FILM_YONTEMI.md` 3b'yi oku, ancak ondan sonra Ankara'nın malzemesini düşün.
 
 ## Şu an
-- **Son biten film: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Kullanıcı izledi, beğendi: Truva'dan sonra ikinci. Eksik bulduğu tek şey Zweig'daki karakter derinliği (`kanal/DERSLER.md` "Dışarıdan bir göz"). Annesi henüz izlemedi, hatırlatılmaz. Ses çekimleri ve ana görüntü bu merkezin ortamında. 
-- **Yapımdaki film: Dostoyevski, 22 Aralık 1849 sabahı** (`dostoyevski/`, dal `video/dostoyevski`; kullanıcı 30 Aralık'ta "Olsun" dedi). Metin yazıldı, kör okur ve olgu denetimi geçti; lake minyatürü üslubu ve deneme sahnesi yapılıyor. Seslendirme için kredi onayı henüz alınmadı.
-- **Bir önceki: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
-- Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı, Ankara Savaşı. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
+- **Ondan önceki: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Kullanıcı izledi, beğendi: Truva'dan sonra ikinci. Eksik bulduğu tek şey Zweig'daki karakter derinliği (`kanal/DERSLER.md` "Dışarıdan bir göz"). Annesi henüz izlemedi, hatırlatılmaz. Ses çekimleri ve ana görüntü bu merkezin ortamında. 
+- **Son biten film: Dostoyevski, 22 Aralık 1849 sabahı** (31 Aralık, `main`; `dostoyevski/`). Teslim kopyası hazırlanıyor, kullanıcıya henüz gönderilmedi; spoiler verilmez. Zweig'daki karakter derinliği isteği bu filmde sınanıyor. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu kullanıcıyla konuşulacak.
+- **Daha önce: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
+- Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı, Ankara Savaşı, Dostoyevski. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
 
 ## Kullanıcı
 - Türkçe ve kısa yazar, kısa cevap ister; sohbette teknik terim, dosya adı ve uzun rapor istemez. Zayıf ve denetlenemeyen yer açıkça söylenir. Mesaj en çok bir soruyla biter.

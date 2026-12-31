@@ -28,3 +28,8 @@
 - İki tam izlemenin toplamı yaklaşık iki yüz iddia; dörtte biri kadarı karede tuttu. Tutanların en değerlileri söz ile görüntünün ayrıldığı yerlerdi, en boşları "eklem çizgisi görünüyor" türünden üslup itirazları.
 - **Ses iddiası ölçülmeden düzeltilmez, ama ölçüm başka bir şey bulabilir.** Trampet için açılan ölçüm asıl sorunu müzikte gösterdi.
 - **Kendi denetim aracım da yanılır.** Altyazıyı karenin üstüne basan betik on sekiz saniyeye kadar kayıyordu; film doğruydu. Sonuç tuhafsa önce araç sınanır.
+- **Teslimde "engel" diye yazılan yedi madde boş, dipnottaki beş madde doğru çıktı** (`araclar/izle/README.md`). Metinde adı geçen her nesne (yeni kalemler, araba, haç) için son çekimden önce kare açılıp "elinde mi, takılı mı, değiyor mu" diye bakılır; bu denetim çekimden önce yapılsaydı on sekiz dilim yeniden çizilmezdi.
+
+## Çekim ve teslim
+- **Uzun çekim iki saatlik süre sınırına çarpıyor.** 273 dilimlik film iki parçada çizildi; dilimler `.tamam` işaretiyle kaldığı yerden sürüyor. Çizim `skia` olan ortamla başlatılır (`/root/.venv-cam/bin/python`), sistem python'uyla açılmıyor.
+- **Teslim kopyası, dış izleyicinin son okumasından önce kodlanmaz.** Bir kez boşuna başlatıldı.
