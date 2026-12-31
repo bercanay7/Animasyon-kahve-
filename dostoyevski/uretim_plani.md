@@ -128,3 +128,10 @@ Kullanıcının onayı: "Olur" (iki çekim, en çok 12.000 kredi). Harcanan: 10.
 - "Budala'da bir adam" bağlaç gibi vurgulanıyordu; cümle "…cevap verdi: Budala. Orada bir adam" oldu, adı ilk kez duyan için de daha açık.
 - Süre 18:09. Beş dakika yine tam 300 saniye (T0 = F10'un sonu, 355,85). Planların hepsi yeni saate kendiliğinden oturdu; boyu %30'dan çok değişen plan yok.
 - Karışım: `ses/miks.py` (söz satır satır aynı düzeyde, yatak sözün 13 dB altında, −14 LUFS).
+
+### Dokuzuncu tur: gerçek sesle bütün film izletildi (31 Aralık)
+Neon'un her iddiası karede ya da ölçümde sınandı.
+- **Doğrulandı ve düzeltildi:** "geçti gitti" sözünün ikiye bölünmesi (kesici çift t'nin kapanışını sessizlik sanıyordu; artık iki söz arasındaki en uzun sessizlikten kesiyor) · çarın masadaki kolları ve elindeki oyuncak · havada duran mum · bardağı bütün örten el · elleri örten kolların hiç görünmemesi (üçü kolunu kaldırıyor, boş yen sarkıyor) · camın önünden geçen kızağın donması (artık geçip gidiyor) · göğüste değil başların üstünde duran altın noktalar · Speşnev'in uzun saçı beyaz gömlekle ikon gibi okunuyordu, saçı kısaldı · 9:59'daki zemin sıçraması · kalabalıkta yapıştırılmış gibi duran iki küçük baş · kurabiye tabağına binen bardak · tırnak içindeki sözlerde fazla kapalı ağızlar.
+- **Üst üste binen olaylar:** 11:38–12:54 ve 14:02–14:40'ta cümle araları açıldı (I02–I06, K02–K04; toplam +5,8 sn). Kullanıcının Medici'deki yorgunluğunun nedeni tam buydu. Süre 18:15; üç yüz saniye değişmedi.
+- **Ses:** cümle sonundaki yüklemler ortalamanın 8–15 dB altına düşüyordu; `miks.py` sözcük sözcük en çok 5 dB kaldırıyor. İki kişinin aynı anda mırıldanması yarıya indi. Hücredeki şarkı bıçak gibi kesilmiyor, son sesi odada sönüyor.
+- **Geçilenler:** arabaya kimsenin binmemesi (uzak kapıdan biniyorlar, camda beliriyorlar), sarılmadaki yeşil kol (iki kol da kahverengi), çözülmeyen ipler (düşüyorlar), trampetin sözü bastırması (ölçümde söz önde), kapanıştaki abone çağrısı (kullanıcının isteği).
