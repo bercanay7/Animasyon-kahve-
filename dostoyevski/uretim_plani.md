@@ -146,3 +146,9 @@ Neon hikâyeyi ve son düşünceyi eksiksiz anlattı; bağ kurduğu iki kişi yi
 - **Durgun iki yer:** kapı önü ve iki mektup sahnesinde sallanan dal gölgesi; donuk kare taraması temiz.
 - **Kapak A'nın yazısı "5 DAKİKA KALDI"dan "SIRA ONDA"ya döndü:** başlık zaten beş dakikayı söylüyor, kapak onu yinelemesin, yeni soru sorsun.
 - **Geçilenler:** yoktan beliren başlıklar (askerin elinde), çözülmeyen ipler (ayaklarına düşüyor), sözsüz dakikanın uzunluğu ve beş dakikanın bekleyişleri (filmin oyunu), kol ve omuz çiziminin kukla gibi durması (üslup; en zayıf yer olarak geriye bakışta yazılı), kapanıştaki abone çağrısı (kullanıcının isteği).
+
+### On birinci tur: yalnız ses, iki kez dinletildi (31 Aralık)
+Neon'a bu kez "görüntüye bakma, dinle" dendi. Yaklaşık altmış iddia ölçüldü.
+- **Doğrulandı ve düzeltildi:** "Hepiniz bağışlanacaksınız" fısıltısı çevresindeki sözden 8–10 dB alçaktı, filmin düğümü telefonda kayboluyordu: 8,5 dB kaldırıldı, ıslığı yumuşatıldı · kısa cümle aralarında müzik ortanca 5,9 dB kabarıyordu, artık 0,1 dB (iki buçuk saniyeden kısa arada yatak yerinde kalıyor) · trampet sözle aynı anda başlıyordu: ilk vuruş 0,2 sn öne alındı, söz sürerken yarıya iniyor · serçe kanadı kuru ve yakındı, uzağa alındı · sayılan şeylerin notaları bir oktav pes ve piyanolu, tiz "oyun sesi" gitti · çay içilirken ve Speşnev'den önce boşalan yer ince yayla doldu · yaz öyküsünden önceki bir buçuk saniyelik ölü sessizliği rüzgâr bağlıyor · kapanışta kızağın çıngırağı karanlıkta başlıyor · mühür, kurşun, rulet, kâğıt, bağırış kısıldı.
+- **Geçilenler:** ikinci dinlemede sayılan "kabarmalar" (2:13, 13:09, 14:19: ölçümde yatak düz, değişen yalnız sözün susması) · "trampet çok yüksek" (hemen önceki müzikten 6 dB alçak, sözün 12 dB altında) · "bi, abeyi" (konuşma dili, anlatıcının tonu) · kadının sözünü aynı sesin okuması.
+

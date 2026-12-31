@@ -19,6 +19,8 @@
 - **Kitap adına ek getirilmez.** "Budala'da bir adam" bağlaç gibi okundu. "…: Budala. Orada bir adam" hem okuyana hem dinleyene açık.
 - **[quietly] ve [softly] bölümün yalnız ilk cümlesini fısıltıya düşürüyor,** sonra ses 10–13 dB sıçrıyor. Alçak ses için [calmly] yeter; karışımda düzey ayarlanır.
 - **Satır ortalaması yetmez.** Müzik satır boyunca 13 dB altta olsa da tek hece kaybolabiliyor. `miks.py` artık sözcük sözcük ölçüp yalnız o hecede çekiyor; yeni filmde aynı araç kullanılır.
+- **Dış izleyiciye bir kez yalnız ses sorulur.** Görüntüyle birlikte sorulan üç izlemede fısıltının duyulmadığı hiç söylenmedi; "görüntüye bakma, dinle" denince ilk turda çıktı. Aynı istem iki kez koşulunca ikinci listenin çoğu ölçümde tutmuyor: iki tur yeter.
+- **Uzun çekim sürerken ağır ses işi koşulmaz:** `film_ses.py` belleği doldurdu, çekimin bir işçisi öldürüldü. Dilimler kaldığı yerden sürüyor ama yarım dilimler yanıyor.
 - **İki çekim gerçekten işe yaradı:** on iki bölümün beşinde bir çekim yanlış sözcük okumuştu, öteki temizdi.
 - Bütün metin + düzeltme 11.444 kredi (10.970 harf × 2 + 480).
 
