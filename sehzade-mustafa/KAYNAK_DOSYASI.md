@@ -89,3 +89,5 @@ TDV ve Belleten bu ortamdan açılmıyor; onlardan yalnız yukarıdaki makaleler
 - Yeniçeri başlığında kaşık taşındığının 1553'ten kalma kanıtı bulunamadı → filmde söylenmez.
 - 26 Aralık 2026 tarihli haber (Sabah): bir börkün Mustafa'nın olduğu **düşünülüyor**, belge yok → kullanılmaz.
 - "Muhlisî" mahlası tek kaynakta → kullanılmaz.
+
+**İbrahim Paşa'nın sonu (dördüncü metinden sonra öne alındı).** 21-22 Ramazan 942 (14-15 Mart 1536) gecesi, iftara çağrıldığı sarayda idam edildi; sebep açıklanmadı ([TDV İslâm Ansiklopedisi, "İbrâhim Paşa, Makbul"](https://islamansiklopedisi.org.tr/ibrahim-pasa-makbul), arama özetinden okundu). [S] Filmde yalnız "bir gece öldürtmüştü" denir; yol, yöntem söylenmez. Mustafa'nın bunu bildiği olgudan çıkarım: o yıl yirmi bir yaşında ve validir.

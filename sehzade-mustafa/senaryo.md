@@ -54,7 +54,7 @@ RESİM: Yazan adamın duvardaki gölgesi dokuz yaşında.
 - B12 Kendisi gidemiyordu. Atları gidiyordu.
 
 RESİM (dört saniye sözsüz): Atlar, birer fırça vuruşu gibi, dağların üstünden aşar. Beyaz adam kapıda kalır.
-- B13 Kaşığı kıran çocuk, eli herkese açık bir adam oldu. Yanına uğrayan asker armağansız dönmezdi. Yoksula önce o selam verirdi.
+- B13 Kaşığı kıran çocuk, eli herkese açık bir adam oldu. Yanına uğrayan asker armağansız dönmezdi.
 - B14 Asker onu çok sevdi. Bu sevgi başına iş açacaktı.
 
 RESİM: Verdiği her armağan bir askerin elinde parlar; askerler çoğalır, gölgeleri birleşip karanlık bir göl olur.
@@ -73,7 +73,11 @@ RESİM (altı saniye sözsüz): El öpülür, alna değer. Babanın öbür eli o
 RESİM: Yan yana giden iki atın gölgesi yavaşça ayrılır. Renk solar.
 
 ## D · Hâşâ
-- D01 Bin beş yüz elli iki, kış. Ordu Anadolu'da, başında sadrazam Rüstem Paşa. Hürrem'in damadı. İlk kaşığı alan İbrahim Paşa çoktan yok. Ona ne olduğunu sonra söyleyeceğim. Padişah İstanbul'da. Yaşlandı, hasta diyorlar.
+- D01 Bin beş yüz elli iki, kış. Ordu Anadolu'da, başında sadrazam Rüstem Paşa. Hürrem'in damadı.
+- D14 İlk kaşığı alan İbrahim Paşa çoktan yok. Padişah, en yakın dostunu bir gece öldürtmüştü.
+
+RESİM: Eski sofra, karanlıkta. Paşanın yeri silinir, kaşığı kalır.
+- D15 Şimdi padişah İstanbul'da. Yaşlandı, hasta diyorlar.
 - D02 Askerlerin bir kısmı ordudan ayrılıp Amasya'ya yürüdü. Mustafa'nın kapısına geldi, elini öptü.
 - D03 Bu kez öpülen el onunkiydi.
 
@@ -82,7 +86,7 @@ RESİM: Karda yürüyen siyah kalabalık, akan mürekkep gibi beyaz adamın kap�
 - D05 Bence o gün elini çekmeliydi. Çekmedi. Kaşığı kıran çocuk hâlâ içindeydi, sıranın kendisine gelmesini bekliyordu.
 
 RESİM: Mustafa kendi eline bakar. Uzun bir an.
-- D06 Tahtı istiyor muydu? İstiyordu. Bir paşaya yazmış: Taht, ancak babamdan sonra.
+- D06 Tahtı istiyor muydu? İstiyordu. Ayas adında bir paşaya yazmış: Taht, ancak babamdan sonra.
 - D07 Rüstem Paşa haberi İstanbul'a uçurdu: Asker oğlundan yana.
 
 RESİM: Rüstem'in kaleminden düşen damla kâğıtta büyür, kararır, bir kuş gibi İstanbul'a uçar.
@@ -94,7 +98,7 @@ RESİM: Babanın yüzü, yakından. Kâğıdı iter.
 
 RESİM: Yaşlı Süleyman'ın arkasında, duvarda bir gölge oyunu gibi: mızraklar, genç bir adam, uzaklaşan bir araba. Araba durur.
 - D11 Bir yanı oğluna inanıyordu. Öbür yanı, bir oğlun neler yapabileceğini biliyordu.
-- D12 Sonra ortaya bir mektup çıktı. Mustafa İran şahıyla anlaşıyor, deniyordu. Sahte olduğunu daha o günlerde söyleyenler vardı. Kimi Rüstem'i suçladı, kimi Hürrem'i. Kimin yazdığı bugün de bilinmiyor.
+- D12 Sonra ortaya bir mektup çıktı. Mustafa İran şahıyla anlaşıyor, deniyordu. Daha o günlerde sahte diyenler oldu. Kimi Rüstem'i suçladı, kimi Hürrem'i. Kimin yazdığı bugün de bilinmiyor.
 - D13 O hâşâ diyen baba bir yıla kalmadan değişti. Ne oldu, hangi gece oldu, bilmiyoruz. Ondan bunu anlatan tek satır kalmamış.
 
 RESİM: Baba boş bir kâğıdın başında. Kalem kâğıda değmez. Mum kısalır, pencerede mevsim değişir. Kâğıt boş kalır.
@@ -110,12 +114,13 @@ RESİM: Bu kez satır saraydan çıkar, dağları aşar, Mustafa'nın kapısınd
 RESİM: Anne mektubu ışığa tutar, içinde bir şey arar. Mustafa onun ellerini mektuptan ayırır, öper.
 - E05 Atını getirdiler. At, binek taşına yanaşmadı. Başka bir at getirdiler. O da yanaşmadı.
 - E06 Bunu o yıllarda Halep'te yaşayan bir Venedikli yazıyor, ordudakilerden dinlemiş.
-- E07 Mustafa taşı bıraktı. Ata yerden bindi.
+- E07 Mustafa taştan indi. Ata yerden bindi.
+- E08 Arkasında annesi kaldı. Bir de küçük oğlu, Mehmed.
 
 RESİM (beş saniye sözsüz): Alnını atın alnına dayar. Biner. Kadraj anneyle kalır; atlı küçülür, beyaz bir nokta olur, kaybolmaz.
 
 ## F · Ok
-- F01 Hürrem'in oğulları yolda babalarını karşılamış, elini öpmüştü. Sıra Mustafa'daydı.
+- F01 Kardeşleri, Hürrem'in oğulları, yolda babalarını karşılamış, elini öpmüştü. Sıra Mustafa'daydı.
 - F02 Beş Ekim. Konya'nın ötesinde, Ereğli ovası. Mustafa çadırını babasının çadırına yakın kurdurdu. Yürüse varırdı.
 
 RESİM: Alacakaranlık. İki ışık: biri koca bir şehir gibi, biri tek.
@@ -131,11 +136,8 @@ RESİM: Kâğıtta üç çizgi. Biri geceye, biri mızraklara, biri ışığa.
 - F08 İlk ikisinde belki yaşardı. Belki padişah da olurdu. Ama bir daha o adamın oğlu olamazdı.
 
 RESİM: İlk iki çizgiyi kendi eliyle siler. Islak mürekkep parmağında kalır.
-- F09 Mustafa bunu Rüstem'in oyunu sandı. Gitmezse suçlu görünecekti. Ben babama karşı bir suç işlemedim, dedi. Kimse onu bana düşman edemez.
-- F10 Şimdi İbrahim Paşa'yı söyleyeyim. O sofrada ilk kaşığı alan adam, babasının en yakın dostuydu. Babası bir gece onu da öldürtmüştü. Mustafa bunu biliyordu.
-
-RESİM: Karanlıkta eski sofra belirir. Paşanın yeri silinir, kaşığı kalır.
-- F11 Belki bu yüzden bir söz daha söyledi: Bu canı bana babam verdi. İsterse o alır.
+- F09 Mustafa bunu Rüstem'in oyunu sandı. Ben babama karşı bir suç işlemedim, dedi. Kimse onu bana düşman edemez.
+- F11 İbrahim Paşa'ya ne olduğunu biliyordu. Yine de bir söz daha söyledi: Bu canı bana babam verdi. İsterse o alır.
 
 RESİM (beş saniye sözsüz): Yüzü, yakından. Uzaktaki ışıklar birer birer söner. Biri kalır.
 
@@ -186,14 +188,14 @@ RESİM: Satırın ucunda mürekkep durmaz, akar; kâğıdın bir yanı çöker.
 - H04 Armağan neden hazırdı? Belki kimse şüphelenmesin diye. Belki de o sabaha kadar kararını verememiş bir baba vardı. Defter söylemiyor.
 
 RESİM: Katlanmış bir bohça, üstünde boş bir el. Sandık kapanır.
-- H05 Mustafa'nın Mehmed adında bir oğlu vardı, on iki yaşında. Ertesi yıl onu da öldürdüler.
+- H05 Arkasında kalan oğlu Mehmed on iki yaşındaydı. Ertesi yıl onu da öldürdüler.
 
 RESİM (dört saniye sözsüz): Küçük bir tahta kaşık, siniden alınır.
 - H06 O sofrada üç kişi vardı. Şimdi bir kişi kalmıştı.
 
 RESİM: Yaşlı padişah sinide tek başına. Önünde üç kaşık.
-- H07 Birkaç yıl sonra sarayda, padişahın hayatını anlatan resimli bir kitap bitti. İçinde Sivas'taki buluşmanın da bir resmi var. O sayfada ikisi bir arada.
-- H08 O resim bugün de o kitabın içinde.
+- H07 Birkaç yıl sonra sarayda, padişahın hayatını anlatan resimli bir kitap bitti. Bir sayfasında Sivas'taki buluşma var. Orada ikisi hâlâ bir arada.
+- H08 Babası o sayfaya gelince durdu mu, bilmiyoruz.
 
 RESİM: Yaşlı el sayfayı çevirir. Gri dünyada tek renkli şey, sayfadaki küçük resim. Parmak resme değmeden durur.
 

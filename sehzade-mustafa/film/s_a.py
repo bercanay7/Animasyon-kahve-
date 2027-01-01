@@ -85,7 +85,7 @@ def kirma(t, S):
         if t < k: c.save(); c.tasi(18, Y+1); kasik(c, -72, 0, 0., 1.02); c.restore()
         elif bir:
             for (px, py), an, gx, i in ((L1, aL, -42, 1), (R1, aR, 130, 2)): c.save(); c.tasi(px+(46 if i == 1 else -30), py-9); c.don(an); kasik(c, -gx-(12 if i == 1 else 0), 0, 0., 1.02, kirik=i); c.restore()     # yarım, yumrukla döner
-    kisi(b, 960, 360+nef(t)*1.5, 1.72, 1, 'musc', dict(bak=(lerp(.15, .55, yu), lerp(lerp(.75, .55, q), -.35, yu)), cat=.15+.85*kr, gul=-.45-.45*kr, kas=-.1*kr, goz=(1.-.42*kr*(1-.6*yu)+.1*yu)*goz_kirp(t, 9), huz=.35*yu), egil=.9*kr*(1-q)-.5*ge+1.1*fi*(1-yu), sol=dict(b=tuple(R1+(0, 0)), a=math.pi-.05+.30*q+.2*ge-1.1*fi, p='tut', y=-1, on=1, d=(232, lerp(430, 380, fi))), sag=dict(b=tuple(L1), a=-.05-.30*q-.2*ge+1.1*fi, p='tut', d=(-226, lerp(430, 380, fi))), ara=kaslar, alt='ayak', golge=(50, 34, .4, 30))
+    kisi(b, 960, 360+nef(t)*1.5, 1.72, 1, 'musc', dict(bak=(lerp(.15, .55, yu), lerp(lerp(.75, .55, q), -.35, yu)), cat=.4+1.8*kr*(1-.85*yu), gul=-1.2-1.4*kr, kas=-.3-.7*kr*(1-.2*yu), goz=(.95-.34*kr*(1-.7*yu))*goz_kirp(t, 9), huz=1.0*(1-kr)+2.3*yu), egil=.9*kr*(1-q)-.5*ge+1.1*fi*(1-yu), sol=dict(b=tuple(R1+(0, 0)), a=math.pi-.05+.30*q+.2*ge-1.1*fi, p='tut', y=-1, on=1, d=(232, lerp(430, 380, fi))), sag=dict(b=tuple(L1), a=-.05-.30*q-.2*ge+1.1*fi, p='tut', d=(-226, lerp(430, 380, fi))), ara=kaslar, alt='ayak', golge=(50, 34, .4, 30))
     if not bir:
         w = t-at_-.10; f = lambda p: (960+p[0]*1.72*.7, 360+(102+(p[1]-150)*.7)*1.72); (x1, y1), (x2, y2) = f((-200, 440)), f((240, 440)); kasik(b, x1-900*w, y1+1500*w+900*w*w, .6-9*w, 1.23, kirik=1); kasik(b, x2+700*w, y2+1500*w+900*w*w, -.6+8*w, 1.23, kirik=2)
     if t >= k:                                                                             # kopuş: sıçrayan kıymık
@@ -110,7 +110,7 @@ def pasa(t, S):
 def kulmul(t, S):
     """A08: çene kalkık."""
     a, e = s0('A08'), s1('A08'); ko = abs(math.sin(t*7.9))*(.5+.5*math.sin(t*12.1)) if (a+.1 < t < kel('A08', 'dedi')) or (kel('A08', 'Sen her') < t < e-.1) else 0; w = sm(t, kel('A08', 'bir de')-.2, kel('A08', 'kaşığı')+.3); b = Tuval(S); b.save(); kamera(b, 930, 500, 1+.08*sm(t, a-1, e+1)); yakin_kemer(b, t, 1010, 1.9)
-    kisi(b, 900, 450+nef(t)*1.5, 1.95, 1, 'musc', dict(bak=(.75, -.55+.35*w), cat=.5*(1-.5*w), kas=.2, gul=-.25-.3*w, agiz=.34*ko, goz=1.05*goz_kirp(t, 9), huz=.6*w), egil=-.9-.25*w+.35*ko*math.sin(t*3.1), sag=dict(b=(lerp(60, 30, w), lerp(500, 330, w)), a=lerp(.3, -.5, w), p='dur'), golge=(60, 34, .42, 32)); b.restore(); return b, dict(isik=700)
+    kisi(b, 900, 450+nef(t)*1.5, 1.95, 1, 'musc', dict(bak=(.75, -.55+.35*w), cat=1.5-1.0*w, kas=-.8+.1*w, gul=-2.1-.4*w, agiz=.34*ko, goz=(.86+.06*w)*goz_kirp(t, 9), huz=.3+1.9*w), egil=-.9-.25*w+.35*ko*math.sin(t*3.1), sag=dict(b=(lerp(60, 30, w), lerp(500, 330, w)), a=lerp(.3, -.5, w), p='dur'), golge=(60, 34, .42, 32)); b.restore(); return b, dict(isik=700)
 # ---- A09: yeni kaşık
 def yenikasik(t, S):
     """Yeni kaşık gelir; çocuk alır, çorbaya daldırır, yer."""

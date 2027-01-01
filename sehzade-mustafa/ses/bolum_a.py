@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 Q = .62
 def a():
     a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14 = (s0('A%02d' % i) for i in range(1, 15)); k_ = kel; R = rast(KASIK); U3 = (702, 498, 386)
-    oda(0, a10, .008); [kus(x, .020, p, n) for x, p, n in ((.5, .6, 3), (1.3, .7, 2), (12.6, .6, 3))]
+    oda(0, a10, .008); [kus(x, .009, p, n) for x, p, n in ((.5, .6, 3), (12.6, .6, 3))]
     for i, d in enumerate((.45, 1.05, 1.65)): kasik_s(a1+d+.02, .24, -.3+.3*i, 1+.06*i); tanbur(U3[i], a1+d+.16, .24, -.2+.2*i, 4.5)       # her kaşık bir ses
     b1, u_ = k_('A02', 'birini aldı'), k_('A02', 'uzattı'); dem(0, b1-.2, a4-b1, .026); kasik_s(b1+.05, .10, -.4, 1.2); kumas(b1+.3, .7, .018, -.3); kasik_s(u_+.30, .05, .2, 1.3); kumas(u_+.4, .7, .018, .4); kasik_s(u_+.62, .10, -.3, 1.15)
     ezg(R, a2+.3, Q*1.15, .135, 0, 8, p=-.15); ney(rast([(294, 2), (150, 3)]), a3-.2, .8, .070, .15); tanbur(386, s1('A03')+.35, .17, 0, 4.5)
