@@ -2,6 +2,7 @@
 from at import *
 from oda import *
 from at import _L
+from yuz import _gri
 # ---- kâğıt ve manzara
 def gok(b, ust, alt_, y=700, blur=0): b.boya(dik(-700, -400, W+700, y), ust, ton=(0, -60, 0, y, alt_))
 def sirt_yolu(tohum, y, gen, x0=-700, x1=W+700, adim=46, dik_=1.):
@@ -109,6 +110,14 @@ def karart(b, a, c=rgb('241d2c'), isiklar=()):
     C = b.C; C.save(); C.saveLayer(None, skia.Paint(BlendMode=CARP)); C.drawPath(tum(), skia.Paint(Color=renk(kar(AK, c, a))))
     for x, y, r, g in isiklar: C.drawPath(daire(x, y, r), skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((x, y), r, [renk(AK, g), renk(AK, g*.5), renk(AK, 0)], [0, .4, 1])))
     C.restore(); C.restore()
+def mumlu(b, x, y, r, koyu=rgb('1b1530'), a=1., ic=.13, orta=.46, sicak=rgb('ffdca6'), ara=rgb('a8645a')):
+    """Tek mumun aydınlattığı yer: yakını sıcak, uzağı gece mavisi; altın da karanlıkta söner. Kişilerden önce çağrılır."""
+    G = lambda R: skia.GradientShader.MakeRadial((x, y), r, R, [0, ic, orta, 1.]); g = lambda v: _gri(1-a*(1-v)); B_ = MODU if b.saydam else CARP
+    b.C.drawPath(tum(), skia.Paint(Shader=G([renk(kar(AK, rgb('fff3dc'), a)), renk(kar(AK, sicak, a)), renk(kar(AK, ara, a)), renk(kar(AK, koyu, a))]), BlendMode=B_)); b.A.drawPath(tum(), skia.Paint(Shader=G([g(1.), g(.95), g(.42), g(.08)]), BlendMode=MODU))
+def duvar(b, x, y, s=1., yon=1, a=.6, blur=16., egil=0., c=rgb('160f24'), tur='mus'):
+    """Mumun çadır bezine düşürdüğü kocaman gölge. (x,y) baş merkezi."""
+    b.save(); b.tasi(x, y); b.don(egil*.12); b.olc(s*yon, s); t = [(-62, -150), (-120, -176), (-132, -226), (-92, -272), (-30, -292), (-24, -346), (8, -358), (40, -346), (44, -290), (96, -262), (118, -214), (104, -160), (78, -138)]; yz = [(80, -60), (86, -30), (98, 4), (82, 18), (84, 44), (70, 66), (64, 104), (30, 140)] if tur != 'yasli' else [(80, -60), (88, -30), (102, 4), (84, 18), (88, 44), (82, 110), (48, 196), (14, 190)]
+    b.yika(egri(t+yz+[(54, 176), (150, 210), (210, 320), (236, 620), (250, 900), (-260, 900), (-236, 600), (-210, 320), (-150, 212), (-58, 176), (-66, 100), (-92, 40), (-84, -60)]), c, a, blur); b.restore()
 def kus(b, x, y, s, t, c=MUREKKEP, a=0.):
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); k = math.sin(t*9); b.hat(egri([(-26, 2), (-4, -6), (18, -5), (30, 0, 's'), (16, 5), (-8, 6), (-40, 10, 's')]), c); [b.hat(egri([(8, -3, 's'), (-6, -24*k-6), (-24-6*i, -44*k-6*i, 's'), (-14, -16*k), (-12, 2, 's')]), c, .95 if i == 0 else .7) for i in (0, 1)]; b.restore()
 def asker_(b, x, y, s, yon=1, c=None, tohum=1, bak=(0, 0), isik=0., mizrak=False, **q):

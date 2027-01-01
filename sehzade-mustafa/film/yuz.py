@@ -6,6 +6,30 @@ def _k(ten, golge, sac, goz='3b2a1c', dudak='b4584c', **g): return dict(ten=R_(t
 # Mustafa'nın üstü: her gün firuze; beyaz yalnız çocukken ve son sabah. film.tek planın adını KIYAFET'e yazar.
 AK_PLAN = {'kanca5', 'giydi', 'hediye', 'yuru', 'yahya', 'agac', 'veda', 'cadirlar', 'sonperde', 'sonyuru'}; KIYAFET = ['']
 def beyaz(): return KIYAFET[0] in AK_PLAN
+# ---- gece ışığı: bir mumun yeri sahne biriminde verilir; kişi ve yüz kendi yarısını karanlığa bırakır. film.tek her planda sıfırlar.
+ISIK = [None]; MODU = skia.BlendMode.kModulate; ATOP = skia.BlendMode.kSrcATop
+def isikver(b, x, y, r, g=.80, c=rgb('2c2350'), sicak=rgb('ffe2b4')): ISIK[0] = dict(x=x, y=y, r=r, g=g, c=c, s=sicak, M=b.C.getTotalMatrix())
+def isikkes(): ISIK[0] = None
+def _isikyeri(b):
+    """Mumun, o an çizilen şeyin kendi birimindeki yeri."""
+    z = ISIK[0]; q = z['M'].mapXY(z['x'], z['y']); t = skia.Matrix(); b.C.getTotalMatrix().invert(t); q = t.mapXY(q.x(), q.y()); return q.x(), q.y()
+def _ikili(b, pc, pa, p=None):
+    """Aynı ışığı boyaya ve altına uygular."""
+    b.C.drawPath(p or tum(), pc); b.A.drawPath(p or tum(), pa)
+def _gri(v): return skia.ColorSetRGB(int(255*v), int(255*v), int(255*v))
+def yan_golge(b, sg, x0=230., x1=-230., k=.72):
+    """Gövdenin mumdan uzak yanı koyulur (kişinin kendi biriminde, yalnız kişinin üstünde)."""
+    z = ISIK[0]; P = [(x0*sg, 0), (x1*sg, 0)]; u = z['g']*k; _ikili(b, skia.Paint(Shader=skia.GradientShader.MakeLinear(P, [renk(AK), renk(AK), renk(kar(AK, z['c'], u*.7)), renk(kar(AK, z['c'], u))], [0, .30, .62, 1]), BlendMode=MODU), skia.Paint(Shader=skia.GradientShader.MakeLinear(P, [_gri(1), _gri(1), _gri(1-.5*u), _gri(1-.75*u)], [0, .30, .62, 1]), BlendMode=MODU))
+def uzak_golge(b):
+    """Mumdan uzaklaştıkça sönen ışık (sahne biriminde)."""
+    z = ISIK[0]; [q.save() for q in b.k]; [q.setMatrix(z['M']) for q in b.k]; G = lambda R: skia.GradientShader.MakeRadial((z['x'], z['y']), z['r'], R, [0, .30, .68, 1]); _ikili(b, skia.Paint(Shader=G([renk(z['s']), renk(kar(AK, z['s'], .8)), renk(kar(AK, z['c'], .50*z['g'])), renk(kar(AK, z['c'], .88*z['g']))]), BlendMode=MODU), skia.Paint(Shader=G([_gri(1), _gri(.96), _gri(.55), _gri(.22)]), BlendMode=MODU)); [q.restore() for q in b.k]
+def isikta(b, ciz):
+    """Nesneyi (kâğıt, el, eşya) mumun ışığında çizer; ışık verilmemişse olduğu gibi."""
+    if not ISIK[0]: ciz(); return
+    [q.saveLayer(None, None) for q in b.k]; ciz(); uzak_golge(b); b.restore()
+def kenar_isigi(b, p, sg=0, w=15., a=.6, blur=3.):
+    """Siluetin kenarında ışık çizgisi. sg: ışığın yanı (0: iki yan)."""
+    z = ISIK[0]; c = lambda v: renk(kar(AK, z['s'], .9), v); R = [c(a), c(0), c(0), c(a)] if not sg else [c(0), c(0), c(a*.5), c(a)]; x = 240 if sg >= 0 else -240; q = skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(-x, 0), (x, 0)], R, [0, .34, .66, 1]), BlendMode=ATOP, MaskFilter=bul(blur)); b.C.drawPath(p, kalemle(q, w))
 KISI = {
  # baba: solgun, ince, kartal burunlu (Bragadin 1526)
  'baba':  _k('f6dcc0', 'cf9a78', ('3a2c22', '1e1612'), '4a3c2a', 'a8564a', sakal='kisa', burun=14, en=-9, cu=8, kk=.95, zayif=.35, serpus='hunkar', renk=LAL),
@@ -35,6 +59,7 @@ def bas(b, x, y, s=1., yon=1, a=0., k='mus', goz=1., bak=(0., 0.), kas=0., cat=0
     """goz: kapak açıklığı 0-1.2 · bak: bakış (-1..1) · kas: kaş kalkar · cat: çatılır · gul: gülümseme (- üzgün) · huz: kaş içleri yukarı · don: 0 üç çeyrek, 1 daha yana."""
     K = dict(KISI[k]) if isinstance(k, str) else dict(k); yv = K.get('yuv', 0.); g = lambda n, v=0.: K.get(n, v); en, cu, bu, gz, kk, kad, coc = g('en'), g('cu'), g('burun'), g('gz', 1.), g('kk', 1.), g('kadin'), g('cocuk'); yas = max(g('yas'), yas_); zay = g('zayif'); ge = g('ge'); d = 8*don; ag = agiz; c_ = cu+15*ag
     T, G, MK = K['ten'], K['golge'], kar(MUREKKEP, K['golge'], .12); INC = kar(MUREKKEP, K['golge'], .45); b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); z = b.olcek()*b.S; L = min(2., max(.60, (.95/max(.05, z))**.6)); E = lambda *P: egri(P); H_ = lambda P, w, c=MK, a=1., **q: b.hat(firca(P, w*L, **q), c, a)
+    if ISIK[0]: [q.saveLayer(None, None) for q in b.k]
     if serpus: _serpus_arka(b, K, L, tohum)
     _sac_arka(b, K, L, tohum)
     # kulak
@@ -79,7 +104,15 @@ def bas(b, x, y, s=1., yon=1, a=0., k='mus', goz=1., bak=(0., 0.), kas=0., cat=0
     AL = [(76+d*.4, -104), (82.5+d*.5, -74), (79.5+d*.5, -43), (85.5+d*.5, -13), (84.5+d*.5, 14)]; CE = [(74+d*.4+en*.4, 50+c_*.25), (57.5+en*.3, 88+c_*.7), (37, 112+c_), (14, 118.5+c_), (-14, 108.5+c_*.8), (-45-en, 82+c_*.4), (-66-en, 48), (-75, 14)]
     H_(AL+CE if g('sakal') != 'uzun' else AL+CE[:1], 4.2, MK, n=44, uc=(.25, .15), us=.35)
     if serpus: b.save(); b.tasi(0, 0 if g('serpus') in ('ortu', 'bork') else 38 if not coc else 21); _serpus_on(b, K, L, z, tohum, d); b.restore()
+    if ISIK[0]: _yuzgolge(b, c_, d); b.restore()
     b.restore()
+def _yuzgolge(b, c_, d):
+    """Mum yüzün bir yanında: ışığın sınırı kaştan elmacığa, ağız kenarından çeneye iner."""
+    z = ISIK[0]; lx, ly = _isikyeri(b); u = max(0., min(1., (lx+60)/120)); k = z['g']; X = lambda on, ar: on*u+ar*(1-u); sg = 1 if u > .5 else -1
+    P = [(X(16, 34), -420), (X(4, 40), -300), (X(20, 30), -190), (X(8, 24), -118), (X(-16, 30), -74), (X(-43, 41+d), -42), (X(-50, 47+d), -16), (X(-37, 42+d), 10), (X(-15, 24), 32), (X(3, 30), 54), (X(-1, 18), 80), (X(9, 9), 122+c_), (X(-6, 20), 240)]; p = egri([(*P[0], 's')]+P[1:-1]+[(*P[-1], 's'), (-330*sg, 260, 's'), (-330*sg, -430, 's')]); m = lambda a_: renk(kar(AK, z['c'], a_))
+    _ikili(b, skia.Paint(AntiAlias=True, Color=m(.86*k), BlendMode=MODU, MaskFilter=bul(6.)), skia.Paint(AntiAlias=True, Color=_gri(1-.72*k), BlendMode=MODU, MaskFilter=bul(6.)), p)
+    b.C.drawPath(egri([(X(16, 34)+60*sg, -420), (X(20, 30)+34*sg, -190), (X(-16, 30)+22*sg, -74), (X(-44, 44)+16*sg, -14), (X(-10, 26)+18*sg, 40), (X(9, 9)+14*sg, 130+c_), (-60*sg, 200), (-330*sg, 200), (-330*sg, -430)]), skia.Paint(AntiAlias=True, Color=m(.26*k), BlendMode=MODU, MaskFilter=bul(15.)))
+    b.C.drawPath(firca([(76+d*.4, -104), (82+d*.5, -74), (79+d*.5, -43), (85+d*.5, -13), (84+d*.5, 14), (73+d*.4, 50), (57, 88+c_*.7), (37, 110+c_)] if sg > 0 else [(-64, -100), (-79, -40), (-86, -6), (-78, 28), (-66, 52), (-46, 86+c_*.4), (-14, 110+c_)], 8.5, uc=(.1, .1)), skia.Paint(AntiAlias=True, Color=renk(z['s'], .62*min(1, abs(lx)/160)), BlendMode=ATOP, MaskFilter=bul(2.)))
 def _sakal(b, K, tohum, d, c_, ax, ay, gg, L, z):
     sk = K.get('sakal', 'yok'); S, N_ = K['sac'], K['tel']; en = K.get('en', 0); r = rg(tohum, 77); by = K.get('biyik', 1. if sk in ('kisa', 'uzun') else 0.); nk = 1 if z > .5 else .55
     if sk == 'kisa':
