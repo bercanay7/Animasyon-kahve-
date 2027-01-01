@@ -11,8 +11,8 @@ def kardes(t, S):
     a, e = s0('F01')-.8, s1('F01'); k3 = kel('F01', 'Sıra'); b = Tuval(S); b.save(); kamera(b, 930, 560, 1.03+.12*sm(t, k3-.3, e+1.4)); sakla(b, 'yolk', _yolk, 1.15); f = lambda X, Y: (-(X-1150)/1.28, (Y-400)/1.28-128+150); hx, hy = 700, 600; d = (k3-a-.2)/2
     for j in (1, 0):
         q = (t-a)/d-j; op = sm(q, .22, .48)*(1-sm(q, .70, .92)); x = lerp(150, 575, sm(q, -.35, .22))-640*sm(q, .88, 1.22)
-        if -.5 < q < 1.3: kisi(b, x, lerp(450, 470, op), 1.2, 1, ['bay', 'selim'][j], dict(bak=(.6, .7), goz=lerp(1, .12, op)*goz_kirp(t, j), gul=.25), egil=lerp(.2, 1.7, op), golge=(-30, 26, .42, 24))
-    bo = sm(t, k3-.2, e+.6); el_ = 9*math.sin(t*2.1)*bo; kisi(b, 1150, 400+nef(t, 1), 1.28, -1, 'babay', dict(bak=(lerp(.5, .9, bo), lerp(.7, -.05, bo)), goz=goz_kirp(t, 2), gul=-.05), egil=.3-.2*bo, sol=dict(b=f(hx-10*bo, hy+el_), a=-.02, p='uzat'), sag=dict(b=(90, 500), a=.1), golge=(36, 26, .42, 24)); b.restore(); return b, dict(isik=900, doy=.62)
+        if -.5 < q < 1.3: kisi(b, x, lerp(450, 470, op), 1.2, 1, ['bay', 'selim'][j], dict(bak=(.6, .7), goz=lerp(1, .12, op)*goz_kirp(t, j), gul=.25), egil=lerp(.2, 1.7, op), golge=(-30, 26, .42, 24), alt='ayak')
+    bo = sm(t, k3-.2, e+.6); el_ = 9*math.sin(t*2.1)*bo; kisi(b, 1150, 400+nef(t, 1), 1.28, -1, 'babay', dict(bak=(lerp(.5, .9, bo), lerp(.7, -.05, bo)), goz=goz_kirp(t, 2), gul=-.05), egil=.3-.2*bo, sol=dict(b=f(hx-10*bo, hy+el_), a=-.02, p='uzat'), sag=dict(b=(90, 500), a=.1), golge=(36, 26, .42, 24), alt='ayak'); b.restore(); return b, dict(isik=900, doy=.62)
 # ---- F02: alacakaranlıkta iki ışık
 def _ova2(b):
     d = dik(-200, -200, 2900, 760); b.boya(d, rgb('4a4a6a'), ton=(0, 0, 0, 700, rgb('c98a6a'))); b.yika(d, rgb('2e2b46'), .35, ton=(0, 0, 0, 420, AK)); dag(b, 121, 560, 70, rgb('5a5470'), rgb('7a6a74'), 900, 1.2, x0=-300, x1=2900); q = dik(-200, 690, 2900, 1400); b.boya(q, rgb('5a5058'), ton=(0, 690, 0, 1080, rgb('3a3644'))); b.kontur(dik(-200, 688, 2900, 1500), 4, en=90); r = rg(122); [b.boya(daire(float(x), float(y), float(s)), rgb('f3e6c4'), .7) for x, y, s in zip(r.uniform(-100, 2800, 60), r.uniform(0, 330, 60), r.uniform(1.2, 3.2, 60))]
