@@ -32,14 +32,14 @@ def girdi(t, S):
 def _duvarj(b): d = dik(-200, -900, W+200, 1300); b.boya(d, rgb('dfe4e0')); b.desen(d, altigen(GOK, rgb('eef0ea'), LAL), 40, -60, 1.9); b.yika(d, SEPYA, .26); b.yika(daire(960, 500, 1000, 800), AK, .10, 120)
 def kalkti(t, S):
     """Babası ayağa kalkar, kollarını açar; çocuk koşar. Sarılma: baba eğilir, yanağı sarığa değer, iki kol sırtta kapanır."""
-    a = s0('J05')-.5; k = kel('J05', 'ayağa')-.5; e = s1('J05'); b = Tuval(S); r = ln(t, k, k+3.4); rr = r*r*(3-2*r); yu = sm(t, e+2.4, e+5.6); bu = sm(t, e+4.2, e+6.8); til = rr*300; ss = 1.5*math.sin(t*1.5)
-    b.save(); ya = sm(t, e+4.4, e+10.5); kamera(b, lerp(960, 975, ya), lerp(540, 640, ya), 1.0+.05*rr+.25*ya); levhaj(b, til); s = lerp(1.14, 1.34, rr); on = .55*sal(t, k-.3, k+1.2); y = lerp(585, 318, rr)+118*bu; hx = lerp(1130, 1062, bu)
+    a = s0('J05')-.5; k = kel('J05', 'ayağa')-.5; e = s1('J05'); b = Tuval(S); r = ln(t, k, k+3.4); rr = r*r*(3-2*r); yu = sm(t, e+1.5, e+3.9); bu = sm(t, e+2.7, e+4.9); til = rr*300; ss = 1.5*math.sin(t*1.5)
+    b.save(); ya = sm(t, e+2.9, e+10.5); kamera(b, lerp(960, 975, ya), lerp(540, 640, ya), 1.0+.05*rr+.25*ya); levhaj(b, til); s = lerp(1.14, 1.34, rr); on = .55*sal(t, k-.3, k+1.2); y = lerp(585, 318, rr)+118*bu; hx = lerp(1130, 1062, bu)
     b.yika(egri([(hx-420, 1200), (hx-330, y+200), (hx, y-60), (hx+360, y+200), (hx+460, 1200)]), rgb('3a2430'), .30, 60)
-    el1 = sm(t, e+1.2, e+2.8); sar = sm(t, e+5.2, e+7.4); yk_ = sm(t, k+1, e+2); eg = 1.1*on*(1-rr)+.25*rr+2.3*bu
+    el1 = sm(t, e+.7, e+2.0); sar = sm(t, e+3.5, e+5.0); yk_ = sm(t, k+1, e+2); eg = 1.1*on*(1-rr)+.25*rr+2.3*bu
     cs = lerp(1.10, .78, yu); cx, cy = lerp(520, 850, yu), lerp(720, 648, yu)+5*abs(math.sin(t*5.5))*(0 < yu < 1)+nef(t, 2)
     sag_, sol_ = KISI['baba']['ten'], KISI['baba']['golge']; yo = y+nef(t)*1.5; son_ = lambda q: (q[0], q[1])
     Lx, Ly = lerp(hx-235*s, cx-172, sar), lerp(yo+498*s, cy+268, sar)                       # uzak kolun bileği: açıkken solda; sarılınca çocuğun solunda dirsek olur
-    kisi(b, hx, yo, s, -1, 'baba', dict(bak=(lerp(.5, 1.0, rr), lerp(-.1, .95, rr)), gul=lerp(lerp(.3, 1.15, yk_), 1.6, bu), huz=lerp(.55*yk_, 1.3, bu), kas=.35*(1-rr)+.15*bu, goz=lerp(lerp(1.05, .85, rr), .06, sm(t, e+6.0, e+7.2))*goz_kirp(t, 2, 4.6)), egil=eg, sag=None, sol=dict(b=((hx-Lx)/s, (Ly-yo)/s+22), a=lerp(.15, .5, sar), p='ver' if el1 > .4 else 'dur') if sar < .52 else None, alt='ayak', golge=None)
+    kisi(b, hx, yo, s, -1, 'baba', dict(bak=(lerp(.5, 1.0, rr), lerp(-.1, .95, rr)), gul=lerp(lerp(.3, 1.15, yk_), 1.6, bu), huz=lerp(.55*yk_, 1.3, bu), kas=.35*(1-rr)+.15*bu, goz=lerp(lerp(1.05, .85, rr), .06, sm(t, e+4.4, e+5.6))*goz_kirp(t, 2, 4.6)), egil=eg, sag=None, sol=dict(b=((hx-Lx)/s, (Ly-yo)/s+22), a=lerp(.15, .5, sar), p='ver' if el1 > .4 else 'dur') if sar < .52 else None, alt='ayak', golge=None)
     def kolc():                                                                            # yakın kol: otururken minderin arkasında, sonra çocuğun sırtında
         O = (hx+134*s, yo+(244-22)*s); q0 = (hx-lerp(lerp(70, 110, on), 215, el1)*s, yo+(lerp(500, 455, el1)-22)*s); B = (lerp(q0[0], cx+28, sar), lerp(q0[1], cy+176+ss, sar)); D_ = dirsek(O, B, 195*s, 185*s, -1); B_, ta = yen(b, O, D_, B, 128*s, 66*s, LAL, DB(), .95*s, tohum=7, kol_agzi=rgb('d8c49a')); aci = lerp(lerp(math.pi-.2, math.pi-.30, el1), math.pi+.10, sar); el(b, B_[0]-10*s*math.cos(ta), B_[1]-10*s*math.sin(ta), aci, 1.02*s, 'dur' if el1 < .1 or sar > .35 else 'ver', -1, sag_, sol_)
     def kolu_():                                                                           # uzak kol: çocuğun solundan dolanıp sırtına gelen ön kol
@@ -73,7 +73,7 @@ def acikperde(t, S):
     for i, (x, y, d, bo, al) in enumerate(_yapraklar(t, a)):
         if y > 955: b.yika(daire(x+3, y+6, 12*bo, 4*bo), SEPYA, .35*al, 3)
         b.save(); b.tasi(x, y); b.don(d); b.olc(bo, bo*(.55+.35*math.sin(d*1.7)**2)); q = egri([(-13, 0, 's'), (-4, -9), (9, -7), (14, 0, 's'), (9, 7), (-4, 9)]); b.boya(q, kar(rgb('f3b3b8'), rgb('fbe1dd'), (i % 4)/4), al); b.tel(q, rgb('a85a62'), 1.8, .7*al); b.restore()
-    b.restore(); return b, dict(isik=lerp(400, 1100, ac/.62), doy=1.)
+    b.restore(); sn = sm(t, s0('K02')-5.0, s0('K02')-2.2); b.yika(tum(), rgb('120c16'), .97*sn) if sn > 0 else None; return b, dict(isik=lerp(400, 1100, ac/.62), doy=1.)          # film burada biter; kart karanlıktan gelir
 # ---- K02: film bitti; ayrı bir kart. Mektup bu kez izleyiciden gelir
 def _kart(b):
     b.boya(tum(), rgb('23263d')); d = dik(-100, -100, W+100, H+100); b.desen(d, bulut(rgb('3b4163')), 0, 0, 2.2, a=.8); b.yika(d, MUREKKEP, .25); [b.kontur(dik(34+u, 34+u, W-34-u, H-34-u, 20), 3+3*(u == 0), renk=rgb('c9a04e'), en=90) if 0 else b.altin(skia.Op(dik(30+u, 30+u, W-30-u, H-30-u, 22), dik(38+u+(2 if u == 0 else -4), 38+u+(2 if u == 0 else -4), W-38-u-(2 if u == 0 else -4), H-38-u-(2 if u == 0 else -4), 18), skia.kDifference_PathOp), .8, 4) for u in (0, 22)]

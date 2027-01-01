@@ -68,7 +68,7 @@ RESİM: İlk kez geniş, aydınlık, rengi bol bir ova. Yüzlerce çadır. Beyaz
 
 RESİM (altı saniye sözsüz): El öpülür, alna değer. Babanın öbür eli oğlunun omzuna doğru kalkar, havada bekler, sonra konar.
 - C04 Otuzunu geçmiş bir adamdı. Yıllardır istediği şey bu kadardı.
-- C05 Bir süre birlikte yürüdüler. Sonra ordu doğuya gitti, o Amasya'ya döndü. Üç yıl sonra bir daha izin istedi. Çıkmadı.
+- C05 Bir süre birlikte yürüdüler. Sonra ordu doğuya gitti, o Amasya'ya döndü. Üç yıl sonra bir daha izin istedi. Olmaz dendi.
 
 RESİM: Yan yana giden iki atın gölgesi yavaşça ayrılır. Renk solar.
 
@@ -86,7 +86,7 @@ RESİM: Karda yürüyen siyah kalabalık, akan mürekkep gibi beyaz adamın kap�
 - D05 Bence o gün elini çekmeliydi. Çekmedi. Kaşığı kıran çocuk hâlâ içindeydi, sıranın kendisine gelmesini bekliyordu.
 
 RESİM: Mustafa kendi eline bakar. Uzun bir an.
-- D06 Tahtı istiyor muydu? İstiyordu. Bir paşaya yazmış: Taht, ancak babamdan sonra.
+- D06 Tahtı istiyor muydu? İstiyordu. Bir mektubunda şöyle demiş: Taht, ancak babamdan sonra.
 - D07 Rüstem Paşa haberi İstanbul'a uçurdu: Asker oğlundan yana.
 
 RESİM: Rüstem'in kaleminden düşen damla kâğıtta büyür, kararır, bir kuş gibi İstanbul'a uçar.
@@ -94,12 +94,12 @@ RESİM: Rüstem'in kaleminden düşen damla kâğıtta büyür, kararır, bir ku
 - D09 Demek ki önce inanmadı.
 
 RESİM: Babanın yüzü, yakından. Kâğıdı iter.
-- D10 Ama belki içinde eski bir korku vardı. Süleyman on yedi yaşındayken asker, babası Selim'i de böyle sevmişti. Selim o askerle kendi babasını tahttan indirdi. Yaşlı padişah bir ay sonra yolda öldü.
+- D10 Ama belki içinde eski bir korku vardı. Süleyman on yedi yaşındayken görmüştü: Asker babasını böyle sevdi. Babası o askerle gidip dedesini tahttan indirdi. Dedesi bir ay sonra yolda öldü.
 
 RESİM: Yaşlı Süleyman'ın arkasında, duvarda bir gölge oyunu gibi: mızraklar, genç bir adam, uzaklaşan bir araba. Araba durur.
 - D11 Bir yanı oğluna inanıyordu. Öbür yanı, bir oğlun neler yapabileceğini biliyordu.
-- D12 Sonra ortaya bir mektup çıktı. Mustafa İran şahıyla anlaşıyor, deniyordu. Daha o günlerde sahte diyenler oldu. Kimin yazdığı bugün de bilinmiyor. Kimi Rüstem'i suçladı, kimi Hürrem'i.
-- D16 O düzende tahta tek oğul çıkar, kardeşleri çoğu zaman öldürülürdü. Hürrem'in de oğulları vardı.
+- D12 Sonra ortaya bir mektup çıktı. Mustafa düşman İran şahıyla anlaşıyor, deniyordu. Daha o günlerde sahte diyenler oldu. Kimi Rüstem'i suçladı, kimi Hürrem'i. Kimin yazdığı bugün de bilinmiyor.
+- D16 Hürrem de korkuyordu belki. O düzende tahta tek oğul çıkar, kardeşleri çoğu zaman öldürülürdü. Onun da oğulları vardı.
 
 RESİM: Ortada taht. Solda Mustafa tek başına, sağda iki kardeşi. Işık tahta iner, kardeşler mürekkebe batar. Anneleri kollarını önlerine açar.
 - D13 O hâşâ diyen baba bir yıla kalmadan değişti. Hangi gece değişti, bilmiyoruz. Ondan bunu anlatan tek satır kalmamış.
@@ -123,7 +123,7 @@ RESİM: Anne mektubu ışığa tutar, içinde bir şey arar. Mustafa onun elleri
 RESİM (beş saniye sözsüz): Alnını atın alnına dayar. Biner. Kadraj anneyle kalır; atlı küçülür, beyaz bir nokta olur, kaybolmaz.
 
 ## F · Ok
-- F01 Hürrem'in oğulları Selim ile Bayezid, yolda babalarını karşılayıp elini öpmüştü. Sıra Mustafa'daydı.
+- F01 Hürrem'in oğulları yolda babalarını karşılayıp elini öpmüştü. Sıra Mustafa'daydı.
 - F02 Beş Ekim. Konya'nın ötesinde, Ereğli ovası. Mustafa çadırını babasının çadırına yakın kurdurdu. Yürüse varırdı.
 
 RESİM: Alacakaranlık. İki ışık: biri koca bir şehir gibi, biri tek.
@@ -132,7 +132,7 @@ RESİM: Alacakaranlık. İki ışık: biri koca bir şehir gibi, biri tek.
 RESİM: Ok kâğıt zemini deler, lif lif ayrılır. Sarılı kâğıt açılır.
 - F04 Adamları yalvardı: Onunla açık ovada görüş, at üstünde.
 - F05 Bence önünde üç yol vardı. Kaçabilirdi. O zaman hakkında söylenen her şey doğru sanılırdı.
-- F06 Askeri ayaklandırabilirdi. Dedesi Selim tahtı öyle almıştı.
+- F06 Askeri ayaklandırabilirdi. Dedesi tahtı öyle almıştı.
 - F07 Ya da sabah kalkar, babasının elini öpmeye giderdi.
 
 RESİM: Kâğıtta üç çizgi. Biri geceye, biri mızraklara, biri ışığa.
@@ -146,7 +146,8 @@ RESİM (beş saniye sözsüz): Yüzü, yakından. Uzaktaki ışıklar birer bire
 
 ## G · Beyaz
 - G01 Altı Ekim, cuma. Önden armağanlarını yolladı. Kürkler ve atlar. Yine atlar.
-- G02 Sonra beyaz giyindi.
+- G17 Ona verilecek armağanlar da hazırdı. Saray defterinde o günün sayfası duruyor. Hepsi yazılı.
+- G02 Mustafa o gün için beyaz seçti.
 
 RESİM: Gün ağarır; dünya çevresinde boyanır, ortada boyanmamış bir adam kalır.
 - G03 O sabah annesinden bir haberci yetişti. Baban seni öldürecek, diyordu. Mustafa inanmadı.
@@ -181,25 +182,23 @@ RESİM: Boş eyer çadırların arasından geçer. Önünden geçtiği her asker
 RESİM: Ahırın kapısında, yıllardır yolladığı atlar başlarını çevirir.
 
 ## H · Üçüncü kaşık
-- H01 O gün askerlerin ağzına lokma koymadığı, su bile içmediği anlatılır.
+- H01 O gün asker ağzına lokma koymadı, derler.
 
 RESİM: Ordugâhın üstünde tek duman yok. Siniler kurulu, kaşıklar yerinde.
-- H02 Yahya oturup yazdı: Meded, meded. Bu cihanın yıkıldı bir yanı.
+- H02 Şair Yahya oturup yazdı: Meded, meded. Bu cihanın yıkıldı bir yanı.
 
 RESİM: Satırın ucunda mürekkep durmaz, akar; kâğıdın bir yanı çöker.
-- H03 Saray defterinde o günün sayfası duruyor. Mustafa'ya verilecek armağanlar yazılı. Yanına sonradan bir not düşülmüş: Hazinede kaldı.
-- H04 Armağan neden hazırdı? Belki kimse şüphelenmesin diye. Belki de o sabaha kadar kararını verememiş bir baba vardı.
+- H03 Saray defterindeki o sayfaya sonradan bir not düşülmüş: Hazinede kaldı.
+- H04 Armağanlar belki kimse şüphelenmesin diye hazırlanmıştı. Belki de o sabaha kadar karar verememiş bir baba vardı.
 
 RESİM: Katlanmış bir bohça, üstünde boş bir el. Sandık kapanır.
-- H05 Arkasında kalan oğlu Mehmed on iki yaşındaydı. Ertesi yıl onu da öldürdüler.
 
-RESİM (dört saniye sözsüz): Küçük bir tahta kaşık, siniden alınır.
 - H06 Kaşığın kırıldığı sofrada üç kişi vardı. Şimdi bir kişi kalmıştı.
 
 RESİM: Yaşlı padişah sinide tek başına. Önünde üç kaşık.
 ## I · Oğlum
-- I01 Annesi Bursa'daydı. Evinin kirasını ödeyemiyordu.
-- I02 On yıl sonra bir buyruk geldi: Borcu ödensin. Buyruk padişahındı. İçinde şöyle yazıyordu: Merhum oğlum Sultan Mustafa.
+- I01 Annesini Bursa'ya gönderdiler. Yanında torunu Mehmed vardı. Çok geçmeden onu da öldürdüler.
+- I02 On yıl sonra bir buyruk geldi: Annesinin yıllardır ödeyemediği kira ödensin. Buyruk padişahındı. İçinde şöyle yazıyordu: Merhum oğlum.
 - I03 Gözümün nuru, oğlum. Merhum oğlum.
 
 RESİM: İki kâğıt yan yana; "oğlum" sözleri üst üste gelir.

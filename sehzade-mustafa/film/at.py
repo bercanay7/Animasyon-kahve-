@@ -21,7 +21,7 @@ def at(b, x, y, s=1., yon=1, faz=0., col=DORU, yele=YAGIZ, yur=1., kos=0., bas=0
     b.save(); b.tasi(x, y-4*abs(math.sin(faz))*yur-16*kos*abs(math.sin(faz))); b.olc(s*yon, s); L = _L(b)*kalem; ak = sum(col) > 735; K = rgb('cbbfa8') if ak else kar(col, SEPYA, .55); uz_ = kar(col, K, .55) if not ak else rgb('efe7d8')
     if golge: b.yika(daire(10, 4, 215, 20), SEPYA, .42, 14)
     def ayak(kx, ky, f, on):
-        A = (.40+.45*kos)*yur; q = math.sin(f)*A; ge = max(0, math.cos(f))*yur; L1, L2, L3 = (74, 62, 34) if on else (78, 66, 36); a1 = q+(.05 if on else -.20); dz = (-.95*ge if on else .75*ge)*(1+.5*kos); k = (kx+L1*math.sin(a1), ky+L1*math.cos(a1)); a2 = a1+(.0 if on else .42)+(dz if on else -.25-.9*ge); m = (k[0]+L2*math.sin(a2), k[1]+L2*math.cos(a2)); a3 = a2+(.18-.5*ge); n = (m[0]+L3*math.sin(a3), min(-8, m[1]+L3*math.cos(a3)))
+        A = (.40+.45*kos)*yur; q = math.sin(f)*A; ge = max(0, math.cos(f))*yur; L1, L2, L3 = (74, 62, 34) if on else (78, 66, 36); a1 = q+(.05 if on else -.20); dz = (-.95*ge if on else .75*ge)*(1+.5*kos); k = (kx+L1*math.sin(a1), ky+L1*math.cos(a1)); a2 = a1+(.0 if on else .42)+(dz if on else -.25-(.50+.40*min(1, 2*kos))*ge); m = (k[0]+L2*math.sin(a2), k[1]+L2*math.cos(a2)); a3 = a2+(.18-.5*ge); n = (m[0]+L3*math.sin(a3), min(-8, m[1]+L3*math.cos(a3)))
         p, Q = bacak([(kx, ky-16), k, m, n], [56 if on else 78, 31 if on else 36, 18, 15, 16]); q, d = Q[-1], Q[-1]-Q[-3]; d = d/(np.hypot(*d)+1e-6); h = np.array([-d[1], d[0]]); g = lambda u, v: tuple(q+d*u+h*v); return p, yol([g(-2, 9), g(13, 13), g(13, -12), g(-2, -9)], True), Q
     def boyaayak(A, c, kon=True):
         p, tn, Q = A; b.boya(p, c)

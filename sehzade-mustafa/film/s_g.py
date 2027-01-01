@@ -73,7 +73,7 @@ def _ovas(b):
 ALTIN1 = rgb('e6c070')
 def agac(t, S):
     """Şairin gözünde: ak atlının arkasında bir ağaç çiçek açar."""
-    n_ = kel('G04', 'Nurdan')-.35; a, e = kel('G04', 'Çiçek')-.45, s0('G05')-1.0; b = Tuval(S); u = ln(t, a-.3, e-.2); nu = sm(t, n_+.1, n_+1.5); b.save(); kamera(b, 960, 540, lerp(1.12, 1.0, sm(u))); sakla(b, 'ovas', _ovas, 1.1); r = rg(173); C_ = []; ax = lerp(700, 905, sm(t, n_, e)); dx_ = lerp(ax+30, 960, sm(t, n_+.8, a+.4)); g_ = nu*(1-.55*sm(u, .15, .7)); [isik_(b, dx_, lerp(960, 960-46*j_, sm(t, n_, n_+1.5)), 190-3*j_, rgb('ffe7b8'), .20*g_*(1-.5*j_/24)) for j_ in range(24)]; isik_(b, 960, 470, 820, rgb('ffe9c4'), .22*nu+.42*sm(u, .2, .9)); b.save(); b.tasi(960, 850); b.olc(1.10); b.tasi(-960, -800)
+    n_ = kel('G04', 'Nurdan')-.35; a, e = kel('G04', 'Çiçek')-.45, s0('G05')-1.0; b = Tuval(S); u = ln(t, a-.3, e-.2); nu = sm(t, n_+.1, n_+1.5); b.save(); kamera(b, 960, 540, lerp(1.12, 1.0, sm(u))); sakla(b, 'ovas', _ovas, 1.1); r = rg(173); C_ = []; ax = lerp(700, 905, sm(t, n_, e)); dx_ = ax+30; g_ = nu*(1-.55*sm(u, .15, .7)); [isik_(b, dx_, lerp(960, 960-46*j_, sm(t, n_, n_+1.5)), 190-3*j_, rgb('ffe7b8'), .20*g_*(1-.5*j_/24)) for j_ in range(24)]; isik_(b, ax+30, 470, 820, rgb('ffe9c4'), .22*nu+.42*sm(u, .2, .9)); b.save(); b.tasi(ax-34, 850); b.olc(1.10); b.tasi(-960, -800)
     for p0, m, p1, w, d, t0 in DAL:
         v = ln(u, t0*.62, t0*.62+.16); sw = 3*d*math.sin(t*1.3+d)
         if v > 0: Q = ornek([(960+p0[0]+sw*.7, 800+p0[1]), (960+m[0]+sw*.85, 800+m[1]), (960+p1[0]+sw, 800+p1[1])], 12); n = max(2, int(12*v)); (b.hat(serit(Q[:n], np.linspace(w, w*.66, 12)[:n]), rgb('6e5142')), b.altin(serit(Q[:n], np.linspace(w, w*.66, 12)[:n]*.34), .9)); (C_.append((960+p1[0]+sw, 800+p1[1], t0)) if d >= 2 else None)

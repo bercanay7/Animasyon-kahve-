@@ -71,7 +71,7 @@ def altinlar(t, S):
         b.save(); kamera(b, 940, 560, 1.0+.05*sm(t, a-1, k)); sakla(b, 'avlu2', _avlu2, 1.2); [minik(b, 40+170*i, 890+12*(i % 2), 3.0, rgb('39424e'), 0, False, .5) for i in range(12)]; kazan(b, 800, 1010, 1.05, t); buhar(b, 800, 690, t, .9, 330, 5, c=rgb('eef0ee'))
         kisi(b, 1290, 390+nef(t, 1), 1.16, -1, 'mus', dict(bak=(.75, .5), goz=goz_kirp(t, 2), gul=.25), egil=.35, sag=dict(b=(lerp(150, 205, sm(t, a-.2, a+.8)), lerp(470, 410, sm(t, a-.2, a+.8))), a=-.2, p='ver', e=lambda q: kase(q, 128, -6, .62)), golge=(36, 26, .42, 24))
         for j, (x, y, s_, c, th) in enumerate(((180, 470, 1.02, rgb('5d6b7a'), 41), (455, 410, .96, rgb('7c5a44'), 42))): g = .5+.5*math.sin(t*1.9+j*2.2); asker_(b, x, y+nef(t, j), s_, 1, c, th, bak=(.4, lerp(.9, .3, g)), yuz=dict(huz=.1, gul=.25, goz=lerp(.55, 1, g)*goz_kirp(t, j+5)), egil=.5+.3*(1-g), sag=dict(b=(160, lerp(330, 372, g)), a=-.25, p='ver', e=lambda q: kase(q, 122, -6, .62)), golge=(-30, 26, .42, 24))
-        kar_yag(b, t, 60, 5, 70, 6.); b.restore(); return b, dict(isik=800, doy=.5)
+        b.restore(); return b, dict(isik=800, doy=.5)
     b.save(); kamera(b, 820, 520, 1.5); sakla(b, 'avlu2', _avlu2, 1.5); b.restore(); karart(b, .30, rgb('2c3140'), [(900, 600, 1100, .9)]); n = 2; D = (e+.9-k)/n; ck = [rgb('5d6b7a'), rgb('7c5a44')]
     for i in range(n):                                                                     # iki asker, aynı hareket: bırakır, avucunu kapatır
         u = (t-k)/D-i
@@ -80,7 +80,7 @@ def altinlar(t, S):
             in_ = sm(u, .10, .34); ka = sm(u, .50, .66); up = sm(u, .84, 1.06) if i < n-1 else 0; X, Y = lerp(1900, 812, in_)+760*up, lerp(150, 548, in_)-46*sm(u, .34, .46)*(1-ka)+14*ka-460*up; al = u > .36
             if al: q = daire(x-128, y-30, 40, 20); b.yika(daire(x-126, y-20, 44, 16), SEPYA, .5, 6); b.altin(q); b.kontur(q, 4); b.altin(daire(x-128, y-30, 27, 12), 1., 3); isik_(b, x-128, y-30, 190, a=.55*(1-ka))
             b.save(); b.tasi(X, Y); b.olc(-2.4, 2.4); b.don(lerp(.34, .10, ka)); yen(b, (-520, -210), (-300, -110), (-100, -6), 176, 86, AK, cintemani(AK, rgb('efe8da')), .95, tohum=9, kol_agzi=rgb('fbf7ee')); el(b, -106, -8, .10, 1.1, 'kalem' if not al else 'dur', 1, KISI['mus']['ten'], elde=(lambda q: (q.altin(daire(112, 22, 17)), q.kontur(daire(112, 22, 17), 2.6))) if not al else None); b.restore()
-    kar_yag(b, t, 40, 5, 70, 8.); return b, dict(isik=1000, doy=.56)
+    return b, dict(isik=1000, doy=.56)
 def clamp_(x): return max(200, min(1700, x))
 # ---- D05: kendi eline bakar
 def elbak(t, S):
@@ -95,7 +95,7 @@ def babamdan(t, S):
     if u > 0: b.kat(u); tahtk(b, 760, 420, .95); b.restore()
     if w > 0: b.kat(w); kisi(b, 760, 330+nef(t)*.3, .36, 1, 'baba', dict(bak=(.3, .2)), sag=dict(b=(40, 500), a=.2), alt='bagdas'); b.restore()
     if z > 0: b.kat(z); kisi(b, 1120, 392, .27, -1, 'musc', dict(bak=(.3, -.5), gul=.2), sag=dict(b=(60, 500), a=.3), alt='ayak'); b.restore()
-    for i, (p, q) in enumerate(((a-.4, kel('D06', 'Bir paşaya')), (kel('D06', 'Bir paşaya')+.1, kel('D06', 'Taht,')-.1), (kel('D06', 'Taht,')+.1, e+.1))):
+    for i, (p, q) in enumerate(((a-.4, kel('D06', 'Bir mektubunda')), (kel('D06', 'Bir mektubunda')+.1, kel('D06', 'Taht,')-.1), (kel('D06', 'Taht,')+.1, e+.1))):
         v = ln(t, p, q)
         if v > 0: uc = yaziz(b, 420 if i else 560, 1450, 700+96*i, 26, 110+i, v)
     el_yazan(b, uc[0], uc[1]+3*math.sin(t*17), 1.55, AK, cintemani(AK, rgb('efe8da')), rgb('fbf7ee'), KISI['mus']['ten']); b.restore(); return b, dict(isik=lerp(500, 1000, ln(t, a, e)), doy=.62)
@@ -139,8 +139,8 @@ def araba(b, x, y, s, t, yur):
         for i in range(4): an = i*.785+yur; b.hat(firca([(wx-40*math.cos(an), -44-40*math.sin(an)), (wx+40*math.cos(an), -44+40*math.sin(an))], 5, uc=(1, 1), us=.1), MUREKKEP, .92)
     b.restore(); at(b, x+300*s, y, .78*s, 1, yur*1.6, MUREKKEP, MUREKKEP, min(1., abs(t)), eyer=False, golge=False, goz=1.)
 def oyun(t, S):
-    a, e = s0('D10'), s1('D10'); k1, k2, k3 = kel('D10', 'babası Selim'), kel('D10', 'Selim o'), kel('D10', 'Yaşlı padişah'); b = Tuval(S); z = 1.0+.05*sm(t, a-1, e+1); b.save(); kamera(b, 980, 500, z); sakla(b, 'perdeg', _perdeg, 1.1); b.save(); b.kirp(dik(236, 96, 1684, 794, 18)); f = 1+.012*math.sin(t*8)
-    yur = 1-(1-ln(t, a-.9, kel('D10', 'asker')+.8))**1.7; gel = sm(t, k1-.5, k1+.9); in_ = sm(t, kel('D10', 'tahttan')-.5, kel('D10', 'tahttan')+.9); gi = sm(t, k2+.1, kel('D10', 'tahttan')-.4); ar = ln(t, k3-.7, e-1.3); so = sm(t, k3-1.3, k3-.3)
+    a, e = s0('D10'), s1('D10'); k1, k2, k3 = kel('D10', 'Asker babasını'), kel('D10', 'Babası o'), kel('D10', 'Dedesi bir'); b = Tuval(S); z = 1.0+.05*sm(t, a-1, e+1); b.save(); kamera(b, 980, 500, z); sakla(b, 'perdeg', _perdeg, 1.1); b.save(); b.kirp(dik(236, 96, 1684, 794, 18)); f = 1+.012*math.sin(t*8)
+    yur = 1-(1-ln(t, a-.9, kel('D10', 'görmüştü')+.8))**1.7; gel = sm(t, k1-.5, k1+.9); in_ = sm(t, kel('D10', 'tahttan')-.5, kel('D10', 'tahttan')+.9); gi = sm(t, k2+.1, kel('D10', 'tahttan')-.4); ar = ln(t, k3-.7, e-1.3); so = sm(t, k3-1.3, k3-.3)
     for i in range(13): x = lerp(330+74*i-980, 330+74*i, yur)+lerp(0, 90, gi)-1500*so; minik(b, x, 800+4*math.sin(t*5+i), 2.0+.1*((i*5) % 3), MUREKKEP, t*5+i if yur < 1 or 0 < gi < 1 else 0, True, .9, MUREKKEP)
     sil(b, lerp(-200, 760, gel)+lerp(0, 170, gi)-1700*so, lerp(800, 640, gel), 1.15*f, 'genc', t)
     if gi > 0: b.save(); b.tasi(1500, 800); b.kat((1-so)*sm(gi, 0, .3)); p = egri([(-120, 0, 's'), (-126, -250), (0, -390, 's'), (126, -250), (120, 0, 's'), (86, 0, 's'), (88, -230), (0, -330, 's'), (-88, -230), (-86, -70, 's'), (86, -70, 's'), (86, 0, 's')]); b.hat(p, MUREKKEP, .9); b.restore(); b.restore()
@@ -168,9 +168,9 @@ import s_f
 def _tekt(b):
     b.boya(tum(), rgb('574a5c')); d = dik(-100, -100, W+100, H+100); b.desen(d, karanfil(rgb('6e5d70'), rgb('665a62')), 0, 0, 2.1); b.yika(d, MUREKKEP, .22); q = dik(-100, 880, W+100, H+100); b.boya(q, kar(NAR, MUREKKEP, .35)); b.desen(q, saz(rgb('9a6a5a'), rgb('4a4a68')), 0, 880, 1.3, a=.7); b.kontur(q, 5, en=90)
 def tektaht(t, S):
-    a, k1, k2, k3, e = s0('D16')-.7, kel('D16', 'tek oğul'), kel('D16', 'kardeşleri'), kel('D16', "Hürrem'in"), s1('D16'); b = Tuval(S); b.save(); kamera(b, lerp(960, 1080, sm(t, k3-.2, e+1)), 560, 1.0+.09*sm(t, a, e+1.6)); sakla(b, 'tekt', _tekt, 1.15); is_ = sm(t, k1-.4, k1+.8); ba = sm(t, k2-.1, k2+1.5)*(1-sm(t, k3-.4, k3+.9)); hu = sm(t, k3-.5, k3+.9)
+    a, k1, k2, k3, e = s0('D16')-.7, kel('D16', 'tek oğul'), kel('D16', 'kardeşleri'), kel('D16', 'Onun da'), s1('D16'); b = Tuval(S); b.save(); kamera(b, lerp(960, 1080, sm(t, k3-.2, e+1)), 560, 1.0+.09*sm(t, a, e+1.6)); sakla(b, 'tekt', _tekt, 1.15); is_ = sm(t, k1-.4, k1+.8); ba = sm(t, k2-.1, k2+1.5)*(1-sm(t, k3-.4, k3+.9)); hu = sm(t, k3-.5, k3+.9)
     b.yika(daire(890, 905, 330, 34), SEPYA, .6, 12); tahtk(b, 890, 660, 1.5); isik_(b, 890, 520, 620, rgb('ffe2a0'), .22+.42*is_*(1-.5*hu)); ad = sm(t, k1, k1+1.6); kisi(b, lerp(290, 395, ad), 330+nef(t), .62, 1, 'mus', dict(bak=(lerp(.8, .9, is_), -.15*is_-.1*hu), gul=.05, huz=.15+.5*ba, goz=goz_kirp(t, 3)), sag=dict(b=(90, 500), a=.15), alt='ayak', yur=.6*math.sin(ad*math.pi), faz=t*5, golge=(20, 14, .4, 18))
-    if hu > 0: b.kat(hu); kisi(b, 1520, 262+nef(t, 2), .70, -1, 'hur', dict(bak=(.75, .05), huz=.55, gul=-.25, goz=goz_kirp(t, 6)), alt='ayak', golge=(20, 14, .4, 18)); b.restore()
+    kisi(b, 1520, 262+nef(t, 2), .70, -1, 'hur', dict(bak=(.75, lerp(.05, .55, ba)), huz=.6+.5*ba, gul=-.25-.4*ba, goz=goz_kirp(t, 6)), alt='ayak', golge=(20, 14, .4, 18))
     for i, (k, x, y, s) in enumerate((('selim', 1345, 352, .60), ('bay', 1705, 366, .59))):
         if ba > 0: y0 = 1060-640*ba; r = rg(61+i); [b.yika(daire(x+float(r.uniform(-70, 70)), y0+float(r.uniform(0, 1))*(1060-y0), float(r.uniform(50, 105)), float(r.uniform(60, 130))), rgb('17131d'), .9*min(1, ba*2), 18) for _ in range(int(22*ba)+4)]
         b.kat(1-.93*sm(ba, .25, .95)); kisi(b, x, y+nef(t, i+1), s, -1, k, dict(bak=(lerp(.8, .4, hu), lerp(-.1, .1, ba)), gul=.05-.3*ba, huz=.6*ba+.2*hu, goz=goz_kirp(t, 5+i)), sag=dict(b=(70, 500), a=.2), alt='ayak', golge=(18, 12, .4, 16)); b.restore()
