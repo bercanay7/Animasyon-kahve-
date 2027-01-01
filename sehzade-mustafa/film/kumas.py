@@ -1,0 +1,46 @@
+"""Kumaş desenleri: çintemani, lale, karanfil, bulut, rumî. Karo bir kez çizilir, gölgeleyici olarak yayılır."""
+from murekkep import *
+_KR = {}
+def karo(ad, w, h, ciz, S=2.):
+    """ciz(b) karoyu çizer; yarım kaydırmalı düzen: motif (0,0) ve (w/2,h/2) çevresine konur, kenarlardan sarar."""
+    if ad not in _KR:
+        b = Tuval(S, w, h, saydam=True); b.alt = False
+        for ox, oy in [(i*w, j*h) for i in (-1, 0, 1) for j in (-1, 0, 1)]+[(i*w+w/2, j*h+h/2) for i in (-1, 0) for j in (-1, 0)]: b.save(); b.tasi(ox, oy); ciz(b); b.restore()
+        o = b.resim(); _KR[ad] = (o[0].withDefaultMipmaps(), o[1].withDefaultMipmaps() if o[1] is not None else None, None, S)
+    return _KR[ad]
+def _top(b, x, y, r, c, ic):
+    b.altin(daire(x, y, r)) if c is None else b.boya(daire(x, y, r), c); b.boya(daire(x+r*.22, y+r*.22, r*.62), ic); (b.altin(daire(x+r*.36, y+r*.36, r*.30)) if c is None else b.boya(daire(x+r*.36, y+r*.36, r*.30), c))
+def _dudak(b, x, y, w, c):
+    P = [(x-w, y+w*.10), (x-w*.45, y-w*.20), (x+w*.1, y+w*.06), (x+w*.55, y-w*.18), (x+w, y+w*.02)]; p = firca(P, w*.26, bas=(.05, .9, .7, 1., .05)); b.altin(p) if c is None else b.boya(p, c)
+def cintemani(zemin, c=None, ad=''):
+    def f(b): [_top(b, x, y, 11, c, zemin) for x, y in ((0, -20), (-14, 2), (14, 2))]; _dudak(b, 0, 26, 30, c); _dudak(b, 0, 38, 26, c)
+    return karo('cin'+str(zemin)+str(c), 110, 130, f)
+def lale(c, yp, zemin):
+    def f(b):
+        b.boya(egri([(0, -34, 's'), (11, -16), (9, 2), (0, 9), (-9, 2), (-11, -16)]), c); b.boya(egri([(0, -24, 's'), (4, -8), (0, 4), (-4, -8)]), zemin, .8); b.tel(egri([(0, 9), (2, 26), (0, 40)], False), yp, 2.4)
+        for i in (-1, 1): b.boya(egri([(0, 30, 's'), (i*15, 16), (i*24, -6, 's'), (i*10, 8)]), yp)
+    return karo('lale'+str(c)+str(yp)+str(zemin), 90, 112, f)
+def karanfil(c, yp):
+    def f(b):
+        [b.boya(egri([(0, 2, 's'), (26*math.sin(t-.16), 2-26*math.cos(t-.16)), (29*math.sin(t), 2-25*math.cos(t)), (26*math.sin(t+.16), 2-26*math.cos(t+.16))]), c) for t in np.linspace(-1.15, 1.15, 7)]; b.boya(egri([(-6, 2), (6, 2), (4, 14), (-4, 14)]), yp); b.tel(egri([(0, 12), (-3, 26), (2, 40)], False), yp, 2.2); [b.boya(egri([(0, 30, 's'), (i*13, 22), (i*22, 26, 's'), (i*10, 32)]), yp) for i in (-1, 1)]
+    return karo('kar'+str(c)+str(yp), 96, 116, f)
+def bulut(c=None):
+    def f(b):
+        for P in ([(-34, 6), (-18, -8), (0, 2), (18, -10), (36, -2)], [(-18, -8), (-24, -20), (-12, -22), (-10, -12)], [(18, -10), (14, -22), (26, -24), (28, -14)], [(0, 2), (-4, 14), (10, 18), (12, 6)]): p = firca(P, 7, uc=(.2, .2)); b.altin(p) if c is None else b.boya(p, c)
+    return karo('bulut'+str(c), 104, 84, f)
+def nokta(c=None, w=34):
+    def f(b): p = topla([daire(0, -4, 2.6), daire(-4, 3, 2.6), daire(4, 3, 2.6)]); b.altin(p) if c is None else b.boya(p, c)
+    return karo('nok'+str(c)+str(w), w, w, f)
+def saz(c, c2):
+    """Saz yaprağı: iri, kıvrık, kenarı dişli."""
+    def f(b):
+        for i in (-1, 1):
+            P = ornek([(0, 30), (i*16, 10), (i*14, -16), (i*-4, -36)], 20); r = np.sin(np.linspace(0, math.pi, 20))*15*(1+.16*np.cos(np.arange(20)*1.9)); b.boya(serit(P, r), c if i > 0 else c2); b.tel(yol(P), MUREKKEP, 1.4, .6)
+        b.boya(daire(0, 30, 8), c2); b.altin(daire(0, 30, 4))
+    return karo('saz'+str(c)+str(c2), 92, 128, f)
+def altigen(c, c2, c3):
+    """Duvar çinisi: altıgen, içinde çiçek."""
+    def f(b):
+        R = 46; p = yol([(R*math.cos(math.pi/6+k*math.pi/3), R*math.sin(math.pi/6+k*math.pi/3)) for k in range(6)], True); b.boya(p, c); b.tel(p, kar(c, MUREKKEP, .55), 2.4); [b.boya(egri([(0, 0, 's'), (20*math.cos(t-.3), 20*math.sin(t-.3)), (30*math.cos(t), 30*math.sin(t), 's'), (20*math.cos(t+.3), 20*math.sin(t+.3))]), c2) for t in np.arange(6)*math.pi/3]; b.boya(daire(0, 0, 8), c3)
+    return karo('alt'+str(c)+str(c2), 46*math.sqrt(3), 138, f)
+__all__ = [n for n in globals() if not n.startswith('_')]

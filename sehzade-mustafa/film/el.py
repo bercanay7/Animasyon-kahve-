@@ -1,0 +1,35 @@
+"""El: bilek (0,0), +x yönüne uzanır, boyu ~105. Parmaklar eklemli; dış çizgi birleşik biçimden çıkar."""
+from murekkep import *
+def _pr(P, w): n = 18; Q = ornek(P, n); u = np.linspace(0, 1, n); z = np.interp(u, np.linspace(0, 1, len(w)), w); z[-3:] *= (.93, .76, .46); return serit(Q, z)
+# her poz: avuç, arkadaki parmaklar, öndeki parmaklar, başparmak, iç çizgiler
+POZ = {
+ # el öptürmek: avuç aşağı, parmaklar gevşek iner; başparmak yanda
+ 'uzat': dict(av=[(-8, -15), (14, -19), (40, -23), (60, -18), (66, -4), (58, 12), (34, 17), (10, 15), (-8, 15)], ark=[([(52, 4), (70, 15), (80, 30)], (15, 13, 10)), ([(57, 0), (78, 10), (91, 28)], (16, 14, 10))], on=[([(58, -6), (83, 0), (100, 20)], (17, 14, 10)), ([(56, -12), (82, -10), (102, 7)], (17, 14, 10))], bas=[([(14, 8), (36, 23), (60, 25)], (19, 16, 11))], ic=[[(66, -17), (76, -15)], [(20, -8), (38, -12), (50, -10)]]),
+ # avuç yukarı, vermek
+ 'ver': dict(av=[(-8, -14), (14, -14), (38, -12), (60, -4), (62, 8), (40, 20), (12, 19), (-8, 14)], ark=[([(50, 0), (76, -6), (96, -16)], (15, 13, 10)), ([(54, 2), (82, -2), (104, -9)], (16, 14, 10))], on=[([(54, 6), (82, 5), (104, 0)], (16, 14, 10)), ([(48, 10), (74, 12), (94, 9)], (15, 13, 10))], bas=[([(12, -4), (30, -21), (50, -29)], (18, 15, 11))], ic=[[(16, 4), (34, 8), (50, 4)]]),
+ # bir şeyi kavramak (sap, dizgin, perde): parmaklar sarar
+ 'tut': dict(av=[(-8, -15), (12, -18), (34, -22), (48, -16), (52, 0), (48, 18), (28, 22), (8, 17), (-8, 14)], ark=[], on=[([(40, 14), (56, 17), (52, 27), (36, 25)], (14, 13, 11)), ([(44, 5), (62, 7), (60, 18), (40, 17)], (15, 14, 12)), ([(44, -6), (65, -5), (64, 7), (42, 7)], (16, 15, 12)), ([(42, -16), (63, -17), (64, -5), (42, -4)], (16, 15, 12))], bas=[([(12, -8), (30, -26), (52, -29), (62, -22)], (18, 16, 11))], ic=[]),
+ # kalem ya da kaşık tutmak: başparmakla işaret parmağı uçta buluşur
+ 'kalem': dict(av=[(-8, -15), (14, -19), (38, -20), (52, -10), (52, 8), (40, 20), (14, 19), (-8, 15)], ark=[([(40, 14), (60, 19), (60, 30), (44, 29)], (14, 13, 10)), ([(46, 8), (68, 14), (70, 26), (54, 27)], (15, 13, 10))], on=[([(46, -1), (72, 7), (84, 21)], (15, 13, 9)), ([(44, -12), (72, -12), (92, 12)], (16, 14, 9))], bas=[([(14, 4), (40, 20), (64, 22), (85, 16)], (18, 16, 13, 9))], ic=[[(60, -15), (70, -13)]]),
+ # düz duran el (diz, göğüs, omuz)
+ 'dur': dict(av=[(-8, -15), (14, -18), (40, -22), (60, -16), (64, 0), (58, 14), (34, 19), (10, 16), (-8, 15)], ark=[([(52, 10), (72, 15), (86, 16)], (14, 12, 9))], on=[([(56, 5), (80, 9), (98, 9)], (16, 13, 10)), ([(58, -4), (85, -3), (105, -1)], (16, 14, 10)), ([(55, -12), (80, -14), (99, -12)], (16, 13, 10))], bas=[([(12, 8), (32, 24), (54, 29)], (18, 15, 10))], ic=[[(18, -6), (36, -9), (48, -7)]]),
+}
+def el(b, x, y, a=0., s=1., poz='uzat', ayna=1, ten=TEN, golge=None, w=3.4, elde=None):
+    """elde(b): parmakların arkasında, avucun önünde çizilecek nesne (kaşık sapı, kalem)."""
+    P = POZ[poz]; g = golge or kar(ten, SEPYA, .45); b.save(); b.tasi(x, y); b.don(a); b.olc(s, s*ayna); z = b.olcek()*b.S; L = min(2., max(.95, (.95/max(.05, z))**.55)); INC = kar(MUREKKEP, g, .35)
+    def parca(p, gol=True):
+        b.boya(p, ten); b.save(); b.kirp(p); q = skia.Path(p); q.offset(0, 9 if ayna > 0 else -9); d = skia.Op(p, skia.Op(q, p, skia.kIntersect_PathOp) or skia.Path(), skia.kDifference_PathOp)
+        b.yika(egri([(-20, 8), (40, 15), (110, 30), (110, 60), (-20, 60)]) if ayna > 0 else egri([(-20, 12), (110, 30), (110, 60), (-20, 60)]), g, .34, 7); b.restore(); b.kontur(p, w*L, MUREKKEP, uc=.62, en=34)
+    for q, w_ in P['ark']: parca(_pr(q, w_))
+    av = egri(P['av']); pr = [_pr(q, w_) for q, w_ in P['on']]
+    if elde and not P['bas']: elde(b)
+    b.boya(av, ten); t = av
+    for q in pr[::-1] if poz != 'tut' else pr: (b.boya(q, ten), b.kontur(q, w*L*.9, MUREKKEP, uc=.62, en=30))
+    hep = av
+    for q in pr: hep = skia.Op(hep, q, skia.kUnion_PathOp) or hep
+    b.boya(av, ten); b.save(); b.kirp(hep); b.yika(egri([(-20, 6), (40, 12), (110, 26), (110, 60), (-20, 60)]), g, .30, 8); b.restore(); b.kontur(hep, w*L, MUREKKEP, uc=.6, en=60)
+    for q in P['ic']: b.hat(firca(q, 2.2*L), INC, .6)
+    if elde: elde(b)
+    for q, w_ in P['bas']: q = _pr(q, w_); tb = skia.Op(q, av, skia.kDifference_PathOp); b.boya(q, ten); b.hat(firca([( P['bas'][0][0][0][0]+6, P['bas'][0][0][0][1]-7)]+[(u[0], u[1]-7) for u in P['bas'][0][0][1:]], 2.6*L, uc=(.1, .5)), MUREKKEP); b.kontur(tb, w*L, MUREKKEP, uc=.6, en=30) if tb and not tb.isEmpty() else None
+    b.restore()
+__all__ = [n for n in globals() if not n.startswith('_')]

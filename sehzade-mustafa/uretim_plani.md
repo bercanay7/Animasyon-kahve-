@@ -21,4 +21,12 @@
 
 **Süre:** 10–11 dakika. Hikâye o kadar istiyor; ölçüm kaydındaki kısa film eğilimi bilerek aşılıyor.
 
-**Başlık adayı:** izleyicinin kendi sorusu: "Baban çağırsa, tuzak olduğunu bile bile gider miydin?"
+**Başlık adayı:** izleyicinin kendi sorusu: "Baban çağırsa, herkes gitme dese, gider miydin?" ("Tuzak olduğunu bile bile" kaynağa aykırı: oku Rüstem'in oyunu sanmış.)
+
+## İkinci sürümde değişenler (1 Ocak)
+- **Neden gitti:** Kaynakta cevap var: "Beni dünyaya getiren adamı kimse benden bu kadar nefret ettiremez." Son soru buna göre kuruldu: bu güven nereden geliyordu? Cevap sofrada.
+- Annesinin habercisi o sağken yetişmiş; ağıttan alınıp çadırdan önceki son eşik yapıldı.
+- Yaşlar, "kimse yazmamış", "sofrası herkese açık", "yoksula selam", "içinde iki kişi var" gibi kaynağı aşan ya da yazılmış duran sözler çıktı.
+- Ölümden sonraki dokuz küçük son beşe indi (Cihangir açıklamaya kaldı).
+- "Oturuyordu" tek başına satır oldu; önünde ve ardında sessizlik.
+- Kör okur sondaki bağı (oturuyordu / ayağa kalkmış) kendi kurdu.
