@@ -1,6 +1,6 @@
 """Pilot için gömülü altyazı (.ass): söz henüz yok, tahmini saatle. python pilot_yazi.py cikti.ass"""
 import sys, re; from pilot import *
-def bol(m, n=70):
+def bol(m, n=58):
     o = []
     for c in re.split(r'(?<=[.?!:])\s+(?=[A-ZÇĞİÖŞÜ"0-9])', m):
         while len(c) > n: k = max(c.rfind(', ', 0, n), c.rfind('; ', 0, n)); k = k+1 if k > 18 else c.rfind(' ', 0, n); o.append(c[:k].strip()); c = c[k:].strip()
@@ -14,5 +14,5 @@ if __name__ == '__main__':
         if i[0] != 'A': continue
         m = SOZ[i]; q = 0; P = bol(m); T = lambda x: s0(i)+(s1(i)-s0(i))*x/len(m)
         for j, c in enumerate(P): a = m.index(c[:12], q); q = a+len(c)-2; L.append((T(a), T(min(len(m), a+len(c)))+(.45 if j == len(P)-1 else 0), c))
-    B = '[Script Info]\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: a,EB Garamond Medium,60,&H00F2FAFF,&H00140C0A,&H96000000,0,1,3.6,1.5,2,220,220,52\n[Events]\nFormat: Layer, Start, End, Style, Text\n'
+    B = '[Script Info]\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: a,EB Garamond Medium,80,&H00F2FAFF,&H00140C0A,&H96000000,0,1,5.2,2.2,2,160,160,46\n[Events]\nFormat: Layer, Start, End, Style, Text\n'
     open(sys.argv[1], 'w').write(B+''.join(f'Dialogue: 0,{an(a)},{an(b)},a,{{\\fad(120,120)}}{c}\n' for a, b, c in L)); print(len(L), SURE)

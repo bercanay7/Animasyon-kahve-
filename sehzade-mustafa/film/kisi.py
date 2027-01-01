@@ -68,9 +68,9 @@ def sirt(b, x, y, s=1., c=AK, sarik_=AK, tepe=AK, alt='ayak', faz=0., yur=0., ko
         for fx, q_ in ((-60, f), (60, -f)): q = egri([(fx-38, 1060+q_*.4), (fx+38, 1060+q_*.4), (fx+44, 1126+q_*.5), (fx, 1142+q_*.5), (fx-44, 1126+q_*.5)]); b.boya(q, rgb('e9dfcc') if ak else kar(NAR, SEPYA, .4)); b.kontur(q, 4*L)
         q = egri([(-190, 440), (190, 440), (222, 700), (262+sw[0], 1000), (268+sw[1], 1090), (130+sw[2], 1110), (0+sw[3], 1098), (-130+sw[4], 1110), (-268+sw[5], 1090), (-262+sw[0], 1000), (-222, 700)]); kumas(b, q, c, D, .95, kay=(0, 470)); [kivrim(b, P, 3.6, c=gk if ak else None) for P in ([(0, 500), (4, 800), (0+sw[3], 1096)], [(-110, 500), (-130, 800), (-150+sw[4], 1092)], [(110, 500), (134, 800), (150+sw[2], 1092)], [(-60, 620), (-64, 840), (-76+sw[4], 1080)], [(60, 620), (70, 840), (80+sw[2], 1080)], [(-176, 560), (-204, 800), (-226+sw[5], 1080)], [(176, 560), (204, 800), (226+sw[1], 1080)])]
     g = egri([(-50, 130), (-112, 168), (-184, 212), (-214, 320), (-214, 440), (-194, 530), (0, 545), (194, 530), (214, 440), (214, 320), (184, 212), (112, 168), (50, 130)])
-    def yk(si, B=None, poz='dur', a=None):
-        O = (150*si, 250); B = B or (196*si, 600); yen(b, O, dirsek(O, B, 190, 185, 1 if si < 0 else -1), B, 124, 74, c, D, tohum=3+si, kol_agzi=c); q = (B[0], B[1]); el(b, q[0], q[1], math.pi/2 if a is None else a, 1., poz, -si, T)
-    if kol: yk(1, kol[:2], kol[2], kol[3])
+    def yk(si, B=None, poz='dur', a=None, d_=None):
+        O = (150*si, 250); B = B or (196*si, 600); yen(b, O, d_ or dirsek(O, B, 190, 185, 1 if si < 0 else -1), B, 124, 74, c, D, tohum=3+si, kol_agzi=c); q = (B[0], B[1]); el(b, q[0], q[1], math.pi/2 if a is None else a, 1., poz, -si, T)
+    if kol: yk(1, kol[:2], *kol[2:])
     else: yk(1, None)
     yk(-1); kumas(b, g, c, D, .95, kay=(0, 150)); [kivrim(b, P, 3.4, c=gk if ak else None) for P in ([(0, 190), (4, 330), (0, 500)], [(-96, 210), (-80, 330), (-70, 470)], [(96, 210), (80, 330), (70, 470)], [(-160, 260), (-136, 360), (-140, 450)], [(160, 260), (136, 360), (140, 450)])]
     ku = kar(c, SEPYA, .12) if ak else ZUMRUT; kq = egri([(-206, 440), (0, 458), (206, 440), (204, 492), (0, 512), (-204, 492)]); kumas(b, kq, rgb('f0e9da') if ak else ku, None, w=3.8); [kivrim(b, [(-195, 452+12*i), (0, 470+12*i), (195, 452+12*i)], 2.4, a=.6) for i in range(3)]

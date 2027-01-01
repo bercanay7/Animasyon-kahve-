@@ -34,7 +34,10 @@ def kudum(t, g=.2, vur='d', p=0., y=.4):
 def bendir(t, g=.2, p=0., y=.5):
     """Geniş çerçeve davul: içindeki kiriş vızıldar."""
     m = int(1.5*SR); u = np.arange(m)/SR; x = np.sin(2*np.pi*(68+40*np.exp(-u*30))*u)*np.exp(-u*3.6)+.4*np.sin(2*np.pi*111*u)*np.exp(-u*6); ef((x+.10*bant(np.tanh(6*x)+.3*gur(m), 700, 3400)*np.exp(-u*5))*.8+bant(gur(m), 120, 900)*np.exp(-u*45)*.3, t, g*rg.uniform(.93, 1.05), p, y)
-def dem(c, t, s, g=.05, p=0., y=.5, atak=1.5, birak=2.): yayli(pr(c)-12, t, s, g, p, atak, birak, .55, y); yayli(pr(c), t, s, g*.35, -p, atak, birak, .5, y)          # dem sesi: alttan tutulan ton
+def dem(c, t, s, g=.05, p=0., y=.5, atak=1.5, birak=2.):
+    """Dem: alttan tutulan ses. Kesintisiz uğultu değil, soluk alıp veren iki ses; pes olan kısık, telefonda duyulan sekizlisi önde."""
+    q = t; i = 0
+    while q < t+s-.5: d = min(5.6+1.1*(i % 3), t+s-q); w = .78 if i % 2 == 0 else 1.; yayli(pr(c)-12, q, d, g*.40*w, p-.2, min(atak, d*.45), birak, .55, y); yayli(pr(c), q+.35, d, g*.42*w, p+.25, min(atak, d*.45)*1.2, birak, .6, y); q += max(d-.7, .9); i += 1
 def ezg(E, t, q, g=.2, a=0, b=99, **k):
     for c, d in E[a:b]: tanbur(c, t, g, **k); t += d*q
     return t
