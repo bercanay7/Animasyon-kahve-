@@ -77,3 +77,14 @@
 - Kalın yaylı ve ney (bir oktav aşağı) telefonda vızıltı gibiydi; yerini sessizlik, rüzgâr ve nal aldı.
 - Son soru karanlığa iniyor, kart karanlıktan geliyor.
 - Ağaç atın boynundan değil binicinin arkasından çıkıyor; ev içinde kar yağmıyor; sarılmada kollar havada beklemiyor.
+
+## Sekizinci sürümde değişenler (Neon'un kaba7 okuması, metni hiç bilmeyen bir okur, Türkçe kulağı için bir okur)
+- **Açılış değişti.** Eski açılış sofrada başlıyordu ve ilk yabancı okur "yemeğe başladılar" cümlesinde koptu. Film artık okun ucundaki kâğıtla açılıyor: gitme. Beş cümlede uyarılar biter, soru sorulur: neden gitti? Kapaktaki söz ilk saniyede tutulur.
+- **Orta kısaldı.** Harita, izin retleri ve atlar tek akış oldu; "dede" bölümü (en çok karıştırılan yer) çıktı, yerini babanın Cihangir'e iç çekişi aldı: korkuyu bir olayla değil ağzından çıkan bir cümleyle duyuyoruz.
+- **Yeni ip: o kâğıt.** Oktan keseye, keseden babanın eline. Baba onu oğlunun okuduğu kadrajda okur; yüzü hiç görünmez, çünkü kimse yazmadı.
+- **Sofra kadrajı geri gelir.** 1526 sofrası her dönüşte bir kişi eksilir: önce İbrahim Paşa, sonda yalnız baba.
+- **Tahta at** çocukluğun eşyası: 1526'da halıda devrik durur, Mehmed onunla oynar, sonda neden orada yattığı anlaşılır.
+- **Son, açılışın tersidir.** Film ilk 1526 karesine döner, yeşil perde kırmızıya döner, bu kez önünde biz dururuz.
+- **2014 bölümü çizildi, sonra çıktı.** Ölümden sonraki en yoğun yerde gözü Mustafa'dan alıp dışarı çeviriyordu, kapanışa bir durak daha ekliyordu. Yerine annesinin diktiği ağaç yüzyılları geçiyor; kapalı türbe kapısının tahtaları elçinin masası oluyor.
+- Yapay duran sözler ("Mürekkebin rengi", "Dostları" listesi) ve yanlış duyulabilecekler ("kürkler") çıktı.
+

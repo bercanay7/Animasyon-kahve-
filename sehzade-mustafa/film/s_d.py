@@ -84,10 +84,10 @@ def altinlar(t, S):
 def clamp_(x): return max(200, min(1700, x))
 # ---- D05: öpülecek el bir an geri çekilir, sonra yerine döner
 def elcek(t, S):
-    a = s0('D05'); q = kel('D05', 'çekmeliydi'); r = kel('D05', 'Çekmedi'); e = kel('D05', 'Babası'); b = Tuval(S); ge = sm(t, q-.25, q+.45)*(1-sm(t, r-.1, r+.55)); op = lerp(.25, .62, sm(t, a-.6, q-.2)); op = lerp(op, .30, ge)+.62*sm(t, r+.35, r+1.05)
+    a = s0('D05'); q = kel('D05', 'çekmeliydi'); r = kel('D05', 'Çekmedi'); e = kel('D05', 'Babası'); b = Tuval(S); ge = sm(t, q-.25, q+.45)*(1-sm(t, r-.1, r+.55)); op = lerp(.34, .80, sm(t, a-.6, q-.2)); op = lerp(op, .36, ge)+.16*sm(t, r+.35, r+1.05)
     b.save(); kamera(b, 980, 560, 1.0+.09*sm(t, a-1, e+.4)); b.save(); b.tasi(-380, -240); b.olc(1.45); sakla(b, 'avlu2', _avlu2, 1.5); b.restore(); karart(b, .34, rgb('2c3140'), [(900, 600, 1050, .9)])
     asker_(b, lerp(430, 640, op), lerp(360, 470, op)+nef(t), 2.02, 1, rgb('5d6b7a'), 44, bak=(.75, lerp(.9, .15, ge)), yuz=dict(goz=lerp(lerp(.85, .10, sm(op, .5, .9)), 1., ge)*goz_kirp(t, 3), gul=.12, huz=.25*ge), egil=lerp(.3, 1.65, op), golge=(-40, 30, .45, 30))
-    hx, hy = 905+215*ge, 652-64*ge+5*math.sin(t*1.5); yatay_(b, hx, hy, 2.1, -1, AK, cintemani(AK, rgb('efe8da')), rgb('fbf7ee'), KISI['mus']['ten'], 'uzat' if ge < .5 else 'dur', a=lerp(.06, .30, ge)); kar_yag(b, t, 46, 7, 70, 9.); b.restore(); return b, dict(isik=900, doy=.40)
+    hx, hy = 752+330*ge, 636-52*ge+5*math.sin(t*1.5); yatay_(b, hx, hy, 2.1, -1, AK, cintemani(AK, rgb('efe8da')), rgb('fbf7ee'), KISI['mus']['ten'], 'uzat' if ge < .5 else 'dur', a=lerp(.06, .30, ge)); kar_yag(b, t, 46, 7, 70, 9.); b.restore(); return b, dict(isik=900, doy=.40)
 def yatay_(*a, **k):
     from s_a import yatay
     yatay(*a, **k)
@@ -190,7 +190,7 @@ def bes(t, S):
     a, k1, k2, e = s0('D17'), kel('D17', 'Tahta'), kel('D17', 'kardeşleri'), s1('D17'); b = Tuval(S); b.save(); kamera(b, 960, 540, 1.0+.07*sm(t, a-1, e+1)); sakla(b, 'ortu', _ortu, 1.1); cz = sm(t, k1-.1, k1+1.2); KX = [360+300*i for i in range(5)]; i0 = 3; T = [k2+.30*j for j in range(4)]; j = 0
     isik_(b, KX[i0], lerp(420, 300, cz), 300+220*cz, rgb('ffe2a0'), .25+.45*cz)
     for i, x in enumerate(KX):
-        y = 660-(150*cz if i == i0 else 0); s = 1.95; g = 0.
+        y = 660-(150*cz if i == i0 else 0); s = 2.35; g = 0.
         if i != i0: g = ln(t, T[j], T[j]+.42); j += 1
         fl = abs(math.cos(g*math.pi)); c = kar(rgb('c48a4e'), rgb('5c4038'), sm(g, .45, 1.)); b.save(); b.tasi(18, 24+30*(cz if i == i0 else 0)); b.yika(firca([(x, y-380*0-340), (x, y)], 34, uc=(.6, .9)), rgb('1c1418'), .55, 10+12*(cz if i == i0 else 0)); b.restore(); b.save(); b.tasi(x, y); b.olc(max(.06, fl), 1+.05*math.sin(g*math.pi)); (kasik(b, 0, 0, -math.pi/2, s, c) if g < .5 else kasikt(b, 0, 0, -math.pi/2, s, c)); b.restore()
     karart(b, .46*sm(t, k2, e+.4), rgb('1c1420'), [(KX[i0], 420, 520, .95)]); b.restore(); return b, dict(isik=KX[i0], doy=lerp(.55, .4, sm(t, k2, e)))
