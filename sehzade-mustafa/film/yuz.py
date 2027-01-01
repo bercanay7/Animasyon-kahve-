@@ -3,6 +3,9 @@ Baş birimi: çene–tepe yaklaşık 270. Yüz sağa bakar; yon=-1 sola çevirir
 from murekkep import *
 R_ = rgb
 def _k(ten, golge, sac, goz='3b2a1c', dudak='b4584c', **g): return dict(ten=R_(ten), golge=R_(golge), sac=R_(sac[0]), tel=R_(sac[1]), goz=R_(goz), dudak=R_(dudak), **g)
+# Mustafa'nın üstü: her gün firuze; beyaz yalnız çocukken ve son sabah. film.tek planın adını KIYAFET'e yazar.
+AK_PLAN = {'kanca5', 'giydi', 'hediye', 'yuru', 'yahya', 'agac', 'veda', 'cadirlar', 'sonperde', 'sonyuru'}; KIYAFET = ['']
+def beyaz(): return KIYAFET[0] in AK_PLAN
 KISI = {
  # baba: solgun, ince, kartal burunlu (Bragadin 1526)
  'baba':  _k('f6dcc0', 'cf9a78', ('3a2c22', '1e1612'), '4a3c2a', 'a8564a', sakal='kisa', burun=14, en=-9, cu=8, kk=.95, zayif=.35, serpus='hunkar', renk=LAL),
@@ -109,7 +112,7 @@ def _serpus_on(b, K, L, z, tohum, d):
     sp = K.get('serpus'); H_ = lambda P, w, c=MUREKKEP, a=1., **q: b.hat(firca(P, w*L, **q), c, a)
     if sp in ('hunkar', 'ak'):                                                             # mücevveze: uzun kavuk, bol dolama, sorguç
         ak = sp == 'ak'; c = AK if ak else rgb('ece2d0'); kv = LAL if not ak else rgb('efe6d6')
-        p = egri([(-26, -232), (-20, -330), (10, -342), (40, -330), (44, -232)]); b.boya(p, NAR if not ak else AK, ton=(-26, 0, 44, 0, LAL) if not ak else None); b.altin(egri([(-22, -322), (10, -334), (42, -322), (43, -306), (10, -318), (-23, -306)])); H_([(-26, -232), (-20, -328), (10, -342), (40, -328), (44, -232)], 4.4, uc=(.5, .5), us=.3)
+        kb = not ak or not beyaz(); p = egri([(-26, -232), (-20, -330), (10, -342), (40, -330), (44, -232)]); b.boya(p, NAR if kb else AK, ton=(-26, 0, 44, 0, LAL) if kb else None); b.altin(egri([(-22, -322), (10, -334), (42, -322), (43, -306), (10, -318), (-23, -306)])); H_([(-26, -232), (-20, -328), (10, -342), (40, -328), (44, -232)], 4.4, uc=(.5, .5), us=.3)
         [b.hat(firca([(-14+12*i, -240), (-11+10.5*i, -300)], 2.4*L), MUREKKEP if not ak else SEPYA, .6) for i in range(5)]
         _sarik(b, [(88+d*.3, -92), (40, -106), (-20, -100), (-78, -72), (-112, -76), (-142, -128), (-140, -196), (-96, -246), (-20, -266), (62, -256), (116, -206), (122, -140)], c, L, z, tohum, ak, n=8)
         if not ak or K.get('sorguc', 1):                                                  # sorguç: taş ve tüy

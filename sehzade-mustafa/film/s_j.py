@@ -54,7 +54,7 @@ def kalkti(t, S):
     dt = t-(e+1.72); ay_ = lerp(905, 1290, rr)
     if dt < 0: hx_, hy_ = cx+(196-0)*.66*cs, cy+(118+(606-160)*.66)*cs; b.save(); b.tasi(hx_+4, hy_+52*cs); b.don(1.35+.05*math.sin(t*1.4)); tahtaat(b, 0, 0, .74, golge=False); b.restore()
     else: v_ = min(1., dt/.40); zp = 20*abs(math.sin(min(math.pi, max(0., dt-.40)*13)))*math.exp(-max(0., dt-.4)*5); tahtaat(b, 520+196*.66*1.10+lerp(0, 34, v_), lerp(720+(118+446*.66)*1.10+52, 1012, v_*v_)-zp, lerp(.74, .80, v_), a=lerp(1.35, 1.74, v_)+.06*math.sin(max(0., dt-.4)*16)*math.exp(-max(0., dt-.4)*4), golge=v_ >= 1)
-    b.save(); b.tasi(cx, cy); b.olc(cs); b.tasi(0, 118); b.olc(.66); b.tasi(0, -160); sirt(b, 0, 0, 1., alt='ayak', faz=t*5.5, yur=.9*(0 < yu < 1), bas_yok=True); b.restore()
+    b.save(); b.tasi(cx, cy); b.olc(cs); b.tasi(0, 118); b.olc(.66); b.tasi(0, -160); sirt(b, 0, 0, 1., AK, alt='ayak', faz=t*5.5, yur=.9*(0 < yu < 1), bas_yok=True); b.restore()
     if sar > 0: kolu_(); kolc()
     b.save(); b.tasi(cx, cy); b.olc(cs); sirt_bas(b, -.5-.9*rr+.3*yu+2.2*bu); b.restore()
     if el1 > 0 and sar <= 0: kolc()
