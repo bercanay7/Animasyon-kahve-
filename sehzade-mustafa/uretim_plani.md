@@ -1,0 +1,24 @@
+# Şehzade Mustafa: üretim planı
+
+> Filmin oyununu açık eder. Kullanıcıya sohbette söylenmez, açıklamada, altyazıda, kapakta yazılmaz.
+
+**Sonuç:** İzleyici bir oğulun babasına doğru yürüyüşünü izler. Nereye gittiğini bilir, neden gittiğini son cümlede anlar.
+
+**Oyun:** Film, 1526'daki sofrayı bir dakika geç başlatır. Elçinin raporunda kaşıklardan önce bir cümle daha var: çocuk içeri girince babası **ayağa kalkmış**. Anlatıcı bunu başta saklar, sonda "sana söylemedim" diye verir. 1553'te son perdenin arkası için söylenen tek söz: "Oturuyordu." Ayağa kalkmadığını kimse söylemez; izleyici sonda kendi bağlar.
+
+**İz:** açılışta çocuğun arkasındaki perde hâlâ sallanıyor, babanın minderi yeni oturulmuş gibi. Fark eden eder.
+
+**Malzeme: mürekkep ve âharlı kâğıt.** Kanuni'nin nakkaşhanesinin fırça üslubu (Şahkulu'nun saz yolu, kalem-i siyahî) ile aynı yılların minyatürü. Mustafa'nın kaderini de kâğıtlar çiziyor: öğüt mektubu, geri çevrilen izinler, çağrı, okun ucundaki kâğıt, armağan defteri, kira buyruğu.
+- **Mustafa boyanmaz.** Kaftanı kâğıdın kendi akıdır; dünya onun çevresinde boyanır. Göz onu hep böyle bulur. Son perdeden sonra resimde o beyaz kalmaz; yalnız son sahnede geri gelir. (Yahya: nurdan minare, çiçek açmış ağaç. Venedikli: beyaz ve gümüş.)
+- **Tek çizgi:** dizgin. Geçişlerde bir mürekkep çizgisi dizginden yola, yoldan mektubun satırına, satırdan ufka akar.
+- Mürekkep ıslakken akar, kuruyunca durur. Gözyaşı gösterilmez; kâğıt ıslanır.
+
+**Yinelenen dört şey:** kaşık (üçüncüsü), perde, at ("kendisi gidemiyordu, atları gidiyordu"), öpülen el.
+
+**Anlatım:** izleyici onun yerine değil karşısında (Dostoyevski'nin dersi). Az olay, uzun kalış. İki kişinin de içi var: gitmeyi seçen oğul, 1512'yi görmüş baba. Hüküm açık.
+
+**Bedel nasıl verilir:** öldürülme gösterilmez, anlatılmaz. Kırk beş saniye sözsüz: kapıda bekleyen at. Ordu atın boş dönüşünden öğrenir, izleyici de.
+
+**Süre:** 10–11 dakika. Hikâye o kadar istiyor; ölçüm kaydındaki kısa film eğilimi bilerek aşılıyor.
+
+**Başlık adayı:** izleyicinin kendi sorusu: "Baban çağırsa, tuzak olduğunu bile bile gider miydin?"
