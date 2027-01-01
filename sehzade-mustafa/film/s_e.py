@@ -49,7 +49,7 @@ def zehir(t, S):
     b.restore(); return b, dict(isik=1000, doy=.95)
 # ---- E04: ellerini öper. Annenin öbür eli beklemez
 def anneop(t, S):
-    a, e = s0('E04'), s1('E04'); m = kel('E04', 'Mustafa'); b = Tuval(S); op = sm(t, m-.5, m+.2)*(1-sm(t, kel('E04', 'babama')-.35, kel('E04', 'babama')+.25)); op2 = sm(t, e+.1, e+.8); op = max(op, op2); ko = sm(t, e+.5, e+1.15); kon = abs(math.sin(t*7.))*(kel('E04', 'babama')+.1 < t < kel('E04', 'isterim')+.5); b.save(); kamera(b, 900, 560, lerp(1.04, 1.28, sm(t, a, e+1.5))); sakla(b, 'annep', _annep, 1.1); isik_(b, 1525, 420, 800, rgb('fff0c0'), .3)
+    a, e = s0('E04'), s1('E04'); m = kel('E04', 'Babam')-1.0; b = Tuval(S); op = sm(t, m-.5, m+.2)*(1-sm(t, kel('E04', 'Babam')-.35, kel('E04', 'Babam')+.25)); op2 = sm(t, e+.1, e+.8); op = max(op, op2); ko = sm(t, e+.5, e+1.15); kon = abs(math.sin(t*7.))*(kel('E04', 'Babam')+.1 < t < kel('E04', 'yaparım')+.5); b.save(); kamera(b, 900, 560, lerp(1.04, 1.28, sm(t, a, e+1.5))); sakla(b, 'annep', _annep, 1.1); isik_(b, 1525, 420, 800, rgb('fff0c0'), .3)
     M = (600, lerp(452, 500, op)+nef(t)); gs = .92; X1, Y1_, s1_ = 1130, 440, 1.24; f = lambda X, Y: (-(X-X1)/s1_/gs, ((Y-Y1_)/s1_-128)/gs+150); hx, hy = lerp(800, 786, op), lerp(800, 664, op)
     kisi(b, *M, 1.22, 1, 'mus', dict(bak=(lerp(.75, .5, op), lerp(-.1, .9, op)), goz=lerp(1., .1, op)*goz_kirp(t, 4), gul=.35, huz=.25*op, agiz=.25*kon), egil=lerp(.1, 1.75, op), alt='bagdas', golge=(-30, 26, .42, 24))
     kisi(b, X1, Y1_+nef(t, 1), s1_, -1, 'annei', dict(bak=(.6, lerp(.3, .8, op)), cat=.3*(1-op), huz=.6, goz=.9*goz_kirp(t, 3), gul=-.15), egil=.3+.5*ko, sol=dict(b=f(hx, hy), a=-.02, p='uzat'), golge=(36, 26, .42, 24))

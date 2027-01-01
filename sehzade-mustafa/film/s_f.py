@@ -56,7 +56,7 @@ def hayal1(b, t, v, e):
     for i in range(3): g = ln(t, e+.25*i, e+1.9+.25*i); (yaziz(b, 850-30*i-lerp(0, 300-40*i, g), 850-30*i, 330+84*i+10*math.sin(t*1.3+i), 24, 320+i, 1., rgb('e08a6c'), .95*min(1, g*3)) if g > .05 else None)
 def hayal2(b, t, v, k):
     """Kalkan mızraklar; duvardaki gölge oyununun iki kişisi."""
-    leke_(b, 1530, 420, 450*(.4+.6*v), 340*(.4+.6*v), rgb('a88f6c'), .62*v, 4); [minik(b, 1200+60*i+26*(j % 2), 560+66*j+5*math.sin(t*3+i*2+j), 1.75+.30*j, kar(MUREKKEP, rgb('6b5c48'), (.55, .30, 0)[j]), 0, True, v*(.55, .78, 1)[j]) for j in range(3) for i in range(12)]
+    leke_(b, 1530, 420, 450*(.4+.6*v), 340*(.4+.6*v), rgb('a88f6c'), .62*v, 4); [minik(b, 1200+60*i+26*(j % 2), 560+66*j+5*math.sin(t*3+i*2+j), 1.75+.30*j, kar(MUREKKEP, rgb('6b5c48'), (.55, .30, 0)[j]), 0, True, v*(.55, .78, 1)[j], kar(MUREKKEP, rgb('cfc6b4'), (.42, .30, .22)[j])) for j in range(3) for i in range(12)]
     if k > 0: b.kat(k*v); sil(b, 1420, 420, .84, 'genc', t); sil(b, 1640+60*k, 420, .78, 'yasli', t); b.restore()
 def hayal3(b, t, v):
     """Otağ, sabah ışığı, yol."""
@@ -83,7 +83,7 @@ def ucyol(t, S):
     b.restore(); b.restore(); return b, dict(isik=960, doy=.85)
 # ---- F09: yüzü
 def yuz9(t, S):
-    a, e = s0('F09'), s1('F09'); c = kel('F09', 'Ben'); d = kel('F09', 'Bana'); b = Tuval(S); f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); ko = abs(math.sin(t*7.7))*(.5+.5*math.sin(t*11.3)) if (c < t < kel('F09', 'dedi')) or (d < t < e-.1) else 0; b.save(); kamera(b, 900, 500, 1.0+.12*sm(t, a-1, e+1)); sakla(b, 'cadiri', _cadiri, 1.1); karart(b, .5, rgb('33263a'), [(1330, 640, 1250*f, .95)]); w = sm(t, a+.2, a+1.4)
+    a, e = s0('F09'), s1('F09'); c = kel('F09', 'Ben babama'); d = kel('F09', 'Kimse'); b = Tuval(S); f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); ko = abs(math.sin(t*7.7))*(.5+.5*math.sin(t*11.3)) if (c < t < kel('F09', 'dedi')) or (d < t < e-.1) else 0; b.save(); kamera(b, 900, 500, 1.0+.12*sm(t, a-1, e+1)); sakla(b, 'cadiri', _cadiri, 1.1); karart(b, .5, rgb('33263a'), [(1330, 640, 1250*f, .95)]); w = sm(t, a+.2, a+1.4)
     kisi(b, 780, 470+nef(t)*1.6, 1.72, 1, 'mus', dict(bak=(lerp(.5, .8, w), lerp(.8, -.15, w)), goz=goz_kirp(t, 4), agiz=.30*ko, gul=.15, kas=.25*w, huz=.25), egil=lerp(.6, -.2, w)+.25*ko*math.sin(t*2.7), golge=(-60, 34, .5, 32), sag=dict(b=(lerp(190, 120, w), lerp(380, 480, w)), a=lerp(-.5, -.1, w), p='kalem', e=lambda q: kagit(q, 130, 30, 150, 90, .1, rgb('f4e6c8'), 3, 1., 140, 7, altin_=False, golge=False)))
     mum(b, 1420, 980, 2.3, .6, t); isik_(b, 1420, 770, 520*f, a=.42); b.restore(); return b, dict(isik=1300, doy=.8)
 # ---- F10: karanlıkta eski sofra; Paşa silinir, kaşığı kalır
@@ -95,7 +95,7 @@ def eskisofra(t, S):
 def _geceova(b): d = dik(-100, -100, W+100, H+100); b.boya(d, rgb('2e2b46'), ton=(0, 0, 0, 760, rgb('5a4f6a'))); r = rg(131); [b.boya(daire(float(x), float(y), float(s)), rgb('f3e6c4'), .75) for x, y, s in zip(r.uniform(0, 1920, 70), r.uniform(0, 420, 70), r.uniform(1.2, 3., 70))]; dag(b, 132, 620, 70, rgb('3a3650'), rgb('4a445a'), 900, 1.); q = dik(-100, 730, W+100, H+100); b.boya(q, rgb('35303e')); b.kontur(dik(-100, 728, W+100, H+200), 4, en=90)
 ISK = [(1010+float(x), 742+float(y)) for x, y in zip(rg(133).uniform(0, 840, 30), rg(134).uniform(0, 90, 30))]
 def sonisik(t, S):
-    a, e, g = s0('F11'), s1('F11'), s0('G01')-1.2; c = kel('F11', 'Babam'); b = Tuval(S); z = 1.0+.10*ln(t, a-1, g+1); ko = abs(math.sin(t*6.9))*(.5+.5*math.sin(t*10.7)) if c < t < e-.1 else 0; b.save(); kamera(b, 900, 520, z); sakla(b, 'geceova', _geceova, 1.1); n = len(ISK)
+    a, e, g = s0('F11'), s1('F11'), s0('G01')-1.2; c = kel('F11', 'Bu canı'); b = Tuval(S); z = 1.0+.10*ln(t, a-1, g+1); ko = abs(math.sin(t*6.9))*(.5+.5*math.sin(t*10.7)) if c < t < e-.1 else 0; b.save(); kamera(b, 900, 520, z); sakla(b, 'geceova', _geceova, 1.1); n = len(ISK)
     for i, (x, y) in enumerate(ISK):
         so = e-1.4+(g-e+.6)*((i*7) % n)/n; al = 1-sm(t, so, so+.35)
         if al > 0: f = .8+.2*math.sin(t*(3+i % 4)+i); isik_(b, x, y, 34*f, a=.7*al); b.boya(daire(x, y, 3.4), rgb('fff0c0'), al)

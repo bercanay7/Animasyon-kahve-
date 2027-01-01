@@ -30,3 +30,10 @@
 - Ölümden sonraki dokuz küçük son beşe indi (Cihangir açıklamaya kaldı).
 - "Oturuyordu" tek başına satır oldu; önünde ve ardında sessizlik.
 - Kör okur sondaki bağı (oturuyordu / ayağa kalkmış) kendi kurdu.
+
+## Üçüncü sürümde değişenler (1 Ocak, akşam)
+- **Dış izleyici (Neon) kaba filmi sonuna kadar anladı, Mustafa'ya ve annesine bağlandı.** Zayıf bulduğu sahneler atılıp yeniden kuruldu: üç yol (arkasından, ıslak hayaller; ikisini eliyle siler), binek taşı, çadır geceleri, defter, küçük kaşık, kitap, avlu.
+- **Metni ilk kez okuyan göz:** son soru filmle çelişiyordu ("nasıl bu kadar emindi"; oysa babasının dostunu öldürttüğünü biliyor). Soru şimdi "onlara neden inanmadı". İki ayrı "dede" ayrıldı. "Ayağa kalkmadı" yine söylenmiyor.
+- Süleymannâme sayfasında el öpüldüğü doğrulanamadı; metin yalnız "buluşmanın bir resmi var, ikisi bir arada" diyor. Sayfadaki resim bizim çizimimiz, açıklamada yazılır.
+- **Müzik:** aynı tanbur ezgisi filmi tekdüze yapıyordu. Armağan ve ağaç sahnelerine kanun ve dokuz vuruşlu oyun, annenin yerlerine sözsüz mırıltı girdi. Mırıltı Mustafa giderken, avluda ve baba ayağa kalkınca duyulur.
+- Bekleyen at 52'den 46 saniyeye indi; kuşlar havalanınca altı saniye ses de kesilir.
