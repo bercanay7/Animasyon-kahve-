@@ -21,17 +21,17 @@ def yen(b, O, D_, B, w0, w1, c, D=None, ol=1., n=5, tohum=1, kol_agzi=None, aci=
     alt_ = [tuple(q) for q in Q[3:]+N_[3:]*(w[3:]*(.5 if d[14][0]*N_[14][1] > 0 else -.5))[:, None]]; b.yika(serit(np.array(alt_), np.full(27, w0*.5)), rgb('cbbfa8') if ak else kar(c, MUREKKEP, .55), .30 if ak else .5, 10)
     for i in range(n): j = int(9+15*i/max(1, n-1)); e = Q[j]+N_[j]*w[j]*.5*s_; m = Q[j]+N_[j]*w[j]*r.uniform(-.05, .2)*s_+d[j]*w[j]*.10; kivrim(b, [e, m, Q[j]-N_[j]*w[j]*r.uniform(.1, .4)*s_+d[j]*w[j]*r.uniform(.15, .4)], 3.2, a=.7 if not ak else .5, uc=(.5, .05))
     b.restore()
-    for k, i0 in ((.5, 4 if s_ < 0 else 7), (-.5, 7 if s_ < 0 else 4)): b.hat(firca([tuple(q) for q in Q[i0:]+N_[i0:]*(w[i0:]*k)[:, None]], 4.6*L, uc=(.1, .8), us=.35), MUREKKEP)
+    sp = skia.Simplify(p) or p; b.C.save(); b.C.clipPath(daire(*Q[1], w0*.60), skia.ClipOp.kDifference, True); b.kontur(sp, 4.6, MUREKKEP, uc=.6, en=70) if 0 else b.hat(kontur(sp, 4.4*L, uc=.6, en=70, tohum=tohum)); b.C.restore()
     if kol_agzi: i = 26; q = serit(Q[i:], w[i:]*1.04); b.boya(q, kol_agzi); b.kontur(q, 3.2*L, en=20)
     return Q[-1], math.atan2(*(Q[-1]-Q[-4])[::-1])
 def dirsek(O, B, l1, l2, yon=1):
     dx, dy = B[0]-O[0], B[1]-O[1]; L = min(l1+l2-1, max(abs(l1-l2)+1, math.hypot(dx, dy))); a = math.acos(max(-1, min(1, (l1*l1+L*L-l2*l2)/(2*l1*L)))); t = math.atan2(dy, dx)+a*yon; return (O[0]+l1*math.cos(t), O[1]+l1*math.sin(t))
-def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., alt='yok', gs=None, bk=(0., 0.), nefes=0., giy=None, faz=0., yur=0., golge=None, kusak=True):
-    """Bir kişi. (x,y) baş merkezi. alt: 'yok' belden yukarı · 'bagdas' · 'ayak' ayakta. gs: gövdenin başa oranı (çocukta küçük).
+def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., alt='yok', gs=None, bk=(0., 0.), nefes=0., giy=None, faz=0., yur=0., golge=None, kusak=True, ara=None):
+    """Bir kişi. ara(b): gövde biriminde, iki kolun arasında çizilen nesne (elde tutulan). (x,y) baş merkezi. alt: 'yok' belden yukarı · 'bagdas' · 'ayak' ayakta. gs: gövdenin başa oranı (çocukta küçük).
     sag (yakın kol), sol (uzak kol): dict(b=(bilek), a=açı, p=poz, e=elde çizici, y=ayna, d=dirsek)."""
     c, D, ic, Di, ku = giy or GIY[k]; D = D() if callable(D) else D; Di = Di() if callable(Di) else Di; K_ = KISI[k]; coc = K_.get('cocuk', 0); gs = gs or (.70 if coc else .92 if K_.get('kadin') else 1.); b.save(); b.tasi(x, y); b.olc(s*yon, s)
     if golge: q = egri([(-190, -40), (-120, -190), (40, -230), (150, -120), (130, 60), (230, 220), (250, 560), (-240, 560), (-240, 240), (-130, 80)]); b.save(); b.tasi(golge[0]*yon, golge[1]); b.yika(q, SEPYA, golge[2] if len(golge) > 2 else .5, golge[3] if len(golge) > 3 else 26); b.restore()
-    b.save(); b.tasi(0, 128); b.olc(gs); b.tasi(0, -150); L = _L(b); T = K_['ten']; n = nefes*3; ak = sum(c) > 735; Z = lambda q: (q[0]/1., q[1])
+    ty = 128-26*coc; b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); L = _L(b); T = K_['ten']; n = nefes*3; ak = sum(c) > 735; Z = lambda q: (q[0]/1., q[1])
     if alt == 'bagdas': p = egri([(-120, 430), (-250, 500), (-350, 575), (-340, 640), (-180, 660), (0, 655), (200, 662), (350, 640), (360, 580), (260, 505), (120, 430)]); kumas(b, p, c, D, .95, kay=(0, 430)); [kivrim(b, P, 3.6) for P in ([(-60, 470), (-190, 540), (-310, 590)], [(60, 470), (190, 545), (320, 590)], [(-20, 500), (-120, 590), (-230, 640)], [(30, 500), (120, 595), (230, 645)])]
     if alt == 'ayak':
         sw = [14*yur*math.sin(faz+i*.9) for i in range(6)]; f1, f2 = (34*yur*math.sin(faz), 34*yur*math.sin(faz+math.pi))
@@ -55,10 +55,10 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
     if not coc or 1: bo = 40 if coc else 0; bn = egri([(-44, 70-bo), (40, 80-bo), (42, 140), (56, 168), (8, 196), (-34, 168), (-46, 140)]); b.boya(bn, T); b.yika(egri([(-50, 70-bo), (44, 88-bo), (44, 128), (-10, 140), (-50, 150)]), K_['golge'], .65, 9); kivrim(b, [(-45, 84), (-46, 140), (-36, 168)], 3.6); kivrim(b, [(42, 100), (43, 140), (56, 168)], 3.6)
     ya = egri([(-58, 146), (-40, 140), (-28, 166), (10, 200), (50, 170), (52, 142), (70, 148), (66, 184), (14, 226), (-46, 184)]); kumas(b, ya, c if not ak else AK, None, w=3.8)
     if not ak: b.altin(firca([(-50, 148), (-38, 176), (12, 214), (58, 178), (62, 150)], 6, uc=(.7, .7), us=.2))
-    if sol and sol.get('on'): kolu(O_u, sol, False)
     b.restore()
     bas(b, bk[0], bk[1]-n*.6+egil*18, 1., 1, egil*.16, k, **(yuz or {}))
-    if sag: b.save(); b.tasi(0, 128); b.olc(gs); b.tasi(0, -150); kolu(O_y, sag, True); b.restore()
+    if sag or ara or (sol and sol.get('on')):
+        b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); (kolu(O_u, sol, False) if sol and sol.get('on') else None); (ara(b) if ara else None); (kolu(O_y, sag, True) if sag else None); b.restore()
     b.restore()
 def sirt(b, x, y, s=1., c=AK, sarik_=AK, tepe=AK, alt='ayak', faz=0., yur=0., kol=None, D=None, ten=None, w=1., egil=0.):
     """Arkadan: sarık, sırt, kaftan. kol: (bilek x, y, poz, açı) sağ kol uzanıyorsa."""

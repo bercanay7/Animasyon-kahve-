@@ -149,7 +149,7 @@ def _son(T, B, G, KK, kag, doy, tane, leke, kenar, ox, oy, S, lx, koyu, cer):
             p = 1+.011*ta+.012*l2; r = kag[0]*p*math.exp(-d0); g = kag[1]*p*math.exp(-d1); b = kag[2]*p*math.exp(-d2)
             a = G[y, x]
             if a > .004:
-                u = (x/S-lx)/520.; v = math.exp(-u*u); s = .62+.07*al+.05*ta+v*(.34+.14*max(0., al)+.06*ta); s = max(.22, s); pr = max(0., s-.92)
+                u = (x/S-lx)/520.; v = math.exp(-u*u); s = .68+.045*al+.03*ta+v*(.26+.08*max(0., al)+.03*ta); s = max(.22, s); pr = max(0., s-.92)
                 r = r*(1-a)+a*(.93*s+pr*.9); g = g*(1-a)+a*(.69*s+pr*.85); b = b*(1-a)+a*(.27*s+pr*.55)
             if cer > 0: q = ((x/w-.5)**2*1.0+(y/h-.5)**2*.9); q = 1-cer*max(0., q-.10)*1.7; r *= q; g *= q*.995; b *= q*.985
             o[y, x, 0] = int(max(0., min(1., r*koyu))*255+.5); o[y, x, 1] = int(max(0., min(1., g*koyu))*255+.5); o[y, x, 2] = int(max(0., min(1., b*koyu))*255+.5)

@@ -1,0 +1,55 @@
+"""Filmin sazları; hepsi hesapla. Perdeler sent olarak, dügâh (re) 0: segâh 150 (tam ses değil, üçte ikisi), çargâh 294, nevâ 498, hüseynî 702, acem 792, gerdâniye 996, muhayyer 1200.
+Ölümden sonra saba: 0 150 294 400 (nevâ iner). Ezgi özgün: üç kaşık, üç ses."""
+from calgi2 import *
+from scipy.signal import lfilter
+from calgi import _son, _B
+def pr(c): return 62+c/100.
+KASIK = [(702, 1.5), (792, .5), (702, 1), (498, 1), (294, 1.5), (498, .5), (294, 1), (150, 1), (0, 1.5), (150, .5), (294, 1), (150, 1), (0, 4)]
+CEVAP = [(996, 1.5), (1200, .5), (996, 1), (792, 1), (702, 2), (498, 1), (702, 1), (294, 1.5), (498, .5), (150, 1), (294, 1), (0, 4)]
+SABA = [(400, 1.5), (294, .5), (400, 1), (150, 1), (294, 2), (150, 1), (0, 1), (150, 1.5), (294, .5), (150, 1), (-204, 1), (0, 4)]
+def tanbur(c, t, g=.2, p=0., s=3.6, y=.35, sert=.5, okt=-1):
+    """Uzun saplı mızraplı saz: tel gecikme hattıyla; tele dokunuşun tıkırtısı, yanındaki açık telin inlemesi."""
+    def f():
+        q = hz(pr(c)+12*okt); m = int(s*SR); N = SR/q-.5; k = int(N); fr = N-k; r = np.random.default_rng(int(abs(c))+7); n = k+2; x = np.zeros(m); u = alcak(r.uniform(-1, 1, n), 2200+4200*sert, 1); j = max(2, int(n*.13)); u = u-np.roll(u, j); x[:n] = u*np.hanning(n)**.15
+        R = .5**(1/(q*(1.05 if q < 200 else .8))); a = np.zeros(k+3); a[0] = 1; w = .5+.28*(1-sert); a[k] = -R*(1-fr)*(1-w*.5); a[k+1] = -R*(fr*(1-w*.5)+(1-fr)*w*.5); a[k+2] = -R*fr*w*.5; z = lfilter([1.], a, x); z = z/np.abs(z).max(); v = np.arange(m)/SR; z += .10*np.sin(2*np.pi*hz(pr(-1200))*v)*np.exp(-v*1.1)*(1-np.exp(-v*9)); h = bant(gur(int(.012*SR)), 900, 4200)*np.exp(-np.arange(int(.012*SR))/110); z[:len(h)] += .18*sert*h; return bant(z, 70, 7000, 1)*zarf(m, .001, .4)*.55
+    koy(_son('tan', c, s, sert, okt, f=f), t+rg.normal(0, .006), g*rg.uniform(.9, 1.06), p, y)
+def ney(E, t, q, g=.1, p=.1, y=.5, okt=0, nefes=1., son=.5):
+    """Bir solukta ney: E = [(sent, vuruş)], perdeler arası kayar; titreşim geç gelir, üfleyiş duyulur."""
+    D = [d*q for _, d in E]; s = sum(D)+son; m = int(s*SR); u = np.arange(m)/SR; T = np.cumsum([0]+D); c = np.zeros(m); z = np.ones(m)
+    for i, (k, _) in enumerate(E): c[int(T[i]*SR):] = k
+    k = int(.055*SR); c = np.convolve(np.pad(c, (k, k), 'edge'), np.hanning(2*k+1)/np.hanning(2*k+1).sum(), 'valid')[:m]; vb = np.zeros(m)
+    for i in range(len(E)): a = int(T[i]*SR); b = min(m, int((T[i+1]+(son if i == len(E)-1 else 0))*SR)); v = (np.arange(b-a)/SR); vb[a:b] = np.clip((v-.45)/.8, 0, 1)*min(1, D[i]/1.2); z[a:b] *= 1-.32*np.exp(-v/.045)*(i > 0)
+    f = hz(62)*2**okt*2**(c/1200)*(1+.0058*vb*np.sin(2*np.pi*4.9*u+.6)+.0016*np.sin(2*np.pi*.9*u)); ph = 2*np.pi*np.cumsum(f)/SR; a = z*zarf(m, .11, min(.6, son+.15))*(1+.10*vb*np.sin(2*np.pi*4.9*u))*(.86+.14*np.sin(2*np.pi*u/max(1., s)*.5))
+    x = np.sin(ph)+.52*np.sin(2*ph+.4)*(.7+.5*a)+.24*np.sin(3*ph+1.1)*a+.10*np.sin(4*ph+.3)*a+.05*np.sin(5*ph); n = gur(m); h = bant(n, 700, 2600, 1)*(.055+.03*np.sin(ph))+bant(n, 2600, 6500, 1)*.016; uf = np.exp(-u/.05)*.5; koy(alcak(x*a*.30+h*nefes*a*(1+uf*4), 6000), t, g, p, y)
+def kemence(E, t, q, g=.08, p=-.2, y=.5, okt=0, son=.5):
+    """Yaylı: pürüzlü, insana yakın; perdeler kayarak bağlanır."""
+    D = [d*q for _, d in E]; s = sum(D)+son; m = int(s*SR); u = np.arange(m)/SR; T = np.cumsum([0]+D); c = np.zeros(m); vb = np.zeros(m); z = np.ones(m)
+    for i, (k, _) in enumerate(E): a = int(T[i]*SR); b = m if i == len(E)-1 else int(T[i+1]*SR); c[a:] = k; v = np.arange(b-a)/SR; vb[a:b] = np.clip((v-.25)/.5, 0, 1); z[a:b] *= 1-.25*np.exp(-v/.06)*(i > 0)
+    k = int(.07*SR); w = np.hanning(2*k+1); c = np.convolve(np.pad(c, (k, k), 'edge'), w/w.sum(), 'valid')[:m]; f = hz(62)*2**okt*2**(c/1200)*(1+.0062*vb*np.sin(2*np.pi*5.3*u)); ph = 2*np.pi*np.cumsum(f)/SR; x = np.zeros(m); F0 = hz(62)*2**okt*2**(np.mean([e[0] for e in E])/1200)
+    for k_ in range(1, int(min(26, 6500/F0))): F = k_*F0; A = (np.exp(-((F-480)/170)**2)+.8*np.exp(-((F-1150)/320)**2)+.45*np.exp(-((F-2500)/600)**2)+.16)/k_**.75; x += A*np.sin(ph*k_+k_*k_*.7)
+    x = x/np.sqrt((x*x).mean()+1e-9)*.16+bant(gur(m), 900, 3200, 1)*.010; koy(alcak(x, 5200)*z*zarf(m, .16, son+.1)*(.8+.2*np.sin(np.pi*np.clip(u/s, 0, 1))), t, g, p, y)
+def kudum(t, g=.2, vur='d', p=0., y=.4):
+    """Küçük çift davul, yumuşak tokmak. d: düm, t: tek."""
+    f0, d = (92, 7.) if vur == 'd' else (168, 13.); m = int(.8*SR); u = np.arange(m)/SR; ef((np.sin(2*np.pi*(f0+f0*.5*np.exp(-u*45))*u)+.35*np.sin(2*np.pi*f0*1.59*u)*np.exp(-u*9))*np.exp(-u*d)*.8+bant(gur(m), 200, 1100)*np.exp(-u*60)*.25, t, g*rg.uniform(.92, 1.05), p, y)
+def bendir(t, g=.2, p=0., y=.5):
+    """Geniş çerçeve davul: içindeki kiriş vızıldar."""
+    m = int(1.5*SR); u = np.arange(m)/SR; x = np.sin(2*np.pi*(68+40*np.exp(-u*30))*u)*np.exp(-u*3.6)+.4*np.sin(2*np.pi*111*u)*np.exp(-u*6); ef((x+.10*bant(np.tanh(6*x)+.3*gur(m), 700, 3400)*np.exp(-u*5))*.8+bant(gur(m), 120, 900)*np.exp(-u*45)*.3, t, g*rg.uniform(.93, 1.05), p, y)
+def dem(c, t, s, g=.05, p=0., y=.5, atak=1.5, birak=2.): yayli(pr(c)-12, t, s, g, p, atak, birak, .55, y); yayli(pr(c), t, s, g*.35, -p, atak, birak, .5, y)          # dem sesi: alttan tutulan ton
+def ezg(E, t, q, g=.2, a=0, b=99, **k):
+    for c, d in E[a:b]: tanbur(c, t, g, **k); t += d*q
+    return t
+# ---- nesneler
+def kasik_s(t, g=.16, p=0., tiz=1.):
+    """Tahta kaşığın bakıra konması: kuru tahta, altında ince maden."""
+    m = int(.9*SR); u = np.arange(m)/SR; ef(sum(w*np.sin(2*np.pi*f*tiz*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((620, .8, 46), (1180, .6, 62), (2050, .3, 90))))*.8+bant(gur(m), 700, 4200)*np.exp(-u*150)*.6+sum(w*np.sin(2*np.pi*f*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((418, .10, 5), (977, .07, 7), (1610, .04, 9)))), t, g, p, .4)
+def kir_s(t, g=.4, p=0.):
+    """Kaşık kırılır: iki kısa çatırtı, lif sesi."""
+    for dt, k in ((-.045, .35), (-.02, .5), (0, 1.)): m = int(.16*SR); u = np.arange(m)/SR; ef((bant(gur(m), 500, 5200)*np.exp(-u*85)+.7*np.sin(2*np.pi*760*u)*np.exp(-u*60)+.5*np.sin(2*np.pi*1430*u)*np.exp(-u*80)), t+dt, g*k, p, .45)
+def halka_s(t, s=1.1, g=.07, p=0.):
+    """Perdenin halkaları: kumaş kayar, halkalar seker."""
+    kumas(t, s, g, p)
+    for i in range(int(s*13)): f = rg.uniform(1500, 2600); m = int(.08*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*f*u)*np.exp(-u*55)*.4+np.sin(2*np.pi*f*1.6*u)*np.exp(-u*80)*.2, t+s*(i+rg.random())/(s*13), g*.35*np.sin(np.pi*(i+.5)/(s*13)), p+rg.uniform(-.2, .2), .3)
+def oksap(t, g=.3, p=.3):
+    """Ok: kısa ıslık, saplanma, gövdenin titremesi."""
+    m = int(.22*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 1400, 5200)*u**3*.8, t-.22, g*.5, p-.2, .2); m = int(.9*SR); u = np.arange(m)/SR; ef(bant(gur(m), 120, 1400)*np.exp(-u*46)+.8*np.sin(2*np.pi*(120+60*np.exp(-u*50))*u)*np.exp(-u*20)+.30*np.sin(2*np.pi*46*u)*np.sin(2*np.pi*230*u)*np.exp(-u*5), t, g, p, .35)
+__all__ = [n for n in globals() if not n.startswith('__')]
