@@ -1,0 +1,7 @@
+"""Bölüm seslerini toplar: python birles.py dizin cikti.wav"""
+import sys, glob, numpy as np
+from calgi import yaz_wav, SR
+T = None
+for f in sorted(glob.glob(sys.argv[1]+'/?.npy')): q = np.load(f); T = q if T is None else T+q
+mz, e = T; x = mz+e*.9; n = len(x); k = int(2.5*SR); x[-k:] *= np.linspace(1, 0, k)[:, None]**1.5; print('tepe', np.abs(x).max()); yaz_wav(sys.argv[2], np.tanh(x*5.2)*.84)
+s = [20*np.log10(np.sqrt((x[i*SR*10:(i+1)*SR*10]**2).mean())*5.2+1e-6) for i in range(n//(SR*10))]; print('10 sn dB:', ' '.join(f'{v:.0f}' for v in s))
