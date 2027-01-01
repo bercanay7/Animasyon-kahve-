@@ -14,7 +14,7 @@ def _sivas(b):
     [bulut_(b, *q, cc=LACIVERT) for q in ((420, 130, 1.3), (1180, 90, 1.1), (1900, 180, 1.4))]
 def _tepe(b): p = egri([(-400, 1500, 's'), (-400, 640), (-100, 690), (200, 760), (480, 870), (800, 980), (1100, 1100), (1200, 1500, 's')]); b.boya(p, CAGLA, ton=(0, 640, 0, 1200, rgb('c9cf8c'))); b.kontur(p, 6, en=90); r = rg(77); [ot_(b, float(x), 700+.34*max(0, float(x))+float(r.uniform(30, 260)), float(r.uniform(.8, 1.4)), r) for x in r.uniform(-60, 800, 60)]
 def sivas(t, S):
-    a, e = s0('C01'), s1('C01'); b = Tuval(S); u = sm(t, a-1.5, e+1.5); b.save(); kamera(b, lerp(760, 1060, u), lerp(560, 580, u), lerp(1.12, 1.0, u)); levha(b, 'sivas', _sivas, 2760, 1300, -80, -100, 1.1)
+    a, e = s0('C01'), s1('C01'); b = Tuval(S); u = sm(t, a-1.5, e+1.5); b.save(); kamera(b, lerp(760, 1060, u), lerp(560, 580, u), lerp(1.12, 1.0, u)); levha(b, 'sivas', _sivas, 2960, 1300, -280, -100, 1.1)
     sakla(b, 'tepe', _tepe); v = ln(t, a-.8, e+2.); x = lerp(-60, 640, v); y = lerp(718, 942, v); [atli(b, x-190-130*i, y-52-34*i, .40, 1, t*6.6+i, '_m%d' % i, [DORU, KULRENGI, YAGIZ][i], t=t, ortu=[GOK, NAR, HARDAL][i]) for i in (2, 1, 0)]; b.save(); b.tasi(x, y); b.don(.16); atli(b, 0, 0, .62, 1, t*6.6, 'mus', YAGIZ, MUREKKEP, t=t, yuz=dict(bak=(.6, 0), gul=.3)); b.restore(); b.restore(); return b, dict(isik=lerp(300, 1700, ln(t, a-1, e+2)))
 for _i, _c in enumerate((rgb('7f9a86'), rgb('a5705a'), rgb('6d7f8f'))): KISI['_m%d' % _i] = dict(KISI['asker'], en=4-6*_i, burun=3*_i); GIY['_m%d' % _i] = (_c, None, KUM, None, NAR)
 # ---- C02: kılıç, perde

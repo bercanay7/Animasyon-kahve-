@@ -44,8 +44,23 @@ def kalkti(t, S):
     b.restore(); return b, dict(isik=lerp(700, 1150, rr), doy=1.)
 def levhaj(b, til): b.save(); b.tasi(0, til); sakla(b, 'duvarj', _duvarj, 1.05) if til < 60 and 0 else _duvarj(b); b.restore()
 # ---- K: açık perde
+def _yapraklar(t, a):
+    """Perdenin ardından içeri süzülen çiçek yaprakları: (x, y, dönüş, boy, saydamlık)."""
+    r = rg(907); D = []
+    for i in range(16):
+        t0 = a+2.2+1.35*i+r.uniform(-.4, .4); x0, x1, yy, sr, f, b_ = r.uniform(760, 1160), r.uniform(330, 1590), r.uniform(965, 1062), r.uniform(6., 8.5), r.uniform(0, 6), r.uniform(1.4, 2.0); u = (t-t0)/sr
+        if u <= 0: continue
+        v = min(u, 1.); q = v*v*(3-2*v); sl = (1-v)**.6; D.append((lerp(x0, x1, v**1.25)+46*math.sin(v*9+f)*sl, lerp(r.uniform(180, 420), yy, q)+18*math.sin(v*13+f)*sl, f+5*v+.9*math.sin(v*8)*sl, b_*lerp(.55, 1., v), min(1, u*5)))
+    return D
 def acikperde(t, S):
-    a, e = s0('K01')-2.2, SONU; b = Tuval(S); b.boya(tum(), MUREKKEP); b.save(); kamera(b, 960, 1010, .58, 960, 1010); ac = .62*sm(t, a+.6, a+3.); b.boya(dik(-40, -60, W+40, 940), rgb('f6dfa8'), ton=('r', 960, 420, 900, rgb('fff1c6'))); b.altin(dik(-40, -60, W+40, 940), .28); d = dik(-40, 800, W+40, 940); b.boya(d, rgb('d9a25a')); b.kontur(dik(-40, 798, W+40, 990), 4, en=90); perdeg(b, 3, ac, t, .10+.3*math.exp(-max(0, t-a-3)*.5)*sm(t, a+.6, a+2)); b.boya(dik(-900, 930, W+900, H+900), NAR); b.yika(egri([(560, 932), (1360, 932), (1640, 1300), (280, 1300)]), rgb('ffdf9a'), .0); isik_(b, 960, 980, 620*ac/.62+1, rgb('ffe7b0'), .5); b.kontur(dik(-62, -66, W+62, 932), 9, en=80)
-    [(b.yika(firca([(x-60, y+10), (x+50, y+18)], 20, uc=(.5, .3)), SEPYA, .5, 7), kasik(b, x, y, r, 1.0)) for x, y, r in ((700, 1012, .10), (930, 1046, -.04), (1160, 1010, .06))]; b.restore(); return b, dict(isik=lerp(400, 1000, ac/.62), doy=1.)
+    """Son perde bu kez açık. Soru sorulurken kamera eşiğe kadar yürür ve orada durur; içeriden çiçek yaprakları gelir."""
+    a, e = s0('K01')-2.2, SONU; b = Tuval(S); b.boya(tum(), MUREKKEP); yu = sm(t, a+1.6, s1('K01')+1.2); z = lerp(.58, 1.0, yu); b.save(); kamera(b, 960, 1010, z, 960, 1010); ac = .62*sm(t, a+.6, a+3.); so = .5+.5*math.sin(t*.7); oda_ = dik(-40, -60, W+40, 940)
+    b.save(); b.kirp(oda_); b.boya(oda_, rgb('dfe4e0')); b.desen(oda_, altigen(GOK, rgb('eef0ea'), LAL), 40, -60, 1.35); b.yika(oda_, rgb('d9a25a'), .22); isik_(b, 960, 380, 760, rgb('fff3cf'), .80+.08*so); mn = dik(560, 690, 1360, 830, 46); b.yika(dik(560, 700, 1380, 850), MUREKKEP, .30, 24); b.boya(mn, NAR); b.desen(mn, saz(rgb('d9a25a'), LACIVERT), 560, 690, 1.1); b.kontur(mn, 5, en=90); zm = dik(-40, 812, W+40, 960); b.boya(zm, rgb('d9a25a')); b.desen(zm, saz(rgb('a8683a'), rgb('b87a44')), 0, 812, 1.0, a=.5); b.kontur(dik(-60, 810, W+60, 990), 4, en=90); isik_(b, 960, 850, 560, rgb('fff3cf'), .45); b.restore()     # o oda: minder boş, yer hazır
+    perdeg(b, 3, ac, t, .20+.12*math.sin(t*.43)+.35*math.exp(-max(0, t-a-3)*.5)*sm(t, a+.6, a+2)); b.boya(dik(-900, 930, W+900, H+900), NAR); hx = 330*ac/.62; b.yika(egri([(960-hx, 934, 's'), (960+hx, 934, 's'), (960+hx*2.1, 1330, 's'), (960-hx*2.1, 1330, 's')]), rgb('ffd98a'), .40+.05*so, 14); b.kontur(dik(-62, -66, W+62, 932), 9, en=80)
+    for x, y, r in ((700, 1006, .10), (930, 1040, -.04), (1160, 1004, .06)): b.yika(firca([(x-60, y+12), (x+150, y+22)], 20, uc=(.5, .3)), SEPYA, .5, 7); kasik(b, x, y, r, 1.0)
+    for i, (x, y, d, bo, al) in enumerate(_yapraklar(t, a)):
+        if y > 955: b.yika(daire(x+3, y+6, 12*bo, 4*bo), SEPYA, .35*al, 3)
+        b.save(); b.tasi(x, y); b.don(d); b.olc(bo, bo*(.55+.35*math.sin(d*1.7)**2)); q = egri([(-13, 0, 's'), (-4, -9), (9, -7), (14, 0, 's'), (9, 7), (-4, 9)]); b.boya(q, kar(rgb('f3b3b8'), rgb('fbe1dd'), (i % 4)/4), al); b.tel(q, rgb('a85a62'), 1.8, .7*al); b.restore()
+    b.restore(); return b, dict(isik=lerp(400, 1100, ac/.62), doy=1.)
 k_ = kel
 PLAN = [('bosperde', s0('J01')-1., bosperde, dict(sure=1.2, erit=1, x=960, y=540)), ('satirb', s0('J03')-.9, satirb, dict(sure=1.2, x=960, y=900)), ('girdi', s0('J04')-2.2, girdi, dict(sure=1.6, x=900, y=380)), ('kalkti', s0('J05')-.5, kalkti, None), ('acikperde', s0('K01')-2.2, acikperde, dict(sure=1.2, erit=1, x=960, y=540))]

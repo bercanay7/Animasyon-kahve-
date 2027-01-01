@@ -27,7 +27,7 @@ def yen(b, O, D_, B, w0, w1, c, D=None, ol=1., n=5, tohum=1, kol_agzi=None, aci=
     for i in range(n): j = int(9+15*i/max(1, n-1)); e = Q[j]+N_[j]*w[j]*.5*s_; m = Q[j]+N_[j]*w[j]*r.uniform(-.05, .2)*s_+d[j]*w[j]*.10; kivrim(b, [e, m, Q[j]-N_[j]*w[j]*r.uniform(.1, .4)*s_+d[j]*w[j]*r.uniform(.15, .4)], 3.2, a=.7 if not ak else .5, uc=(.5, .05))
     b.restore()
     sp = skia.Simplify(p) or p; b.C.save(); b.C.clipPath(daire(*Q[1], w0*.60), skia.ClipOp.kDifference, True); b.kontur(sp, 4.6, MUREKKEP, uc=.6, en=70) if 0 else b.hat(kontur(sp, 4.4*L, uc=.6, en=70, tohum=tohum)); b.C.restore()
-    if kol_agzi: i = 26; q = serit(Q[i:], w[i:]*1.04); b.boya(q, kol_agzi); b.kontur(q, 3.2*L, en=20)
+    if kol_agzi: i = 26 if np.hypot(*(O-B)) < 900 else 28; q = serit(Q[i:], w[i:]*1.04); b.boya(q, kol_agzi); b.kontur(q, 3.2*L, en=20)
     return Q[-1], math.atan2(*(Q[-1]-Q[-4])[::-1])
 def dirsek(O, B, l1, l2, yon=1):
     dx, dy = B[0]-O[0], B[1]-O[1]; L = min(l1+l2-1, max(abs(l1-l2)+1, math.hypot(dx, dy))); a = math.acos(max(-1, min(1, (l1*l1+L*L-l2*l2)/(2*l1*L)))); t = math.atan2(dy, dx)+a*yon; return (O[0]+l1*math.cos(t), O[1]+l1*math.sin(t))
