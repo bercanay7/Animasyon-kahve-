@@ -8,7 +8,7 @@ KISI['bay'] = dict(KISI['mus'], en=-9, burun=5, cu=1, kk=1.2, serpus='kavuk', re
 # ---- F01: kardeşler sırayla; son yer boş
 def _yolk(b): b.boya(tum(), rgb('c9b98f'), ton=(0, 0, 0, 760, rgb('efe0b8'))); dag(b, 111, 430, 110, rgb('b0a48e'), rgb('e3d6b4'), 900, 1.6); dag(b, 112, 620, 90, rgb('c9a77c'), rgb('ead8ae'), 1000, 1.4, 20); [cadir(b, x, 760+y, s, c) for x, y, s, c in ((130, 0, .8, rgb('c8b48c')), (430, -30, .55, rgb('c98a6a')), (1790, 10, 1.05, LAL))]; q = dik(-100, 780, W+100, H+100); b.boya(q, rgb('c3ab78')); b.kontur(dik(-100, 778, W+100, H+200), 5, en=90)
 def kardes(t, S):
-    a, e = s0('F01')-.8, s1('F01'); k3 = kel('F01', 'Sıra'); b = Tuval(S); b.save(); kamera(b, 930, 560, 1.03+.12*sm(t, k3-.3, e+1.4)); sakla(b, 'yolk', _yolk, 1.15); f = lambda X, Y: (-(X-1150)/1.28, (Y-400)/1.28-128+150); hx, hy = 700, 600; d = (k3-a-.2)/2
+    a, e = s0('F01')-.8, s1('F01'); k3 = kel('F01', 'Sıra'); b = Tuval(S); b.save(); kamera(b, 930, 560, 1.03+.12*sm(t, k3-.3, e+1.4)); sakla(b, 'yolk', _yolk, 1.15); f = lambda X, Y: (-(X-1150)/1.28, (Y-400)/1.28-128+150); d = (k3-a-.2)/2; hx, hy = lerp(730, 742, sm(t, a+d-.2, a+d+.3)), lerp(612, 648, sm(t, a+d-.2, a+d+.3))
     for j in (1, 0):
         q = (t-a)/d-j; op = sm(q, .22, (.48, .42)[j])*(1-sm(q, (.66, .80)[j], .95)); x = lerp(150, (632, 655)[j], sm(q, -.35, .22))-720*sm(q, .90, 1.24)
         if -.5 < q < 1.3: kisi(b, x, lerp((450, 425)[j], (478, 510)[j], op), (1.2, 1.14)[j], 1, ['bay', 'selim'][j], dict(bak=((.6, .8)[j], (.7, -.1+.8*op)[j]), goz=lerp(1, (.12, .05)[j], op)*goz_kirp(t, j), gul=(.1, .5)[j]), egil=lerp((.2, -.1)[j], (1.45, 2.0)[j], op), golge=(-30, 26, .42, 24), alt='ayak')

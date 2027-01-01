@@ -98,7 +98,7 @@ RESİM: Babanın yüzü, yakından. Kâğıdı iter.
 
 RESİM: Yaşlı Süleyman'ın arkasında, duvarda bir gölge oyunu gibi: mızraklar, genç bir adam, uzaklaşan bir araba. Araba durur.
 - D11 Bir yanı oğluna inanıyordu. Öbür yanı, bir oğlun neler yapabileceğini biliyordu.
-- D12 Sonra ortaya bir mektup çıktı. Mustafa düşman İran şahıyla anlaşıyor, deniyordu. Daha o günlerde sahte diyenler oldu. Kimi Rüstem'i suçladı, kimi Hürrem'i. Kimin yazdığı bugün de bilinmiyor.
+- D12 Sonra ortaya bir mektup çıktı. Mustafa düşman İran şahıyla anlaşıyor, deniyordu. Daha o günlerde sahte diyenler oldu. Kimi Rüstem'i suçladı, kimi Hürrem'i. Kimin yazdığı bilinmiyor.
 - D16 Hürrem de korkuyordu belki. O düzende tahta tek oğul çıkar, kardeşleri çoğu zaman öldürülürdü. Onun da oğulları vardı.
 
 RESİM: Ortada taht. Solda Mustafa tek başına, sağda iki kardeşi. Işık tahta iner, kardeşler mürekkebe batar. Anneleri kollarını önlerine açar.
@@ -146,7 +146,7 @@ RESİM (beş saniye sözsüz): Yüzü, yakından. Uzaktaki ışıklar birer bire
 
 ## G · Beyaz
 - G01 Altı Ekim, cuma. Önden armağanlarını yolladı. Kürkler ve atlar. Yine atlar.
-- G17 Ona verilecek armağanlar da hazırdı. Saray defterinde o günün sayfası duruyor. Hepsi yazılı.
+- G17 Babasının tarafında da ona armağan hazırlanmıştı. Saray defterinde o günün sayfası duruyor. Hepsi yazılı.
 - G02 Mustafa o gün için beyaz seçti.
 
 RESİM: Gün ağarır; dünya çevresinde boyanır, ortada boyanmamış bir adam kalır.
@@ -197,7 +197,7 @@ RESİM: Katlanmış bir bohça, üstünde boş bir el. Sandık kapanır.
 
 RESİM: Yaşlı padişah sinide tek başına. Önünde üç kaşık.
 ## I · Oğlum
-- I01 Annesini Bursa'ya gönderdiler. Yanında torunu Mehmed vardı. Çok geçmeden onu da öldürdüler.
+- I01 Annesini Bursa'ya gönderdiler. Yanında torunu Mehmed vardı. Çok geçmeden çocuğu da öldürdüler.
 - I02 On yıl sonra bir buyruk geldi: Annesinin yıllardır ödeyemediği kira ödensin. Buyruk padişahındı. İçinde şöyle yazıyordu: Merhum oğlum.
 - I03 Gözümün nuru, oğlum. Merhum oğlum.
 

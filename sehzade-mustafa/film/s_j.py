@@ -21,7 +21,7 @@ def satirb(t, S):
 SR = 800, 1140
 def salon(b, t, ac, sl):
     from s_a import duvar_
-    sakla(b, 'oda', duvar_, 1.15); ic = kemer(800, 1140, 150, 760, .5); b.save(); b.kirp(ic); b.boya(ic, rgb('c98a3c'), ton=('r', 970, 560, 420, rgb('e9b45c'))); b.altin(ic, .45); q = dik(780, 690, 1160, 800); b.boya(q, rgb('a8683a')); b.kontur(q, 4); yield
+    sakla(b, 'oda', duvar_, 1.15); ic = kemer(800, 1140, 150, 760, .5); b.save(); b.kirp(ic); b.boya(ic, rgb('e0a552'), ton=('r', 985, 470, 400, rgb('ffe9b4'))); isik_(b, 985, 470, 330, rgb('fff6d8'), .55); q = dik(780, 690, 1160, 800); b.boya(q, rgb('a8683a')); b.kontur(q, 4); yield
     perde(b, 790, 1150, 140, 742, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), sl, ac, 7, t); b.restore(); b.kontur(ic, 5*_L(b), en=70); kafes_isik(b, 420, 120, 620, 560, .55, .30); yield
 def girdi(t, S):
     a, e = s0('J04')-2.2, s0('J05')-.5; op = s0('J04')-.35; b = Tuval(S); u = sm(t, op, op+1.1); gr = sm(t, op+.7, op+2.2); q = max(0, t-op-1.1); b.save(); kamera(b, lerp(960, 965, gr), lerp(540, 520, gr), lerp(1.0, 1.18, sm(t, a, e+.5))); G = salon(b, t, .92*u, .10+.8*u*math.exp(-q*.5)); next(G)

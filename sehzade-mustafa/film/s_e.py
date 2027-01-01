@@ -24,7 +24,7 @@ def kanat(b, x0, x1, y0, y1, ac, yon):
 def kapiac(t, S):
     a, e = s0('E02'), s1('E02'); b = Tuval(S); ac = yay_(ln(t, a-.15, a+1.15), .5); z = lerp(1., 1.75, sm(t, a+1., e+1.)); b.save(); kamera(b, lerp(960, 990, sm(t, a+1, e)), lerp(540, 480, sm(t, a+1., e+1.)), z); sakla(b, 'kapid', _kapid, 1.5); ic = kemer(620, 1300, 92, 984, .46); b.save(); b.kirp(ic); sakla(b, 'iceri', _iceri, 1.5); yu = sm(t, a-.2, a+1.3); s = lerp(.60, .68, yu); m = sm(t, a+.9, a+2.0)
     kisi(b, 960, 262+nef(t)*.8, s, -1, 'mus', dict(bak=(lerp(.5, .35, m), lerp(0, .75, m)), gul=lerp(.1, .75, sm(t, kel('E02', 'Şimdi')-.2, e)), kas=.35*m, goz=goz_kirp(t, 4)), sag=dict(b=(lerp(60, 150, m), lerp(560, 372, m)), a=lerp(.5, -.15, m), p='ver'), sol=dict(b=(lerp(160, 230, m), lerp(560, 392, m)), a=-.1, p='ver', on=1), alt='ayak', golge=(14, 10, .4, 16))
-    if m > 0: kx, ky = 960-205*s-10, 262+345*s; b.kat(m); kagit(b, kx, ky, 190*m+4, 128, -.10+.04*math.sin(t*2), rgb('f4e6c8'), 4, 1., 210, 5, altin_=False); b.restore()
+    if m > 0: kx, ky = 960-205*s-10, 262+345*s; b.kat(m); b.save(); b.tasi(kx, ky); b.olc(.50); kagit(b, 0, 0, 380*m+8, 268, -.10+.04*math.sin(t*2), rgb('f4e6c8'), 4, 1. if m > .6 else 0., 210, 10, altin_=False); b.restore(); b.restore()
     kanat(b, 620, 960, 60, 990, ac, 1); kanat(b, 960, 1300, 60, 990, ac, -1); b.restore(); b.kontur(ic, 7, en=90); w = 1-sm(t, a+.9, a+1.9)
     if w > 0: P = [(-420, 420), (-60, 300), (240, 520), (560, 430), (lerp(760, 830, ac), 500)]; p, u = kivil(P, 1., t, 20, 130, 9.); b.hat(p, MUREKKEP, .94*w)
     b.restore(); return b, dict(isik=960, doy=.97)
