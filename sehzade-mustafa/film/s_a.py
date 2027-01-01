@@ -18,7 +18,7 @@ def yatay(b, x, y, s, yon, c, D, ic, ten, poz='kalem', e=None, a=0., tohum=8):
     """Yandan uzanan kol; (x,y) parmak ucunun yeri."""
     b.save(); b.tasi(x, y); b.olc(s*yon, s); b.don(a); b.tasi(-90, -17); yen(b, (-760, 300), (-360, 130), (-4, 4), 176, 84, c, D, .95, tohum=tohum, kol_agzi=ic); el(b, -12, 2, 0., 1.05, poz, 1, ten, elde=e); b.restore()
 def kasiklar(t, S):
-    b = Tuval(S); a1, a2, a3 = s0('A01'), s0('A02'), s0('A03'); z = lerp(1.0, 1.05, sm(t, 0, a2))+.20*sm(t, a3-.6, s1('A03')+2.); b.save(); kamera(b, lerp(960, KAS[2][0]-40, sm(t, a3-.6, s1('A03')+2.)), lerp(540, 700, sm(t, a3-.6, s1('A03')+2.)), z)
+    b = Tuval(S); a1, a2, a3 = s0('A01'), s0('A02'), s0('A03'); z = lerp(1.0, 1.05, sm(t, 0, a2))+.20*sm(t, a3-.6, s1('A03')+2.); b.save(); kamera(b, lerp(960, 1225, sm(t, a3-.6, s1('A03')+2.)), lerp(540, 700, sm(t, a3-.6, s1('A03')+2.)), z)
     sakla(b, 'yakin', _yakin, 1.3); kx0, kx1 = 660, 1260; kp = dik(kx0-70, -100, kx1+70, 470); b.boya(kp, LAL); b.desen(kp, nokta(None, 30), 0, 0, 1.6); b.kontur(kp, 6, en=60); ic = dik(kx0, -100, kx1, 452); b.boya(ic, rgb('2c2622')); b.save(); b.kirp(ic); perde(b, kx0-20, kx1+20, -140, 430, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), 1.7*perde_sal(t), 0, 7, t, w=5); b.restore(); b.kontur(ic, 6, en=60)
     sini(b, 960, 880, 1120, 330); kase(b, 960, 690, 1.25); buhar(b, 960, 640, t, .7, 220); kafes_isik(b, 300, 560, 1300, 520, .8, .22, 5)
     T = [(a1+.15, a1+.95), (a1+.75, a1+1.55), (a1+1.35, a1+2.2)]; al = [kel('A02', 'birini aldı')-.1, kel('A02', 'uzattı')+.5, 1e9]; G = sm(t, a3-.5, s1('A03')+1.6)
