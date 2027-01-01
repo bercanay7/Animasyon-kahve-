@@ -21,7 +21,8 @@ def koy(x, t, g=1., p=0., y=.25, yol='mz'):
     if n <= 0: return
     a = (p+1)*np.pi/4; L, R = np.cos(a)*g*1.2, np.sin(a)*g*1.2; IZ[yol][i:i+n, 0] += x[:n]*L; IZ[yol][i:i+n, 1] += x[:n]*R
     if y: IZ[yol+'y'][i:i+n, 0] += x[:n]*L*y; IZ[yol+'y'][i:i+n, 1] += x[:n]*R*y
-def ef(x, t, g=1., p=0., y=.15): koy(x, t, g, p, y, 'ef')
+GN = 1.
+def ef(x, t, g=1., p=0., y=.15): koy(x, t, g*GN, p, y, 'ef')
 def bant(x, a, b, n=2): return sosfilt(butter(n, [a/(SR/2), min(b/(SR/2), .98)], 'band', output='sos'), x)
 def alcak(x, f, n=2): return sosfilt(butter(n, min(f/(SR/2), .98), output='sos'), x)
 def yuksek(x, f, n=2): return sosfilt(butter(n, f/(SR/2), 'high', output='sos'), x)

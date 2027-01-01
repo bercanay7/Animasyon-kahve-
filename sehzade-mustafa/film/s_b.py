@@ -54,8 +54,8 @@ def mektup(t, S):
     for i, (p, q) in enumerate(st):
         v = ln(t, p, q)
         if v > 0: uc = yaziz(b, 560 if i < 4 else 800, 1400 if i else 1240, 230+112*i, 27, 60+i, v)
-    for ad, f, x, y, s in (('Mürekkebin', hokka, 420, 330, .95), ('kitabın', kitap, 428, 690, 1.0)): u = sm(t, kel('B04', ad)-.1, kel('B04', ad)+.6); f(b, x, y, s*(.8+.2*yay_(u)), u) if u > 0 else None
-    u = sm(t, kel('B04', 'kalemin')-.1, kel('B04', 'kalemin')+.6)
+    for ad, f, x, y, s in (('Mürekkebin', hokka, 420, 330, 1.12), ('kitabın', kitap, 428, 690, 1.16)): u = sm(t, kel('B04', ad)-.3, kel('B04', ad)+.9); f(b, x, y, s, u) if u > 0 else None
+    u = sm(t, kel('B04', 'kalemin')-.3, kel('B04', 'kalemin')+.9)
     if u > 0: b.kat(u); kalem(b, 350, 560, -.75, .72); b.restore()
     u = sm(t, kel('B04', 'Yakında')+.2, e)                                                   # kavuşma: satırın ucunda iki küçük kişi
     if u > 0: b.kat(u); kisi(b, 1060, 870, .30, -1, 'baba', dict(bak=(.3, .4), gul=.6), sag=dict(b=(190, 360), a=-.2, p='uzat')); kisi(b, 940, 930, .24, 1, 'musc', dict(bak=(.3, -.6), gul=.5), sag=dict(b=(150, 380), a=-.5, p='uzat')); b.restore()

@@ -56,7 +56,7 @@ def hayal1(b, t, v, e):
     for i in range(3): g = ln(t, e+.25*i, e+1.9+.25*i); (yaziz(b, 850-30*i-lerp(0, 300-40*i, g), 850-30*i, 330+84*i+10*math.sin(t*1.3+i), 24, 320+i, 1., rgb('e08a6c'), .95*min(1, g*3)) if g > .05 else None)
 def hayal2(b, t, v, k):
     """Kalkan mızraklar; duvardaki gölge oyununun iki kişisi."""
-    leke_(b, 1530, 420, 450*(.4+.6*v), 340*(.4+.6*v), rgb('a88f6c'), .62*v, 4); [minik(b, 1200+60*i+26*(j % 2), 560+66*j+5*math.sin(t*3+i*2+j), 1.75+.30*j, kar(MUREKKEP, rgb('5a5048'), .20-.10*j), 0, True, v) for j in range(3) for i in range(12)]
+    leke_(b, 1530, 420, 450*(.4+.6*v), 340*(.4+.6*v), rgb('a88f6c'), .62*v, 4); [minik(b, 1200+60*i+26*(j % 2), 560+66*j+5*math.sin(t*3+i*2+j), 1.75+.30*j, kar(MUREKKEP, rgb('6b5c48'), (.55, .30, 0)[j]), 0, True, v*(.55, .78, 1)[j]) for j in range(3) for i in range(12)]
     if k > 0: b.kat(k*v); sil(b, 1420, 420, .84, 'genc', t); sil(b, 1640+60*k, 420, .78, 'yasli', t); b.restore()
 def hayal3(b, t, v):
     """Otağ, sabah ışığı, yol."""
