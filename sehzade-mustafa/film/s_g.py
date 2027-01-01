@@ -33,7 +33,7 @@ def giydi(t, S):
 def _toz(b): sakla(b, 'gundogdu', _gundogdu, 1.1)
 def haberci(t, S):
     a, e = s0('G03')-.9, s1('G03'); k1 = kel('G03', 'yetişti'); k2 = kel('G03', 'Mustafa'); b = Tuval(S); b.save(); kamera(b, 940, 560, 1.03+.06*sm(t, a, e+.6)); sakla(b, 'gundogdu', _gundogdu, 1.25); ge = sm(t, a-.2, k1+.3); di = sm(t, k1, k1+.7)*(1-sm(t, k2-.5, k2+.9)); r = rg(77)
-    ko = abs(math.sin(t*9))*(kel('G03', 'Baban') < t < kel('G03', 'diyordu')); hu = sm(t, k2-.9, k2-.2); x = lerp(-300, 640, ge); y = 470+190*di
+    ko = abs(math.sin(t*9))*(kel('G03', 'Baban') < t < kel('G03', 'diyordu')); hu = sm(t, k2-.9, k2-.2); x = lerp(-300, 850, ge); y = 470+190*di
     kisi(b, x, y+nef(t*2.4)*3, 1.28, 1, 'ulak', dict(bak=(.85, -.5*di), huz=.9*(1-.5*hu), cat=.2, gul=-.5, agiz=max(.34*ko, .12*(.5+.5*math.sin(t*6))), goz=goz_kirp(t, 3)), egil=.5-.6*di, sag=dict(b=(lerp(150, 290, di), lerp(440, 330, di)), a=-.5*di, p='ver' if di > .2 else 'dur'), golge=(-36, 28, .4, 26))
     f = lambda X, Y: (-(X-1290)/1.34, (Y-420)/1.34); bu = sm(t, k1+.5, k1+1.3)*(1-sm(t, e+.1, e+.9)); ox, oy = x+190, y+258; kisi(b, 1290, 420+nef(t), 1.34, -1, 'mus', dict(bak=(lerp(.5, .7, di), lerp(.1, .6, di)), huz=.25*(1-hu), gul=lerp(.05, .5, hu), goz=goz_kirp(t, 4)), egil=.2+.7*bu, sol=dict(b=tuple(lerp(p, q, bu) for p, q in zip((200, 500), f(ox+60, oy-20))), a=-.1*bu, p='dur'), sag=dict(b=tuple(lerp(p, q, bu) for p, q in zip((60, 500), f(ox-40, oy+30))), a=.05, p='dur'), golge=(40, 28, .4, 28))
     for i in range(26): z = (t*.5+float(r.random())) % 1; b.yika(daire(x-260+float(r.uniform(-260, 420))+60*z, 1040-float(r.uniform(0, 260))*z, 30+90*z), rgb('d9b98a'), .30*(1-z)*(1-sm(t, k1+1, k1+4)), 18)
@@ -179,11 +179,11 @@ def _yolcad(b):
 def boseyer(t, S):
     """At geçer; önünden geçtiği her asker ayağa kalkar."""
     a = PB; X = 500+245*(t-a); b = Tuval(S); b.save(); kamera(b, X+60, 560, 1.0); levha(b, 'yolcad', _yolcad, 5100, 1500, -400, -200, 1.); r = rg(193)
-    for i in range(19):
-        x = -100+i*225+float(r.uniform(-34, 34)); z = float(r.uniform(-.2, .2))
+    for i in range(17):
+        x = -100+i*272+float(r.uniform(-34, 34)); z = float(r.uniform(-.2, .2))
         if abs(x-X) > 1300: continue
-        k = sm(t, a+(x-500)/245-.75+z, a+(x-500)/245+.45+z); s = .78+.04*(i % 3); asker_(b, x, lerp(700, 470, k)+nef(t, i), s, -1 if x > X+40 else 1, kar([rgb('8f8272'), rgb('7f8a98'), rgb('9a8a78')][i % 3], MUREKKEP, .1), 1300+i, bak=(.7, lerp(.35, .25, k)), yuz=dict(huz=.75*k, gul=-.35*k, goz=goz_kirp(t, i)), egil=lerp(.8, .1, k), golge=(0, 16, .4, 16))
-    b.boya(dik(X-1400, 905, X+1400, 1400), rgb('cdbb94')); b.kontur(dik(X-1500, 903, X+1500, 1500), 4, en=90); sx = X+560; b.yika(daire(sx, 1018, 150, 14), SEPYA, .5, 8); kisi(b, sx, 1015-1110*.56+5*math.sin(t*5), .56, 1, 'seyisb', dict(bak=(.3, .8), huz=.5, gul=-.4), alt='ayak', yur=1., faz=t*5, sag=dict(b=(-80, 470), a=2.8, p='tut'), egil=.5); at(b, X, 1030, 1.42, 1, t*5, YAGIZ, MUREKKEP, 1., boyun=.28, kulak=.2, t=t, ortu=rgb('b9ab92')); b.hat(firca([(X+400, 1030-400), (X+450, 1030-320), (sx-46, 1015-1110*.56+262)], 7, uc=(.9, .9)), NAR); b.restore(); return b, dict(isik=960, doy=.10)
+        k = sm(t, a+(x-500)/245-2.5+z, a+(x-500)/245-1.3+z); s = .93+.04*(i % 3); asker_(b, x, lerp(625, 398, k)+nef(t, i), s, -1 if x > X+40 else 1, kar([rgb('8f8272'), rgb('7f8a98'), rgb('9a8a78')][i % 3], MUREKKEP, .1), 1300+i, bak=(.7, lerp(.35, .25, k)), yuz=dict(huz=.75*k, gul=-.35*k, goz=goz_kirp(t, i)), egil=lerp(.8, .1, k), golge=(0, 16, .4, 16))
+    b.boya(dik(X-1400, 874, X+1400, 1400), rgb('cdbb94')); b.kontur(dik(X-1500, 872, X+1500, 1500), 4, en=90); sx = X+625; b.yika(daire(sx, 1018, 150, 14), SEPYA, .5, 8); kisi(b, sx, 1018-1110*.64+5*math.sin(t*5), .64, 1, 'seyisb', dict(bak=(.3, .8), huz=.5, gul=-.4), alt='ayak', yur=1., faz=t*5, sag=dict(b=(-80, 470), a=2.8, p='tut'), egil=.5); at(b, X, 1034, 1.60, 1, t*5, YAGIZ, MUREKKEP, 1., boyun=.28, kulak=.2, t=t, ortu=rgb('b9ab92')); b.hat(firca([(X+451, 1034-451), (X+507, 1034-361), (sx-53, 1018-1110*.64+299)], 7, uc=(.9, .9)), NAR); b.restore(); return b, dict(isik=960, doy=.10)
 # ---- ordu ayağa kalkar
 def _genis(b): b.boya(tum(), rgb('d8cfbc'), ton=(0, 0, 0, 400, rgb('ece0c6'))); dag(b, 195, 250, 40, rgb('b3aa9c'), rgb('d8ccb4'), 1100, 1.); q = dik(-100, 300, W+100, H+100); b.boya(q, rgb('d9cba8'), ton=(0, 300, 0, 1080, rgb('c6b48c'))); ordugah(b, 196, 320, 430, 40, .18, .34, [rgb('bfae90'), rgb('a9a294'), rgb('c8b8a0'), rgb('9fa0a0')]); b.yika(egri([(1960, 560), (1300, 610), (700, 760), (-60, 830), (-60, 900), (720, 830), (1320, 670), (1960, 610)]), rgb('efe3c4'), .8, 14)
 YRD = ornek([(-160, 870), (700, 795), (1300, 640), (2050, 585)], 200)
