@@ -40,12 +40,12 @@ def annee(t, S):
 def _tepsi(b): b.boya(tum(), NAR); d = dik(-100, -100, W+100, H+100); b.desen(d, saz(rgb('d9a25a'), LACIVERT), 60, 0, 2.2); b.yika(d, SEPYA, .35); e = daire(960, 640, 860, 420); b.yika(daire(980, 690, 880, 430), SEPYA, .6, 24); b.boya(e, rgb('c9793f'), ton=(100, 220, 1800, 1060, rgb('e2a667'))); [b.hat(firca([(960+835*math.cos(i*.1047-.05), 640+408*math.sin(i*.1047-.05)), (960+760*math.cos(i*.1047), 640+368*math.sin(i*.1047)), (960+835*math.cos(i*.1047+.05), 640+408*math.sin(i*.1047+.05))], 5), SEPYA, .7) for i in range(60)]; b.kontur(e, 7, en=100)
 def zehir(t, S):
     """Çocuğun eli kâseye uzanır; annesininki önce davranır, üstünü örter. El büyür, hareket aynı kalır."""
-    a = kel('E03', 'Oğluna'); z = kel('E03', 'Zehirden'); e = s1('E03'); b = Tuval(S); b.save(); kamera(b, 960, 600, 1.05+.08*sm(t, a, e+.6)); sakla(b, 'tepsi', _tepsi, 1.15); b.save(); b.tasi(900, 640); b.olc(1.9); kase(b, 0, 0, 1.); b.restore(); buhar(b, 900, 560, t, .7, 220); n = 3; T = np.linspace(a-.3, z+.1, n+1)
+    a = kel('E03', 'Oğluna'); z = kel('E03', 'Zehirden'); e = s1('E03'); b = Tuval(S); b.save(); kamera(b, 960, 600, 1.05+.08*sm(t, a, e+.6)); sakla(b, 'tepsi', _tepsi, 1.15); b.save(); b.tasi(900, 640); b.olc(1.9); kase(b, 0, 0, 1.); b.restore(); buhar(b, 900, 560, t, .7, 220); n = 2; T = np.linspace(a-.3, z+.1, n+1)
     for i in range(n):
         u = (t-T[i])/(T[1]-T[0])
         if 0 <= u < 1 or (i == n-1 and u >= 1):
-            uu = min(u, 1) if i < n-1 else u; g = sm(uu, -.05, .30)*(1-(sm(uu, .78, 1.) if i < n-1 else 0)); s = [1.0, 1.35, 1.75][i]; x = lerp(1900, 1190+40*i, g); ge = 1-.10*sm(uu, .5, .7); b.save(); b.tasi(x+(1-ge)*700, 560+30*i); b.olc(-s, s); yen(b, (-700, 170), (-400, 90), (-96, 2), 170, 84, AK, None, .95, tohum=6, kol_agzi=AK); el(b, -104, 0, .06, .94, 'uzat', 1, KISI['musc' if i == 0 else 'musg' if i == 1 else 'mus']['ten']); b.restore()
-            v = sm(uu, .22, .50)*(1-(sm(uu, .84, 1.) if i < n-1 else 0)); b.save(); b.tasi(lerp(-200, 800, v), lerp(1000, 520, v)); b.olc(1.85); yen(b, (-560, 420), (-300, 190), (-96, 4), 176, 84, MOR, karanfil(HARDAL, CAGLA), .95, tohum=5, kol_agzi=GUL); el(b, -104, 0, -.08, 1., 'uzat', 1, KISI['anne' if i < 2 else 'annei']['ten']); b.restore()
+            uu = min(u, 1) if i < n-1 else u; g = sm(uu, -.05, .30)*(1-(sm(uu, .78, 1.) if i < n-1 else 0)); s = [1.05, 1.75][i]; x = lerp(1900, 1190+40*i, g); ge = 1-.10*sm(uu, .5, .7); b.save(); b.tasi(x+(1-ge)*700, 560+30*i); b.olc(-s, s); yen(b, (-700, 170), (-400, 90), (-96, 2), 170, 84, AK, None, .95, tohum=6, kol_agzi=AK); el(b, -104, 0, .06, .94, 'uzat', 1, KISI['musc' if i == 0 else 'mus']['ten']); b.restore()
+            v = sm(uu, .22, .50)*(1-(sm(uu, .84, 1.) if i < n-1 else 0)); b.save(); b.tasi(lerp(-200, 800, v), lerp(1000, 520, v)); b.olc(1.85); yen(b, (-560, 420), (-300, 190), (-96, 4), 176, 84, MOR, karanfil(HARDAL, CAGLA), .95, tohum=5, kol_agzi=GUL); el(b, -104, 0, -.08, 1., 'uzat', 1, KISI['anne' if i < 1 else 'annei']['ten']); b.restore()
     b.restore(); return b, dict(isik=1000, doy=.95)
 # ---- E04: ellerini öper. Annenin öbür eli beklemez
 def anneop(t, S):

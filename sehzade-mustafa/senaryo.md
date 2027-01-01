@@ -40,12 +40,12 @@ RESİM: Saray kapısından bir mürekkep çizgisi çıkar, yol olur. Beyaz atlı
 - B04 Bir saatini bile boşa geçirme, diyor. Mürekkebin, kalemin, kitabın hep yanında olsun. Yakında kavuşuruz inşallah.
 
 RESİM: Yol çizgisi mektubun satırına döner. Babanın eli yazar.
-- B05 Mustafa da ona yazmış. Çalışıyorum, demiş. Seni özledim. İzin olmadığı için yazıyla yetiniyorum.
-- B06 Çünkü bir şehzade babasını canı isteyince göremezdi. İzin gerekirdi.
-- B07 İzin istedi. Gelip seni göreyim, özür dileyeyim, dedi. Ne için özür dileyecekti, bilmiyoruz.
+- B05 Mustafa da ona yazmış. Seni özledim, demiş. İzin olmadığı için yazıyla yetiniyorum.
+- B06 Bir şehzade babasını canı isteyince göremezdi. İzin gerekirdi.
+- B07 İzin istedi. Gelip seni göreyim, özür dileyeyim, dedi. Belki bir suçu yoktu, yalnız özlemişti.
 - B08 Olmaz dendi.
 
-RESİM: Genç Mustafa yazar. Satır pencereden çıkar, dağları aşar, sarayın kapısında durur. Kapı açılmaz; satır geri döner.
+RESİM: Genç Mustafa yazar. Satır pencereden çıkar, dağları aşar, sarayın kapısında durur. Kapı açılmaz; mektup eşiğe düşer.
 - B09 Sonra onu Amasya'ya gönderdiler, daha uzağa. Oradan da istedi. Olmaz dendi.
 - B10 Koskoca vali olmuş. Şehri var, askeri var, çocukları var. Ama babasına yazarken hâlâ o sofradaki çocuk.
 
@@ -73,8 +73,8 @@ RESİM (altı saniye sözsüz): El öpülür, alna değer. Babanın öbür eli o
 RESİM: Yan yana giden iki atın gölgesi yavaşça ayrılır. Renk solar.
 
 ## D · Hâşâ
-- D01 Bin beş yüz elli iki, kış. Ordu Anadolu'da, başında sadrazam Rüstem Paşa. Hürrem'in damadı.
-- D14 İlk kaşığı alan İbrahim Paşa çoktan yok. Padişah, en yakın dostunu bir gece öldürtmüştü.
+- D01 Bin beş yüz elli iki, kış. Ordu Anadolu'da, başında sadrazam Rüstem Paşa. Hürrem'in kızıyla evli.
+- D14 İlk kaşığı alan İbrahim Paşa çoktan yok. Padişah, en yakın dostunu bir gece öldürtmüştü. Nedeni hiç açıklanmadı.
 
 RESİM: Eski sofra, karanlıkta. Paşanın yeri silinir, kaşığı kalır.
 - D15 Şimdi padişah İstanbul'da. Yaşlandı, hasta diyorlar.
@@ -98,8 +98,11 @@ RESİM: Babanın yüzü, yakından. Kâğıdı iter.
 
 RESİM: Yaşlı Süleyman'ın arkasında, duvarda bir gölge oyunu gibi: mızraklar, genç bir adam, uzaklaşan bir araba. Araba durur.
 - D11 Bir yanı oğluna inanıyordu. Öbür yanı, bir oğlun neler yapabileceğini biliyordu.
-- D12 Sonra ortaya bir mektup çıktı. Mustafa İran şahıyla anlaşıyor, deniyordu. Daha o günlerde sahte diyenler oldu. Kimi Rüstem'i suçladı, kimi Hürrem'i. Kimin yazdığı bugün de bilinmiyor.
-- D13 O hâşâ diyen baba bir yıla kalmadan değişti. Ne oldu, hangi gece oldu, bilmiyoruz. Ondan bunu anlatan tek satır kalmamış.
+- D12 Sonra ortaya bir mektup çıktı. Mustafa İran şahıyla anlaşıyor, deniyordu. Daha o günlerde sahte diyenler oldu. Kimin yazdığı bugün de bilinmiyor. Kimi Rüstem'i suçladı, kimi Hürrem'i.
+- D16 O düzende tahta tek oğul çıkar, kardeşleri çoğu zaman öldürülürdü. Hürrem'in de oğulları vardı.
+
+RESİM: Ortada taht. Solda Mustafa tek başına, sağda iki kardeşi. Işık tahta iner, kardeşler mürekkebe batar. Anneleri kollarını önlerine açar.
+- D13 O hâşâ diyen baba bir yıla kalmadan değişti. Hangi gece değişti, bilmiyoruz. Ondan bunu anlatan tek satır kalmamış.
 
 RESİM: Baba boş bir kâğıdın başında. Kalem kâğıda değmez. Mum kısalır, pencerede mevsim değişir. Kâğıt boş kalır.
 
@@ -120,7 +123,7 @@ RESİM: Anne mektubu ışığa tutar, içinde bir şey arar. Mustafa onun elleri
 RESİM (beş saniye sözsüz): Alnını atın alnına dayar. Biner. Kadraj anneyle kalır; atlı küçülür, beyaz bir nokta olur, kaybolmaz.
 
 ## F · Ok
-- F01 Kardeşleri, Hürrem'in oğulları, yolda babalarını karşılamış, elini öpmüştü. Sıra Mustafa'daydı.
+- F01 Hürrem'in oğulları Selim ile Bayezid, yolda babalarını karşılayıp elini öpmüştü. Sıra Mustafa'daydı.
 - F02 Beş Ekim. Konya'nın ötesinde, Ereğli ovası. Mustafa çadırını babasının çadırına yakın kurdurdu. Yürüse varırdı.
 
 RESİM: Alacakaranlık. İki ışık: biri koca bir şehir gibi, biri tek.
@@ -184,34 +187,29 @@ RESİM: Ordugâhın üstünde tek duman yok. Siniler kurulu, kaşıklar yerinde.
 - H02 Yahya oturup yazdı: Meded, meded. Bu cihanın yıkıldı bir yanı.
 
 RESİM: Satırın ucunda mürekkep durmaz, akar; kâğıdın bir yanı çöker.
-- H03 Saray defterinde o günün sayfası duruyor. Mustafa'ya verilecek armağanlar yazılmış. Yanına sonradan bir not düşülmüş: Hazinede kaldı.
-- H04 Armağan neden hazırdı? Belki kimse şüphelenmesin diye. Belki de o sabaha kadar kararını verememiş bir baba vardı. Defter söylemiyor.
+- H03 Saray defterinde o günün sayfası duruyor. Mustafa'ya verilecek armağanlar yazılı. Yanına sonradan bir not düşülmüş: Hazinede kaldı.
+- H04 Armağan neden hazırdı? Belki kimse şüphelenmesin diye. Belki de o sabaha kadar kararını verememiş bir baba vardı.
 
 RESİM: Katlanmış bir bohça, üstünde boş bir el. Sandık kapanır.
 - H05 Arkasında kalan oğlu Mehmed on iki yaşındaydı. Ertesi yıl onu da öldürdüler.
 
 RESİM (dört saniye sözsüz): Küçük bir tahta kaşık, siniden alınır.
-- H06 O sofrada üç kişi vardı. Şimdi bir kişi kalmıştı.
+- H06 Kaşığın kırıldığı sofrada üç kişi vardı. Şimdi bir kişi kalmıştı.
 
 RESİM: Yaşlı padişah sinide tek başına. Önünde üç kaşık.
-- H07 Birkaç yıl sonra sarayda, padişahın hayatını anlatan resimli bir kitap bitti. Bir sayfasında Sivas'taki buluşma var. Orada ikisi hâlâ bir arada.
-- H08 Babası o sayfaya gelince durdu mu, bilmiyoruz.
-
-RESİM: Yaşlı el sayfayı çevirir. Gri dünyada tek renkli şey, sayfadaki küçük resim. Parmak resme değmeden durur.
-
 ## I · Oğlum
-- I01 Annesini Bursa'ya göndermişlerdi. Evinin kirasını ödeyemiyordu.
+- I01 Annesi Bursa'daydı. Evinin kirasını ödeyemiyordu.
 - I02 On yıl sonra bir buyruk geldi: Borcu ödensin. Buyruk padişahındı. İçinde şöyle yazıyordu: Merhum oğlum Sultan Mustafa.
 - I03 Gözümün nuru, oğlum. Merhum oğlum.
 
 RESİM: İki kâğıt yan yana; "oğlum" sözleri üst üste gelir.
-- I04 Annesi oğlundan sonra yirmi yedi yıl daha yaşadı. Eline geçeni hayra ve onun türbesine harcadı. Ölünce oraya, oğlunun yanına gömdüler.
+- I04 Annesi oğlundan sonra yirmi yedi yıl daha yaşadı. Ölünce onu oğlunun yanına gömdüler.
 
 RESİM: Bir avlu. Kadın ince bir fidan diker. Mevsimler geçer; fidan büyür, kadın küçülür. Bir bahar ağaç çiçek açar, kadın yoktur.
 
 ## J · Kapı
 - J01 Annesi haklı çıktı. Dostları haklı çıktı.
-- J02 Beni asıl düşündüren şu: Mustafa onlara neden inanmadı? Yıllarca olmaz diyen, en yakın dostunu öldürten bir babaya insan neden güvenir?
+- J02 Peki Mustafa onlara neden inanmadı? Yıllarca olmaz diyen, en yakın dostunu öldürten bir babaya insan neden güvenir?
 - J03 Bence o sofra yüzünden. Elçinin yazdığı bir şey daha var. Kaşıklar gelmeden önce. Sana başta söylemedim.
 
 RESİM: Islak mürekkep geri akar; sofra siniye, sini çizgiye, çizgi kapalı bir perdeye döner.
@@ -224,4 +222,4 @@ RESİM (on iki saniye sözsüz): Beyaz geri gelir. Çocuğun boyundan bakarız: 
 - K01 Herkes gitme derken baban gel dese, sen gider miydin?
 - K02 Yaz bana. Abone ol, sıradaki hikâyeyi de ben getireyim.
 
-RESİM: Açık perde, ışık. Bitiş ekranına yer.
+RESİM: Açık perde, ışık, sessizlik. Film orada biter. Sonra ayrı bir kart: koyu kumaş, altta üç kaşık; kurdeleli mektup gelip yanlarına konar. Bitiş ekranına yer.

@@ -81,7 +81,7 @@ def gece(t, S):
     a, e = s0('B05'), s1('B05'); b = Tuval(S); b.save(); kamera(b, 900, 560, lerp(1.0, 1.08, sm(t, a-1, e+1))); sakla(b, 'gece', _gece, 1.1); oz = sm(t, kel('B05', 'Seni')-.1, kel('B05', 'özledim')+.4)*(1-sm(t, kel('B05', 'İzin')-.1, kel('B05', 'İzin')+.5)); f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); karart(b, .66, rgb('2a2440'), [(1235, 620, 900*f, .9)]); yazar(b, t, 720, 410, 1.0, 'musg', ln(t, a-.6, e+.6)*.9, dict(bak=(lerp(.5, .9, oz), lerp(.95, -.1, oz)), gul=lerp(-.1, .15, oz), goz=lerp(.8, 1., oz)*goz_kirp(t, 4)), dur=oz); mum(b, 1230, 800, 1.3, .9, t); isik_(b, 1235, 600, 420*f, a=.30); b.restore(); return b, dict(isik=1150)
 def gecey(t, S):
     """B06-B07: yüzü; 'özür dileyeyim'de kalem durur."""
-    a, e = s0('B06'), kel('B07', 'Ne için'); b = Tuval(S); b.save(); kamera(b, 900, 520, lerp(1.0, 1.09, sm(t, a-.6, e+.5))); b.save(); b.tasi(-260, -120); b.olc(1.45); sakla(b, 'gece', _gece, 1.1); b.restore(); f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); karart(b, .62, rgb('2a2440'), [(1700, 900, 1500*f, .9)]); oz = sm(t, kel('B07', 'özür')-.2, kel('B07', 'özür')+.4)
+    a, e = s0('B06'), kel('B07', 'Belki bir'); b = Tuval(S); b.save(); kamera(b, 900, 520, lerp(1.0, 1.09, sm(t, a-.6, e+.5))); b.save(); b.tasi(-260, -120); b.olc(1.45); sakla(b, 'gece', _gece, 1.1); b.restore(); f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); karart(b, .62, rgb('2a2440'), [(1700, 900, 1500*f, .9)]); oz = sm(t, kel('B07', 'özür')-.2, kel('B07', 'özür')+.4)
     kisi(b, 860, 470+nef(t)*1.4, 1.85, 1, 'musg', dict(bak=(lerp(.45, .8, oz), lerp(.9, .05, oz)), gul=-.25-.25*oz, huz=.25+.5*oz, goz=lerp(.72, 1., oz)*goz_kirp(t, 4), agiz=.0), egil=.6-.5*oz, golge=(-60, 20, .5, 30)); b.restore(); isik_(b, 1760, 960, 700*f, a=.38); return b, dict(isik=1300)
 # ---- B07c-B09: satırın yolculuğu
 def _panorama(b):
@@ -100,7 +100,7 @@ def zarf(b, x, y, a, s=1., c=rgb('f6ead0')):
     b.hat(firca([(-4, -36), (-1, 0), (-5, 21)], 11, uc=(1, 1), us=.1), LAL); b.boya(daire(-3, 0, 9), NAR); b.hat(firca([(-3, 6), (-16, 26), (-12, 44)], 6, uc=(1, .3)), LAL); b.hat(firca([(-3, 6), (10, 28), (14, 42)], 6, uc=(1, .3)), LAL); b.restore()
 Y1 = [(1844, 640), (1700, 380), (1440, 420), (1180, 250), (900, 330), (680, 560), (500, 760)]; Y2 = [(3164, 652), (2960, 360), (2650, 430), (2340, 170), (1980, 290), (1640, 160), (1240, 310), (900, 240), (680, 520), (500, 760)]
 def ucan(t, S):
-    a = kel('B07', 'Ne için'); ol = s0('B08'); b = Tuval(S); g = s0('B09'); w = sm(t, g-.2, g+2.6); b.save(); kamera(b, lerp(1110, 1760, w), lerp(470, 450, w), lerp(1.0, .575, w)*(1+.02*math.sin((t-a)*.3))); levha(b, 'panorama', _panorama, 3700, 2200, -100, -650, .9)
+    a = kel('B07', 'Belki bir'); ol = s0('B08'); b = Tuval(S); g = s0('B09'); w = sm(t, g-.2, g+2.6); b.save(); kamera(b, lerp(1110, 1760, w), lerp(470, 450, w), lerp(1.0, .575, w)*(1+.02*math.sin((t-a)*.3))); levha(b, 'panorama', _panorama, 3700, 2200, -100, -650, .9)
     o2 = kel('B09', 'Oradan'); o3 = kel('B09', 'Olmaz'); v1 = sm(t, a-.2, ol-.15); v2 = sm(t, o2-.35, o3-.1); ge = 1+.9*w
     for P, v, q0 in ((Y1, v1, ol), (Y2, v2, o3)):                                            # kapıdan döner: mektup eşiğe düşer, çizgisi solar
         dr = sm(t, q0, q0+1.2); dz = ln(t, q0+.05, q0+.55)**2; so = 1-sm(t, q0+.7, q0+2.4); kay_ = 1-sm(t, q0+2.0, q0+3.2)
@@ -112,7 +112,7 @@ def _duvar(b): b.boya(tum(), rgb('d8a65c')); d = dik(-100, -100, W+100, H+100); 
 def golge_c(b, x, y, s, t, a=.75, kas=0.):
     """Duvardaki çocuk gölgesi; elinde kalem yerine kaşık."""
     b.save(); b.tasi(x, y+2*math.sin(t*7)); b.olc(s*(1+.006*math.sin(t*11)), s); p = egri([(-118, -84), (-138, -130), (-118, -186), (-60, -214), (-22, -216), (-16, -250, 's'), (34, -250, 's'), (40, -216), (88, -206), (126, -160), (118, -112), (84, -88, 's'), (80, -50), (74, -26, 's'), (98, 2), (78, 12, 's'), (88, 24), (78, 36), (82, 50), (66, 84), (20, 98), (-4, 94, 's'), (0, 126, 's'), (62, 146), (118, 190), (150, 430), (-170, 430), (-150, 200), (-96, 150), (-52, 130, 's'), (-52, 80), (-92, 20), (-92, -60)]); b.yika(p, MUREKKEP, a, 7/s); b.yika(firca([(-120, 190), (40, 300), (200, 214-60*kas)], 64, uc=(.9, .7), us=.2), MUREKKEP, a*.9, 7/s)
-    b.save(); b.tasi(206, 208-60*kas); b.don(-1.1); b.yika(firca([(-10, 0), (150, 0)], 15, uc=(.9, .9), us=.1), MUREKKEP, a, 5/s); b.yika(daire(190, 0, 50, 34), MUREKKEP, a, 5/s); b.restore(); b.restore()
+    b.save(); b.tasi(206, 208-60*kas); b.don(-1.32); b.yika(firca([(-10, 0), (150, 0)], 15, uc=(.9, .9), us=.1), MUREKKEP, a, 5/s); b.yika(daire(192, 0, 62, 44), MUREKKEP, a, 5/s); b.restore(); b.restore()
 KISI['torun'] = dict(KISI['musc'], sarikr=rgb('cdbf9f'), renk=CAGLA, burun=-9, kk=.5); GIY['torun'] = (rgb('8fa884'), lambda: nokta(rgb('e6dcb8')), KUM, None, HARDAL)
 def golge(t, S):
     """Mektup yazan baba; oğlu Mehmed elinde kaşıkla rahlenin ucuna gelir. Sonra duvarda öbür çocuğun gölgesi."""
@@ -157,5 +157,5 @@ def armagan(t, S):
     i = int(max(0, min(n-1, (t-a-.3+.5)/.62))); f = ((t-a-.3+.5)/.62) % 1 if a-.2 < t < a+.62*n else 0; ve = math.sin(f*math.pi)
     kisi(b, 500, 470+nef(t), 1.12, 1, 'mus', dict(bak=(.8, .2), gul=.5-.5*sm(t, g, g+1), goz=goz_kirp(t, 4)), sag=dict(b=(lerp(150, 285, ve), lerp(480, 372, ve)), a=lerp(.1, -.1, ve), p='ver'), alt='ayak', golge=(30, 20, .35, 24)); b.restore(); return b, dict(isik=1300, doy=lerp(1., .82, v))
 k_ = kel
-PLAN = [('yol', s0('B01')-1.4, yol, dict(sure=1.7, x=960, y=900)), ('yolda', s0('B02')-.8, yolda, None), ('pencere', k_('B02', 'Babasının')-.25, pencere, None), ('mektup', s0('B03')-1.1, mektup, dict(sure=1.5, x=1160, y=580)), ('gece', s0('B05')-1.2, gece, dict(sure=1.2, x=960, y=800)), ('gecey', s0('B06')-.5, gecey, None), ('ucan', k_('B07', 'Ne için')-.3, ucan, None),
+PLAN = [('yol', s0('B01')-1.4, yol, dict(sure=1.7, x=960, y=900)), ('yolda', s0('B02')-.8, yolda, None), ('pencere', k_('B02', 'Babasının')-.25, pencere, None), ('mektup', s0('B03')-1.1, mektup, dict(sure=1.5, x=1160, y=580)), ('gece', s0('B05')-1.2, gece, dict(sure=1.2, x=960, y=800)), ('gecey', s0('B06')-.5, gecey, None), ('ucan', k_('B07', 'Belki bir')-.3, ucan, None),
  ('golge', s0('B10')-.9, golge, dict(sure=1.1, x=1700, y=500)), ('atver', s0('B11')-.9, atver, None), ('atlar', s0('B12')-.7, atlar, None), ('armagan', s0('B13')-.8, armagan, None)]

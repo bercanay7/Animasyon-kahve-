@@ -59,3 +59,11 @@
 - Yaylı ses global olarak yumuşatıldı (tizi kesildi), kalem sesi yarıya indi, fısıltı çıktı. İbrahim'in yeri silinince, "Defter söylemiyor"dan sonra, yaşlı padişah sofrada yalnızken ve son soruda müzik susar.
 - D06'da paşanın adı çıktı (bir daha geçmiyor), D10'da "yine bir şehzade" yerine "babası Selim'i de böyle sevmişti".
 - Yüz ifadeleri küçük ekranda ancak ölçeğin 1'in üstündeki değerlerinde okunuyor; çocuk ve yaşlı yüzlerde çekinme.
+
+## Altıncı sürümde değişenler (Neon'un kaba5 okuması, karede ve seste doğrulananlar)
+- Zirveden sonra film bitemiyordu ("kaç kez bitecek?"). Resimli kitap sahnesi çıktı, annenin son yılları ve defter kısaldı. Sıra artık: şiir, defter, torun, boş sofra, kira, türbe, soru.
+- Hürrem ve Rüstem niye işin içinde, anlaşılmıyordu: D01'e akrabalık, D16'ya tek taht geldi. Resim suçlamaz: kardeşler mürekkebe batar, anneleri kollarını önlerine açar.
+- D14'e "Nedeni hiç açıklanmadı", J02'ye "en yakın dostunu öldürten" eklendi; İbrahim'in yeri artık son soruya bağlanıyor.
+- B07 "Ne için özür dileyecekti, bilmiyoruz" yerine "Belki bir suçu yoktu, yalnız özlemişti".
+- Abone çağrısı filmin son karesine binmiyor: son soru, beş saniye sessizlik, film biter; çağrı ayrı kartta. Müzik orada döner.
+- Çadır: kalan en yüksek ses atın soluğuydu (605,7. sn) ve dış göz onu vuruş sandı; soluk, çıngırak ve sert kanat çıktı. Nal sesi davul gibiydi, tokluğu alındı; ok artık beze saplanıyor; kalem seyrekleşti; 1553 yolculuğunda saz neredeyse sustu.

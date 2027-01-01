@@ -11,7 +11,7 @@ def bosperde(t, S):
     if w > 0: [yatay(b, lerp(2260, x, w), y+60*(1-w)+5*math.sin(t*1.5+y), 1.7, -1, c, None, KUM, KISI['asker']['ten'], 'dur', a=.22, tohum=j) for j, (x, y, c) in enumerate(((1420, 640, rgb('6d7f8f')), (1480, 840, rgb('6b7a52'))))]
     return b, dict(isik=960, doy=.07)
 # ---- J03: raporun başındaki satır
-from s_b import levha
+from s_b import levha, kivil, zarf
 def _sayfa(b): b.save(); b.tasi(0, 420); _masa(b); b.restore(); _masa(b); kagit(b, 900, 600, 1180, 1500, -.018, rgb('efe2c6'), altin_=False); [latin(b, 430, 1370-60*(j % 3 == 2), 640+84*j, 30, 41+j, 1.) for j in range(6)]
 def satirb(t, S):
     a, k1, k2, e = s0('J03')-1., kel('J03', 'Elçinin'), kel('J03', 'Kaşıklar'), s1('J03'); b = Tuval(S); u = sm(t, k1-.4, k2+.6); b.save(); kamera(b, lerp(960, 900, u), lerp(700, 420, u), lerp(1.0, 1.34, u)); levha(b, 'sayfa', _sayfa, 2100, 1500, -90, -90, 1.4); g = ln(t, k2-.4, e+.1); uc = None
@@ -74,5 +74,12 @@ def acikperde(t, S):
         if y > 955: b.yika(daire(x+3, y+6, 12*bo, 4*bo), SEPYA, .35*al, 3)
         b.save(); b.tasi(x, y); b.don(d); b.olc(bo, bo*(.55+.35*math.sin(d*1.7)**2)); q = egri([(-13, 0, 's'), (-4, -9), (9, -7), (14, 0, 's'), (9, 7), (-4, 9)]); b.boya(q, kar(rgb('f3b3b8'), rgb('fbe1dd'), (i % 4)/4), al); b.tel(q, rgb('a85a62'), 1.8, .7*al); b.restore()
     b.restore(); return b, dict(isik=lerp(400, 1100, ac/.62), doy=1.)
+# ---- K02: film bitti; ayrı bir kart. Mektup bu kez izleyiciden gelir
+def _kart(b):
+    b.boya(tum(), rgb('23263d')); d = dik(-100, -100, W+100, H+100); b.desen(d, bulut(rgb('3b4163')), 0, 0, 2.2, a=.8); b.yika(d, MUREKKEP, .25); [b.kontur(dik(34+u, 34+u, W-34-u, H-34-u, 20), 3+3*(u == 0), renk=rgb('c9a04e'), en=90) if 0 else b.altin(skia.Op(dik(30+u, 30+u, W-30-u, H-30-u, 22), dik(38+u+(2 if u == 0 else -4), 38+u+(2 if u == 0 else -4), W-38-u-(2 if u == 0 else -4), H-38-u-(2 if u == 0 else -4), 18), skia.kDifference_PathOp), .8, 4) for u in (0, 22)]
+def sonkart(t, S):
+    a = s0('K02')-1.5; b = Tuval(S); b.save(); kamera(b, 960, 540, 1.0+.02*ln(t, a, SONU)); sakla(b, 'kart', _kart, 1.05); isik_(b, 960, 900, 700+10*math.sin(t*1.1), rgb('ffd99a'), .26)
+    for x, y, r in ((690, 930, .10), (905, 972, -.05), (1120, 928, .06)): b.yika(firca([(x-60, y+14), (x+150, y+24)], 20, uc=(.5, .3)), rgb('0c0c16'), .6, 7); kasik(b, x, y, r, 1.05)
+    v = sm(t, a+.9, s0('K02')+2.2); P = [(-120, 300), (240, 470), (560, 400), (900, 560), (1240, 620), (1440, 860)]; yum = 1-sm(t, s0('K02')+2.6, s0('K02')+5.); p, u = kivil(P, max(.02, v), t*.6, 9, kal=5.5, n=170); b.hat(p, rgb('d8b262'), .75*yum); zarf(b, u[0], u[1]+10*math.sin(math.pi*v), lerp(.5, .06, sm(v, .6, 1.))+.05*math.sin(t*2.)*(1-v), 1.35); b.restore(); return b, dict(isik=960, doy=1.)
 k_ = kel
-PLAN = [('bosperde', s0('J01')-1., bosperde, dict(sure=1.2, erit=1, x=960, y=540)), ('satirb', s0('J03')-.9, satirb, dict(sure=1.2, x=960, y=900)), ('girdi', s0('J04')-2.2, girdi, dict(sure=1.6, x=900, y=380)), ('kalkti', s0('J05')-.5, kalkti, None), ('acikperde', s0('K01')-2.2, acikperde, dict(sure=1.2, erit=1, x=960, y=540))]
+PLAN = [('bosperde', s0('J01')-1., bosperde, dict(sure=1.2, erit=1, x=960, y=540)), ('satirb', s0('J03')-.9, satirb, dict(sure=1.2, x=960, y=900)), ('girdi', s0('J04')-2.2, girdi, dict(sure=1.6, x=900, y=380)), ('kalkti', s0('J05')-.5, kalkti, None), ('acikperde', s0('K01')-2.2, acikperde, dict(sure=1.2, erit=1, x=960, y=540)), ('sonkart', s0('K02')-1.9, sonkart, dict(sure=1.8, erit=1, x=960, y=540))]

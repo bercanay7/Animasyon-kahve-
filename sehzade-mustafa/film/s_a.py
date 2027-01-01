@@ -115,7 +115,7 @@ def kulmul(t, S):
 def yenikasik(t, S):
     """Yeni kaşık gelir; çocuk alır, çorbaya daldırır, yer."""
     a, e = s0('A09'), s1('A09'); c_ = kel('A09', 'Çocuk'); v = sm(t, a+.3, kel('A09', 'getirtti')+.2); al = sm(t, c_-.25, c_+.35); dl = sm(t, c_+.55, c_+1.05); ye = sm(t, c_+1.25, c_+1.95); don_ = sm(t, c_+2.6, c_+3.2); b = Tuval(S); b.save(); kamera(b, lerp(900, 980, al), 540, lerp(1.0, 1.07, ye)); yakin_kemer(b, t, 1180, 1.75); ver = al > .97
-    P = [(70, 520), (245, 350), (236, 448), (92, 220)]; bx, by = P[0]
+    P = [(70, 520), (245, 350), (236, 448), (88, 238)]; bx, by = P[0]
     for u, q in zip((al, dl, ye*(1-don_)), P[1:]): bx, by = lerp(bx, q[0], u), lerp(by, q[1], u)
     cig = .5+.5*math.sin(t*11); yz = dict(bak=(lerp(.5, .85, v), lerp(.55, -.75, sm(t, a+.5, a+1.2))*(1-al)+.45*al*(1-don_)-.5*don_), cat=.35*(1-al), gul=lerp(-.25, .45, al), kas=.3*al, goz=lerp(1.05, .8, ye*(1-don_))*goz_kirp(t, 9), agiz=.42*ye*(1-don_)+.10*don_*cig); ae = lerp(lerp(lerp(.3, -.1, al), .55, dl), -.75, ye*(1-don_)); ek = lerp(math.pi+.2, math.pi-.25, dl); ek = lerp(ek, 1.70, ye*(1-don_))
     kx, ky = lerp(-420, 672, v), 690-12*math.sin(t*1.3); ks = lambda q: kasik(q, 250, -6, math.pi+.05, .96)
@@ -163,7 +163,7 @@ def taht(t, S):
     b = Tuval(S); a, e = s0('A11'), s1('A12'); b.save(); z = lerp(1.0, 1.06, sm(t, a-1, e)); kamera(b, lerp(1010, 900, sm(t, a, e)), 540, z); sakla(b, 'taht', _taht, 1.1); d = sm(t, s0('A12')-.3, kel('A12', 'babasının')+.2); hx = lerp(0, 1, d); so = sm(t, kel('A12', 'O el')-.2, e+.4)
     ca = sm(t, kel('A12', 'babasının'), e); kisi(b, 800, 452+nef(t), .70, -1, 'musc', dict(bak=(lerp(.2, .8, d), lerp(.3, -.55, d)), gul=.15*d, kas=.5*d, goz=goz_kirp(t, 9)), sag=dict(b=(lerp(60, 230, ca), lerp(500, 360, ca)), a=lerp(.3, -.35, ca), p='ver' if ca > .05 else 'dur'), alt='ayak', egil=-.5*d, golge=(40, 20, .5, 26))
     if d > 0:                                                                              # sofradaki gibi yandan uzanan el; kime gideceği belli değil
-        x = lerp(-300, 440, d)+26*math.sin(t*.9); y = 420+lerp(0, 150, .5-.5*math.cos(so*6.0))*(so > 0)+10*math.sin(t*1.6); u = sm(t, kel('A12', 'O el')-.5, kel('A12', 'O el')+.5); yatay(b, lerp(60, 330, u), lerp(1250, 900, u)+8*math.sin(t*1.3), 1.5, 1, LACIVERT, bulut(), SOMON, KISI['ibr']['ten'], 'ver', a=-.75); yatay(b, x, y, 1.9, 1, LAL, DB(), rgb('d8c49a'), KISI['baba']['ten'], 'uzat', a=.10*math.sin(t*1.1))
+        x = lerp(-300, 440, d)+26*math.sin(t*.9); y = 420+lerp(0, 150, .5-.5*math.cos(so*6.0))*(so > 0)+10*math.sin(t*1.6); yatay(b, x, y, 1.9, 1, LAL, DB(), rgb('d8c49a'), KISI['baba']['ten'], 'uzat', a=.10*math.sin(t*1.1))
     b.restore(); return b, dict(isik=1330)
 # ---- A13-A14: perdeler
 PRC = [(ZUMRUT, lambda: karanfil(SAFRAN, rgb('9cc08a'))), (LACIVERT, lambda: bulut()), (MOR, lambda: karanfil(HARDAL, CAGLA)), (rgb('8a5a3a'), lambda: nokta(None, 40)), (LAL, lambda: cintemani(LAL))]

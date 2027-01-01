@@ -61,8 +61,8 @@ def halka_s(t, s=1.1, g=.07, p=0.):
     kumas(t, s, g, p)
     for i in range(int(s*13)): f = rg.uniform(1500, 2600); m = int(.08*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*f*u)*np.exp(-u*55)*.4+np.sin(2*np.pi*f*1.6*u)*np.exp(-u*80)*.2, t+s*(i+rg.random())/(s*13), g*.35*np.sin(np.pi*(i+.5)/(s*13)), p+rg.uniform(-.2, .2), .3)
 def oksap(t, g=.3, p=.3):
-    """Ok: kısa ıslık, saplanma, gövdenin titremesi."""
-    m = int(.22*SR); u = np.linspace(0, 1, m); ef(bant(gur(m), 1400, 5200)*u**3*.8, t-.22, g*.5, p-.2, .2); m = int(.9*SR); u = np.arange(m)/SR; ef(bant(gur(m), 120, 1400)*np.exp(-u*46)+.8*np.sin(2*np.pi*(120+60*np.exp(-u*50))*u)*np.exp(-u*20)+.30*np.sin(2*np.pi*46*u)*np.sin(2*np.pi*230*u)*np.exp(-u*5), t, g, p, .35)
+    """Ok çadır bezine saplanır: kısa bir hava, yumuşak bir bez tokluğu. Metal ve gövde titremesi yok."""
+    m = int(.20*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 500, 1800, 1), 1800)*u**3, t-.20, g*.30, p-.2, .2); m = int(.5*SR); u = np.arange(m)/SR; a_ = 1-np.exp(-u/.004); ef((.55*alcak(bant(gur(m), 140, 800, 1), 900)*np.exp(-u*30)+.28*np.sin(2*np.pi*(118+30*np.exp(-u*50))*u)*np.exp(-u*30)+.12*bant(gur(m), 500, 1500, 1)*np.exp(-u*9)*(.5+.5*np.sin(2*np.pi*11*u)))*a_, t, g, p, .3)
 # ---- üçüncü geçiş: kanun, dokuz vuruşlu oyun, annenin mırıltısı; kumaş ve adım yumuşadı
 def kanun(c, t, g=.12, p=.15, s=2.2, y=.4, okt=0):
     """Her perdede üç tel, mızrap parlak: telli, çabuk söner."""
