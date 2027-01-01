@@ -32,12 +32,14 @@ def nokta(c=None, w=34):
     def f(b): p = topla([daire(0, -4, 2.6), daire(-4, 3, 2.6), daire(4, 3, 2.6)]); b.altin(p) if c is None else b.boya(p, c)
     return karo('nok'+str(c)+str(w), w, w, f)
 def saz(c, c2):
-    """Saz yaprağı: iri, kıvrık, kenarı dişli."""
+    """Saz üslubu: kıvrık dal, üstünde bir iri çiçek ve iki dişli yaprak."""
     def f(b):
-        for i in (-1, 1):
-            P = ornek([(0, 30), (i*16, 10), (i*14, -16), (i*-4, -36)], 20); r = np.sin(np.linspace(0, math.pi, 20))*15*(1+.16*np.cos(np.arange(20)*1.9)); b.boya(serit(P, r), c if i > 0 else c2); b.tel(yol(P), MUREKKEP, 1.4, .6)
-        b.boya(daire(0, 30, 8), c2); b.altin(daire(0, 30, 4))
-    return karo('saz'+str(c)+str(c2), 92, 128, f)
+        b.tel(egri([(-66, 52), (-40, 20), (-4, 30), (30, 52), (66, 30)], False), c2, 3.); b.tel(egri([(-40, 20), (-30, -18), (0, -30)], False), c2, 2.6)
+        for (x, y, a, r) in ((-44, 8, -2.5, 34), (38, 40, -.6, 38)):
+            d = np.array([math.cos(a), math.sin(a)]); n = np.array([-d[1], d[0]]); u = np.linspace(0, 1, 15); w = np.sin(u*math.pi)**.8*r*.42*(1+.22*np.cos(np.arange(15)*math.pi)); P = np.array([x, y])+d*(u*r*1.5)[:, None]+n*(np.sin(u*math.pi)*r*.25)[:, None]; b.boya(serit(P, w), c2)
+        for k in range(9): t = k*2*math.pi/9; b.boya(egri([(4, -32, 's'), (4+17*math.cos(t-.34), -32+17*math.sin(t-.34)), (4+26*math.cos(t), -32+26*math.sin(t)), (4+17*math.cos(t+.34), -32+17*math.sin(t+.34))]), c)
+        b.boya(daire(4, -32, 11), c2); [b.altin(daire(4+5*math.cos(t), -32+5*math.sin(t), 2.2)) for t in (0, 2.1, 4.2)]
+    return karo('saz'+str(c)+str(c2), 150, 170, f)
 def altigen(c, c2, c3):
     """Duvar çinisi: altıgen, içinde çiçek."""
     def f(b):

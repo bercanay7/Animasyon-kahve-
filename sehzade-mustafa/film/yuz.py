@@ -5,11 +5,11 @@ R_ = rgb
 def _k(ten, golge, sac, goz='3b2a1c', dudak='b4584c', **g): return dict(ten=R_(ten), golge=R_(golge), sac=R_(sac[0]), tel=R_(sac[1]), goz=R_(goz), dudak=R_(dudak), **g)
 KISI = {
  # baba: solgun, ince, kartal burunlu (Bragadin 1526)
- 'baba':  _k('f6dcc0', 'cf9a78', ('3a2c22', '1e1612'), '4a3c2a', 'a8564a', sakal='kisa', burun=8, en=-6, cu=6, kk=1.0, serpus='hunkar', renk=LAL),
- 'babay': _k('efd3b8', 'c28d70', ('b9b2a8', '6d665e'), '4a3c2a', '9a564c', sakal='uzun', burun=9, en=-10, cu=8, kk=1.0, yas=1., zayif=.8, serpus='hunkar', renk=NAR),
- 'mus':   _k('f5d6b4', 'cf9468', ('2a1c14', '150e0b'), '3a2617', 'b05a48', sakal='kisa', burun=6, en=-2, cu=2, kk=1.1, serpus='ak', renk=AK),
- 'musg':  _k('f6d9ba', 'd29c74', ('2a1c14', '150e0b'), '3a2617', 'b8604e', sakal='yok', biyik=.5, burun=5, en=-3, cu=-2, kk=.95, serpus='ak', renk=AK),
- 'musc':  _k('f8dcc0', 'dba07c', ('2a1c14', '150e0b'), '3a2617', 'c46a58', sakal='yok', burun=-6, en=10, cu=-22, kk=.7, gz=1.28, ge=9, cocuk=1., serpus='akc', renk=AK),
+ 'baba':  _k('f6dcc0', 'cf9a78', ('3a2c22', '1e1612'), '4a3c2a', 'a8564a', sakal='kisa', burun=14, en=-9, cu=8, kk=.95, zayif=.35, serpus='hunkar', renk=LAL),
+ 'babay': _k('efd3b8', 'c28d70', ('b9b2a8', '6d665e'), '4a3c2a', '9a564c', sakal='uzun', burun=15, en=-12, cu=10, kk=1.0, yas=1., zayif=.9, serpus='hunkar', renk=NAR),
+ 'mus':   _k('f5d6b4', 'cf9468', ('2a1c14', '150e0b'), '3a2617', 'b05a48', sakal='kisa', burun=9, en=-3, cu=3, kk=1.05, serpus='ak', renk=AK),
+ 'musg':  _k('f6d9ba', 'd29c74', ('2a1c14', '150e0b'), '3a2617', 'b8604e', sakal='yok', biyik=.5, burun=8, en=-4, cu=-2, kk=.95, serpus='ak', renk=AK),
+ 'musc':  _k('f8dcc0', 'dba07c', ('2a1c14', '150e0b'), '3a2617', 'c46a58', sakal='yok', burun=-7, en=9, cu=-24, kk=.62, gz=1.42, ge=12, cocuk=1., serpus='akc', renk=AK),
  'ibr':   _k('efcba4', 'bf8258', ('231612', '0f0a09'), '2e2016', 'a85446', sakal='kisa', burun=2, en=4, cu=-2, kk=1.2, serpus='kavuk', renk=LACIVERT),
  'rus':   _k('e9c19a', 'b0764e', ('3a2a20', '1a110d'), '2e2016', '96483c', sakal='uzun', burun=-2, en=16, cu=6, kk=1.5, serpus='kavuk', renk=ZUMRUT, yas=.5),
  'anne':  _k('f7dcc2', 'd69e7c', ('2a1a12', '150d0a'), '4c5a3c', 'b85648', kadin=1., burun=-4, en=0, cu=-6, kk=.7, gz=1.12, serpus='ortu', renk=MOR),
@@ -30,7 +30,7 @@ def killer(b, KOK, UC, n, r, w, c, a=1., yay=0., dag=.02, boy=(.7, 1.05)):
 def bas(b, x, y, s=1., yon=1, a=0., k='mus', goz=1., bak=(0., 0.), kas=0., cat=0., agiz=0., gul=0., don=0., tohum=3, allik=.5, huz=0., yas_=0., serpus=True, terle=0.):
     """goz: kapak açıklığı 0-1.2 · bak: bakış (-1..1) · kas: kaş kalkar · cat: çatılır · gul: gülümseme (- üzgün) · huz: kaş içleri yukarı · don: 0 üç çeyrek, 1 daha yana."""
     K = dict(KISI[k]) if isinstance(k, str) else dict(k); g = lambda n, v=0.: K.get(n, v); en, cu, bu, gz, kk, kad, coc = g('en'), g('cu'), g('burun'), g('gz', 1.), g('kk', 1.), g('kadin'), g('cocuk'); yas = max(g('yas'), yas_); zay = g('zayif'); ge = g('ge'); d = 8*don; ag = agiz; c_ = cu+15*ag
-    T, G, MK = K['ten'], K['golge'], kar(MUREKKEP, K['golge'], .12); INC = kar(MUREKKEP, K['golge'], .45); b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); z = b.olcek()*b.S; L = min(2., max(.92, (.95/max(.05, z))**.55)); E = lambda *P: egri(P); H_ = lambda P, w, c=MK, a=1., **q: b.hat(firca(P, w*L, **q), c, a)
+    T, G, MK = K['ten'], K['golge'], kar(MUREKKEP, K['golge'], .12); INC = kar(MUREKKEP, K['golge'], .45); b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); z = b.olcek()*b.S; L = min(2., max(.60, (.95/max(.05, z))**.6)); E = lambda *P: egri(P); H_ = lambda P, w, c=MK, a=1., **q: b.hat(firca(P, w*L, **q), c, a)
     if serpus: _serpus_arka(b, K, L, tohum)
     _sac_arka(b, K, L, tohum)
     # kulak
@@ -72,7 +72,7 @@ def bas(b, x, y, s=1., yon=1, a=0., k='mus', goz=1., bak=(0., 0.), kas=0., cat=0
     # dış çizgi
     AL = [(76+d*.4, -104), (82.5+d*.5, -74), (79.5+d*.5, -43), (85.5+d*.5, -13), (84.5+d*.5, 14)]; CE = [(74+d*.4+en*.4, 50+c_*.25), (57.5+en*.3, 88+c_*.7), (37, 112+c_), (14, 118.5+c_), (-14, 108.5+c_*.8), (-45-en, 82+c_*.4), (-66-en, 48), (-75, 14)]
     H_(AL+CE if g('sakal') != 'uzun' else AL+CE[:1], 4.2, MK, n=44, uc=(.25, .15), us=.35)
-    if serpus: _serpus_on(b, K, L, z, tohum, d)
+    if serpus: b.save(); b.tasi(0, 0 if g('serpus') in ('ortu', 'bork') else 26 if not coc else 20); _serpus_on(b, K, L, z, tohum, d); b.restore()
     b.restore()
 def _sakal(b, K, tohum, d, c_, ax, ay, gg, L, z):
     sk = K.get('sakal', 'yok'); S, N_ = K['sac'], K['tel']; en = K.get('en', 0); r = rg(tohum, 77); by = K.get('biyik', 1. if sk in ('kisa', 'uzun') else 0.); nk = 1 if z > .5 else .55

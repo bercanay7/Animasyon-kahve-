@@ -16,7 +16,7 @@ POZ = {
 }
 def el(b, x, y, a=0., s=1., poz='uzat', ayna=1, ten=TEN, golge=None, w=3.4, elde=None):
     """elde(b): parmakların arkasında, avucun önünde çizilecek nesne (kaşık sapı, kalem)."""
-    P = POZ[poz]; g = golge or kar(ten, SEPYA, .45); b.save(); b.tasi(x, y); b.don(a); b.olc(s, s*ayna); z = b.olcek()*b.S; L = min(2., max(.95, (.95/max(.05, z))**.55)); INC = kar(MUREKKEP, g, .35)
+    P = POZ[poz]; g = golge or kar(ten, SEPYA, .45); b.save(); b.tasi(x, y); b.don(a); b.olc(s, s*ayna); z = b.olcek()*b.S; L = min(2., max(.55, (1.0/max(.05, z))**.6)); INC = kar(MUREKKEP, g, .35)
     def parca(p, gol=True):
         b.boya(p, ten); b.save(); b.kirp(p); q = skia.Path(p); q.offset(0, 9 if ayna > 0 else -9); d = skia.Op(p, skia.Op(q, p, skia.kIntersect_PathOp) or skia.Path(), skia.kDifference_PathOp)
         b.yika(egri([(-20, 8), (40, 15), (110, 30), (110, 60), (-20, 60)]) if ayna > 0 else egri([(-20, 12), (110, 30), (110, 60), (-20, 60)]), g, .34, 7); b.restore(); b.kontur(p, w*L, MUREKKEP, uc=.62, en=34)
