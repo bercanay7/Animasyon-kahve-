@@ -15,6 +15,7 @@ KISI = {
  'anne':  _k('f7dcc2', 'd69e7c', ('2a1a12', '150d0a'), '4c5a3c', 'b85648', kadin=1., burun=-4, en=0, cu=-6, kk=.7, gz=1.12, serpus='ortu', renk=MOR),
  'annei': _k('f0d2b6', 'c4906e', ('8e857b', '5a524a'), '4c5a3c', 'a0584c', kadin=1., burun=-2, en=-4, cu=0, kk=.6, gz=1.0, yas=.7, serpus='ortu', renk=MOR),
  'anney': _k('e9cbb0', 'b88868', ('d0c8bc', '8c847a'), '4c5a3c', '96584e', kadin=1., burun=2, en=-8, cu=6, kk=.55, gz=.88, yas=1.3, zayif=.7, serpus='ortu', renk=KULRENGI),
+ 'hur':   _k('f8dfc8', 'd8a284', ('5a3420', '2e1a10'), '4a5a4a', 'b85648', kadin=1., burun=1, en=6, cu=-4, kk=.75, gz=1.08, serpus='ortu', renk=SAFRAN, hotoz=1.),
  'yahya': _k('ecc59c', 'b67c52', ('4a3020', '24160f'), '2e2016', 'a05040', sakal='kisa', burun=3, en=3, cu=3, kk=1.2, serpus='bork', renk=R_('8a5a3a')),
  'asker': _k('ebc49c', 'b47a50', ('3a2618', '1e130d'), '2e2016', 'a05040', sakal='yok', biyik=1., burun=0, en=6, cu=2, kk=1.25, serpus='bork', renk=R_('6d7f8f')),
  'kapici': _k('e9c19a', 'b0764e', ('6e655c', '3c352e'), '2e2016', '96483c', sakal='uzun', burun=1, en=6, cu=6, kk=1.3, serpus='kavuk', renk=R_('a4763c'), yas=.6),
@@ -124,5 +125,6 @@ def _serpus_on(b, K, L, z, tohum, d):
         q = egri([(86, -86), (40, -102), (-20, -98), (-80, -70), (-84, -96), (-22, -126), (40, -132), (88, -114)]); b.altin(q); b.tel(q, MUREKKEP, 2.6*L)
     elif sp == 'ortu':
         c = K['renk']; ya = K.get('yas', 0) > .5; p = egri([(74, -96), (44, -116), (4, -122), (-40, -106), (-70, -62), (-76, 0), (-72, 50), (-92, 120), (-122, 60), (-118, -40), (-100, -122), (-50, -176), (20, -186), (72, -160), (92, -116)]); b.boya(p, c, ton=(0, -180, -60, 120, kar(c, MUREKKEP, .25))); H_([(74, -96), (44, -116), (4, -122), (-40, -106), (-70, -62), (-76, 0), (-72, 50), (-92, 120)], 4.4, n=40, uc=(.5, .1), us=.3); H_([(74, -96), (92, -116), (72, -160), (20, -186), (-50, -176), (-100, -122), (-118, -40), (-122, 60), (-134, 140)], 4.8, n=44, uc=(.5, .2), us=.3)
+        if K.get('hotoz'): q = egri([(-48, -150), (-40, -236), (16, -254), (70, -236), (74, -146), (16, -166)]); b.boya(q, GOK); b.altin(egri([(-47, -158), (-45, -184), (16, -202), (73, -182), (74, -154), (16, -174)])); [b.altin(daire(*o, 5)) for o in ((-20, -216), (16, -224), (50, -214))]; b.kontur(q, 4.4*L, en=40)
         if not ya: b.altin(firca([(78, -104), (46, -124), (4, -130), (-44, -114), (-78, -66)], 9, uc=(.8, .3), us=.2)); [b.altin(daire(*q, 4.5)) for q in ornek([(76, -94), (44, -112), (4, -118), (-36, -104)], 9)]
         [b.hat(firca([(40-22*i, -176-2*i), (-40-10*i, -140+8*i), (-96-3*i, -40+30*i)], 2.6*L), MUREKKEP, .5) for i in range(3)]

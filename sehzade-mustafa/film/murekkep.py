@@ -137,11 +137,11 @@ def topla(L):
 def kes(a, b, op=skia.kIntersect_PathOp): return skia.Op(a, b, op) or skia.Path()
 # ---- son geçiş
 @njit(cache=True, fastmath=True, parallel=True)
-def _son(T, B, G, KK, kag, doy, tane, leke, kenar, ox, oy, S, lx, koyu, cer):
-    h, w = T.shape[:2]; n = KK.shape[0]; o = np.empty((h, w, 3), np.uint8)
+def _son(T, B, G, KK, kag, DM, tane, leke, kenar, ox, oy, S, lx, koyu, cer):
+    h, w = T.shape[:2]; n = KK.shape[0]; o = np.empty((h, w, 3), np.uint8); dh, dw = DM.shape
     for y in prange(h):
         for x in range(w):
-            ky = int(y/S+oy) % n; kx = int(x/S+ox) % n; ta, le, _, _, al = KK[ky, kx]
+            doy = DM[y % dh, x % dw]; ky = int(y/S+oy) % n; kx = int(x/S+ox) % n; ta, le, _, _, al = KK[ky, kx]
             yy = (y/S+oy)*.5; xx = (x/S+ox)*.5; l2 = KK[int(yy) % n, int(xx) % n, 1]
             d0 = T[y, x, 0]; d1 = T[y, x, 1]; d2 = T[y, x, 2]; dm = (d0+d1+d2)/3.
             e = dm-B[y, x]; e = e if e > 0 else e*.35; k = 1+kenar*e/(.35+dm); k *= 1+tane*ta/(1+2.2*dm)+leke*(.6*le+.4*l2)/(1+1.6*dm)
@@ -163,12 +163,14 @@ def _yuru(h, w, S, ox, oy, g):
         y = ((np.arange(h)/S+oy).astype(np.int64)) % _N; x = ((np.arange(w)/S+ox).astype(np.int64)) % _N; k = K[y][:, x]; gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); _MP[a] = (gx+k[..., 2]*g*S, gy+k[..., 3]*g*S)
     return _MP[a]
 KAGIT = (.985, .952, .880)
-def bas_(b, doy=1., tane=.085, leke=.15, kenar=.55, yuru=.95, ofs=(0., 0.), isik=960., koyu=1., cer=.35, kagit=KAGIT):
-    """Kâğıda bas. doy: boyanın rengi (0 yalnız mürekkep). ofs: kâğıdın kayması (kamera). isik: altının parladığı yer."""
+def bas_(b, doy=1., tane=.085, leke=.15, kenar=.55, yuru=.95, ofs=(0., 0.), isik=960., koyu=1., cer=.35, kagit=KAGIT, yerel=None):
+    """Kâğıda bas. doy: boyanın rengi (0 yalnız mürekkep). ofs: kâğıdın kayması (kamera). isik: altının parladığı yer. yerel: (x, y, rx, ry, doy) içinde renk ayrı."""
     C, A = b.dizi() if isinstance(b, Tuval) else b; h, w = C.shape[:2]; S = w/W; C = C[..., :3]
     if yuru: mx, my = _yuru(h, w, S, *ofs, yuru); C = cv2.remap(C, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); A = cv2.remap(A[..., 0], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     else: A = A[..., 0]
     T = cv2.LUT(C, _LG); dm = T.mean(-1); kk = cv2.resize(dm, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); B = cv2.resize(cv2.GaussianBlur(kk, (0, 0), 3.2*S), (w, h), interpolation=cv2.INTER_LINEAR)
-    return _son(T, B, A.astype(np.float32)/255., K, np.array(kagit, np.float32), float(doy), float(tane), float(leke), float(kenar), float(ofs[0]+40960), float(ofs[1]+40960), float(S), float(isik), float(koyu), float(cer))
+    DM = np.full((1, 1), doy, np.float32)
+    if yerel: x0, y0, rx, ry, d_ = yerel; X = (np.arange(w, dtype=np.float32)/S-x0)/rx; Y_ = (np.arange(h, dtype=np.float32)/S-y0)/ry; q = np.sqrt(np.maximum(np.abs(X)[None]**6+np.abs(Y_)[:, None]**6, 1e-9))**(1/3.); q = np.clip((1.12-q)/.24, 0, 1); DM = (doy+(d_-doy)*q*q*(3-2*q)).astype(np.float32)
+    return _son(T, B, A.astype(np.float32)/255., K, np.array(kagit, np.float32), DM, float(tane), float(leke), float(kenar), float(ofs[0]+40960), float(ofs[1]+40960), float(S), float(isik), float(koyu), float(cer))
 def yaz(f, im): cv2.imwrite(f, im[..., ::-1])
 __all__ = [n for n in globals() if not n.startswith('__')]

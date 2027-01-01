@@ -7,6 +7,7 @@ GIY = {   # dış kaftan, desen, içlik, içlik deseni, kuşak
  'ibr': (LACIVERT, lambda: bulut(), SOMON, lambda: nokta(NAR), SAFRAN), 'rus': (ZUMRUT, lambda: karanfil(KUM, rgb('6f9a7f')), HARDAL, lambda: nokta(NAR), LACIVERT),
  'mus': (AK, lambda: cintemani(AK, rgb('efe8da')), rgb('fbf7ee'), None, rgb('f0e9da')), 'musg': (AK, None, rgb('fbf7ee'), None, rgb('f0e9da')), 'musc': (AK, None, rgb('fbf7ee'), None, rgb('f0e9da')),
  'anne': (MOR, lambda: karanfil(HARDAL, CAGLA), GUL, lambda: nokta(NAR), SAFRAN), 'annei': (MOR, None, KULRENGI, None, SEPYA), 'anney': (DUMAN, None, KULRENGI, None, SEPYA),
+ 'hur': (rgb('c8643c'), lambda: bulut(SAFRAN), KUM, lambda: nokta(NAR), ZUMRUT),
  'kapici': (HARDAL, lambda: lale(NAR, ZUMRUT, HARDAL), KUM, None, NAR), 'yahya': (rgb('8a5a3a'), None, KUM, None, LACIVERT), 'asker': (rgb('6d7f8f'), None, KUM, None, NAR), 'cih': (GOK, lambda: nokta(AK), KUM, None, LACIVERT)}
 SAAT = [0.]                                                                               # film.kare her karede yazar; duran kişi de soluk alır, başı oynar
 def _can(k, t):

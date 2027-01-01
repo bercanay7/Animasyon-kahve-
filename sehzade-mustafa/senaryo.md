@@ -68,15 +68,12 @@ RESİM: İlk kez geniş, aydınlık, rengi bol bir ova. Yüzlerce çadır. Beyaz
 
 RESİM (altı saniye sözsüz): El öpülür, alna değer. Babanın öbür eli oğlunun omzuna doğru kalkar, havada bekler, sonra konar.
 - C04 Otuzunu geçmiş bir adamdı. Yıllardır istediği şey bu kadardı.
-- C05 O günün bir resmi var. Babası yıllar sonra, kendi kitabına çizdirdi. Bu, o resim.
-
-RESİM: Gerçek minyatür (Süleymannâme, 1558). Uzun kalış.
-- C06 Bir süre birlikte yürüdüler. Sonra ordu doğuya gitti, o Amasya'ya döndü. Üç yıl sonra bir daha izin istedi. Çıkmadı.
+- C05 Bir süre birlikte yürüdüler. Sonra ordu doğuya gitti, o Amasya'ya döndü. Üç yıl sonra bir daha izin istedi. Çıkmadı.
 
 RESİM: Yan yana giden iki atın gölgesi yavaşça ayrılır. Renk solar.
 
 ## D · Hâşâ
-- D01 Dört yıl sonra, kış. Ordu Anadolu'da. Başında Rüstem Paşa var. Şimdiki sadrazam o, Hürrem'in de damadı. Padişah İstanbul'da. Yaşlandı, hasta diyorlar.
+- D01 Dört yıl sonra, kış. Ordu Anadolu'da. Başında şimdiki sadrazam Rüstem Paşa var, Hürrem'in kızıyla evli. İlk kaşığı alan İbrahim Paşa çoktan yok. Ona ne olduğunu sonra söyleyeceğim. Padişah İstanbul'da. Yaşlandı, hasta diyorlar.
 - D02 Askerlerin bir kısmı ordudan ayrılıp Amasya'ya yürüdü. Mustafa'nın kapısına geldi, elini öptü.
 - D03 Bu kez öpülen el onunkiydi.
 
@@ -93,12 +90,12 @@ RESİM: Rüstem'in kaleminden düşen damla kâğıtta büyür, kararır, bir ku
 - D09 Demek ki önce inanmadı.
 
 RESİM: Babanın yüzü, yakından. Kâğıdı iter.
-- D10 Ama belki içinde eski bir korku vardı. Süleyman on yedi yaşındayken asker yine bir şehzadeyi sevmişti: Babasını, Selim'i. Selim o askerle kendi babasını tahttan indirdi. Yaşlı adam bir ay sonra yolda öldü.
+- D10 Ama belki içinde eski bir korku vardı. Süleyman on yedi yaşındayken asker yine bir şehzadeyi sevmişti: Babası Selim'i. Selim o askerin gücüyle, Süleyman'ın dedesini tahttan indirdi. Dedesi bir ay sonra yolda öldü.
 
 RESİM: Yaşlı Süleyman'ın arkasında, duvarda bir gölge oyunu gibi: mızraklar, genç bir adam, uzaklaşan bir araba. Araba durur.
 - D11 Bir yanı oğluna inanıyordu. Öbür yanı, bir oğlun neler yapabileceğini biliyordu.
 - D12 Sonra ortaya bir mektup çıktı. Mustafa İran şahıyla anlaşıyor, deniyordu. Sahte olduğunu daha o günlerde söyleyenler vardı. Kimi Rüstem'i suçladı, kimi Hürrem'i. Kesin kanıt bugün de yok.
-- D13 Hâşâ diyen baba, aylar sonra kararını vermişti. Ne zaman, nasıl verdi, bilmiyoruz. Kendisi yazmamış.
+- D13 Hâşâ diyen baba, aylar içinde başka bir adam oldu. Ne oldu, hangi gece oldu, bilmiyoruz. Ondan bunu anlatan tek satır kalmamış.
 
 RESİM: Baba boş bir kâğıdın başında. Kalem kâğıda değmez. Mum kısalır, pencerede mevsim değişir. Kâğıt boş kalır.
 
@@ -118,8 +115,8 @@ RESİM: Anne mektubu ışığa tutar, içinde bir şey arar. Mustafa onun elleri
 RESİM (beş saniye sözsüz): Alnını atın alnına dayar. Biner. Kadraj anneyle kalır; atlı küçülür, beyaz bir nokta olur, kaybolmaz.
 
 ## F · Ok
-- F01 Kardeşleri yolda babalarını karşılamış, elini öpmüştü. Sıra ondaydı.
-- F02 Beş Ekim, Ereğli ovası. Mustafa çadırını babasınınkinden iki mil öteye kurdurdu. Aralarında bir saatlik yol bile yoktu.
+- F01 Hürrem'in oğulları yolda babalarını karşılamış, elini öpmüştü. Sıra Mustafa'daydı.
+- F02 Beş Ekim. Konya'nın ötesinde, Ereğli ovası. Mustafa çadırını babasınınkine yakın kurdurdu. Yürüse bir saat bile sürmezdi.
 
 RESİM: Alacakaranlık. İki ışık: biri koca bir şehir gibi, biri tek.
 - F03 Derken çadıra bir ok düştü. Ucunda bir kâğıt vardı. Babanın yanına çıkma, seni öldürtecek.
@@ -135,7 +132,7 @@ RESİM: Kâğıtta üç çizgi. Biri geceye, biri mızraklara, biri ışığa.
 
 RESİM: İlk iki çizgiyi kendi eliyle siler. Islak mürekkep parmağında kalır.
 - F09 Oku Rüstem'in oyunu sandı. Ben babama karşı bir suç işlemedim, dedi. Bana can veren adamı kimse benden bu kadar nefret ettiremez.
-- F10 Oysa o sofrada ilk kaşığı alan İbrahim Paşa, babasının en yakın dostuydu. Babası bir gece onu da öldürtmüştü. Mustafa bunu biliyordu.
+- F10 Şimdi İbrahim Paşa'yı söyleyeyim. O sofrada ilk kaşığı alan adam, babasının en yakın dostuydu. Babası bir gece onu da öldürtmüştü. Mustafa bunu biliyordu.
 
 RESİM: Karanlıkta eski sofra belirir. Paşanın yeri silinir, kaşığı kalır.
 - F11 Belki bu yüzden bir söz daha söyledi: Babam canımı almak istiyorsa, onu bana veren almış olur.
@@ -189,22 +186,26 @@ RESİM: Satırın ucunda mürekkep durmaz, akar; kâğıdın bir yanı çöker.
 - H04 Armağan neden hazırdı? Belki kimse şüphelenmesin diye. Belki de o sabaha kadar kararını verememiş bir baba vardı. Defter söylemiyor.
 
 RESİM: Katlanmış bir bohça, üstünde boş bir el. Sandık kapanır.
-- H05 Mustafa'nın küçük bir oğlu vardı. Ertesi yıl onu da öldürdüler.
+- H05 Mustafa'nın Mehmed adında bir oğlu vardı, on iki yaşında. Ertesi yıl onu da öldürdüler.
 
 RESİM (dört saniye sözsüz): Küçük bir tahta kaşık, siniden alınır.
 - H06 O sofrada üç kişi vardı. Şimdi bir kişi kalmıştı.
 
 RESİM: Yaşlı padişah sinide tek başına. Önünde üç kaşık.
+- H07 Beş yıl sonra padişahın kendi tarih kitabı bitti. İçinde Sivas'taki o gün de çizili. Mustafa babasının elini öpüyor.
+- H08 O resim bugün de o kitabın içinde.
+
+RESİM: Yaşlı el sayfayı çevirir. Gri dünyada tek renkli şey, sayfadaki küçük resim. Parmak resme değmeden durur.
 
 ## I · Oğlum
-- I01 Annesini Bursa'ya gönderdiler. Evinin kirasını ödeyemedi.
+- I01 Annesini Bursa'ya göndermişlerdi. Evinin kirasını ödeyemiyordu.
 - I02 On yıl sonra bir buyruk geldi: Borcu ödensin. Buyruk padişahındı. İçinde şöyle yazıyordu: Merhum oğlum Sultan Mustafa.
 - I03 Gözümün nuru, oğlum. Merhum oğlum.
 
 RESİM: İki kâğıt yan yana; "oğlum" sözleri üst üste gelir.
-- I04 Annesi malını hayra ve oğlunun türbesine harcadı. Ölünce onu oraya, oğlunun yanına gömdüler. Yirmi yedi yıl beklemişti.
+- I04 Annesi bundan sonra eline geçeni hayra ve oğlunun türbesine harcadı. Ölünce onu oraya, oğlunun yanına gömdüler. Yirmi yedi yıl beklemişti.
 
-RESİM: Küçük bir pencere, bir kandil. Kadın her mevsim biraz daha eğik. Son mevsimde pencere boş, kandil yanıyor.
+RESİM: Bir avlu. Kadın ince bir fidan diker. Mevsimler geçer; fidan büyür, kadın küçülür. Bir bahar ağaç çiçek açar, kadın yoktur.
 
 ## J · Kapı
 - J01 Annesi haklı çıktı. Dostları haklı çıktı.
