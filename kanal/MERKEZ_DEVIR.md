@@ -11,6 +11,7 @@
 Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise resimdi. Yöntemi okuyan merkez doğru cümleleri kurup boş kâğıda kahverengi figürler çizdi. Bu yüzden bu sefer sıra şöyle: **önce `kanal/ornek/` içindeki üç resme bak**, sonra `kanal/FILM_YONTEMI.md` 3b'yi oku, ancak ondan sonra Ankara'nın malzemesini düşün.
 
 ## Şu an
+- **Sıradaki konu soruldu (1 Ocak):** kanal analizi ve dört aday `analiz/2027-01-01-kanal-analizi-ve-konu.md`; öneri Şehzade Mustafa. Cevap gelmeden yapım başlamaz. Başlık sınaması KS1 `analiz/tahminler.md` sonunda, pazar okumasında bakılır.
 - **Ondan önceki: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Kullanıcı izledi, beğendi: Truva'dan sonra ikinci. Eksik bulduğu tek şey Zweig'daki karakter derinliği (`kanal/DERSLER.md` "Dışarıdan bir göz"). Annesi henüz izlemedi, hatırlatılmaz. Ses çekimleri ve ana görüntü bu merkezin ortamında. 
 - **Son biten film: Dostoyevski, 22 Aralık 1849 sabahı** (31 Aralık, `main`; `dostoyevski/`). Kullanıcı izledi (1 Ocak): "Truva'dan bile iyiydi"; en çok ortadaki sessizliği, müziği ve sesi sevdi. Karakterle bağ gene kurulamadı, nedeni `dostoyevski/geriye_bakis.md` sonunda. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu kullanıcıyla konuşulacak.
 - **Daha önce: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.

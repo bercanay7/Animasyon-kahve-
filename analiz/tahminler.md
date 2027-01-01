@@ -327,3 +327,8 @@ Başlık "Truva Atı'ndan Ses Geldi. Neden Durmadılar?", kapak "DÖRT KEZ DUYDU
 | # | Tahmin (27 Aralık, yazıldığında önerinin uygulanıp uygulanmayacağı belli değil) | Nasıl sınanır | Tutmazsa |
 |---|---|---|---|
 | PZ1 | Bir önceki uzun videodan en az üç gün sonra çıkan ilk uzun video 48. saatte **≥ 2.000** gösterim alır (19–24 Aralık'taki üç video 646–1.100) | arşivin 48. saat satırı | Sıkışma açıklaması zayıflar; aday 2 (önceki videoların düşük tıklanması) ve konu öne geçer |
+
+## 1 Ocak 2027: kanal analizi (`analiz/2027-01-01-kanal-analizi-ve-konu.md`)
+| # | Tahmin | Nasıl sınanır | Tutmazsa |
+|---|---|---|---|
+| KS1 | Başlığı izleyicinin kendi hayatına soru soran Stanford (2 Ocak) ve Lale'nin (12 Ocak) 7. gün TO'su, aynı dönemde olay başlığıyla çıkan Şehrazat, Arakne ve Don Kişot'un ortancasından en az **0,5 puan** yüksek | arşivin 7. gün satırları; gösterim 2.500'ün altındaysa dönen izleyici oranı şişirir, yeni izleyicinin TO'suna da bakılır; Studio'daki başlık önce doğrulanır | Kasım'daki fark başlıktan değil dönemden; başlık kalıbı önerilmez, konu seçimi yine "yaşayan tek kişi ve soru" ile yapılır |
