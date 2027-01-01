@@ -577,3 +577,36 @@ Kaynak: Studio Advanced → First 7 days video performance (Zaman Kuryesi), 25 A
 Ayrı Since published kartları (1 Ocak öğle kontrolü): 590 engaged views, %44,6 stayed / %55,4 swiped, AVD 0:25 (ayrı kalıcılık kartı 0:26/%76), 4,8 saat WT, +1 abone, 15 beğeni, 0 paylaşım. Reach views payı Shorts feed %91,8 / arama %5,6 / Browse %1,2 / diğer YouTube özellikleri %0,7 / diğer %0,8 (yuvarlama); akış gösterimi adedi görünmedi. Son kayan 48s 5 views, %60 arama / %40 akış; ilk 48s değildir. Since published 574 tahmini tekil izleyici, Watch behavior yaklaşık %93 yeni / %6 ara sıra gelen / %0 düzenli (yuvarlama, işlenmiş ayrı kapsam). Tekil kişi, engaged views ve tüm views farklı sayımlardır. Kırmızı Başlıklı Kız Short'ta ilk7g 1690 ve %60,5 APV, Medusa'da 1467 ve %76,4; farklı izleyici tepkisi ve dağıtım, tek başına nedensellik değil. İki Short da ağırlıklı akıştan yeni izleyiciye erişti. Uzun video dağıtımından ayrı ilerler.
 
 Bekleyen ölçümler: Medusa Short ilk7g tamamlandı. Theodora 48s ve Filozoflar yayın doğrulaması 1 Ocak 18:15; Fareli Köyün Kavalcısı 48s 2 Ocak 20:15. Studio uzun ve Shorts listeleri doğrulandı, yayın takvimi/kapağı/bağlantıları değiştirilmedi.
+
+
+## 1 Ocak 2027 — Theodora 48s birikimli anlık ölçüm (18:15 kontrolü, Studio ~18:20–18:22 TSİ)
+
+| Video (ID) | Yaş | Views | Gösterim | TO % | AVD | APV % | 0:30 | Abone dışı (30–31 Aralık) | Browse / Suggested / Search (views %) | Deney | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---|---|---|---|---|---|
+| Theodora: Bizans'ı Kurtaran Kadın mı, Yoksa Bir Felaketin Mimarı mı? (Uxy-6WQHBVU) | ~48s20dk | 63 | 590 | 2,4 | 3:27 | ~37,6 | ~%50 (0:28–0:33) | %17,9 views / %5,9 WT | 79,4 / 6,3 / 4,8 | Dinamik başlık+kapak yürürlükte | Tarih | Biyografi, iktidar |
+
+Kaynak Studio Since published Advanced Traffic source Total, 30 Aralık 18:00 TSİ yayını; süre 9:11, Public, HD, Notices —, Dynamic Thumbnails running. Overview 63 views, 1,4 saat WT, +0 abone; Engagement 2 beğeni, 0 paylaşım, 1 yorum (sabit yorum). 52 kayan 48s view ilk 48s değildir. Önceki kesin ilk24 49 views / 441 gösterim / %2,3 / 3:28 / %37,8 → ~48s20dk 63 / 590 / %2,4 / 3:27: +149 gösterim/+14 views; işleme farkları olabilir. İzlenme süresi yaklaşık aynı, dağıtım yavaş. İlk24 eski anlık 424/%2,4 gösterim notu ayrı. Watch behavior yetersiz, 11 tahmini tekil izleyici (işlenme gecikmesi; 63 canlı views ile doğrudan bölme yok).
+
+| Trafik kaynağı (Since published) | Gösterim | TO % | Views | AVD |
+|---|---:|---:|---:|---|
+| Browse features | 244 | 4,5 | 50 | 3:41 |
+| Suggested videos | 298 | 0,7 | 4 | 4:25 |
+| YouTube search | 33 | 3,0 | 3 | 8:51 |
+| Notifications | — | — | 3 | 0:03 |
+| Total | 590 | 2,4 | 63 | 3:27 |
+
+Suggested %50,5 gösterim payına rağmen yalnız 4 views; AVD 4:25 çok küçük örnek. Browse CTR %4,5; Browse yeni/abone dışı ile eşanlamlı değil. Reach işlenmiş gösterim hunisi: 562 gösterim, %2,3 TO, 13 engaged views from impressions, 3:40 AVD, 0,8 saat WT from impressions (yaklaşık 5,1 sn/gösterim, yuvarlanmış değer; gerçek öneri puanı değil). Tıklanan öneri örnekleri arasında müzik, Almanca dersi, futbol tartışması var; birer görüntüleme, tüm gösterimlerin yerleşimleri bilinmez.
+
+### Yeni / geri dönen ve abonelik — Custom 30–31 Aralık (ilk iki takvim günü, kesin 48 saat değil)
+
+| Segment | Gösterim | TO % | Views | AVD | WT payı % |
+|---|---:|---:|---:|---|---:|
+| Yeni | 261 | 0 | 5 | — | 0,5 |
+| Geri dönen | 118 | 6,8 | 32 | 3:51 | 91,9 |
+| Total | 562 | 2,3 | 56 | 3:11 | 100 |
+
+183 gösterim ve 19 view segment satırlarında açıklanmıyor; atama yok. Studio yeni CTR %0 gösteriyor; 5 view toplam view'dır, gösterim tıklamasıyla eşdeğer değildir, AVD yok. Aynı Custom Subscription status: 46 abone view (%82,1), 3:18 AVD, %94,1 WT; 10 abone dışı view (%17,9), 2:06 AVD, %5,9 WT. Yeni ve abone dışı farklı kavramlar. Medici/Cem Sultan'da da yeni ile geri dönen CTR farkı var; Theodora'da son derece küçük örnek ve daha sınırlı yeni gösterim, yeni izleyicide sonuç çok zayıf. Nedensellik/yanlış kitle/ceza ve dinamik kapak etkisi henüz kanıtlanmadı.
+
+Kalıcılık ayrı işlenmiş Lifetime 16–31 Aralık: 56 views, 3:11/%34,8 (yayın öncesi tarih dahil, kesin public saat penceresi değil). Geri dönen 32 views, 3:51/%42,0; yeni eğri ve değerler —. All yakın zaman hover 0:06 %75,0; 0:11 %62,5; 0:17 ve 0:22 %56,3; 0:28–0:33 ~%50; 0:45 ve 1:01 %50; 1:29 %56,3; 2:02 %50. Görünen geri dönen eğri 0:06–1:29 aynı değerlere yakın; yeni segment eğrisi yok. İlk 30s yaklaşık %50 çalışma hedefi %65–75'in altında; erken düşüş var fakat grafiğin paydası küçük ve segment eksik. 7g kontrolünde tekrar.
+
+**Yayın ve bekleyen ölçümler:** 1 Ocak 18:00 TSİ planına uygun Filozoflar derlemesi (xMj35WGQVcQ, 43:01; Sokrates’ten Marcus Aurelius’a: Filozoflar Fikirleri İçin Ne Ödedi?) Public, sabit yeni başlık, Dynamic Thumbnails running, Notices —. Studio Video quality yalnız SD complete gösteriyor; HD teyit edilemedi (20:15 yeniden doğrula, hiçbir yayını değiştirme). İlk 48s 3 Ocak 18:15, ilk7g 8 Ocak 18:15. Theodora ilk48s tamam, ilk7g 6 Ocak 18:15. Medici 7g 5 Ocak 20:15; Kavalcı 48s 2 Ocak 20:15; Stanford 2 Ocak 18:00 planı değişmedi. Studio uzun/Shorts listeleri kontrol edildi, yeni public Short yok. 3 ve 10 Ocak tanı ve dinamik deney değerlendirmesi sürer.
