@@ -6,12 +6,12 @@ from kisi import dirsek
 # ---- J03: kapının tahtası elçinin masası olur; sayfanın katlı üst kenarı açılır
 from s_b import levha, kivil, zarf
 from s_a import rsayfa, rkat, sofra, RX, RY, RW, KT, RSY, RSZ, RMY
-from s_i import kapi14k, KP14
+from s_i import kapik, KP
 from s_k import perdeonu, perdek, PZ, PC
 from esya import tahtaat
 def satirb(t, S):
-    a, k1, k2, k3, e = s0('J03'), kel('J03', 'O sofrayı'), kel('J03', 'bir satır'), kel('J03', 'Onu'), s1('J03'); b = Tuval(S); g = sm(t, k1-.55, k1+.55); u = sm(t, k2-.1, k3+.3); ka = 1-sm(t, k3-.05, k3+1.15)
-    b.save(); kamera(b, lerp(960, 900, u), lerp(540, 232, u), lerp(1.0, 1.52, u)+.03*ln(t, a, e)); b.save(); kamera(b, KP14[0], KP14[1], 8.); kapi14k(b); b.restore()
+    a, k1, k2, k3, e = s0('J03'), kel('J03', 'O sofrayı'), kel('J03', 'bir satır'), kel('J03', 'Onu'), s1('J03'); b = Tuval(S); g = sm(t, a+.1, a+1.5); u = sm(t, k2-.1, k3+.3); ka = 1-sm(t, k3-.05, k3+1.15)
+    b.save(); kamera(b, lerp(960, 900, u), lerp(540, 232, u), lerp(1.0, 1.52, u)+.03*ln(t, a, e)); b.save(); kamera(b, KP[0], KP[1], 8.); kapik(b); b.restore()
     if g > 0:
         b.save(); b.tasi(0, 1200*(1-g)); b.tasi(RX, 700); b.don(.10*(1-g)); b.tasi(-RX, -700); b.save(); b.tasi(18, 26); b.yika(dik(RX-RW/2, RY, RX+RW/2, 1400), MUREKKEP, .5, 18); b.restore(); rsayfa(b); k = ('sofra_kucuk', S); ta = s0('A10')
         if k not in SAK: q = sofra(ta-1.7, S, cyz=dict(bak=(.5, -.5), gul=.4), ye=1., bos=1); SAK[k] = [i.withDefaultMipmaps() for i in q.resim()[:1]]+[q.yu[1].makeImageSnapshot().withDefaultMipmaps()]
@@ -26,8 +26,8 @@ def salon(b, t, ac, sl):
     sakla(b, 'oda', duvar_, 1.15); ic = kemer(800, 1140, 150, 760, .5); b.save(); b.kirp(ic); b.boya(ic, rgb('e0a552'), ton=('r', 985, 470, 400, rgb('ffe9b4'))); isik_(b, 985, 470, 330, rgb('fff6d8'), .55); q = dik(780, 690, 1160, 800); b.boya(q, rgb('a8683a')); b.kontur(q, 4); yield
     perde(b, 790, 1150, 140, 742, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), sl, ac, 7, t); b.restore(); b.kontur(ic, 5*_L(b), en=70); kafes_isik(b, 420, 120, 620, 560, .55, .30); yield
 def girdi(t, S):
-    a, e = s0('J04')-2.2, s0('J05')-.5; op = s0('J04')-.35; b = Tuval(S); u = sm(t, op, op+1.1); gr = sm(t, op+.7, op+2.2); q = max(0, t-op-1.1); b.save(); kamera(b, lerp(960, 965, gr), lerp(540, 520, gr), lerp(1.0, 1.18, sm(t, a, e+.5))); G = salon(b, t, .92*u, .10+.8*u*math.exp(-q*.5)); next(G)
-    if u > .15: b.kat(sm(u, .15, .5)); s = lerp(.44, .56, gr); kisi(b, lerp(1016, 1010, gr), lerp(740, 765, gr)-1110*s*.985+3*abs(math.sin(t*7))*(0 < gr < 1), s, -1, 'musc', dict(bak=(.5, -.35), gul=.25, goz=1.05*goz_kirp(t, 9)), sag=dict(b=(92, 262), a=-.5, p='kalem'), ara=lambda q: tahtaat(q, 136, 222, 1.0, a=.10, golge=False), alt='ayak', yur=1. if 0 < gr < 1 else 0., faz=t*7, golge=None); b.restore()
+    a, e = s0('J04')-2.2, s0('J05')-.5; op = s0('J04')-.35; b = Tuval(S); u = sm(t, op, op+1.1); gr = sm(t, op+.7, op+2.2); q = max(0, t-op-1.1); b.save(); kamera(b, lerp(960, 975, gr), lerp(540, 470, gr), lerp(1.0, 1.36, sm(t, op-.2, e+.5))); G = salon(b, t, .92*u, .10+.8*u*math.exp(-q*.5)); next(G)
+    if u > .15: b.kat(sm(u, .15, .5)); s = lerp(.40, .47, gr); kisi(b, lerp(1016, 1000, gr), lerp(740, 768, gr)-1110*s*.985+3*abs(math.sin(t*7))*(0 < gr < 1), s, -1, 'musc', dict(bak=(.5, -.35), gul=.25, goz=1.05*goz_kirp(t, 9)), sag=dict(b=(92, 262), a=-.5, p='kalem'), ara=lambda q: tahtaat(q, 136, 222, 1.0, a=.10, golge=False), alt='ayak', yur=1. if 0 < gr < 1 else 0., faz=t*7, golge=None); b.restore()
     next(G); d = sm(t, op+.5, op+1.3)
     kisi(b, 400, 410+nef(t), .92, 1, 'baba', dict(bak=(lerp(.5, .9, d), lerp(.5, -.05, d)), gul=.1+.5*d, kas=.5*d, goz=lerp(1, 1.1, d)*goz_kirp(t, 2)), egil=-.2*d, sag=dict(b=(110, 500), a=.1), golge=(46, 26, .42, 24)); kisi(b, 1540, 425+nef(t, 1), .88, -1, 'ibr', dict(bak=(lerp(.4, .8, d), lerp(.5, .0, d)), gul=.3, goz=goz_kirp(t, 5)), sag=dict(b=(110, 500), a=.1), golge=(-46, 26, .42, 24)); sini(b, 960, 985, 800, 120); b.restore(); return b, dict(isik=lerp(500, 1000, u), doy=1.)
 # ---- J05: çocuğun boyundan: bir dağ doğrulur

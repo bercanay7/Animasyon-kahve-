@@ -88,81 +88,8 @@ def boskese(t, S):
     v = t-k-.95                                                                              # tek bir iplik düşer
     if v > 0: y_ = min(900, 560+70*v+210*v*v); b.hat(firca([(X-14+16*math.sin(v*5), y_), (X+4, y_+16+6*math.cos(v*5)), (X+22+12*math.sin(v*5), y_+4)], 5, uc=(.6, .2)), HARDAL)
     b.restore(); karart(b, .36, rgb('2a2434'), [(960, 560, 1000, .9)]); return b, dict(isik=960, doy=.16)
-# ---- I11: 2014, bir oturma odası. Sırtları bize dönük; ekranda yalnız bizim kırmızı perdemiz
-def bas14(b, tur, sac, T, D=None, egil=0.):
-    """Arkadan baş; merkezi (0,0). tur: kisa, kir, topuz, uzun, daginik, ortu, bere, at."""
-    L = _L(b); tl = kar(sac, MUREKKEP, .45); pr = kar(sac, AK, .28); b.save(); b.don(egil)
-    for i in (-1, 1): q = egri([(i*68, -16), (i*88, -24), (i*88, 12), (i*70, 24)]); (b.boya(q, T), b.kontur(q, 3.4*L)) if tur not in ('ortu', 'uzun', 'bere') else None
-    bn = egri([(-46, 40), (46, 40), (48, 130), (60, 170), (-60, 170), (-48, 130)]); b.boya(bn, T); b.yika(bn, rgb('a8684a'), .45, 6); b.kontur(bn, 3.8*L)
-    if tur in ('kisa', 'kir', 'daginik', 'at', 'topuz'):
-        ks = egri([(-74, -40), (-60, -96), (0, -116), (60, -96), (74, -40), (70, 34), (42, 88), (0, 98), (-42, 88), (-70, 34)]); b.boya(ks, T); b.yika(ks, rgb('a8684a'), .25, 8); b.kontur(ks, 3.8*L); al = 56 if tur in ('kisa', 'kir') else 78
-        h = egri([(-80, -36), (-66, -104), (0, -130), (66, -104), (80, -36), (76, 24), (50, al), (0, al+10), (-50, al), (-76, 24)]); b.boya(h, sac); b.kontur(h, 4*L); b.save(); b.kirp(h); r = rg(61, len(tur))
-        for i in range(44): a = float(r.uniform(0, 6.28)); q = float(r.uniform(.15, 1.)); x0, y0 = 8+66*q*math.cos(a)*.35, -58+60*q*math.sin(a)*.35; b.hat(firca([(x0, y0), (x0+34*math.cos(a), y0+34*math.sin(a)+6), (x0+70*math.cos(a), y0+70*math.sin(a)+26)], 4.5, uc=(.3, .1)), tl if i % 3 else pr, .7)
-        if tur == 'kir': b.boya(daire(6, -62, 30, 24), T, .85, 6)
-        b.restore()
-        if tur == 'daginik': [b.hat(firca([(62*math.cos(a), -46+70*math.sin(a)), (80*math.cos(a)+6, -50+92*math.sin(a)), (88*math.cos(a)+14*(-1)**i, -52+(106+8*(i % 3))*math.sin(a))], 17, uc=(1, .06)), sac) for i, a in enumerate(np.linspace(-2.95, -.2, 13))]; [b.hat(firca([(u, 70), (u+4*(-1)**i, 92), (u-3*(-1)**i, 108+5*(i % 3))], 13, uc=(1, .08)), sac) for i, u in enumerate(range(-44, 50, 15))]
-        if tur == 'topuz': tp = egri([(-48, -58), (-38, -100), (0, -116), (38, -100), (48, -58), (34, -22), (0, -12), (-34, -22)]); b.boya(tp, kar(sac, AK, .08)); [kivrim(b, P, 4, tl, .9) for P in ([(-36, -52), (-6, -96), (36, -66)], [(-30, -34), (10, -74), (40, -48)], [(-10, -20), (-20, -62), (14, -84)], [(-38, 50), (-16, 10), (-10, -14)], [(38, 50), (18, 10), (10, -14)], [(0, 70), (0, 30), (0, -10)])]; b.kontur(tp, 4*L)
-        if tur == 'at': kq = egri([(-22, 0), (0, -14), (22, 0), (34, 90), (20, 190), (0, 214), (-20, 190), (-34, 90)]); b.boya(kq, sac); [kivrim(b, [(u, 0), (u*1.5, 90), (u*.8, 196)], 3.6, tl, .8) for u in (-14, -5, 5, 14)]; b.kontur(kq, 4*L); b.hat(firca([(-20, 4), (0, 10), (20, 4)], 14, uc=(1, 1), us=.1), NAR)
-    elif tur == 'uzun': h = egri([(-82, -36), (-68, -106), (0, -132), (68, -106), (82, -36), (96, 90), (116, 214), (72, 286), (0, 300), (-72, 286), (-116, 214), (-96, 90)]); b.boya(h, sac); b.save(); b.kirp(h); [kivrim(b, [(u*.35, -118), (u*.95, 20), (u*1.25, 290)], 4, tl if i % 3 else pr, .75) for i, u in enumerate(range(-84, 90, 13))]; b.restore(); b.kontur(h, 4.4*L)
-    elif tur == 'ortu':
-        h = egri([(-90, -22), (-78, -98), (0, -130), (78, -98), (90, -22), (82, 52), (74, 96), (136, 156), (120, 214), (0, 262), (-120, 214), (-136, 156), (-74, 96), (-82, 52)]); b.boya(h, sac); (b.desen(h, D, -150, -140, .62) if D else None); b.save(); b.kirp(h); b.yika(egri([(-92, 62), (0, 92), (92, 62), (110, 120), (0, 138), (-110, 120)]), MUREKKEP, .45, 12); [kivrim(b, P, 4.4, a=.7) for P in ([(-80, 70), (-30, 104), (0, 150)], [(80, 70), (30, 104), (0, 150)], [(-72, 92), (-60, 140), (-30, 232)], [(72, 92), (60, 140), (30, 232)], [(-86, -10), (-40, 50), (-50, 92)], [(86, -10), (40, 50), (50, 92)])]; b.restore(); b.kontur(h, 4.6*L); kn = ornek([(-134, 160), (-118, 214), (0, 262), (118, 214), (134, 160)], 17); [(b.boya(daire(float(q[0]), float(q[1])+5, 7.5), AK), b.kontur(daire(float(q[0]), float(q[1])+5, 7.5), 2.2*L, en=16)) for q in kn]
-    elif tur == 'bere':
-        ks = egri([(-70, -20), (70, -20), (66, 40), (40, 88), (0, 98), (-40, 88), (-66, 40)]); b.boya(ks, sac); [kivrim(b, [(u, -10), (u*.9, 50), (u*.6, 92)], 4, tl, .7) for u in range(-56, 62, 14)]; b.kontur(ks, 3.8*L); q = egri([(-88, -10, 's'), (-84, -80), (-46, -128), (0, -140), (46, -128), (84, -80), (88, -10, 's'), (0, 6)]); c = D or LACIVERT; b.boya(q, c); [kivrim(b, [(u*.3, -134), (u, -60), (u*1.05, -6)], 4, kar(c, MUREKKEP, .5), .8) for u in range(-78, 84, 13)]; b.kontur(q, 4.4*L); k = egri([(-92, -34), (0, -16), (92, -34), (92, 8), (0, 26), (-92, 8)]); b.boya(k, kar(c, AK, .15)); b.kontur(k, 4.2*L)
-    b.restore()
-def govde14(b, c, giysi, D=None, T=None):
-    """Arkadan omuzlar. giysi: hirka, kapson, yelek, palto, mont, atki."""
-    L = _L(b); g = egri([(-50, 138), (-120, 168), (-196, 214), (-232, 330), (-240, 620, 's'), (240, 620, 's'), (232, 330), (196, 214), (120, 168), (50, 138)]); b.boya(g, c); (b.desen(g, D, -240, 130, 1.1) if D else None); b.save(); b.kirp(g); b.yika(egri([(-250, 200), (-190, 220), (-170, 420), (-190, 640), (-260, 640)]), MUREKKEP, .35, 20); b.yika(egri([(-70, 130), (0, 190), (70, 130), (120, 190), (0, 250), (-120, 190)]), MUREKKEP, .30, 14)
-    [kivrim(b, P, 4, a=.55) for P in ([(-176, 260), (-150, 380), (-160, 560)], [(176, 260), (150, 380), (160, 560)], [(0, 250), (4, 400), (0, 600)] if giysi in ('palto', 'hirka') else [(-60, 300), (-50, 420), (-56, 560)])]
-    if giysi == 'mont': [kivrim(b, [(-240, 250+66*i), (0, 268+66*i), (240, 250+66*i)], 6, a=.8) for i in range(6)]
-    b.restore(); b.kontur(g, 5*L, en=90)
-    if giysi == 'kapson': k = egri([(-104, 146), (-62, 112), (0, 104), (62, 112), (104, 146), (96, 236), (46, 288), (0, 300), (-46, 288), (-96, 236)]); b.boya(k, kar(c, AK, .07)); b.yika(egri([(-60, 120), (0, 110), (60, 120), (70, 160), (0, 184), (-70, 160)]), MUREKKEP, .55, 8); kivrim(b, [(0, 184), (3, 240), (0, 296)], 4, a=.6); b.kontur(k, 4.6*L)
-    if giysi in ('hirka', 'palto', 'yelek', 'mont'): k = egri([(-66, 128), (0, 146), (66, 128), (84, 172), (0, 204), (-84, 172)]); b.boya(k, kar(c, AK if giysi == 'hirka' else MUREKKEP, .18)); b.kontur(k, 4.2*L)
-    if giysi == 'atki': k = egri([(-78, 84), (0, 108), (78, 84), (100, 150), (60, 196), (0, 206), (-60, 196), (-100, 150)]); b.boya(k, D and NAR or NAR); [kivrim(b, [(-90, 110+22*i), (0, 132+22*i), (90, 110+22*i)], 4, a=.7) for i in range(4)]; b.kontur(k, 4.6*L)
-def kisi14(b, x, y, s, tur, sac, c, giysi, T=None, D=None, Db=None, egil=0., yat=0.):
-    T = T or rgb('eabf98'); b.save(); b.tasi(x, y); b.don(yat); b.olc(s); govde14(b, c, giysi, D); bas14(b, tur, sac, T, Db, egil); b.restore()
-TV = (640, 196, 1280, 560)                                                                # ekranın yeri; ertesi gün aynı yerde kapı durur
-def _odada(b):
-    """Gece, kış, bir apartman dairesi. Duvarda vitrinli ünite, ekranın altında dantel."""
-    b.boya(tum(), rgb('c9b291')); d = dik(-200, -200, W+200, 700); b.desen(d, karanfil(rgb('b89a78'), rgb('b39a7a')), 0, 0, .8, a=.55); b.yika(d, SEPYA, .15)
-    u = dik(420, 20, 1500, 706, 6); b.boya(u, rgb('6e452c')); [b.boya(q, rgb('4a2e20')) for q in (dik(446, 48, 606, 560), dik(1314, 48, 1474, 560), dik(626, 48, 1294, 160), dik(626, 176, 1294, 584))]; b.kontur(u, 6, en=90); [b.kontur(q, 4, en=60) for q in (dik(446, 48, 606, 560), dik(1314, 48, 1474, 560), dik(626, 48, 1294, 160), dik(626, 176, 1294, 584))]
-    for x0 in (446, 1314):
-        for y in (176, 304, 432): b.boya(dik(x0, y, x0+160, y+9), rgb('8a5a3a'))
-        for i in range(5): b.boya(egri([(x0+18+28*i, 128, 's'), (x0+34+28*i, 128, 's'), (x0+32+28*i, 174, 's'), (x0+20+28*i, 174, 's')]), rgb('d9e0dc'), .55)                     # bardaklar
-        for i, (w, h) in enumerate(((54, 72), (60, 58))): q = dik(x0+14+72*i, 302-h, x0+14+72*i+w, 302, 3); b.boya(q, rgb('d9b46a')); b.boya(dik(x0+20+72*i, 308-h, x0+8+72*i+w, 296), rgb('efe2c8')); [b.boya(daire(x0+32+72*i+14*j, 330-h, 7, 8), rgb('8a6a52')) for j in range(2)]; b.kontur(q, 3, en=40)    # aile fotoğrafları
-        [b.boya(dik(x0+12+17*i, 432-88-(i*37 % 22), x0+27+17*i, 432), [NAR, LACIVERT, ZUMRUT, HARDAL, rgb('7a5a74')][(i*3+x0) % 5]) for i in range(8)]; [b.kontur(dik(x0+12+17*i, 432-88-(i*37 % 22), x0+27+17*i, 432), 2.4, en=30) for i in range(8)]
-        v = egri([(x0+66, 560, 's'), (x0+52, 520), (x0+68, 486), (x0+62, 470, 's'), (x0+96, 470, 's'), (x0+90, 486), (x0+106, 520), (x0+92, 560, 's')]); b.boya(v, GOK); b.desen(v, lale(NAR, AK, GOK), x0+40, 470, .3); b.kontur(v, 3.4, en=40)
-    sa = daire(960, 104, 40); b.boya(sa, rgb('efe6d2')); b.kontur(sa, 5, en=40); b.hat(firca([(960, 104), (960, 78)], 5)); b.hat(firca([(960, 104), (938, 112)], 5)); al = dik(430, 590, 1490, 700); b.boya(al, rgb('5c3a26')); [b.kontur(dik(440+264*i, 600, 690+264*i, 696), 4, en=50) for i in range(4)]; [b.altin(daire(565+264*i, 640, 7)) for i in range(4)]
-    p = dik(1610, -60, 1960, 560); b.boya(p, rgb('1c2238'), ton=(0, 0, 0, 560, rgb('2f3a5c'))); [b.boya(dik(x, y, x+22, y+30), rgb('e9b86a'), .75) for x, y in ((1650, 300), (1700, 300), (1650, 380), (1770, 340), (1770, 420), (1840, 300), (1700, 460))]; b.boya(dik(1752, -60, 1766, 560), rgb('e9e2d2')); b.kontur(p, 7, en=80); [(b.boya(q, rgb('ead9c0')), b.desen(q, lale(SOMON, CAGLA, rgb('ead9c0')), 1560, 0, .9, a=.6), b.kontur(q, 5, en=80), [kivrim(b, [(x+26*i, -40), (x+26*i+6, 300), (x+26*i-4, 590)], 4, a=.4) for i in range(1, 5)]) for q, x in ((dik(1560, -80, 1690, 600), 1560), (dik(1880, -80, 2000, 600), 1880))]
-    rd = dik(1600, 610, 1980, 760, 8); b.boya(rd, rgb('e6e0d2')); [b.kontur(dik(1612+44*i, 618, 1648+44*i, 752, 10), 4, en=40) for i in range(9)]; b.kontur(rd, 5, en=80); ta = dik(60, 130, 330, 470, 4); b.boya(ta, rgb('b98a4e')); b.boya(dik(82, 152, 308, 448), rgb('a9c0c4')); b.save(); b.kirp(dik(82, 152, 308, 448)); dag(b, 611, 380, 46, rgb('7f9a8a'), rgb('c9d0b4'), 460, .8, x0=60, x1=330); b.restore(); b.kontur(ta, 5, en=70)
-    z = dik(-200, 706, W+200, 1300); b.boya(z, rgb('7a5a44')); h = dik(150, 742, 1780, 1300, 10); b.boya(h, NAR); b.desen(h, saz(rgb('d9a25a'), LACIVERT), 40, 742, 1.25); b.kontur(h, 6, en=90); b.kontur(dik(172, 764, 1758, 1300, 6), 4, en=90)
-def bardak(b, x, y, s=1., u=1.):
-    """İnce belli bardak."""
-    b.save(); b.tasi(x, y); b.olc(s); b.boya(daire(0, 46, 40, 11), rgb('f2efe6')); b.kontur(daire(0, 46, 40, 11), 3, en=30); p = egri([(-20, -40, 's'), (20, -40, 's'), (13, -8), (19, 22), (14, 42, 's'), (-14, 42, 's'), (-19, 22), (-13, -8)]); b.boya(p, rgb('f2e6d4'), .5); q = egri([(-17, lerp(36, -28, u), 's'), (17, lerp(36, -28, u), 's'), (13, -8) if u > .5 else (17, 20), (19, 22), (14, 41, 's'), (-14, 41, 's'), (-19, 22), (-13, -8) if u > .5 else (-17, 20)]); b.boya(q, rgb('a83c1c')); b.kontur(p, 3.4, en=30); b.restore()
-def ekran14(b, t, S, t0):
-    """Ekran: önce avludaki ağaç, sonra kapalı kırmızı perde. Başka hiçbir şey göstermez."""
-    x0, y0, x1, y1 = TV; z = (x1-x0)/W; e = dik(x0, y0, x1, y1, 4); g = sm(t, t0+1.2, t0+2.5); b.save(); b.kirp(e); b.boya(e, rgb('17121a')); b.save(); b.tasi(x0, y0); b.olc(z)
-    if g < 1:
-        k = (round(t0, 2), 'avluson', S)
-        if k not in SAK: q = s_h.avlu(t0, S)[0]; SAK[k] = [i.withDefaultMipmaps() for i in q.resim()[:1]]+[q.yu[1].makeImageSnapshot().withDefaultMipmaps()]
-        b.koy(SAK[k], 0, 0, S)
-    if g > 0: b.kat(g); b.boya(dik(-40, -40, W+40, H+80), rgb('3a1418')); b.save(); kamera(b, 960, 180, 2.15); [(b.save(), b.tasi(620*j, 0), perde(b, 640, 1280, -140, 640, LAL, cintemani(LAL), .75+.35*math.sin(t*.7), 0, 7, t+1.3*j, w=5), b.restore()) for j in (-1, 1, 0)]; b.restore(); b.restore()
-    b.restore(); b.restore(); return g
-def ev14(t, S):
-    """Ekrandan geri çekiliriz: bir aile, sırtları bize dönük. Sonra kimse kıpırdamaz."""
-    t0 = EV0; a, k, se, e = s0('I11'), kel('I11', 'Bir şubat'), kel('I11', 'Belki sen'), s1('I11'); u = sm(t, t0, t0+3.2); u = u*u*(3-2*u); pu = sm(t, k, e+1.6); b = Tuval(S); z = math.exp(lerp(math.log(W/(TV[2]-TV[0])), 0, u))*(1+.10*pu); cx, cy = (TV[0]+TV[2])/2, (TV[1]+TV[3])/2; b.save(); kamera(b, lerp(cx, 960, u), lerp(cy+2, 540, u)-26*pu, z); sakla(b, 'odada', _odada, 1.2); g = ekran14(b, t, S, t0)
-    x0, y0, x1, y1 = TV; cr = skia.Op(dik(x0-16, y0-16, x1+16, y1+18, 8), dik(x0, y0, x1, y1, 4), skia.kDifference_PathOp); b.boya(cr, rgb('1c1a20')); b.kontur(cr, 4, en=90); b.boya(dik(900, y1+18, 1020, y1+30), rgb('1c1a20')); dn = egri([(840, 584, 's'), (1080, 584, 's'), (1062, 618), (1030, 606), (1000, 626), (960, 608), (920, 626), (890, 606), (858, 618)]); b.boya(dn, rgb('f2ecdc')); [b.tel(daire(870+36*i, 600, 8), SEPYA, 2, .6) for i in range(6)]; b.kontur(dn, 2.6, en=60)
-    f = 1+.05*math.sin(t*2.1+.7)+.03*math.sin(t*3.4); kar_ = lerp(.18, .62, u); karart(b, kar_, rgb('20203a'), [((x0+x1)/2, (y0+y1)/2, 620*f, .95), (250, 1010, 420, .35)]); isik_(b, 960, 620, 820*f, kar(rgb('ffe0b0'), rgb('ff8a6a'), g), .22*u)
-    sh = egri([(560, 800, 's'), (1360, 800, 's'), (1400, 838), (1380, 880, 's'), (540, 880, 's'), (520, 838)]); b.yika(daire(960, 890, 470, 30), MUREKKEP, .5, 12); b.boya(sh, rgb('5c3a28')); b.kontur(sh, 5, en=80); [bardak(b, x, 786, .74, uu) for x, uu in ((660, .9), (1260, .35))]; tb = daire(960, 812, 110, 22); b.boya(tb, rgb('f2efe6')); b.kontur(tb, 3.6, en=50); [(b.boya(daire(x, y, 26, 24), rgb('e88a2c')), b.kontur(daire(x, y, 26, 24), 3.2, en=30), b.hat(daire(x-4, y-18, 4), ZUMRUT)) for x, y in ((910, 796), (956, 790), (1004, 796), (936, 768), (982, 766))]
-    don_ = sm(t, k+1.2, k+3.); n1, n2 = nef(t*.8)*2.2, nef(t*.8, 2)*2.2; ic = sm(t, se-.2, se+1.2)
-    kisi14(b, 690, 716+n2, .98, 'kir', rgb('5a5048'), rgb('7f8a74'), 'yelek', D=None, egil=.02)
-    kisi14(b, 1396, 722+n1, .96, 'topuz', rgb('5a3426'), rgb('a86a5c'), 'hirka', egil=-.05-.05*don_)
-    kisi14(b, 336, 738+n1*.8, .96, 'ortu', rgb('7f8fb0'), rgb('6a5a74'), 'hirka', Db=lale(rgb('e9d9c0'), rgb('c9a0a0'), rgb('7f8fb0')), egil=.06+.03*don_)
-    kisi14(b, 1040, 742+n2*.9-26*ic, 1.03, 'daginik', rgb('2c1e18'), rgb('3f5f86'), 'kapson', egil=-.02, yat=-.015*ic)
-    ko = egri([(-60, 956, 's'), (200, 930), (960, 918), (1720, 930), (1980, 956, 's'), (1980, 1300, 's'), (-60, 1300, 's')]); b.boya(ko, rgb('8a5a4a')); b.desen(ko, karanfil(rgb('a87a5c'), rgb('7f7a5c')), 0, 920, 1.1, a=.8); b.kontur(ko, 7, en=110); b.yika(dik(-60, 1010, W+60, 1300), MUREKKEP, .5, 40)
-    for hx, hy, tn, yn, c in ((lerp(1560, 1470, ic), lerp(1010, 800, ic), rgb('eabf98'), 1, rgb('a86a5c')),):       # annenin eli ağzına gider
-        if ic > .05 and 0: pass
-    b.restore(); return b, dict(isik=960, doy=lerp(.60, .74, u), koyu=1.)
-# ---- I12: ertesi gün. Ekranın yerinde bir kapı; aynı başlar, üstlerinde palto
+# ---- J02: yüzyıllar sonra aynı yerde kapalı bir kapı. Soru sorulurken tahtalarına yürürüz
+TV = (640, 196, 1280, 560)                                                                # kapının yeri ve üst kısmı
 def _kapida(b):
     """Alçak kubbeli taş yapının önü; düz lentolu, iki kanatlı tahta kapı. Solda kocamış ağaç, çıplak."""
     b.boya(tum(), rgb('c3c9cc'), ton=(0, -60, 0, 500, rgb('e6e2d6'))); dv = dik(250, 70, 1750, 1300); b.boya(dv, rgb('cdbf9f')); r = rg(621)
@@ -171,28 +98,21 @@ def _kapida(b):
         for x in range(160+(y//74 % 2)*80, 1800, 160): q = egri([(x, y, 's'), (x+155, y-2, 's'), (x+156, y+70, 's'), (x+2, y+71, 's')]); b.boya(q, kar(rgb('d6c8a8'), rgb('b3a486'), float(r.random()))); b.tel(q, SEPYA, 3, .5)
     b.restore(); b.kontur(dv, 7, en=90); sc = dik(214, 30, 1786, 84, 4); b.boya(sc, rgb('b9a684')); b.kontur(sc, 6, en=90); kb = egri([(330, 32, 's'), (420, -70), (700, -170), (1000, -200), (1300, -170), (1580, -70), (1670, 32, 's')]); b.boya(kb, rgb('93a0a8')); b.kontur(kb, 7, en=90)
     for x0 in (360, 1420): q = kemer(x0, x0+200, 190, 560, .5); b.boya(q, rgb('a8977a')); i = kemer(x0+22, x0+178, 220, 560, .5); b.boya(i, rgb('5f6a72')); [b.hat(firca([(x0+22+39*j, 200), (x0+22+39*j, 560)], 6, uc=(1, 1), us=.05), rgb('3f4448')) for j in range(1, 4)]; [b.hat(firca([(x0+22, 300+70*j), (x0+178, 300+70*j)], 6, uc=(1, 1), us=.05), rgb('3f4448')) for j in range(4)]; b.kontur(q, 6, en=60); b.kontur(i, 4, en=50)
-    x0, y0, x1, y1 = TV; so = dik(x0-52, y0-58, x1+52, 1300, 4); b.boya(so, rgb('b8a886')); b.kontur(so, 7, en=90); kapi14k(b); ag = [[(40, 1300), (86, 800), (130, 420), (210, 120), (250, -120)], [(118, 470), (250, 330), (420, 240), (560, 130)], [(150, 380), (60, 250), (-60, 170)], [(196, 190), (330, 90), (430, -60)], [(330, 285), (430, 300), (540, 262)], [(92, 700), (-10, 560), (-90, 500)]]
+    x0, y0, x1, y1 = TV; so = dik(x0-52, y0-58, x1+52, 1300, 4); b.boya(so, rgb('b8a886')); b.kontur(so, 7, en=90); kapik(b); ag = [[(40, 1300), (86, 800), (130, 420), (210, 120), (250, -120)], [(118, 470), (250, 330), (420, 240), (560, 130)], [(150, 380), (60, 250), (-60, 170)], [(196, 190), (330, 90), (430, -60)], [(330, 285), (430, 300), (540, 262)], [(92, 700), (-10, 560), (-90, 500)]]
     for P, w in zip(ag, (120, 52, 46, 40, 24, 40)): b.hat(firca(P, w, uc=(1, .25), bas=(1.1, .8, .5)), rgb('4a3a30'))
     r = rg(622); [b.hat(firca([(x, y), (x+float(r.uniform(-60, 60)), y-50), (x+float(r.uniform(-90, 90)), y-float(r.uniform(70, 130)))], 11, uc=(1, .08)), rgb('4a3a30')) for x, y in ((420, 240), (480, 190), (560, 130), (330, 90), (400, 0), (540, 262), (250, 330), (300, 300), (60, 250), (0, 200), (370, 262), (230, 60))]
-def kapi14k(b):
+def kapik(b):
     """Kapının iki kanadı: dik tahtalar, demir kuşaklar, halkalar."""
     x0, y0, x1, y1 = TV; kp = dik(x0, y0, x1, 1300); b.boya(kp, rgb('7a5233')); b.save(); b.kirp(kp); r = rg(623)
     for i in range(8): x = x0+80*i; b.boya(dik(x, y0, x+80, 1300), kar(rgb('865a38'), rgb('66422a'), float(r.random()))); b.tel(dik(x, y0-20, x+80, 1400), MUREKKEP, 4, .75); [kivrim(b, [(x+14+float(r.uniform(0, 50)), y0+40+150*j), (x+20+float(r.uniform(0, 46)), y0+110+150*j), (x+14+float(r.uniform(0, 50)), y0+180+150*j)], 3, SEPYA, .5) for j in range(6)]
     for y in (y0+66, y0+300): b.boya(dik(x0, y, x1, y+30), rgb('3f3a3c')); [b.altin(daire(x0+22+46*j, y+15, 5.5), .8) for j in range(14)]
     b.hat(firca([(960, y0), (960, 1300)], 9, uc=(1, 1), us=.03), MUREKKEP); b.restore(); [(b.tel(daire(x, y0+212, 24), rgb('3f3a3c'), 9), b.kontur(daire(x, y0+186, 12), 4, en=20)) for x in (912, 1008)]; b.kontur(kp, 7, en=90)
-KL14 = [(70, 690, .98, 'bere', rgb('3a2a20'), rgb('5c6a74'), 'mont', ZUMRUT), (1830, 700, .98, 'uzun', rgb('6a4028'), rgb('7a5a6a'), 'palto', None), (520, 640, .74, 'kisa', rgb('3a2a20'), rgb('6a6a5c'), 'palto', None), (1196, 642, .72, 'bere', rgb('7a4a2a'), rgb('86705c'), 'mont', rgb('b8883a')), (800, 636, .72, 'uzun', rgb('2c201a'), rgb('5f6f86'), 'mont', None), (1500, 640, .74, 'kir', rgb('8a8276'), rgb('5d5a66'), 'palto', None)]
-def kapi14(t, S):
-    """Aynı baş aynı yerde. Kapı açılmaz. Sonra soruyla birlikte başların arasından tahtaya yürürüz."""
-    a, k, g, e = s0('I12'), kel('I12', 'Türbe'), kel('I12', 'Kapısında'), s1('I12'); q0, q1 = kel('J02', 'Ama')-.6, s1('J02')+.6; pu = ln(t, q0, q1); pu = pu*pu*(3-2*pu); b = Tuval(S); z = (1.10+.03*sm(t, a-1, e))*(8/1.13)**pu; w_ = (1/z-1/1.13)/(1/8-1/1.13) if pu > 0 else 0.; b.save(); kamera(b, lerp(960, KP14[0], w_), lerp(514, KP14[1], w_), z); sakla(b, 'kapida', _kapida, 1.3); (kapi14k(b) if pu > .02 else None); f = sm(t, g-.3, g+1.3)
-    L = []
-    for i, (x, y, s, tur, sac, c, gi, Db) in enumerate(KL14): L.append((y*s, lambda x=x, y=y, s=s, tur=tur, sac=sac, c=c, gi=gi, Db=Db, i=i: kisi14(b, x, y+nef(t*.8, i)*2, s, tur, sac, c, gi, Db=Db, egil=.05*math.sin(t*.5+i*2)+(.10*f if i in (4, 1) else 0))))
-    [q() for _, q in sorted(L[2:], key=lambda p: p[0])]; n1, n2 = nef(t*.8)*2.2, nef(t*.8, 2)*2.2; [q() for _, q in L[:2]]
-    kisi14(b, 690, 716+n2, .98, 'kir', rgb('5a5048'), rgb('4f5560'), 'palto', egil=.03); kisi14(b, 336, 738+n1*.8, .96, 'ortu', rgb('7f8fb0'), rgb('5f5468'), 'palto', Db=lale(rgb('e9d9c0'), rgb('c9a0a0'), rgb('7f8fb0')), egil=.06+.06*f)
-    hr = 4*math.sin(t*6.5)*f*(.5+.5*math.sin(t*1.3)); kisi14(b, 1396, 722+n1+hr, .96, 'topuz', rgb('5a3426'), rgb('8a4f4a'), 'palto', egil=-.10-.16*f); kisi14(b, 1040, 742+n2*.9, 1.03, 'daginik', rgb('2c1e18'), rgb('3f5f86'), 'kapson', egil=-.02-.10*f)
-    if f > 0:                                                                                # genç, annesinin omzuna kolunu atar
-        b.save(); b.kat(min(1, f*3)); p = serit(ornek([(1176, 992), (1250, 950), (lerp(1230, 1400, f), lerp(1010, 968, f))], 24), np.linspace(120, 84, 24)); kumas(b, p, rgb('3f5f86'), None, .95); b.tasi(lerp(1260, 1452, f), lerp(1010, 975, f)); b.olc(1.0); el(b, -50, -4, .18, 1.05, 'dur', 1, rgb('eabf98')); b.restore(); b.restore()
-    for i, (x, y) in enumerate(((690, 560), (1040, 590), (500, 560), (1396, 590))): h = ((t*.42+i*.31) % 1); b.boya(daire(x+26+60*h, y-10-70*h, 16+44*h, 12+30*h), AK, .26*math.sin(h*math.pi)*(1-pu), 12)   # soğukta nefes
-    b.restore(); return b, dict(isik=960, doy=lerp(.34, .42, pu))
-EV0 = s0('I11')-2.9; KP14 = (768, 395)                                                    # tahtaların arası: kapı burada masaya döner
+KP = (768, 395)                                                                           # iki tahtanın arası: kapı burada elçinin masasına döner
+def kapi(t, S):
+    """Akşam, kocamış ağacın altı. Kapı açılmaz; biz yaklaşırız."""
+    a, q1 = kel('J02', 'Yıllarca')-.5, s1('J02')+.6; pu = ln(t, a+.5, q1); pu = pu*pu*(3-2*pu); b = Tuval(S); z = (1.08+.02*ln(t, a, a+1))*(8/1.10)**pu; w_ = (1/z-1/1.10)/(1/8-1/1.10) if pu > 0 else 0.; b.save(); kamera(b, lerp(960, KP[0], w_), lerp(520, KP[1], w_), z); sakla(b, 'kapida', _kapida, 1.3); (kapik(b) if pu > .02 else None); g = 1-sm(pu, .35, 1.)
+    b.yika(tum(), rgb('3a3a66'), .48*g); isik_(b, 860, 330, 620, rgb('ffc98a'), .26*g); b.restore()
+    if g > 0: r = rg(9); [b.boya(daire((x+30*math.sin(t+x)) % 1960-20, (y+110*t) % 1120-20, float(w)), rgb('f4f2ea'), .8*g) for x, y, w in zip(r.uniform(0, 1960, 60), r.uniform(0, 1120, 60), r.uniform(2.5, 6, 60))]
+    return b, dict(isik=900, doy=lerp(.60, .42, pu))
 k_ = kel
-PLAN = [('kese6', s0('I06')-2.6, kese6, None), ('babaokur', k_('I07', 'Babası')-.3, babaokur, None), ('teksofra', s1('I08')+1.9, teksofra, None), ('bosyer', s0('I10')-1.1, bosyer, dict(sure=.9, erit=1, x=960, y=540)), ('carsi', s0('I02')-1.2, carsi, None), ('boskese', k_('I02', 'Evinin')-.2, boskese, None), ('ev14', EV0, ev14, None), ('kapi14', s0('I12')-.9, kapi14, dict(sure=.9, erit=1, x=960, y=540))]
+PLAN = [('kese6', s0('I06')-2.6, kese6, None), ('babaokur', k_('I07', 'Babası')-.3, babaokur, None), ('teksofra', s1('I08')+1.9, teksofra, None), ('bosyer', s0('I10')-1.1, bosyer, dict(sure=.9, erit=1, x=960, y=540)), ('carsi', s0('I02')-1.2, carsi, None), ('boskese', k_('I02', 'Evinin')-.2, boskese, None), ('kapi', k_('J02', 'Yıllarca')-.5, kapi, dict(sure=1.2, x=1380, y=600))]

@@ -211,15 +211,10 @@ RESİM: Fırının önünde uzanan eller. Onun adamı elinde parayla bekler; ekm
 RESİM: İki kâğıt yan yana; biri yıllar önceki mektup. "Oğlum" sözleri üst üste gelir.
 - I04 Mahidevran ölünce onu oğlunun yanına gömdüler.
 
-RESİM: Bir avlu, alçak kubbeli taş bir yapı, kadının diktiği fidan. Mevsimler geçer; kadın yoktur, ağaç büyümeye devam eder. Yıllar hızlanır, hızlanır, titreyen bir ışık olur.
-- I11 Mustafa öleli dört yüz altmış yıl olmuştu. Bir şubat gecesi, bir dizi onun son gününü gösterdi. Belki sen de ekranın başındaydın.
-
-RESİM: O titrek ışık bir televizyonun ışığıdır. Arkasından gördüğümüz bir aile, çaylar, dantel. Ekranda yalnız bizim kırmızı perdemiz.
-- I12 Ertesi gün insanlar Bursa'ya, mezarına gitti. Türbe kapalıydı. Kapısında ağlayanlar oldu.
-
-RESİM: Aynı kadraj: ekranın yerinde kapalı ahşap bir kapı, önünde paltolu sırtlar.
+RESİM: Bir avlu, alçak kubbeli taş bir yapı, kadının diktiği fidan. Mevsimler geçer; bir bahar peyke boş kalır. Ağaç büyümeyi sürdürür: yüzyıllar geçer, duvarın ardında bir şehir yükselir, pencereleri yanar.
 
 ## J · Kapı
+RESİM: Akşam, kocamış ağaç, yapının kapalı tahta kapısı. Soru sorulurken kapıya yürürüz; tahtaları elçinin masası olur.
 - J02 Ama bir soru kaldı. Yıllarca olmaz diyen, en yakın dostunu öldürten bir babaya insan neden güvenir?
 - J03 Bence Mustafa'nın unutamadığı bir şey vardı. O sofrayı yazan elçi bir satır daha yazmış. Onu sona sakladım.
 
