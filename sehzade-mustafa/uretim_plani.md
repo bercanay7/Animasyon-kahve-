@@ -37,3 +37,13 @@
 - Süleymannâme sayfasında el öpüldüğü doğrulanamadı; metin yalnız "buluşmanın bir resmi var, ikisi bir arada" diyor. Sayfadaki resim bizim çizimimiz, açıklamada yazılır.
 - **Müzik:** aynı tanbur ezgisi filmi tekdüze yapıyordu. Armağan ve ağaç sahnelerine kanun ve dokuz vuruşlu oyun, annenin yerlerine sözsüz mırıltı girdi. Mırıltı Mustafa giderken, avluda ve baba ayağa kalkınca duyulur.
 - Bekleyen at 52'den 46 saniyeye indi; kuşlar havalanınca altı saniye ses de kesilir.
+
+## Dördüncü sürümde değişenler (dış göz ve kendi bakışım, 1 Ocak)
+- İbrahim Paşa'nın akıbeti ok gecesinden kışa alındı (D14): izleyici yedi dakika "ona ne oldu" diye bekliyordu, asıl soru da gölgeleniyordu. Ok gecesinde yalnız "ne olduğunu biliyordu" kaldı.
+- Mehmed yola çıkışta tanıtılıyor (E08). Önceden ölümünden bir cümle önce adı geçiyordu; acıtmıyordu.
+- Çocuğun yüzü: kaşlar ve ağız ölçeği iki katına çıktı; kırarken öfke, sonra incinme. Aynı açıklık yaşlı Süleyman'da ve yas tutanlarda.
+- Şairin sözü: altın zemin yerine koyu ordu gecesi; ışık direği ağaca döner. Altın zemin filmin o bölümüyle çatışıyordu.
+- Boş eyer: askerler atla aynı ölçekte, iki sıra. Önceden at oyuncak gibi kalıyordu.
+- Bekleyen at 46 saniyeden 37'ye indi. Çadırdan gelen maden sesi kaldırıldı; yalnız atın koşumu duyulur, hiçbir ses içeriyi anlatmaz.
+- Yoksula selam cümlesi çıktı (görüntüde karşılığı yoktu). H08: "Babası o sayfaya gelince durdu mu, bilmiyoruz."
+- Ses: entrika yayları kısıldı ya da neye verildi; kapanış ezgisi ağırlaştı; tek mızrap vuruşlarının üçte biri çıktı.
