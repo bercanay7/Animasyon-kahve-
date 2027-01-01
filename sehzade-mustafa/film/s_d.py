@@ -95,7 +95,7 @@ def babamdan(t, S):
     if u > 0: b.kat(u); tahtk(b, 760, 420, .95); b.restore()
     if w > 0: b.kat(w); kisi(b, 760, 330+nef(t)*.3, .36, 1, 'baba', dict(bak=(.3, .2)), sag=dict(b=(40, 500), a=.2), alt='bagdas'); b.restore()
     if z > 0: b.kat(z); kisi(b, 1120, 392, .27, -1, 'musc', dict(bak=(.3, -.5), gul=.2), sag=dict(b=(60, 500), a=.3), alt='ayak'); b.restore()
-    for i, (p, q) in enumerate(((a-.4, kel('D06', 'Ayas')), (kel('D06', 'Ayas')+.1, kel('D06', 'Taht,')-.1), (kel('D06', 'Taht,')+.1, e+.1))):
+    for i, (p, q) in enumerate(((a-.4, kel('D06', 'Bir paşaya')), (kel('D06', 'Bir paşaya')+.1, kel('D06', 'Taht,')-.1), (kel('D06', 'Taht,')+.1, e+.1))):
         v = ln(t, p, q)
         if v > 0: uc = yaziz(b, 420 if i else 560, 1450, 700+96*i, 26, 110+i, v)
     el_yazan(b, uc[0], uc[1]+3*math.sin(t*17), 1.55, AK, cintemani(AK, rgb('efe8da')), rgb('fbf7ee'), KISI['mus']['ten']); b.restore(); return b, dict(isik=lerp(500, 1000, ln(t, a, e)), doy=.62)
@@ -139,7 +139,7 @@ def araba(b, x, y, s, t, yur):
         for i in range(4): an = i*.785+yur; b.hat(firca([(wx-40*math.cos(an), -44-40*math.sin(an)), (wx+40*math.cos(an), -44+40*math.sin(an))], 5, uc=(1, 1), us=.1), MUREKKEP, .92)
     b.restore(); at(b, x+300*s, y, .78*s, 1, yur*1.6, MUREKKEP, MUREKKEP, min(1., abs(t)), eyer=False, golge=False, goz=1.)
 def oyun(t, S):
-    a, e = s0('D10'), s1('D10'); k1, k2, k3 = kel('D10', 'Babası Selim'), kel('D10', 'Selim o'), kel('D10', 'Yaşlı adam'); b = Tuval(S); z = 1.0+.05*sm(t, a-1, e+1); b.save(); kamera(b, 980, 500, z); sakla(b, 'perdeg', _perdeg, 1.1); b.save(); b.kirp(dik(236, 96, 1684, 794, 18)); f = 1+.012*math.sin(t*8)
+    a, e = s0('D10'), s1('D10'); k1, k2, k3 = kel('D10', 'babası Selim'), kel('D10', 'Selim o'), kel('D10', 'Yaşlı padişah'); b = Tuval(S); z = 1.0+.05*sm(t, a-1, e+1); b.save(); kamera(b, 980, 500, z); sakla(b, 'perdeg', _perdeg, 1.1); b.save(); b.kirp(dik(236, 96, 1684, 794, 18)); f = 1+.012*math.sin(t*8)
     yur = 1-(1-ln(t, a-.9, kel('D10', 'asker')+.8))**1.7; gel = sm(t, k1-.5, k1+.9); in_ = sm(t, kel('D10', 'tahttan')-.5, kel('D10', 'tahttan')+.9); gi = sm(t, k2+.1, kel('D10', 'tahttan')-.4); ar = ln(t, k3-.7, e-1.3); so = sm(t, k3-1.3, k3-.3)
     for i in range(13): x = lerp(330+74*i-980, 330+74*i, yur)+lerp(0, 90, gi)-1500*so; minik(b, x, 800+4*math.sin(t*5+i), 2.0+.1*((i*5) % 3), MUREKKEP, t*5+i if yur < 1 or 0 < gi < 1 else 0, True, .9, MUREKKEP)
     sil(b, lerp(-200, 760, gel)+lerp(0, 170, gi)-1700*so, lerp(800, 640, gel), 1.15*f, 'genc', t)

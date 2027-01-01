@@ -104,7 +104,7 @@ def kalem_s(t, s, g=.04, p=.2):
     while q < t+s-.1:
         for _ in range(int(rg.integers(3, 7))):
             if q > t+s-.1: break
-            d = rg.uniform(.05, .12); m = int(d*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 1500, 4200, 1), 3600)*np.sin(np.pi*u)**1.4, q, g*.42*rg.uniform(.45, 1), p, .15); q += d+rg.uniform(.01, .05)
+            d = rg.uniform(.05, .12); m = int(d*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 900, 2600, 1), 2200)*np.sin(np.pi*u)**1.6, q, g*.30*rg.uniform(.35, 1), p, .2); q += d+rg.uniform(.01, .05)
         q += rg.uniform(.22, .55)
 def buz_kazi(t, s=.3, g=.14, p=-.1): m = int(s*SR); u = np.linspace(0, 1, m); k = np.interp(np.arange(m), np.linspace(0, m, 14), rg.uniform(.3, 1, 14)); ef(alcak(bant(gur(m), 700, 2500, 1), 2400)*k*np.sin(np.pi*u)**1.2, t, g*.52, p, .2)
 def nal_kar(t, g=.2, p=0., y=.15): m = int(.2*SR); u = np.arange(m)/SR; ef(np.sin(2*np.pi*(70+30*np.exp(-u*40))*u)*np.exp(-u*24)+.5*bant(gur(m), 300, 1800)*np.exp(-u*40), t, g*rg.uniform(.8, 1.1), p, y)

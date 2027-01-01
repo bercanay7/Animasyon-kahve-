@@ -27,8 +27,12 @@ def kemence(E, t, q, g=.08, p=-.2, y=.5, okt=0, son=.5):
     D = [d*q for _, d in E]; s = sum(D)+son; m = int(s*SR); u = np.arange(m)/SR; T = np.cumsum([0]+D); c = np.zeros(m); vb = np.zeros(m); z = np.ones(m)
     for i, (k, _) in enumerate(E): a = int(T[i]*SR); b = m if i == len(E)-1 else int(T[i+1]*SR); c[a:] = k; v = np.arange(b-a)/SR; vb[a:b] = np.clip((v-.25)/.5, 0, 1); z[a:b] *= 1-.25*np.exp(-v/.06)*(i > 0)
     k = int(.07*SR); w = np.hanning(2*k+1); c = np.convolve(np.pad(c, (k, k), 'edge'), w/w.sum(), 'valid')[:m]; f = hz(62)*2**okt*2**(c/1200)*(1+.0062*vb*np.sin(2*np.pi*5.3*u)); ph = 2*np.pi*np.cumsum(f)/SR; x = np.zeros(m); F0 = hz(62)*2**okt*2**(np.mean([e[0] for e in E])/1200)
-    for k_ in range(1, int(min(26, 6500/F0))): F = k_*F0; A = (np.exp(-((F-480)/170)**2)+.8*np.exp(-((F-1150)/320)**2)+.45*np.exp(-((F-2500)/600)**2)+.16)/k_**.75; x += A*np.sin(ph*k_+k_*k_*.7)
-    x = x/np.sqrt((x*x).mean()+1e-9)*.16+bant(gur(m), 900, 3200, 1)*.010; koy(alcak(x, 5200)*z*zarf(m, .16, son+.1)*(.8+.2*np.sin(np.pi*np.clip(u/s, 0, 1))), t, g, p, y)
+    for k_ in range(1, int(min(26, 6500/F0))): F = k_*F0; A = (np.exp(-((F-430)/190)**2)+.42*np.exp(-((F-1000)/330)**2)+.07*np.exp(-((F-2200)/500)**2)+.10)/k_**.95; x += A*np.sin(ph*k_+k_*k_*.7)
+    x = x/np.sqrt((x*x).mean()+1e-9)*.16+bant(gur(m), 700, 2000, 1)*.005; koy(alcak(x, 2500)*z*zarf(m, .16, son+.1)*(.8+.2*np.sin(np.pi*np.clip(u/s, 0, 1))), t, g, p, y)
+def mum_c(t, s, g=.03):
+    """Mum çıtırtısı: seyrek, yumuşak; düzenli tıkırtıya benzemez."""
+    q = t+.4
+    while q < t+s: m = int(rg.uniform(.006, .016)*SR); ef(alcak(bant(gur(m), 700, 2600), 2200)*np.exp(-np.arange(m)/(m/3.5)), q, g*rg.uniform(.15, .7), rg.uniform(0, .5), .3); q += rg.exponential(1.1)+.12
 def kudum(t, g=.2, vur='d', p=0., y=.4):
     """Küçük çift davul, yumuşak tokmak. d: düm, t: tek."""
     f0, d = (92, 7.) if vur == 'd' else (168, 13.); m = int(.8*SR); u = np.arange(m)/SR; ef((np.sin(2*np.pi*(f0+f0*.5*np.exp(-u*45))*u)+.35*np.sin(2*np.pi*f0*1.59*u)*np.exp(-u*9))*np.exp(-u*d)*.8+bant(gur(m), 200, 1100)*np.exp(-u*60)*.25, t, g*rg.uniform(.92, 1.05), p, y)

@@ -86,7 +86,7 @@ RESİM: Karda yürüyen siyah kalabalık, akan mürekkep gibi beyaz adamın kap�
 - D05 Bence o gün elini çekmeliydi. Çekmedi. Kaşığı kıran çocuk hâlâ içindeydi, sıranın kendisine gelmesini bekliyordu.
 
 RESİM: Mustafa kendi eline bakar. Uzun bir an.
-- D06 Tahtı istiyor muydu? İstiyordu. Ayas adında bir paşaya yazmış: Taht, ancak babamdan sonra.
+- D06 Tahtı istiyor muydu? İstiyordu. Bir paşaya yazmış: Taht, ancak babamdan sonra.
 - D07 Rüstem Paşa haberi İstanbul'a uçurdu: Asker oğlundan yana.
 
 RESİM: Rüstem'in kaleminden düşen damla kâğıtta büyür, kararır, bir kuş gibi İstanbul'a uçar.
@@ -94,7 +94,7 @@ RESİM: Rüstem'in kaleminden düşen damla kâğıtta büyür, kararır, bir ku
 - D09 Demek ki önce inanmadı.
 
 RESİM: Babanın yüzü, yakından. Kâğıdı iter.
-- D10 Ama belki içinde eski bir korku vardı. Süleyman on yedi yaşındayken asker yine bir şehzadeyi sevmişti: Babası Selim'i. Selim o askerle kendi babasını tahttan indirdi. Yaşlı adam bir ay sonra yolda öldü.
+- D10 Ama belki içinde eski bir korku vardı. Süleyman on yedi yaşındayken asker, babası Selim'i de böyle sevmişti. Selim o askerle kendi babasını tahttan indirdi. Yaşlı padişah bir ay sonra yolda öldü.
 
 RESİM: Yaşlı Süleyman'ın arkasında, duvarda bir gölge oyunu gibi: mızraklar, genç bir adam, uzaklaşan bir araba. Araba durur.
 - D11 Bir yanı oğluna inanıyordu. Öbür yanı, bir oğlun neler yapabileceğini biliyordu.
