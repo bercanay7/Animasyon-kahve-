@@ -69,6 +69,8 @@ def bas(b, x, y, s=1., yon=1, a=0., k='mus', goz=1., bak=(0., 0.), kas=0., cat=0
     else:
         b.boya(egri([(ax-gw+1, ay-gg*.8, 's'), (ax-8, ay-5-1.5*kad), (ax+2, ay-3), (ax+9, ay-5-1.5*kad), (ax+gw*.88, ay-gg*.6, 's'), (ax+9, ay+7.5+2*kad), (ax-8, ay+8+2*kad)]), D, .85); b.boya(egri([(ax-7, ay+4), (ax+6, ay+3.5), (ax+3, ay+6.2), (ax-4, ay+6.4)]), kar(D, AK, .5), .6); H_([(ax-gw-4, ay-gg+1), (ax-9, ay+1.4), (ax+2, ay+2.4), (ax+10, ay+1.2), (ax+gw*.88+3, ay-gg*.8+1)], 3.8, MK, uc=(.3, .3)); H_([(ax-10, ay+15), (ax+1, ay+17), (ax+11, ay+14.5)], 2., INC, .7)
     _sakal(b, K, tohum, d, c_, ax, ay, gg, L, z)
+    if coc and g('serpus') not in ('ortu',):                                               # çocukta şakak saçı: kulağın önünde, sarığın altında
+        p = E((-90, -120), (-52, -120), (-50, -84), (-58, -52), (-62, -22), (-68, -6), (-73, -26), (-84, -52)); b.boya(p, K['sac'], .94); killer(b, [(-84, -96), (-68, -98), (-54, -94)], [(-72, -14), (-66, 0), (-58, -30)], 14, rg(tohum, 41), 2.2*L, K['tel'], .9)
     # dış çizgi
     AL = [(76+d*.4, -104), (82.5+d*.5, -74), (79.5+d*.5, -43), (85.5+d*.5, -13), (84.5+d*.5, 14)]; CE = [(74+d*.4+en*.4, 50+c_*.25), (57.5+en*.3, 88+c_*.7), (37, 112+c_), (14, 118.5+c_), (-14, 108.5+c_*.8), (-45-en, 82+c_*.4), (-66-en, 48), (-75, 14)]
     H_(AL+CE if g('sakal') != 'uzun' else AL+CE[:1], 4.2, MK, n=44, uc=(.25, .15), us=.35)

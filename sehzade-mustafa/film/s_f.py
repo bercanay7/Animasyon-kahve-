@@ -18,7 +18,7 @@ def _ova2(b):
     d = dik(-200, -200, 2900, 760); b.boya(d, rgb('4a4a6a'), ton=(0, 0, 0, 700, rgb('c98a6a'))); b.yika(d, rgb('2e2b46'), .35, ton=(0, 0, 0, 420, AK)); dag(b, 121, 560, 70, rgb('5a5470'), rgb('7a6a74'), 900, 1.2, x0=-300, x1=2900); q = dik(-200, 690, 2900, 1400); b.boya(q, rgb('5a5058'), ton=(0, 690, 0, 1080, rgb('3a3644'))); b.kontur(dik(-200, 688, 2900, 1500), 4, en=90); r = rg(122); [b.boya(daire(float(x), float(y), float(s)), rgb('f3e6c4'), .7) for x, y, s in zip(r.uniform(-100, 2800, 60), r.uniform(0, 330, 60), r.uniform(1.2, 3.2, 60))]
     ordugah(b, 123, 700, 905, 40, .16, .44, [rgb('7a5a52'), rgb('6a5a5e'), rgb('5a5f74'), rgb('75604e')], .95, x0=-60, x1=1150); cadir(b, 560, 800, .92, rgb('8a2c2a'), None, .15, 1., buyuk=True); cadir(b, 2330, 860, .40, rgb('b9ab9a'), None, .3, 1.)
 def ikiisik(t, S):
-    a, e = s0('F02'), s1('F02'); k = kel('F02', 'Mustafa'); i_ = kel('F02', 'Aralarında'); u = sm(t, k-.4, k+3.2); g = sm(t, i_, e+1); b = Tuval(S); b.save(); kamera(b, lerp(lerp(820, 2000, u), 1440, g), lerp(560, 600, g), lerp(lerp(1.05, 1.15, u), .745, g), 960, 560); levha(b, 'ova2', _ova2, 2960, 1500, -150, -150, 1.); r = rg(5)
+    a, e = s0('F02'), s1('F02'); k = kel('F02', 'Mustafa'); i_ = kel('F02', 'Aralarında'); u = sm(t, k-.4, k+3.2); g = sm(t, i_, e+1); b = Tuval(S); b.save(); z_ = lerp(lerp(1.05, 1.15, u), .745, g); kamera(b, min(2795-960/z_, lerp(lerp(820, 2000, u), 1440, g)), lerp(560, 600, g), z_, 960, 560); levha(b, 'ova2', _ova2, 2960, 1500, -150, -150, 1.); r = rg(5)
     for x in r.uniform(-40, 1120, 46): f = .5+.5*math.sin(t*(2+x % 3)+x); isik_(b, float(x), float(r.uniform(720, 900)), 30+18*f, a=.5)
     isik_(b, 560, 780, 300, a=.5+.05*math.sin(t*7)); isik_(b, 2330, 835, 130+8*math.sin(t*8), a=.95); b.boya(daire(2330, 852, 7), rgb('fff3cf')); b.restore(); return b, dict(isik=700, doy=.8)
 # ---- F03: ok kâğıdı deler
@@ -78,7 +78,7 @@ def yuz9(t, S):
     mum(b, 1420, 980, 2.3, .6, t); isik_(b, 1420, 770, 520*f, a=.42); b.restore(); return b, dict(isik=1300, doy=.8)
 # ---- F10: karanlıkta eski sofra; Paşa silinir, kaşığı kalır
 def eskisofra(t, S):
-    a, e = s0('F10'), s1('F10'); k = kel('F10', 'öldürtmüştü'); al = 1-sm(t, k-.5, k+.9); b = Tuval(S); gr = sm(t, a-.5, a+1.2); u = sm(t, k+.5, e+.8); sofra(.0+t*.5, S, b=b, ye=1-sm(t, a+1.6, a+2.6), ia=al, bos=1, kal=[(1370, 1.)] if al < 1 else (), z=lerp(1.02, 1.30, u), cx=lerp(960, 1290, u), cy=lerp(540, 660, u), cyz=dict(bak=(-.5, .1), gul=.1), cyon=1 if 0 else -1, by=dict(bak=(.7, 0), gul=.3*(1-sm(t, kel('F10', 'Babası bir'), k))))
+    a, e = s0('F10'), s1('F10'); k = kel('F10', 'öldürtmüştü'); al = 1-sm(t, k-.5, k+.9); b = Tuval(S); gr = sm(t, a-.5, a+1.2); u = sm(t, k+.5, e+.8); sofra(.0+t*.5, S, b=b, ye=1-sm(t, a+1.6, a+2.6), ia=al, bos=1, kal=[(1370, 1.)] if al < 1 else (), z=lerp(1.02, 1.30, u), cx=lerp(960, 1170, u), cy=lerp(540, 640, u), cyz=dict(bak=(-.5, .1), gul=.1), cyon=1 if 0 else -1, by=dict(bak=(.7, 0), gul=.3*(1-sm(t, kel('F10', 'Babası bir'), k))))
     if 0 < al < 1: cx = 1540; b.yika(daire(1540, 660, 330*(1-al)+80, 420), MUREKKEP, .55*math.sin(al*math.pi), 46)
     b.yika(dik(-200, -200, W+200, H+200), rgb('1c1620'), lerp(1., .46, gr)); isik_(b, lerp(900, 1380, u), lerp(900, 960, u), lerp(900, 420, u), rgb('ffd89a'), .30*gr); return b, dict(isik=900, doy=.55)
 # ---- F11: uzaktaki ışıklar söner; biri kalır

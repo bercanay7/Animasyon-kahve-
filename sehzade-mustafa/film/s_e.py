@@ -6,7 +6,7 @@ KISI['seyis'] = dict(KISI['kapici'], sakal='yok', biyik=1., renk=GOK, en=-2, bur
 # ---- E01: satır saraydan çıkar
 YE = [(500, 740), (700, 470), (940, 210), (1250, 330), (1640, 130), (1990, 300), (2340, 150), (2660, 400), (2960, 340), (3120, 560), (3172, 684)]
 def cagri(t, S):
-    a, e = s0('E01'), s0('E02')-.4; b = Tuval(S); v = ln(t, a-2.6, e-.9); v = v*v*(3-2*v)*.5+v*.5; Q = ornek(YE, 200); q = Q[min(199, int(199*v))]; kx = lerp(900, 2870, sm(v)); z = lerp(1.05, .86, math.sin(v*math.pi))*lerp(1, 1.35, sm(v, .86, 1)); b.save(); kamera(b, lerp(kx, 3000, sm(v, .86, 1)), lerp(500, 620, sm(v, .8, 1)), z); levha(b, 'panorama', _panorama, 3700, 2200, -100, -650, .9)
+    a, e = s0('E01'), s0('E02')-.4; b = Tuval(S); v = ln(t, a-2.6, e-.9); v = v*v*(3-2*v)*.5+v*.5; Q = ornek(YE, 200); q = Q[min(199, int(199*v))]; kx = lerp(900, 2870, sm(v)); z = lerp(1.05, .86, math.sin(v*math.pi))*lerp(1, 1.35, sm(v, .86, 1)); b.save(); kamera(b, min(3585-960/z, lerp(kx, 3000, sm(v, .86, 1))), lerp(500, 620, sm(v, .8, 1)), z); levha(b, 'panorama', _panorama, 3700, 2200, -100, -650, .9)
     p, u = kivil(YE, max(.02, v), t, 17, 300, 10.); b.hat(p, MUREKKEP, .94); b.hat(daire(*u, 9), MUREKKEP); b.restore(); return b, dict(isik=900, doy=lerp(.5, .95, v))
 # ---- E02: kapıyı o açar
 def _kapid(b):

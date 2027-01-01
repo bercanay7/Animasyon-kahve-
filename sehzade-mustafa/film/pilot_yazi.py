@@ -1,4 +1,4 @@
-"""Pilot için gömülü altyazı (.ass): söz henüz yok, tahmini saatle. python pilot_yazi.py cikti.ass"""
+"""Pilot için gömülü altyazı (.ass): söz henüz yok, tahmini saatle. python pilot_yazi.py cikti.ass [hepsi]"""
 import sys, re; from pilot import *
 def bol(m, n=58):
     o = []
@@ -11,7 +11,7 @@ def an(t): t = max(0, t); return f'{int(t//3600)}:{int(t//60)%60:02d}:{t%60:05.2
 if __name__ == '__main__':
     L = []
     for i in ID:
-        if i[0] != 'A': continue
+        if i[0] != 'A' and 'hepsi' not in sys.argv: continue
         m = SOZ[i]; q = 0; P = bol(m); T = lambda x: s0(i)+(s1(i)-s0(i))*x/len(m)
         for j, c in enumerate(P): a = m.index(c[:12], q); q = a+len(c)-2; L.append((T(a), T(min(len(m), a+len(c)))+(.45 if j == len(P)-1 else 0), c))
     B = '[Script Info]\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: a,EB Garamond Medium,80,&H00F2FAFF,&H00140C0A,&H96000000,0,3,7,0,2,160,160,46\n[Events]\nFormat: Layer, Start, End, Style, Text\n'

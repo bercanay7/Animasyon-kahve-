@@ -2,9 +2,10 @@
 from ortak import *
 from s_a import zemin, PRC, latin, ok_, yatay, perde_sal, _masa, KISI, GIY, DB
 from s_g import perdeg, PRG
+from kisi import dirsek
 # ---- J01-J02: kapalı perde, önünde kimse yok
 def bosperde(t, S):
-    a, e = s0('J01')-1., s0('J03')-.9; h2 = kel('J01', 'Dostları'); b = Tuval(S); b.boya(tum(), MUREKKEP); z = lerp(.58, .98, sm(t, s0('J02')-.5, e)); b.save(); kamera(b, 960, 1010, z, 960, 1010); perdeg(b, 3, 0, t, .05+.03*math.sin(t*.7)); b.boya(dik(-900, 930, W+900, H+900), NAR); b.kontur(dik(-62, -66, W+62, 932), 9, en=80); b.save(); b.tasi(1380, 1010); b.don(-1.07); ok_(b, 0, 0, 1.2, kagit_=1.); b.restore(); b.restore()
+    a, e = s0('J01')-1., s0('J03')-.9; h2 = kel('J01', 'Dostları'); b = Tuval(S); b.boya(tum(), MUREKKEP); z = lerp(.58, .98, sm(t, s0('J02')-.5, e)); b.save(); kamera(b, 960, 1010, z, 960, 1010); perdeg(b, 3, 0, t, .05+.03*math.sin(t*.7)); b.boya(dik(-900, 930, W+900, H+900), NAR); b.kontur(dik(-62, -66, W+62, 932), 9, en=80); b.save(); b.tasi(1380, 985); b.don(-1.07); ok_(b, 0, 0, 1.5, kagit_=1.); b.restore(); b.restore()
     v = sm(t, s0('J01')-.5, s0('J01')+.4)*(1-sm(t, s1('J01')+.5, s1('J01')+2.)); w = sm(t, h2-.5, h2+.3)*(1-sm(t, s1('J01')+.7, s1('J01')+2.2))
     if v > 0: yatay(b, lerp(-340, 560, v), 700+120*(1-v)+5*math.sin(t*1.3), 1.75, 1, MOR, karanfil(HARDAL, CAGLA), KUM, KISI['annei']['ten'], 'dur', a=.25)
     if w > 0: [yatay(b, lerp(2260, x, w), y+60*(1-w)+5*math.sin(t*1.5+y), 1.7, -1, c, None, KUM, KISI['asker']['ten'], 'dur', a=.22, tohum=j) for j, (x, y, c) in enumerate(((1420, 640, rgb('6d7f8f')), (1480, 840, rgb('6b7a52'))))]
@@ -32,9 +33,14 @@ def kalkti(t, S):
     a = s0('J05')-.5; k = kel('J05', 'ayağa')-.5; e = s1('J05'); b = Tuval(S); r = ln(t, k, k+3.4); rr = r*r*(3-2*r); yu = sm(t, e+3.2, e+7.6); bu = sm(t, e+4.4, e+7.4); til = rr*300
     b.save(); kamera(b, 960, 540, 1.0+.05*rr); levhaj(b, til); s = lerp(1.14, 1.34, rr); on = .55*sal(t, k-.3, k+1.2); y = lerp(585, 318, rr)+46*bu; hx = 1130
     b.yika(egri([(hx-420, 1200), (hx-330, y+200), (hx, y-60), (hx+360, y+200), (hx+460, 1200)]), rgb('3a2430'), .30, 60)
-    el1 = sm(t, e+1.6, e+3.4); kisi(b, hx, y+nef(t)*1.5, s, -1, 'baba', dict(bak=(lerp(.5, .62, rr), lerp(-.1, .85, rr)), gul=lerp(.3, .75, sm(t, k+1, e+2)), kas=.35*(1-rr), goz=lerp(1.05, .85, rr)*goz_kirp(t, 2, 4.6)), egil=1.1*on*(1-rr)+.25*rr+.9*bu, sag=dict(b=(lerp(lerp(70, 110, on), 215, el1), lerp(500, 455+40*bu, el1)), a=lerp(.2, .30, el1), p='ver' if el1 > .1 else 'dur'), sol=dict(b=(lerp(210, 235, el1), lerp(510, 520+30*bu, el1)), a=.15, p='ver' if el1 > .4 else 'dur'), alt='ayak', golge=None)
+    el1 = sm(t, e+1.6, e+3.4); sar = sm(t, e+6.6, e+8.6); yk_ = sm(t, k+1, e+2); eg = 1.1*on*(1-rr)+.25*rr+1.5*bu
+    kisi(b, hx, y+nef(t)*1.5, s, -1, 'baba', dict(bak=(lerp(.5, 1.0, rr), lerp(-.1, .95, rr)), gul=lerp(lerp(.3, .85, yk_), 1.15, bu), kas=.35*(1-rr)+.15*bu, goz=lerp(lerp(1.05, .85, rr), .70, bu)*goz_kirp(t, 2, 4.6)), egil=eg, sag=None, sol=dict(b=(lerp(210, 235, el1), lerp(510, 520+10*bu, el1)), a=.15, p='ver' if el1 > .4 else 'dur'), alt='ayak', golge=None)
+    def kolc():                                                                            # yakın kol: otururken minderin arkasında, sonra çocuğun sırtında
+        b.save(); b.tasi(hx, y+nef(t)*1.5); b.olc(-s, s); b.tasi(0, -22); O = (-134, 244); BX = lerp(lerp(lerp(70, 110, on), 215, el1), 262, sar); BY = lerp(lerp(500, 455, el1), 372+3*math.sin(t*1.5), sar); D_ = dirsek(O, (BX, BY), 195, 185, 1); B_, ta = yen(b, O, D_, (BX, BY), 128, 66, LAL, DB(), .95, tohum=7, kol_agzi=rgb('d8c49a')); el(b, B_[0]-10*math.cos(ta), B_[1]-10*math.sin(ta), lerp(lerp(.2, .30, el1), .42, sar), 1.02, 'dur' if el1 < .1 or sar > .35 else 'ver', 1, KISI['baba']['ten'], KISI['baba']['golge']); b.restore()
+    if el1 <= 0: kolc()
     mn = dik(-200, lerp(905, 1290, rr), W+200, 1700); b.boya(mn, NAR); b.desen(mn, saz(rgb('d9a25a'), LACIVERT), 0, lerp(905, 1290, rr), 1.7); b.kontur(mn, 6, en=90)     # minder
-    cs = lerp(1.10, .76, yu); cx, cy = lerp(520, 800, yu), lerp(720, 690, yu)+5*abs(math.sin(t*5.5))*(0 < yu < 1)+nef(t, 2); b.save(); b.tasi(cx, cy); b.olc(cs); b.save(); b.tasi(0, 118); b.olc(.66); b.tasi(0, -160); sirt(b, 0, 0, 1., alt='ayak', faz=t*5.5, yur=.9*(0 < yu < 1), bas_yok=True, kol=(lerp(196, 290, bu), lerp(606, 330, bu), 'uzat' if bu > .3 else 'tut', lerp(1.5, -.45, bu)) if bu > 0 else None); b.restore(); sirt_bas(b, -.5-.9*rr+.3*yu); b.restore()
+    cs = lerp(1.10, .76, yu); cx, cy = lerp(520, 800, yu), lerp(720, 690, yu)+5*abs(math.sin(t*5.5))*(0 < yu < 1)+nef(t, 2); b.save(); b.tasi(cx, cy); b.olc(cs); b.save(); b.tasi(0, 118); b.olc(.66); b.tasi(0, -160); sirt(b, 0, 0, 1., alt='ayak', faz=t*5.5, yur=.9*(0 < yu < 1), bas_yok=True, kol=(lerp(196, 268, bu), lerp(606, 420, bu), 'uzat' if bu > .3 else 'tut', lerp(1.5, -.1, bu)) if bu > 0 else None); b.restore(); sirt_bas(b, -.5-.9*rr+.3*yu); b.restore()
+    if el1 > 0: kolc()
     b.restore(); return b, dict(isik=lerp(700, 1150, rr), doy=1.)
 def levhaj(b, til): b.save(); b.tasi(0, til); sakla(b, 'duvarj', _duvarj, 1.05) if til < 60 and 0 else _duvarj(b); b.restore()
 # ---- K: açık perde

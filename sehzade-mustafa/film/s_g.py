@@ -123,6 +123,25 @@ def _disari(b): b.boya(tum(), rgb('c3c0b4'), ton=(0, 0, 0, 640, rgb('efdcb4')));
 def atgolge(b, x, y, s, u):
     """Atın yerdeki gölgesi; u: uzama."""
     k = lerp(.5, 1.9, u); q = lambda p: (x+s*(p[0]-p[1]*k), y+s*(-p[1]*-.16*(.6+.5*u))); P = [(-170, -150), (-166, -226), (-60, -252), (60, -262), (150, -372), (204, -398), (300, -300), (320, -262), (230, -300), (176, -200), (150, -150), (0, -140)]; A = egri([q(p) for p in P]); b.yika(A, rgb('4a3a46'), .42, 5); [b.yika(firca([q((a, 0)), q((a+6, -170))], 20*s, uc=(.8, 1), us=.1), rgb('4a3a46'), .42, 4) for a in (-118, -100, 96, 116)]
+def serce(b, x, y, s, yon, uc, t, bas=0.):
+    """Serçe. uc: 1 uçar, 0 konmuş. bas: başını çevirir."""
+    b.save(); b.tasi(x, y); b.olc(s*yon, s); K1, K2 = rgb('8a6242'), rgb('d9c6a4')
+    if uc < .5: [b.hat(firca([(x_, 12), (x_+2, 26)], 3), SEPYA) for x_ in (-3, 7)]
+    q = egri([(-62, 14, 's'), (-58, 4, 's'), (-22, -8), (4, -18), (22, -10), (22, 6), (6, 18), (-14, 15)]); b.boya(q, K2, ton=(0, -18, 0, 14, K1)); b.kontur(q, 3.4); hx, hy = 22+2*bas, -20; h = daire(hx, hy, 14, 13); b.boya(h, K1); b.boya(daire(hx+3, hy+6, 9, 6), K2); b.kontur(h, 3.2); yb = 1 if bas > -.5 else -1; b.boya(egri([(hx+12*yb, hy-3, 's'), (hx+24*yb, hy+1, 's'), (hx+12*yb, hy+4, 's')]), MUREKKEP); b.boya(daire(hx+5*yb, hy-3, 2.4), MUREKKEP)
+    if uc < .5: w = egri([(10, -10), (-8, -12), (-40, 4, 's'), (-16, 8), (6, 2)]); b.boya(w, kar(K1, MUREKKEP, .25)); b.kontur(w, 2.8)
+    else:
+        v = math.sin(t*44)
+        for d_ in (0, 10): w = egri([(8-d_, -8, 's'), (-8-d_, -34*v-10), (-34-d_, -52*v-4, 's'), (-20-d_, -18*v), (-12-d_, 0, 's')]); b.boya(w, kar(K1, MUREKKEP, .2), .9); b.kontur(w, 2.8)
+    b.restore()
+SK0, SK1 = BK+9.4, RZ0+.05                                                                 # serçe boş eyere konar; rüzgâr kesilince kaçar
+def eyerkusu(b, t):
+    if not SK0-1.1 < t < SK1+1.3: return
+    X, Y = 440, 525
+    if t < SK0: u = ln(t, SK0-1.1, SK0); u = 1-(1-u)**2; serce(b, lerp(-60, X, u), lerp(250, Y, u)-60*math.sin(u*math.pi), 1.05, 1, 1, t)
+    elif t > SK1: u = (t-SK1)/1.1; serce(b, X-520*u*u-60*u, Y-760*u+120*u*u, 1.05, -1, 1, t)
+    else:
+        z = t-SK0; hp = [4.2, 9.3, 9.75, 17.2]; n = sum(z > h for h in hp); dx = [0, 26, 8, -14, 10][n]; px = [0, 0, 26, 8, -14][n]; hu = ln(z, hp[n-1], hp[n-1]+.22) if n else 1.; yn = [1, 1, -1, -1, 1][n]; cv = abs(math.sin(t*9))*(any(0 < t-BK-c < .7 for c in (10.4, 18.6, 25.2))); ba = -1. if (z*.37) % 1 > .62 and z < 20 else 0.
+        serce(b, X+lerp(px, dx, hu), Y-22*math.sin(hu*math.pi)-3*cv, 1.05, yn, 0, t, ba)
 def disari(t, S, k=None):
     k = k or {}; b = Tuval(S); u = ln(t, BK-1, RZ1); rz = ruz(t); rk = k.get('renk', 1-.88*sm(t, RZ1+.4, RZ1+6.5)); b.save(); kamera(b, 960, 560, 1.0); sakla(b, 'disari', _disari, 1.02); sl = rz*(.9*math.sin(t*1.25)+.5*math.sin(t*2.3+1)); q = t-BK
     gk = egri([(1180, 1010), (1290, 880), (1700, 880), (2100-0, 960), (2200, 1060), (1400, 1050)]); b.yika(gk, rgb('4a3a46'), .35, 20); ge = sal(t, BK+12.2, BK+16.8); tt = math.sin(t*38)*.05*ge+.02*rz*math.sin(t*2)       # çadır ipi gerilir
@@ -135,6 +154,7 @@ def disari(t, S, k=None):
         at(b, ax, ay, 1.5, yn, k.get('faz', .0), YAGIZ, MUREKKEP, k.get('yur', 0.), bas=lerp(.25, -.08, sm(t, BK+26.5, BK+28.4)), boyun=bo, goz=goz_kirp(t, 7, 4.6) if not RZ0 < t < RZ1 else 1., kuyruk=ku+.25*sl, kulak=kl, t=t*min(1, .25+rz) if 0 else (t if rz > .99 else RZ0+(t-RZ0)*0 if RZ0+1.6 < t < RZ1 else t), ortu=rgb('b9ab92'), golge=False, soluk=.5*max(0, math.sin(t*1.5))*rz)
         if 'dizgin' in k: k['dizgin'](b)
         elif yn > 0: bx, by = ax+1.5*(300-70*bo), ay-1.5*(318-150*bo); b.hat(firca([(bx, by), ((bx+YK[0])/2+30, max(by+150, 930)), (YK[0]-4, YK[1]-30)], 7, uc=(.9, .9), n=40), NAR)
+        if 'ax' not in k: eyerkusu(b, t)
         if BK+4.6 < t < BK+25: z = t-BK; fx, fy = ax-120+260*math.sin(z*.9)+60*math.sin(z*5.1), ay-470+70*math.sin(z*1.7)+30*math.sin(z*7.3); b.boya(daire(fx, fy, 4.2), MUREKKEP); [b.hat(firca([(fx, fy), (fx+7*s, fy-8-3*math.sin(t*90))], 3), MUREKKEP, .5) for s in (-1, 1)]
     if 'ek' in k: k['ek'](b)
     b.restore(); return b, dict(isik=lerp(300, 120, u), doy=.08+.86*rk, leke=.15)
