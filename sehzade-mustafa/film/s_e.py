@@ -51,6 +51,8 @@ def zehir(t, S):
 def anneop(t, S):
     a, e = s0('E04'), s1('E04'); m = kel('E04', 'Babam')-1.0; b = Tuval(S); op = sm(t, m-.5, m+.2)*(1-sm(t, kel('E04', 'Babam')-.35, kel('E04', 'Babam')+.25)); op2 = sm(t, e+.1, e+.8); op = max(op, op2); ko = sm(t, e+.5, e+1.15); kon = abs(math.sin(t*7.))*(kel('E04', 'Babam')+.1 < t < kel('E04', 'yaparım')+.5); b.save(); kamera(b, 900, 560, lerp(1.04, 1.28, sm(t, a, e+1.5))); sakla(b, 'annep', _annep, 1.1); isik_(b, 1525, 420, 800, rgb('fff0c0'), .3)
     M = (600, lerp(452, 500, op)+nef(t)); gs = .92; X1, Y1_, s1_ = 1130, 440, 1.24; f = lambda X, Y: (-(X-X1)/s1_/gs, ((Y-Y1_)/s1_-128)/gs+150); hx, hy = lerp(800, 786, op), lerp(800, 664, op)
+    yk_ = sm(t, a-.5, a+.4)*(1-sm(t, kel('E04', 'Babam')-.2, kel('E04', 'Babam')+.7)); kd = abs(math.sin(t*8.5))*(kel('E04', 'da')-.3 < t < kel('E04', 'dedi')+.35)                       # dostları: arkasında, eğilmiş
+    for j, (k_d, x, y, s_) in enumerate((('dost2', 40, 470, 1.0), ('dost1', 268, 416, 1.08))): kisi(b, x+34*yk_, y+nef(t, 3+j), s_, 1, k_d, dict(bak=(.95, lerp(.5, .15, yk_)), huz=.8, cat=.2*yk_, gul=-.45, agiz=.3*kd*(j == 1), goz=goz_kirp(t, 5+j)), egil=.2+.7*yk_, sag=dict(b=(lerp(70, 245, yk_*j), lerp(500, 372, yk_*j)), a=-.2*yk_*j, p='ver' if yk_*j > .3 else 'dur'), alt='bagdas', golge=(-30, 26, .38, 24))
     kisi(b, *M, 1.22, 1, 'mus', dict(bak=(lerp(.75, .5, op), lerp(-.1, .9, op)), goz=lerp(1., .1, op)*goz_kirp(t, 4), gul=.35, huz=.25*op, agiz=.25*kon), egil=lerp(.1, 1.75, op), alt='bagdas', golge=(-30, 26, .42, 24))
     kisi(b, X1, Y1_+nef(t, 1), s1_, -1, 'annei', dict(bak=(.6, lerp(.3, .8, op)), cat=.3*(1-op), huz=.6, goz=.9*goz_kirp(t, 3), gul=-.15), egil=.3+.5*ko, sol=dict(b=f(hx, hy), a=-.02, p='uzat'), alt='bagdas', golge=(36, 26, .42, 24))
     fm = lambda X, Y: ((X-M[0])/1.22, (Y-M[1])/1.22-128+150); b.save(); b.tasi(*M); b.olc(1.22); b.tasi(0, 128-150); w = fm(hx-60, hy+64); yen(b, (-134, 244), (-96, 430), w, 128, 66, AK, cintemani(AK, rgb('efe8da')), .95, tohum=7, kol_agzi=rgb('fbf7ee')); el(b, *w, lerp(-.15, -.55, op), 1.02, 'ver', 1, KISI['mus']['ten']); b.restore()
@@ -62,6 +64,7 @@ def tas_(b, x, y, s=1.):
     b.save(); b.tasi(x, y); b.olc(s); b.yika(daire(20, 8, 190, 26), SEPYA, .5, 12)
     for x0, x1, h in ((-150, 150, 64), (-20, 150, 138)): p = egri([(x0, 0, 's'), (x0+6, -h, 's'), (x1, -h-3, 's'), (x1+4, 0, 's')]); b.boya(p, rgb('b9b2a4')); b.yika(egri([(x0, 0), (x0+5, -h), (x0+50, -h), (x0+40, 0)]), SEPYA, .4, 9); q = egri([(x0+4, -h, 's'), (x0+24, -h-24, 's'), (x1-8, -h-26, 's'), (x1, -h-3, 's')]); b.boya(q, rgb('d9d3c4')); b.kontur(p, 5.5, en=70); b.kontur(q, 5, en=70)
     b.restore()
+KISI['dost1'] = dict(KISI['ibr'], renk=CAGLA, burun=7, en=0, yas=.4); GIY['dost1'] = (rgb('5f7a6a'), lambda: lale(HARDAL, KUM, rgb('5f7a6a')), KUM, None, NAR); KISI['dost2'] = dict(KISI['rus'], renk=rgb('7a5a8a'), sakal='kisa', biyik=1.); GIY['dost2'] = (rgb('8a5f48'), None, KUM, None, LACIVERT)
 KISI['torun'] = dict(KISI['musc'], sarikr=rgb('cdbf9f'), renk=CAGLA, burun=-9, kk=.5); GIY['torun'] = (rgb('8fa884'), lambda: nokta(rgb('e6dcb8')), KUM, None, HARDAL)
 def taslar(t, S, son=None):
     """Mustafa binek taşının üstünde bekler. At yaklaşır, ayak direr, başını savurup geri gider. İki kez."""

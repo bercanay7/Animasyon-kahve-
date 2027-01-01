@@ -56,8 +56,8 @@ def elleri(t, S):
     f = lambda X, Y: (-(X-1150)/1.28, (Y-400)/1.28-128+150); hx, hy = 806, 646
     for j in (1, 0):                                                                       # askerler sırayla eğilir
         q = (t-a+.9)/d-j; op = sm(q, .25, .5)*(1-sm(q, .78, .98)); x = lerp(180, 652, sm(q, -.3, .25))-680*sm(q, .95, 1.3)
-        if q > -.4: asker_(b, x, lerp(470, 520, op), 1.2, 1, [rgb('5d6b7a'), rgb('7c5a44')][j % 2], 41+j, yuz=dict(goz=lerp(1, .15, op), gul=.1), bak=(.6, .8), egil=lerp(.2, 1.7, op), golge=(-30, 26, .42, 24))
-    kisi(b, 1150, 400+nef(t, 1), 1.28, -1, 'mus', dict(bak=(lerp(.5, .6, 1), lerp(.8, -.1, sm(t, kel('D03', 'onunkiydi')-.3, e+.4))), goz=goz_kirp(t, 2), gul=.05, huz=.4), egil=.3, sol=dict(b=f(hx, hy), a=-.02, p='uzat'), sag=dict(b=(90, 500), a=.1), golge=(36, 26, .42, 24)); kar_yag(b, t, 60, 5, 70, 6.); b.restore(); return b, dict(isik=700, doy=.34)
+        if q > -.4: asker_(b, x, lerp(470, 520, op), 1.2, 1, [rgb('5d6b7a'), rgb('7c5a44')][j % 2], 41+j, yuz=dict(goz=lerp(1, .15, op), gul=.1), bak=(.6, .8), egil=lerp(.2, 1.7, op), alt='ayak', golge=(-30, 26, .42, 24))
+    kisi(b, 1150, 400+nef(t, 1), 1.28, -1, 'mus', dict(bak=(lerp(.5, .6, 1), lerp(.8, -.1, sm(t, kel('D03', 'onunkiydi')-.3, e+.4))), goz=goz_kirp(t, 2), gul=.05, huz=.4), egil=.3, sol=dict(b=f(hx, hy), a=-.02, p='uzat'), sag=dict(b=(90, 500), a=.1), alt='ayak', golge=(36, 26, .42, 24)); kar_yag(b, t, 60, 5, 70, 6.); b.restore(); return b, dict(isik=700, doy=.34)
 # ---- D04: birer altın
 def _tas(b): b.boya(tum(), rgb('8a919a')); d = dik(-100, -100, W+100, H+100); b.yika(d, MUREKKEP, .35, 0); r = rg(5); [b.tel(egri([(x, y, 's'), (x+176, y-5, 's'), (x+180, y+92, 's'), (x-3, y+96, 's')]), MUREKKEP, 4, .4) for y in range(-60, 1200, 104) for x in range(-100+(y//104 % 2)*90, 2050, 184)]
 def kazan(b, x, y, s, t):

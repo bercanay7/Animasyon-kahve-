@@ -103,7 +103,7 @@ def _sokak(b):
     q = dik(-100, 900, W+100, H+100); b.boya(q, rgb('b9a67e')); b.kontur(q, 5, en=90); es = dik(1040, 884, 1600, 926, 5); b.boya(es, rgb('c9bda4')); b.kontur(es, 5, en=70)
 def kira(t, S):
     a, e = s0('I01')-1., s1('I01'); k = kel('I01', 'Evinin'); b = Tuval(S); b.save(); kamera(b, 900, 540, 1.0+.06*sm(t, a, e+1)); sakla(b, 'sokak', _sokak, 1.1); g = sm(t, k-.4, k+.3); tr = sm(t, k+.5, k+1.1)
-    kisi(b, 700, 470+nef(t), 1.3, 1, 'annei', dict(bak=(.7, lerp(.2, .7, g)), huz=.9, gul=-.4, goz=goz_kirp(t, 3)), egil=.5, sag=dict(b=(lerp(60, 270, g), lerp(500, 236, g)), a=-.1, p='tut'), golge=(-40, 28, .4, 28)); cx, cy = 700+1.3*352-98, 470+1.3*256+6
+    kisi(b, 700, 470+nef(t), 1.3, 1, 'annei', dict(bak=(.7, lerp(.2, .7, g)), huz=.9, gul=-.4, goz=goz_kirp(t, 3)), egil=.5, sag=dict(b=(lerp(60, 270, g), lerp(500, 236, g)), a=-.1, p='tut'), alt='ayak', golge=(-40, 28, .4, 28)); cx, cy = 700+1.3*352-98, 470+1.3*256+6
     if g > .2: p = egri([(cx-34, cy-26), (cx+30, cy-30), (cx+44, cy+40+30*tr), (cx+22, cy+96+20*tr), (cx-30, cy+92+24*tr), (cx-48, cy+36)]) ; b.boya(p, rgb('6a5a50')); b.kontur(p, 4.5); kivrim(b, [(cx-26, cy-6), (cx+2, cy+4), (cx+32, cy-8)], 5); [kivrim(b, [(cx-20+16*i, cy+10), (cx-22+18*i, cy+80)], 3) for i in range(3)]; (b.boya(egri([(cx-22, cy+94), (cx+18, cy+96), (cx+26, cy+132+14*tr), (cx-24, cy+134+14*tr)]), rgb('cbbfa8'), tr), b.kontur(egri([(cx-22, cy+94), (cx+18, cy+96), (cx+26, cy+132+14*tr), (cx-24, cy+134+14*tr)]), 3.4)) if tr > .3 else None
     yatay(b, lerp(2300, 1330, sm(t, k-.9, k-.1)), 830+6*math.sin(t*2), 1.7, -1, rgb('5d5346'), None, KUM, KISI['gor']['ten'], 'ver'); b.restore(); return b, dict(isik=500, doy=.08)
 # ---- I02-I03: iki kâğıt, bir söz
@@ -114,11 +114,11 @@ def oglum(t, S):
     a = s0('I02')-.9; o1, o2 = kel('I02', 'Merhum'), kel('I02', 'oğlum'); g, e = s0('I03'), s0('I04')-.8; m3 = kel('I03', 'Merhum'); b = Tuval(S); ay = sm(t, g-1.0, g+.2); bi = sm(t, m3+.3, m3+2.0); b.save(); kamera(b, 960, 540, lerp(1.0, 1.14, bi)); sakla(b, 'masai', _masai, 1.25); X = lerp(960, 1400, ay)-58*bi; XL = lerp(-500, 520, ay)+58*bi; gel = sm(t, a-.2, a+1.); yy = lerp(1160, 0, gel); BY = 76; u = ln(t, a+.8, o1-.1); so = 1-sm(bi, .0, .7)
     if ay > 0: kagit(b, XL, 540, 800, 940, -.02, rgb('f4e6c8'), altin_=True); [yaziz(b, XL-310, XL+310-(80 if i == 0 else 0), 200+90*i, 24, 310+i, 1., rgb('5a4a3c'), .6) for i in (0, 1, 2, 6, 7)]
     kagit(b, X, 540+yy, 800, 940, .02, rgb('e9dcc0'), altin_=False); [yaziz(b, X-310, X+310-(80 if i == 0 else 0), 200+90*i+yy, 24, 320+i, min(1, max(0, u*5-j)), rgb('5a4a3c'), .6) for j, i in enumerate((0, 1, 2, 6, 7)) if u*5 > j]; w_ = gen('oğlum', BY)
-    def satir(xo, on, v1, v2, son=None, vs=0.):                                            # "on" + oğlum; oğlum ayrı çizilir ki yerinden kalkabilsin
+    def satir(xo, on, v1, v2, son=None, vs=0., so2=1.):                                            # "on" + oğlum; oğlum ayrı çizilir ki yerinden kalkabilsin
         wo = gen(on+' ', BY); x0 = xo-(wo+w_)/2; (yazi(b, on, x0, 560, BY, v1, so, orta=False, renk_=MUREKKEP) if v1 > 0 and so > .01 else None); (yazi(b, son, xo, 654, BY*.72, vs, so, renk_=MUREKKEP) if son and vs > 0 and so > .01 else None); xs, hh = lerp(x0+wo, 960-w_*.85, bi), lerp(560, 575, bi)
-        if v2 > 0: b.save(); b.tasi(xs, hh); b.olc(lerp(1., 1.7, bi)); yazi(b, 'oğlum', 0, 0, BY, v2, 1., orta=False, renk_=NAR); b.restore()
+        if v2 > 0 and so2 > .01: b.save(); b.tasi(xs, hh); b.olc(lerp(1., 1.7, bi)); yazi(b, 'oğlum', 0, 0, BY, v2, so2, orta=False, renk_=NAR); b.restore()
     if t > o1: satir(X, 'Merhum', ln(t, o1, o1+.7), ln(t, o2-.05, o2+.6), 'Sultan Mustafa', ln(t, o2+.5, o2+1.5))
-    if ay > .5: satir(XL, 'Gözümün nuru,', sm(ay, .5, .9), sm(ay, .5, .9))
+    if ay > .5: satir(XL, 'Gözümün nuru,', sm(ay, .5, .9), sm(ay, .5, .9), so2=1-sm(bi, .40, .66))
     isik_(b, 960, 545, 620, rgb('ffe7b0'), .35*bi); b.restore(); return b, dict(isik=960, doy=lerp(.48, .85, bi))
 # ---- I04: avlu, yirmi yedi yıl
 MV = [(rgb('c3cfd6'), rgb('ece2c8'), rgb('a9b48c')), (rgb('b4cdd2'), rgb('f2e6c0'), rgb('8f9f74')), (rgb('cdbfa9'), rgb('ecd8b4'), rgb('b99a66')), (rgb('bcc2c9'), rgb('e4e4df'), rgb('dedcd3'))]
