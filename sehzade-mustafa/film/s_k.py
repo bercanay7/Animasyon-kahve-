@@ -54,10 +54,13 @@ def kanca4(t, S):
 # ---- A23-A24: aynı sırt, önünde kırmızı perde. Omzunun üstünden geçip kumaşa varırız
 PZ, PC = 3.3, (960, 200)                                                                  # kaşıklar planının ilk kadrajı da bu
 def perdek(b, t, sl, c=LAL, D=None, a=1.): (b.kat(a) if a < 1 else None); perde(b, 640, 1280, -140, 430, c, D or cintemani(LAL), sl, 0, 7, t, w=5); (b.restore() if a < 1 else None)
-def kanca5(t, S):
-    a = s0('A23')-.3; g = kel('A23', 'gitti'); n = s0('A24'); u = ln(t, g-.1, PS-.1); u = u*u*(3-2*u); z = 1.42*(PZ/1.42)**u; b = Tuval(S); b.boya(tum(), rgb('3a1418')); b.save(); kamera(b, PC[0], lerp(222, PC[1], u), z); sl = 1.7*(.10+.85*sm(t, n-.2, PS)*.999)
+def perdeonu(b, t, u, sl):
+    """Kapalı kırmızı perde. u 0: önünde durduğumuz yer, 1: kumaş ekranı doldurur."""
+    z = 1.42*(PZ/1.42)**u; b.boya(tum(), rgb('3a1418')); b.save(); kamera(b, PC[0], lerp(222, PC[1], u), z)
     for k in (-1, 1): b.save(); b.tasi(620*k, 0); perdek(b, t+1.3*k, sl*.7); b.restore()
     b.boya(dik(-400, 428, 2400, 900), NAR); b.desen(dik(-400, 428, 2400, 900), saz(rgb('d9a25a'), LACIVERT), 0, 430, 1.1); b.yika(dik(-400, 420, 2400, 470), MUREKKEP, .6, 10); perdek(b, t, sl); b.restore()
     b.yika(dik(-100, -100, W+100, H+100), rgb('1a0c12'), .22*(1-u)); isik_(b, 960, 420, 900, rgb('ffdf9c'), .30*(1-.7*u))
+def kanca5(t, S):
+    a = s0('A23')-.3; g = kel('A23', 'gitti'); n = s0('A24'); u = ln(t, g-.1, PS-.1); u = u*u*(3-2*u); b = Tuval(S); perdeonu(b, t, u, 1.7*(.10+.85*sm(t, n-.2, PS)*.999))
     yr = sm(t, g-.2, g+.2); q = sm(t, g+.15, PS-.55); x0, y0, s_ = ORTA; arkadan(b, t, x0+1420*q**1.25, y0+60*yr*(1-q)+190*q, s_*(1+1.05*q), yr); return b, dict(isik=lerp(960, 500, u), doy=1.)
 PLAN = [('kanca1', 0., kanca1, None), ('kanca2', s0('A21')-.55, kanca2, None), ('kanca3', kel('A21', 'kesesine')-.25, kanca3, None), ('kanca4', s0('A22')-.35, kanca4, None), ('kanca5', s0('A23')-.3, kanca5, dict(sure=.75, x=960, y=1120, c=rgb('5a1518')))]

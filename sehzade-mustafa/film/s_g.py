@@ -148,7 +148,7 @@ def eyerkusu(b, t):
         z = t-SK0; hp = [2.9, 6.6, 7.05]; n = sum(z > h for h in hp); dx = [0, 26, 8, -14][n]; px = [0, 0, 26, 8][n]; hu = ln(z, hp[n-1], hp[n-1]+.22) if n else 1.; yn = [1, 1, -1, -1][n]; cv = abs(math.sin(t*9))*(any(0 < t-bq(c) < .7 for c in (10.4, 16.2, 21.2))); ba = -1. if (z*.37) % 1 > .62 and z < 14 else 0.
         serce(b, X+lerp(px, dx, hu), Y-22*math.sin(hu*math.pi)-3*cv, 1.05, yn, 0, t, ba)
 def disari(t, S, k=None):
-    k = k or {}; b = Tuval(S); u = ln(t, BK-1, RZ1); rz = ruz(t); rk = k.get('renk', 1-.88*sm(t, RZ1+.4, RZ1+6.5)); b.save(); kamera(b, 960, 560, 1.0); sakla(b, 'disari', _disari, 1.02); sl = rz*(.9*math.sin(t*1.25)+.5*math.sin(t*2.3+1)); q = t-BK
+    k = k or {}; b = Tuval(S); u = ln(t, BK-1, RZ1); rz = ruz(t); rk = k.get('renk', 1-.93*sm(t, RZ1+.2, RZ1+3.2)); b.save(); kamera(b, 960, 560, 1.0); sakla(b, 'disari', _disari, 1.02); sl = rz*(.9*math.sin(t*1.25)+.5*math.sin(t*2.3+1)); q = t-BK
     gk = egri([(1180, 1010), (1290, 880), (1700, 880), (2100-0, 960), (2200, 1060), (1400, 1050)]); b.yika(gk, rgb('4a3a46'), .35, 20); ge = sal(t, bq(12.2), bq(16.8)); tt = math.sin(t*38)*.05*ge+.02*rz*math.sin(t*2)       # çadır ipi gerilir
     cadir(b, 1400, 960, 2.55, LAL, cintemani(LAL), k.get('ac', 0.), 0., buyuk=False, sal=sl, ic=rgb('4a2024')); K = (958+0, 372); YK = (700, 1000)
     for (x0, y0), (x1, y1), g in (((980, 690), YK, ge), ((1826, 690), (2030, 1000), 0)): m = ((x0+x1)/2, (y0+y1)/2+lerp(30+6*sl, -2, g)+60*tt); b.hat(firca([(x0, y0), m, (x1, y1)], 7, uc=(.9, .9), us=.1, n=40), SEPYA)

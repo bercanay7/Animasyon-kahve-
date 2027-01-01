@@ -82,9 +82,9 @@ def sirt(b, x, y, s=1., c=AK, sarik_=AK, tepe=AK, alt='ayak', faz=0., yur=0., ko
     ku = kar(c, SEPYA, .12) if ak else ZUMRUT; kq = egri([(-206, 440), (0, 458), (206, 440), (204, 492), (0, 512), (-204, 492)]); kumas(b, kq, rgb('f0e9da') if ak else ku, None, w=3.8); [kivrim(b, [(-195, 452+12*i), (0, 470+12*i), (195, 452+12*i)], 2.4, a=.6) for i in range(3)]
     bn = egri([(-46, 40), (46, 40), (48, 130), (60, 160), (0, 178), (-60, 160), (-48, 130)]); b.boya(bn, T); b.yika(bn, rgb('cf9468'), .5, 6); b.kontur(bn, 3.8*L); ya = egri([(-64, 138), (0, 160), (64, 138), (72, 166), (0, 196), (-72, 166)]); kumas(b, ya, c, None, w=3.8)
     (sirt_bas(b, egil, sarik_, tepe, T) if not bas_yok else None); b.restore()
-def sirt_bas(b, egil=0., sarik_=AK, tepe=AK, T=None):
+def sirt_bas(b, egil=0., sarik_=AK, tepe=AK, T=None, sac=None):
     L = _L(b); T = T or KISI['mus']['ten']
-    b.save(); b.don(egil*.1); q = egri([(-74, -60), (74, -60), (72, 30), (40, 92), (0, 104), (-40, 92), (-72, 30)]); b.boya(q, KISI['mus']['sac']); b.kontur(q, 3.6*L); [ (b.boya(q_, T), b.kontur(q_, 3.2*L)) for q_ in (egri([(i*72, -18), (i*90, -24), (i*88, 10), (i*72, 22)]) for i in (-1, 1))]
+    b.save(); b.don(egil*.1); q = egri([(-74, -60), (74, -60), (72, 30), (40, 92), (0, 104), (-40, 92), (-72, 30)]); b.boya(q, sac or KISI['mus']['sac']); b.kontur(q, 3.6*L); [ (b.boya(q_, T), b.kontur(q_, 3.2*L)) for q_ in (egri([(i*72, -18), (i*90, -24), (i*88, 10), (i*72, 22)]) for i in (-1, 1))]
     _sarik_arka(b, L, sarik_, tepe); b.restore()
 def _sarik_arka(b, L, c, tepe):
     ak = sum(c) > 735; t = egri([(-40, -222), (-34, -286), (0, -296), (34, -286), (40, -222)]); kumas(b, t, tepe, None, w=4.); p = egri([(-136, -128), (-128, -196), (-70, -238), (0, -248), (70, -238), (128, -196), (136, -128), (96, -72), (0, -52), (-96, -72)]); kumas(b, p, c, None, w=4.6, golge=.5); b.save(); b.kirp(p)
