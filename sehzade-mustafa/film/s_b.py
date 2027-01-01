@@ -104,7 +104,7 @@ def ucan(t, S):
     o2 = kel('B09', 'Oradan'); o3 = kel('B09', 'Olmaz'); v1 = sm(t, a-.2, ol-.15); v2 = sm(t, o2-.35, o3-.1); ge = 1+.9*w
     for P, v, q0 in ((Y1, v1, ol), (Y2, v2, o3)):                                            # kapıdan döner: mektup eşiğe düşer, çizgisi solar
         dr = sm(t, q0, q0+1.2); dz = ln(t, q0+.05, q0+.55)**2; so = 1-sm(t, q0+.7, q0+2.4); kay_ = 1-sm(t, q0+2.0, q0+3.2)
-        if v > .01 and kay_ > .01: p, u = kivil(P, v, t, 15*ge, kal=8.5*ge, dus=1.6*dr, n=170 if P is Y1 else 260); b.hat(p, MUREKKEP, .92*so); b.save(); b.kat(kay_); zarf(b, u[0]-26*dz*ge, u[1]+(26*dz-9*math.sin(math.pi*ln(t, q0+.55, q0+.85)))*ge, lerp(.16*math.sin(t*2.3), -.14, dz), 1.05*ge); b.restore()
+        if v > .01 and kay_ > .01: p, u = kivil(P, v, t, 15*ge, kal=8.5*ge, dus=1.6*dr, n=170 if P is Y1 else 260); b.hat(p, MUREKKEP, .92*so); b.save(); b.kat(kay_); zarf(b, u[0]-26*dz*ge, u[1]+((26 if P is Y1 else -16)*dz-9*math.sin(math.pi*ln(t, q0+.55, q0+.85)))*ge, lerp(.16*math.sin(t*2.3), -.14, dz), 1.05*ge); b.restore()
     [ (lambda d: b.yika(daire(498, 770, 70+150*d, 40+90*d), MUREKKEP, .5*(1-d), 16))(ln(t, q, q+.8)) for q in (ol-.1, o3) if q < t < q+.8]
     b.restore(); return b, dict(isik=900, doy=lerp(.9, .68, sm(t, a, o3)))
 # ---- B10: gölgesi dokuz yaşında

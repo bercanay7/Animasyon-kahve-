@@ -47,3 +47,15 @@
 - Bekleyen at 46 saniyeden 37'ye indi. Çadırdan gelen maden sesi kaldırıldı; yalnız atın koşumu duyulur, hiçbir ses içeriyi anlatmaz.
 - Yoksula selam cümlesi çıktı (görüntüde karşılığı yoktu). H08: "Babası o sayfaya gelince durdu mu, bilmiyoruz."
 - Ses: entrika yayları kısıldı ya da neye verildi; kapanış ezgisi ağırlaştı; tek mızrap vuruşlarının üçte biri çıktı.
+
+## Beşinci sürümde değişenler (Neon'un kaba4 okuması, karede doğrulananlar)
+- Mehmed artık B10'da tanışıyor: babası mektup yazarken yanında, elinde kaşık. Gölgedeki çocuk onun kaşığından doğuyor. Sonra E08 ve H05.
+- Yeni aile pencerede değil sofrada görünür; Mustafa pencerenin dışındaki küçük atlı. "Sofradaki yer" filmin derdi, pencere onu söylemiyordu.
+- Sarılma baştan kuruldu: baba eğilir, yanağı çocuğun sarığında, iki kol çocuğu sarar. Kucak okunmuyorsa filmin sonu çalışmaz.
+- "Dostları da gitme dedi": dostlar karede yoktu, geldiler.
+- Kesik büst kalmadı: belden aşağısı kadraja giren her figür bağdaş kurar ya da ayakta çizilir.
+- Geri çevrilen mektup geri uçmuyor, kapının eşiğine düşüyor; bumerang gibi duruyordu.
+- Çadır bölümünde gümbürtü ve gıcırtı kalmadı; dış göz bunları içeride boğuşma sandı. Kalan: rüzgâr, kuş, sinek, atın soluğu, koşum.
+- Yaylı ses global olarak yumuşatıldı (tizi kesildi), kalem sesi yarıya indi, fısıltı çıktı. İbrahim'in yeri silinince, "Defter söylemiyor"dan sonra, yaşlı padişah sofrada yalnızken ve son soruda müzik susar.
+- D06'da paşanın adı çıktı (bir daha geçmiyor), D10'da "yine bir şehzade" yerine "babası Selim'i de böyle sevmişti".
+- Yüz ifadeleri küçük ekranda ancak ölçeğin 1'in üstündeki değerlerinde okunuyor; çocuk ve yaşlı yüzlerde çekinme.
