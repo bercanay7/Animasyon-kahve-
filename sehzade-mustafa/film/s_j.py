@@ -3,18 +3,11 @@ from ortak import *
 from s_a import zemin, PRC, latin, ok_, yatay, perde_sal, _masa, KISI, GIY, DB
 from s_g import perdeg, PRG
 from kisi import dirsek
-# ---- J01-J02: kapalı perde, önünde kimse yok
-def bosperde(t, S):
-    a, e = s0('J01')-1., s0('J03')-.9; h2 = kel('J01', 'Dostları'); b = Tuval(S); b.boya(tum(), MUREKKEP); z = lerp(.58, .98, sm(t, s0('J02')-.5, e)); b.save(); kamera(b, 960, 1010, z, 960, 1010); perdeg(b, 3, 0, t, .05+.03*math.sin(t*.7)); b.boya(dik(-900, 930, W+900, H+900), NAR); b.kontur(dik(-62, -66, W+62, 932), 9, en=80); b.save(); b.tasi(1380, 985); b.don(-1.07); ok_(b, 0, 0, 1.5, kagit_=1.); b.restore(); b.restore()
-    v = sm(t, s0('J01')-.5, s0('J01')+.4)*(1-sm(t, s1('J01')+.5, s1('J01')+2.)); w = sm(t, h2-.5, h2+.3)*(1-sm(t, s1('J01')+.7, s1('J01')+2.2))
-    if v > 0: yatay(b, lerp(-340, 560, v), 700+120*(1-v)+5*math.sin(t*1.3), 1.75, 1, MOR, karanfil(HARDAL, CAGLA), KUM, KISI['annei']['ten'], 'dur', a=.25)
-    if w > 0: [yatay(b, lerp(2260, x, w), y+60*(1-w)+5*math.sin(t*1.5+y), 1.7, -1, c, None, KUM, KISI['asker']['ten'], 'dur', a=.22, tohum=j) for j, (x, y, c) in enumerate(((1420, 640, rgb('6d7f8f')), (1480, 840, rgb('6b7a52'))))]
-    return b, dict(isik=960, doy=.07)
 # ---- J03: raporun başındaki satır
 from s_b import levha, kivil, zarf
 def _sayfa(b): b.save(); b.tasi(0, 420); _masa(b); b.restore(); _masa(b); kagit(b, 900, 600, 1180, 1500, -.018, rgb('efe2c6'), altin_=False); [latin(b, 430, 1370-60*(j % 3 == 2), 640+84*j, 30, 41+j, 1.) for j in range(6)]
 def satirb(t, S):
-    a, k1, k2, e = s0('J03')-1., kel('J03', 'Elçinin'), kel('J03', 'Kaşıklar'), s1('J03'); b = Tuval(S); u = sm(t, k1-.4, k2+.6); b.save(); kamera(b, lerp(960, 900, u), lerp(700, 420, u), lerp(1.0, 1.34, u)); levha(b, 'sayfa', _sayfa, 2100, 1500, -90, -90, 1.4); g = ln(t, k2-.4, e+.1); uc = None
+    a, k1, k2, e = s0('J03')-1., kel('J03', 'O sofrayı'), kel('J03', 'Onu'), s1('J03'); b = Tuval(S); u = sm(t, k1-.4, k2+.6); b.save(); kamera(b, lerp(960, 900, u), lerp(700, 420, u), lerp(1.0, 1.34, u)); levha(b, 'sayfa', _sayfa, 2100, 1500, -90, -90, 1.4); g = ln(t, k2-.4, e+.1); uc = None
     for j in range(2): v = min(1, max(0, g*2-j)); uc = latin(b, 430, 1370-240*j, 330+92*j, 32, 61+j, v, NAR) if v > 0 else uc
     isik_(b, 900, 380, 560, rgb('ffe7b0'), .30*sm(t, k2-.5, e)); b.restore(); return b, dict(isik=lerp(300, 1300, g), doy=lerp(.10, .95, sm(t, k2-.6, e+.2)))
 # ---- J04: bir dakika öncesi; kaşıklar gelmemiş
@@ -82,4 +75,4 @@ def sonkart(t, S):
     for x, y, r in ((690, 930, .10), (905, 972, -.05), (1120, 928, .06)): b.yika(firca([(x-60, y+14), (x+150, y+24)], 20, uc=(.5, .3)), rgb('0c0c16'), .6, 7); kasik(b, x, y, r, 1.05)
     v = sm(t, a+.9, s0('K02')+2.2); P = [(-120, 300), (240, 470), (560, 400), (900, 560), (1240, 620), (1440, 860)]; yum = 1-sm(t, s0('K02')+2.6, s0('K02')+5.); p, u = kivil(P, max(.02, v), t*.6, 9, kal=5.5, n=170); b.hat(p, rgb('d8b262'), .75*yum); zarf(b, u[0], u[1]+10*math.sin(math.pi*v), lerp(.5, .06, sm(v, .6, 1.))+.05*math.sin(t*2.)*(1-v), 1.35); b.restore(); return b, dict(isik=960, doy=1.)
 k_ = kel
-PLAN = [('bosperde', s0('J01')-1., bosperde, dict(sure=1.2, erit=1, x=960, y=540)), ('satirb', s0('J03')-.9, satirb, dict(sure=1.2, x=960, y=900)), ('girdi', s0('J04')-2.2, girdi, dict(sure=1.6, x=900, y=380)), ('kalkti', s0('J05')-.5, kalkti, None), ('acikperde', s0('K01')-2.2, acikperde, dict(sure=1.2, erit=1, x=960, y=540)), ('sonkart', s0('K02')-1.9, sonkart, dict(sure=1.8, erit=1, x=960, y=540))]
+PLAN = [('satirb', s0('J03')-.9, satirb, dict(sure=1.2, x=960, y=900)), ('girdi', s0('J04')-2.2, girdi, dict(sure=1.6, x=900, y=380)), ('kalkti', s0('J05')-.5, kalkti, None), ('acikperde', s0('K01')-2.2, acikperde, dict(sure=1.2, erit=1, x=960, y=540)), ('sonkart', s0('K02')-1.9, sonkart, dict(sure=1.8, erit=1, x=960, y=540))]

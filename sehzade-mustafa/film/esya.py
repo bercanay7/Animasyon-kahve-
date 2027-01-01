@@ -28,11 +28,11 @@ def notk(b, x, y, w=900, h=560, a=0., u=1., g=1., delik=True, ac=1., yz=1.):
     """Okun ucundaki kâğıt. u: satırlar; g: 'gitme' belirir; ac: dikey açılma (rulo). Filmin başında, ok gecesinde ve babanın elinde aynı kâğıt."""
     b.save(); b.tasi(x, y); b.don(a); L = _L(b); hh = h*ac; p = egri([(-w/2, -h/2, 's'), (-w*.2, -h/2-5), (w*.25, -h/2+3), (w/2, -h/2, 's'), (w/2+5, -h/2+hh*.5), (w/2-2, -h/2+hh, 's'), (w*.1, -h/2+hh+4), (-w/2+2, -h/2+hh, 's'), (-w/2-5, -h/2+hh*.5)])
     b.save(); b.tasi(16, 22); b.yika(p, SEPYA, .6, 16); b.restore(); b.boya(p, rgb('f6e9cc'), ton=(-w/2, -h/2, w/2, h/2, rgb('ead7ae'))); b.save(); b.kirp(p); b.yika(dik(-w/2, -h/2+hh-46, w/2, -h/2+hh+20), SEPYA, .30*(ac < .98), 16)
-    R = [(0, 0), (1, .0), (3, .0), (4, .12)]; st = h/5.6
-    for i, (j, k) in enumerate(R): v = min(1., max(0., u*4-i)); (yaziz(b, -w*.40+w*k, w*.40-(w*.12 if j == 0 else 0), -h/2+st*(j+.92), h*.045, 141+i, v, MUREKKEP, .85*yz) if v > 0 else None)
+    R = [(-.12, 0), (.72, .0), (3.34, .0), (4.16, .12)]; st = h/5.6
+    for i, (j, k) in enumerate(R): v = min(1., max(0., u*4-i)); (yaziz(b, -w*.40+w*k, w*.40-(w*.12 if i == 0 else 0), -h/2+st*(j+.92), h*.045, 141+i, v, MUREKKEP, .85*yz) if v > 0 else None)
     b.restore(); b.kontur(p, 4.6*L, SEPYA, en=90)
     if delik: q = egri([(w*.36, -h*.41), (w*.385, -h*.45), (w*.41, -h*.40), (w*.395, -h*.345), (w*.37, -h*.36)]); b.boya(q, rgb('3a2a22')); b.kontur(q, 3*L, en=20)
-    if g > 0: by = h*.335; b.save(); b.kirp(p); b.yika(daire(0, -h/2+st*2.72, w*.27, h*.10), NOTC, .16*g, 26); yazi(b, 'gitme', 0, -h/2+st*2.98, by, g, 1., renk_=NOTC, ara=by*.02); b.restore()
+    if g > 0: by = h*.335; b.save(); b.kirp(p); b.yika(daire(0, -h/2+st*3.0, w*.27, h*.10), NOTC, .16*g, 26); yazi(b, 'gitme', 0, -h/2+st*3.26, by, g, 1., renk_=NOTC, ara=by*.02); b.restore()
     b.restore()
 def kese_(b, x, y, s=1., ag=0., ic=0., sal_=0., c=rgb('7a4a3a')):
     """Kuşağa asılı kese; (x,y) ağzının ortası. ag: ağzı açık; ic: içinden görünen kâğıt."""
