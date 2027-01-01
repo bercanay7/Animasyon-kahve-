@@ -1,9 +1,9 @@
-# Dostoyevski: geriye bakış (31 Aralık 2026, film bitene kadar eklenir)
+# Dostoyevski: geriye bakış (31 Aralık 2026; kullanıcının sözü 1 Ocak 2027, en sonda)
 
 > Filmin oyununu açık eder.
 
 ## Ne işe yaradı
-- **Zweig derinliği bir olaydan değil, bir sabahtan geldi.** Bir ömrü anlatmak yerine beş dakika, yaşandığı uzunlukta. İzleyici bilgiyi değil süreyi hissediyor.
+- **Bir ömrü anlatmak yerine beş dakika, yaşandığı uzunlukta.** İzleyici bilgiyi değil süreyi hissediyor. (Bunun Zweig derinliği de getirdiğini sanmıştık; getirmedi, aşağıda.)
 - **Oyun sözün altında saklı durdu.** Son elli saniyede söz yok, beş küçük şey var; sonra sözün hiç değinmediği yerlerde yeniden geçiyorlar. Kör okur da dış izleyici de sonu kendi cümlesiyle doğru anlattı.
 - **Film saati tek dosya.** Bütün planlar sözcüklere bağlıydı; gerçek ses gelince 122 planın hiçbiri elle taşınmadı.
 - **Üç yüz saniye bağlı, gerisi serbest.** Beş dakikanın içindeki sözler T0'a göre sabit, dışındakiler sesin boyuna göre akıyor.
@@ -35,3 +35,12 @@
 - **Teslim kopyası, dış izleyicinin son okumasından önce kodlanmaz.** Bir kez boşuna başlatıldı.
 - **Kapaklar 1280×720 teslim edilir;** 1920 boyunda çizilince teslim denetiminden kalıyor (`kapak.py` ölçek .6667).
 - **Donuk plan denetimi 60 karelik filmde her ağır planı donuk sanıyor** (51 aralık). 12 kareye indirilmiş kopyada ikiye düştü, ikisi de bilerek duran an.
+
+## Kullanıcı izledi: "Truva'dan bile iyiydi", ama karakterle bağ kuramadı (1 Ocak 2027)
+Sözü: "Videoyu çok beğendim … Yapmaya çalıştığımız şey yapabildik mi, ondan pek emin değilim … özellikle filmin ortasındaki o sessizlik, kar tanesinin düşmesi, kuşun cıvıldaması, ekranın değişmesi; orada beni aldın, götürdün, getirdin. Karakterle bağ kurma olayını şahsen çok deneyimleyemedim … bu Truva'dan bile iyiydi. Özellikle müzikleri, ses kullanımı."
+- **Tutan:** sözsüz elli saniye ve ses. O bölümde anlatıcı da müzik de susuyor, her küçük şeyin kendi sesi ve tek notası var. İzleyiciye boşluk bırakınca film onun başından geçti.
+- **Tutmayan:** bağ. Aşağıdakiler bizim tahminimiz, tek izleyicinin sözünden çıkıyor:
+  - **İzleyiciyi onun yerine koyduk, karşısına değil.** Beş dakikayı izleyici kendi yaşıyor ("sen bak", "senin dakikan"); orada tanışılan kişi Dostoyevski değil, izleyicinin kendisi. Oyunu güçlü yapan şey bağı zayıflattı.
+  - **O sabah hiçbir şeye karar vermiyor.** Getiriliyor, okunuyor, bağışlanıyor. Musa bir şey istiyor ve karşısında biri duruyordu, kullanıcı taraf tuttu. Bu filmde tutulacak taraf yoktu.
+  - **Asıl çelişkisini özetledik.** Her dakikayı yüzyıl yapacağına yemin eden adamın rulet masasında hepsini harcaması Zweig'ın bölüm yapacağı yerdi; bizde iki cümle, "Rulet masasında kaybetti. Kavgada, borçta, hastalıkta kaybetti."
+- **Ölçü hatası:** Neon ve Carbon her izlemede "iki kişiyle bağ kurdum" yazdı, biz de tuttu saydık. Dış izleyici öykünün anlaşıldığını ölçüyor, bağı ölçmüyor.

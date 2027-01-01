@@ -12,7 +12,7 @@ Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise res
 
 ## Şu an
 - **Ondan önceki: Ankara Savaşı 1402 ve sonrası** (30 Aralık, `main`; `ankara/`). Kullanıcı izledi, beğendi: Truva'dan sonra ikinci. Eksik bulduğu tek şey Zweig'daki karakter derinliği (`kanal/DERSLER.md` "Dışarıdan bir göz"). Annesi henüz izlemedi, hatırlatılmaz. Ses çekimleri ve ana görüntü bu merkezin ortamında. 
-- **Son biten film: Dostoyevski, 22 Aralık 1849 sabahı** (31 Aralık, `main`; `dostoyevski/`). Kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi; spoiler verilmez. Zweig'daki karakter derinliği isteği bu filmde sınanıyor. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu kullanıcıyla konuşulacak.
+- **Son biten film: Dostoyevski, 22 Aralık 1849 sabahı** (31 Aralık, `main`; `dostoyevski/`). Kullanıcı izledi (1 Ocak): "Truva'dan bile iyiydi"; en çok ortadaki sessizliği, müziği ve sesi sevdi. Karakterle bağ gene kurulamadı, nedeni `dostoyevski/geriye_bakis.md` sonunda. Ses çekimleri ve ana görüntü bu merkezin ortamında. Yapımda film yok, sıradaki konu kullanıcıyla konuşulacak.
 - **Daha önce: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
 - Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı, Ankara Savaşı, Dostoyevski. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
 
@@ -21,7 +21,7 @@ Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise res
 - **Yaratıcı kararlar bizde, kalıcı:** "sonuna kadar özgürsün ve hiçbir kurala asla bağlı değilsin". Yön, senaryo, üslup, süre için onay beklenmez. Kredi ve yükleme ona sorulur. Bitmiş film teslimle birlikte `main`'e birleşir (`CLAUDE.md`: "bitince `main`'e").
 - Gördüğünü öneri olarak söyler: "Çok böyle dediklerimi kural olarak alma. Sadece dışarıdan bir göz olarak al." Teşekkürünü de kurala çevirmemizi istemedi.
 - **Spoiler istemiyor:** filmin oyunu, dönüşü ve sonu o izleyene kadar sohbette anlatılmaz.
-- Sevdiği: sahnelerin kesilmeden birbirine dönüşmesi, her filmin üslubunun kendi hikâyesinden çıkması, izleyicinin başına bir şey gelmesi. Truva birinci, Ankara Savaşı ikinci (30 Aralık). Medici'de uzunluktan yoruldu, kötü olduğundan değil.
+- Sevdiği: sahnelerin kesilmeden birbirine dönüşmesi, her filmin üslubunun kendi hikâyesinden çıkması, izleyicinin başına bir şey gelmesi. Sözsüz bırakılan yerler, müzik ve ses. Dostoyevski birinci ("Truva'dan bile iyiydi", 1 Ocak), sonra Truva, sonra Ankara Savaşı. Medici'de uzunluktan yoruldu, kötü olduğundan değil.
 - Sıra: pilot (kısa, spoilersız) → kredi sorusu → film → önce telefon kopyası, ardından YouTube kopyası, altyazı, kapaklar ve `yayin.md`.
 
 ## Yöntem
