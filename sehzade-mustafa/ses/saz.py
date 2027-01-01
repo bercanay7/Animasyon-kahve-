@@ -7,6 +7,7 @@ def pr(c): return 62+c/100.
 KASIK = [(702, 1.5), (792, .5), (702, 1), (498, 1), (294, 1.5), (498, .5), (294, 1), (150, 1), (0, 1.5), (150, .5), (294, 1), (150, 1), (0, 4)]
 CEVAP = [(996, 1.5), (1200, .5), (996, 1), (792, 1), (702, 2), (498, 1), (702, 1), (294, 1.5), (498, .5), (150, 1), (294, 1), (0, 4)]
 SABA = [(400, 1.5), (294, .5), (400, 1), (150, 1), (294, 2), (150, 1), (0, 1), (150, 1.5), (294, .5), (150, 1), (-204, 1), (0, 4)]
+def rast(E): return [({150: 204, 294: 386, 792: 906}.get(c, c), d) for c, d in E]            # aynı ezginin aydınlık hâli; gölge düşünce eski perdelerine iner
 def tanbur(c, t, g=.2, p=0., s=3.6, y=.35, sert=.5, okt=-1):
     """Uzun saplı mızraplı saz: tel gecikme hattıyla; tele dokunuşun tıkırtısı, yanındaki açık telin inlemesi."""
     def f():
@@ -42,12 +43,15 @@ def ezg(E, t, q, g=.2, a=0, b=99, **k):
     for c, d in E[a:b]: tanbur(c, t, g, **k); t += d*q
     return t
 # ---- nesneler
+def hali_s(t, g=.1, p=0.):
+    """Halıya düşen küçük tahta: boğuk, kısa."""
+    m = int(.25*SR); u = np.arange(m)/SR; ef((alcak(bant(gur(m), 120, 700), 620)*np.exp(-u*48)+.5*np.sin(2*np.pi*(170+60*np.exp(-u*60))*u)*np.exp(-u*40)+.10*np.sin(2*np.pi*640*u)*np.exp(-u*70)), t, g, p, .08)
 def kasik_s(t, g=.16, p=0., tiz=1.):
     """Tahta kaşığın bakıra konması: kuru tahta, altında ince maden."""
     m = int(.9*SR); u = np.arange(m)/SR; ef(sum(w*np.sin(2*np.pi*f*tiz*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((620, .8, 46), (1180, .6, 62), (2050, .3, 90))))*.8+bant(gur(m), 700, 4200)*np.exp(-u*150)*.6+sum(w*np.sin(2*np.pi*f*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((418, .10, 5), (977, .07, 7), (1610, .04, 9)))), t, g, p, .4)
 def kir_s(t, g=.4, p=0.):
     """Kaşık kırılır: iki kısa çatırtı, lif sesi."""
-    for dt, k in ((-.045, .35), (-.02, .5), (0, 1.)): m = int(.16*SR); u = np.arange(m)/SR; ef((bant(gur(m), 500, 5200)*np.exp(-u*85)+.7*np.sin(2*np.pi*760*u)*np.exp(-u*60)+.5*np.sin(2*np.pi*1430*u)*np.exp(-u*80)), t+dt, g*k, p, .45)
+    for dt, k in ((-.045, .35), (-.02, .5), (0, 1.)): m = int(.16*SR); u = np.arange(m)/SR; ef(alcak(bant(gur(m), 500, 4200)*np.exp(-u*130)+.45*np.sin(2*np.pi*760*u)*np.exp(-u*95)+.25*np.sin(2*np.pi*1430*u)*np.exp(-u*120), 3600), t+dt, g*k, p, .10)
 def halka_s(t, s=1.1, g=.07, p=0.):
     """Perdenin halkaları: kumaş kayar, halkalar seker."""
     kumas(t, s, g, p)

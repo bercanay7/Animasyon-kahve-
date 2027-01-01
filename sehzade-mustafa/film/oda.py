@@ -11,12 +11,12 @@ def perde(b, x0, x1, y0, y1, c=ZUMRUT, D=None, sal=0., ac=0., n=9, t=0., w=4.2, 
 def kemer(x0, x1, y0, y1, t=.55):
     """Kaş kemerli açıklık."""
     w = x1-x0; xm = (x0+x1)/2; h = w*t; return egri([(x0, y1, 's'), (x0, y0+h, 's'), (x0+w*.10, y0+h*.45), (x0+w*.34, y0+h*.16), (xm, y0, 's'), (x1-w*.34, y0+h*.16), (x1-w*.10, y0+h*.45), (x1, y0+h, 's'), (x1, y1, 's')])
-def kasik(b, x, y, a=0., s=1., c=rgb('c48a4e'), kirik=0.):
+def kasik(b, x, y, a=0., s=1., c=rgb('c48a4e'), kirik=0., dolu=0.):
     """Tahta kaşık: sap +x yönünde 190, kepçe baş tarafta. kirik>0: yalnız o parça (1 kepçe, 2 sap)."""
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); L = _L(b)
     if kirik in (0, 2): p = egri([(40, -7), (110, -6), (178, -7), (192, 0), (178, 7), (110, 6), (40, 7)]) if kirik == 0 else egri([(96, -7, 's'), (104, 0, 's'), (92, 3, 's'), (100, 7, 's'), (178, 7), (192, 0), (178, -7)]); b.boya(p, c); b.yika(egri([(40, 2), (190, 2), (190, 12), (40, 12)]), SEPYA, .35, 2.5); b.kontur(p, 3.8*L, en=40); b.altin(firca([(150, -3), (176, 0)], 4, uc=(.5, .5)))
     if kirik == 1: p = egri([(40, -7), (88, -6, 's'), (94, -1, 's'), (84, 2, 's'), (90, 7, 's'), (40, 7)]); b.boya(p, c); b.kontur(p, 3.8*L)
-    if kirik in (0, 1): p = egri([(52, -8), (30, -25), (-8, -31), (-44, -20), (-56, 0), (-44, 20), (-8, 31), (30, 25), (52, 8)]); b.boya(p, c); b.boya(egri([(28, -15), (-8, -21), (-36, -13), (-45, 0), (-36, 13), (-8, 21), (28, 15), (38, 0)]), kar(c, SEPYA, .45), ton=('r', 4, 8, 50, c)); b.kontur(p, 4.2*L, en=44); b.kontur(egri([(28, -15), (-8, -21), (-36, -13), (-45, 0), (-36, 13), (-8, 21), (28, 15), (38, 0)]), 2.2*L, SEPYA)
+    if kirik in (0, 1): p = egri([(52, -8), (30, -25), (-8, -31), (-44, -20), (-56, 0), (-44, 20), (-8, 31), (30, 25), (52, 8)]); b.boya(p, c); b.boya(egri([(28, -15), (-8, -21), (-36, -13), (-45, 0), (-36, 13), (-8, 21), (28, 15), (38, 0)]), kar(c, SEPYA, .45), ton=('r', 4, 8, 50, c)); b.kontur(p, 4.2*L, en=44); b.kontur(egri([(28, -15), (-8, -21), (-36, -13), (-45, 0), (-36, 13), (-8, 21), (28, 15), (38, 0)]), 2.2*L, SEPYA); (b.boya(egri([(22, -12), (-8, -17), (-32, -10), (-39, 0), (-32, 10), (-8, 17), (22, 12), (30, 0)]), SAFRAN, dolu) if dolu else None)
     b.restore()
 def kase(b, x, y, s=1., c=BUZ, c2=LACIVERT, ic=SAFRAN):
     b.save(); b.tasi(x, y); b.olc(s); L = _L(b); b.yika(egri([(-90, 40), (100, 36), (150, 58), (0, 76), (-90, 62)]), SEPYA, .5, 9); p = egri([(-110, -18, 's'), (-96, 20), (-54, 52), (-30, 60), (30, 60), (54, 52), (96, 20), (110, -18, 's')]); b.boya(p, c); b.save(); b.kirp(p); [b.boya(egri([(x_, 46, 's'), (x_-13, 22), (x_, -6, 's'), (x_+13, 22)]), c2) for x_ in range(-88, 100, 29)]; b.yika(egri([(-120, -20), (-60, 0), (-50, 70), (-120, 70)]), SEPYA, .4, 10); b.restore(); b.kontur(p, 4.2*L, en=44); e = daire(0, -18, 110, 24); b.boya(e, kar(c, AK, .3)); b.boya(daire(0, -14, 96, 18), ic); b.kontur(e, 4.2*L, en=44); b.restore()
