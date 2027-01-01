@@ -564,3 +564,16 @@ Advanced Audience retention, Since uploaded 27–30 Aralık (kesin public saat k
 0:45 vaat çevresinde ilk yarım dakikanın ardından düşüş yavaşlıyor; 0:47→0:59 5 puan, 1:02 civarı ani ek kırılma yok; 6:55 ana konuya geçiş çevresinde her iki görülebilir eğri düz. Bu nedenle tahmin edilen 6:55 düşüşü şu an desteklenmiyor. İlk 30s %53,3 hedef altı, yeni segment özelinde kesin düşüş konumu bilinmiyor. Yeni kitle retention işlenirse 7g tekrar. Yeni/geri dönen kalıcılık verisi ayrı zaman ve payda. Hiçbir başlık/kapak değiştirilmedi.
 
 **Yayın ve bekleyen ölçümler:** Fareli Köyün Kavalcısı (y8w0XqHUXxc, 4:43) 31 Aralık 20:00 TSİ public, HD, A/B running, Notices —, Türkçe altyazı doğrulandı; sabit yorum ayrı görevde doğrulandı. İlk48s 2 Ocak 20:15, 7g 7 Ocak 20:15. Medici 48s tamamlandı, 7g 5 Ocak 20:15. Medusa Short 1 Ocak 12:15 ilk7g, Theodora 1 Ocak 18:15 48s; yeni eklenen planlı yayın 20 Ocak 18:00, gerçek public sonrası 22 Ocak 18:15 48s, 27 Ocak 18:15 7g. Özel taslağın ID veya metrikleri yazılmadı. Filozoflar ve diğer takvim değişmedi; Shorts listesinde son yayın 25 Aralık Medusa, özel Pandora/Orfeus hariç tutuldu.
+
+
+## 1 Ocak 2027 — Medusa Short, kesin ilk 7 gün (12:15 TSİ kontrolü)
+
+| Short (ID) | Views | AVD | APV % | Küçük resim gösterimi | Küçük resim TO % | Engaged / stayed / akış gösterimi (kesin 7g) | Ana kategori | İkincil tema |
+|---|---:|---|---:|---:|---:|---|---|---|
+| Medusa'nın Saçı Neden Yılan? (IgiKvsXKZL8) | 1467 | 0:25 | 76,4 | 688 | 3,3 | — / — / — | Mitoloji/masal | — |
+
+Kaynak: Studio Advanced → First 7 days video performance (Zaman Kuryesi), 25 Aralık 12:00 TSİ planlı yayın; Studio listesi Public, 25 Aralık Published, 0:34, Notices —, 1467 views. Kesin ilk 24s raporu bu kontrolde 1390 views / 390 küçük resim gösterimi / %3,9 TO / 0:25 / %76,1 APV; toplam ilk hafta izlenmelerinin %94,8'i ilk günde. Önceki ~48s40dk 1432 views → ilk7g 1467 (+35; farklı işleme anları). 16 önceki Short ilk hafta medyanı 1355,5 (27 Aralık); bu video ~%8,2 üzerinde. İlk 7g raporu normal küçük resim gösterimi/TO'yu gösterir, Shorts akış gösterimi değildir; kesin 7g engaged/stayed/akış adedi —.
+
+Ayrı Since published kartları (1 Ocak öğle kontrolü): 590 engaged views, %44,6 stayed / %55,4 swiped, AVD 0:25 (ayrı kalıcılık kartı 0:26/%76), 4,8 saat WT, +1 abone, 15 beğeni, 0 paylaşım. Reach views payı Shorts feed %91,8 / arama %5,6 / Browse %1,2 / diğer YouTube özellikleri %0,7 / diğer %0,8 (yuvarlama); akış gösterimi adedi görünmedi. Son kayan 48s 5 views, %60 arama / %40 akış; ilk 48s değildir. Since published 574 tahmini tekil izleyici, Watch behavior yaklaşık %93 yeni / %6 ara sıra gelen / %0 düzenli (yuvarlama, işlenmiş ayrı kapsam). Tekil kişi, engaged views ve tüm views farklı sayımlardır. Kırmızı Başlıklı Kız Short'ta ilk7g 1690 ve %60,5 APV, Medusa'da 1467 ve %76,4; farklı izleyici tepkisi ve dağıtım, tek başına nedensellik değil. İki Short da ağırlıklı akıştan yeni izleyiciye erişti. Uzun video dağıtımından ayrı ilerler.
+
+Bekleyen ölçümler: Medusa Short ilk7g tamamlandı. Theodora 48s ve Filozoflar yayın doğrulaması 1 Ocak 18:15; Fareli Köyün Kavalcısı 48s 2 Ocak 20:15. Studio uzun ve Shorts listeleri doğrulandı, yayın takvimi/kapağı/bağlantıları değiştirilmedi.
