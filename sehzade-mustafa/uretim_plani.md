@@ -67,3 +67,13 @@
 - B07 "Ne için özür dileyecekti, bilmiyoruz" yerine "Belki bir suçu yoktu, yalnız özlemişti".
 - Abone çağrısı filmin son karesine binmiyor: son soru, beş saniye sessizlik, film biter; çağrı ayrı kartta. Müzik orada döner.
 - Çadır: kalan en yüksek ses atın soluğuydu (605,7. sn) ve dış göz onu vuruş sandı; soluk, çıngırak ve sert kanat çıktı. Nal sesi davul gibiydi, tokluğu alındı; ok artık beze saplanıyor; kalem seyrekleşti; 1553 yolculuğunda saz neredeyse sustu.
+
+## Yedinci sürümde değişenler (Neon'un kaba6 okuması, karede ve seste doğrulananlar)
+- Saray defteri ikiye bölündü: armağanlar o sabah, umut dururken yazılıyor (G17); ölümden sonra yalnız "Hazinede kaldı" kalıyor (H03). Zirveden sonraki yas böylece kısaldı, sabah da ağırlaştı.
+- Torunun sonu ayrı sofra sahnesi olmaktan çıktı, babaanneye bağlandı (I01): eli çocuğun elinin üstünde, çocuk silinince el masada boş kalıyor. Yaş ve tarih kaynaklarda tutmadığı için söylenmiyor.
+- İsimler azaldı: Selim, Bayezid, Yavuz yerine "Hürrem'in oğulları", "babası", "dedesi". İzleyici aynı adlı iki Selim'i karıştırıyordu.
+- D16 Hürrem'in korkusundan kuruldu; suçlama değil, aynı korkunun öbür yüzü.
+- Perde kapandıktan sonra hiçbir ses yok (kumaş da çıktı) ve kapalı perde 1,5 saniye uzun.
+- Kalın yaylı ve ney (bir oktav aşağı) telefonda vızıltı gibiydi; yerini sessizlik, rüzgâr ve nal aldı.
+- Son soru karanlığa iniyor, kart karanlıktan geliyor.
+- Ağaç atın boynundan değil binicinin arkasından çıkıyor; ev içinde kar yağmıyor; sarılmada kollar havada beklemiyor.

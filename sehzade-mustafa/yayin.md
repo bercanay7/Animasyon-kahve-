@@ -33,7 +33,7 @@ Bütün resimler bu film için kodla çizildi: mürekkep, suluboya ve altın. Os
 Elçi o odada değildi; anlatılanı yazdı. Kaşık hikâyesi onun raporundan.
 Babanın öğüt mektubunu yalnız sonradan yapılmış bir kopyadan biliyoruz.
 Çadırın içinde ne olduğunu gören kimse yazmadı. Film bu yüzden perdenin dışında kalıyor.
-"Belki" ve "bence" ile söylenenler bizim yorumumuz. Üç yol sahnesi, tek tahtın önündeki kardeşler, oğlu Mehmed'in uğurlamada durması, çadırın önünde bekleyen at, serçe, fidan ve annenin avlusu canlandırmadır.
+"Belki" ve "bence" ile söylenenler bizim yorumumuz. Üç yol sahnesi, tek tahtın önündeki kardeşler, armağan sandığı, oğlu Mehmed'in uğurlamada durması ve babaannesiyle sofrası, çadırın önünde bekleyen at, serçe, fidan ve annenin avlusu canlandırmadır.
 Filmde anlatmadığımız bir kayıp daha var: küçük kardeşi Cihangir aynı sefer sırasında Halep'te öldü.
 ```
 

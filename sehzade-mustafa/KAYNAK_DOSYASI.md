@@ -74,7 +74,7 @@ TDV ve Belleten bu ortamdan açılmıyor; onlardan yalnız yukarıdaki makaleler
 - Saray defterinde o gün Mustafa'ya verilecek armağanlar yazılı; yanına sonradan: "hızâne-i âmire mânde", hazinede kaldı (İpçioğlu, Atçıl). [B]
 - Yahya: "Meded meded bu cihânuñ yıkıldı bir yanı." [B]
 
-**Sonrası.** Cihangir, kambur kardeşi, 27 Kasım 1553'te Halep'te öldü; üzüntüsünden dendi. [S, neden: A] Mustafa'nın on iki yaşındaki oğlu Mehmed, Bursa'da öldürüldü. [B] Rüstem iki yıl sonra yeniden sadrazam. [S]
+**Sonrası.** Cihangir, kambur kardeşi, 27 Kasım 1553'te Halep'te öldü; üzüntüsünden dendi. [S, neden: A] Mustafa'nın küçük oğlu Mehmed, Bursa'da babaannesinin yanındayken öldürüldü. [B; TDV "Mustafa Çelebi" maddesi, arama özetinden okundu] **Yaşı ve ay-yılı tutmuyor** (kimi 1547 doğumlu ve 10 Aralık 1553 diyor, kimi on iki yaş ve ertesi yıl); filmde yaş ve tarih söylenmez, "çok geçmeden" denir. Rüstem iki yıl sonra yeniden sadrazam. [S]
 - Annesi Bursa'da. 1562: esnaf adamlarına mal vermiyor. **20 Ağustos 1563, babanın buyruğu: "Merhum oğlum Sultan Mustafa…"**, on yıla yakın ödenmemiş kira ödensin. Annesi malını oğlunun türbesine harcadı, 1580/81'de öldü, yanına gömüldü. [B, Eğri 2016]
 
 ## Gösterilmez, söylenmez
