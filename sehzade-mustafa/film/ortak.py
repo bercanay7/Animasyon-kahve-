@@ -40,6 +40,9 @@ def yazi(b, m, x, y, boy, u=1., a=1., orta=True, font='EBGaramond_500Medium.ttf'
         if p is not None and v > 0 and m[i] != ' ':
             p.offset(X, y); (b.altin(p, a*v) if renk_ is None else b.boya(p, renk_, a*v)); (b.tel(p, MUREKKEP, 1.4, .7*a*v) if cev else None)
         X += w
+def soz(b, m, x, y, boy, u=1., renk_=None, a=1., tohum=777):
+    """Okunan söz: önce kendi yazısı görünür, bakarken Türkçeye döner."""
+    w = boy*.27*len(m)+boy*.2; k = 1-sm(u, .25, .80); (yaziz(b, x-w, x+w, y-boy*.20, boy*.21, tohum, min(1., u*6+.001), renk_ or HARDAL, .92*a*k, boy*.062) if k > 0 and u > 0 else None); (yazi(b, m, x, y, boy, sm(u, .40, 1.), a, renk_=renk_, ara=boy*.02) if u > .4 else None)
 # ---- uzaktaki asker, kar, gölge oyunu
 def minik(b, x, y, s=1., c=MUREKKEP, faz=0., miz=True, a=1., bor=None):
     """Uzaktaki asker: birkaç fırça vuruşu."""

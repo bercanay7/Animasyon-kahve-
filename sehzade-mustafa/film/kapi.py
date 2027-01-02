@@ -80,13 +80,14 @@ def kanat(b, x0, x1, y0, y1, ac, yon):
         h = (y1-y0)/n; ya = y0+h*j+18; yb = y0+h*(j+1)-18; q = egri([(X(.12), Y(.12, ya), 's'), (X(.88), Y(.88, ya), 's'), (X(.88), Y(.88, yb), 's'), (X(.12), Y(.12, yb), 's')]); b.boya(q, rgb('a8743c')); b.kontur(q, 4); m = egri([(X(.5), ya+10, 's'), (X(.8), (ya+yb)/2, 's'), (X(.5), yb-10, 's'), (X(.2), (ya+yb)/2, 's')]); b.boya(m, rgb('c48a4e')); b.kontur(m, 3.4); b.altin(daire(X(.5), (ya+yb)/2, 9*(1-.6*ac), 9))
     b.restore(); b.kontur(p, 7, en=90); hx, hy = X(.86), y0+(y1-y0)*.40; b.altin(daire(hx, hy, 15*(1-.6*ac), 15)); b.tel(daire(hx, hy+26, 20*(1-.6*ac), 26), HARDAL, 7); b.tel(daire(hx, hy, 15*(1-.6*ac), 15), MUREKKEP, 3)
 def _ekran(b, p, c, a, y0, y1, blur=10.): b.C.drawPath(p, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [renk(c, a), renk(c, 0)]), BlendMode=skia.BlendMode.kScreen, MaskFilter=bul(blur)))
-def kapi(b, t, ac, kis=0, ic=None, renk_i=rgb('ffe2a0'), golge=.50, ton=rgb('4650a4'), pen=0., hur=0., kit=0., on=None, kisi_=None):
-    """Kapının bütünü. ac: kanatlar · ic(b): bahçede duran · on(b): eşikten geçen (sağ kanadın ardına girer) · kisi_(b): önde duran · pen: cumbanın ışığı · hur: kafesin ardındaki gölge · kit: kitabenin parıltısı."""
+def kapi(b, t, ac, kis=0, ic=None, renk_i=rgb('ffe2a0'), golge=.50, ton=rgb('4650a4'), pen=0., hur=0., kit=0., on=None, kisi_=None, cik=None):
+    """Kapının bütünü. ac: kanatlar · ic(b): bahçede duran · on(b): eşikten içeri giren (sağ kanadın ardına girer) · cik(b): dışarı çıkan (sol kanadın ardından) · kisi_(b): önde duran · pen: cumbanın ışığı · hur: kafesin ardındaki gölge · kit: kitabenin parıltısı."""
     levha(b, 'kapik' if kis else 'kapi', (lambda q: _kapi(q, True)) if kis else _kapi, 3360, 2260, -720, -1000, 1.); a = kemer(KX0, KX1, KY0, KY1, .5); b.save(); b.kirp(a)
     if ac > .005: levha(b, 'bahce', _bahce, 800, 920, 560, 60, 1.); (ic(b) if ic else None)
     else: b.boya(a, rgb('3a2618'))
     kanat(b, KX0, 960, KY0-4, KY1, ac, 1); kanat(b, 960, KX1, KY0-4, KY1, ac, -1); b.restore(); b.kontur(a, 6, en=110)
     if on: b.save(); b.kirp(dik(-900, -1300, KX1-320*(1-.86*ac)+4, 1500)); on(b); b.restore()
+    if cik: b.save(); b.kirp(dik(KX0+320*(1-.86*ac)-4, -1300, 2700, 1500)); cik(b); b.restore()
     if kis: q = egri([(606, 944), (680, 902), (800, 914), (960, 898), (1110, 912), (1240, 900), (1326, 944), (960, 966)]); b.boya(q, AK); b.yika(egri([(606, 944), (760, 930), (960, 922), (1180, 932), (1326, 944), (960, 968)]), rgb('8fa3c0'), .35, 8); b.hat(firca([(606, 944), (680, 902), (800, 914), (960, 898), (1110, 912), (1240, 900), (1326, 944)], 3.4, uc=(.4, .4)), rgb('6d7f9c'))                 # eşiğe yığılmış kar
     [yaziz(b, 606, 1314, -398+52*i, 21, 730+i, 1., SAFRAN, .95, 6.5) for i in range(3)]                                                                         # kitabe
     w_ = dik(1628, -66, 1872, 134); b.boya(w_, rgb('40364e')); (b.boya(w_, rgb('ffd98e'), pen) if pen else None); b.save(); b.kirp(w_)
