@@ -5,7 +5,7 @@ import sys, os, wave, re, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D+'/../film'); from saat import Z, SONU, KEL, SOZ, s0, s1, kel
 SR = 48000; HEDEF, TEPE, PAY, BOSLUK = -14., -1.2, 12.5, -4.
-DORUK = [(s1('A11')+.2, s0('B01')-.6, 1.5), (s1('C03')+.1, s0('C04')-.2, 1.), (kel('G04', 'Çiçek')-.3, s0('G05')-.3, 2.), (s1('I03')+.3, s0('H06')-.5, -1.), (s1('J05')-.9, s0('J06')-.2, 2.), (s1('J06')-.1, s1('J06')+4.2, 1.5), (s1('K02')+.1, SONU, 1.)]; YAKIN = {('G04', 'Çiçek'): 9., ('J06', 'Mustafa'): 10., ('J05', 'onu'): 10., ('C03', 'Mustafa'): 10.}
+DORUK = [(s1('A11')+.2, s0('B01')-.6, 1.5), (s1('C03')+.1, s0('C04')-.2, 1.), (kel('G04', 'Çiçek')-.3, s0('G05')-.3, 2.), (s1('I03')+.3, s0('H06')-.5, -1.), (s1('J05')-.9, s0('J06')-.2, 2.), (s1('J06')-.1, s1('J06')+4.2, 1.5), (s1('K02')+.1, SONU, 1.)]; YAKIN = {('G04', 'Çiçek'): 9., ('J06', 'Mustafa'): 12., ('J05', 'onu'): 10., ('C03', 'Mustafa'): 10.}
 PAYLAR = {'G01': 10., 'G04': 9., 'D02': 10.5, 'D09': 10.5, 'F06': 10.5, 'F08': 10.5, 'E01': 11., 'D13': 15., 'D23': 15., 'G06': 14., 'G07': 14., 'G08': 14.}                  # her yer aynı uzaklıkta durunca müzik tekdüze duyuluyordu: yürüyüşte ve taht korkusunda yaklaşır, müftünün sorusunda ve çadırlarda çekilir
 def obek(i):
     """Satırın söz öbekleri: kelimeler arası .55 sn'den uzun susuşlarda bölünür."""

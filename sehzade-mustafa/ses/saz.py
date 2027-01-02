@@ -567,10 +567,10 @@ def kasik_s(t, g=.16, p=0., tiz=1.):
     """Tahta kaşık sofraya konur: hesaptan. Resimle birlikte dinletilince iki sırada da bu kazandı (gerçek kaydı örtünün üstüne konmuş gibi boğuktu); bir adım geriye alındı."""
     _H['kasik_s'](t, g*.90, p, tiz)
 def hali_s(t, g=.1, p=0.):
-    """Halıya düşen tahta. Hesapla yapılan vuruşun perdesi var: ne kadar kısılsa da altı dinlemenin altısında taşa ya da parkeye düşmüş gibi duyuldu. Büyük düşüş bu yüzden halıya basan yumuşak tabanın kaydı, küçültülmüş; tahtadan yalnız belli belirsiz bir tık kalır."""
+    """Halıya düşen tahta. Hesapla yapılan vuruşun perdesi var: ne kadar kısılsa da altı dinlemenin altısında taşa ya da parkeye düşmüş gibi duyuldu. Büyük düşüş bu yüzden halıya basan yumuşak tabanın kaydı, küçültülmüş; tahta tıkı da kalkınca (2 Ocak) halı halı oldu."""
     if g < .055: _H['hali_s'](t, g, p); return
-    K = _ky.al('hali'); x = _hiz(K[_sira('halid', len(K), t)][0], 1.22*rg.uniform(.96, 1.05)); x = alcak(x, 620)[:int(.34*SR)].copy(); n = int(.014*SR); x[:n] *= np.linspace(0, 1, n)**1.3; x *= zarf(len(x), .001, .16); ef(x/np.sqrt((x*x).mean())*.034, t-.014, g, p, .10)
-    m = int(.09*SR); u = np.arange(m)/SR; ef(alcak(np.sin(2*np.pi*610*u)+.5*np.sin(2*np.pi*940*u), 1100)*np.exp(-u*110)*(1-np.exp(-u/.002)), t, g*.022, p, .08)
+    K = _ky.al('hali'); x = _hiz(K[_sira('halid', len(K), t)][0], 1.22*rg.uniform(.96, 1.05)); x = alcak(x, 300)[:int(.30*SR)].copy(); n = int(.026*SR); x[:n] *= np.linspace(0, 1, n)**1.5; x *= zarf(len(x), .001, .15); ef(x/np.sqrt((x*x).mean())*.034, t-.022, g*.62, p, .03)
+    b = alcak(_ky.al('kar')[_sira('halib', 13, t)][0][:int(.22*SR)], 1500).copy(); b *= zarf(len(b), .03, .12); ef(b/np.sqrt((b*b).mean())*.034, t-.02, g*.16, p, .03)          # havın hışırtısı
 def kir_s(t, g=.4, p=0.):
     """Tahta kaşık kırılır: gövdesi hesaptan (küçük, tok), kuru çıtırtısı kayıttan. Ondan önceki küçük çatırtılar yalnız hesap. Kamış kalem aynı sesin incesi."""
     _H['kir_s'](t, g, p)
@@ -579,8 +579,8 @@ def kase_s(t, g=.12, p=0.):
     """Dolu kâse sofraya konur: tok, çınlamaz."""
     _orn('kase', t, g*DNK['kase'], p, .12, i=0)
 def cek_(t, s=.8, g=.03, p=0.):
-    """Dolu kâse sofrada çekilir: önce yerinden oynar, sonra ağır ağır kayar."""
-    _orn('cek', t, g*DNK['cek'], p, .08, hiz=float(np.clip(1.2/s, .9, 1.25)))
+    """Dolu kâse deri sofranın üstünde çekilir: koyu, yumuşak bir sürtünme. Tizi açıkken 'dijital vuuş' sanılıyordu."""
+    _orn('cek', t, g*DNK['cek'], p, .04, hiz=float(np.clip(1.2/s, .9, 1.)), tiz=800)
 def muhur_s(t, g=.25, p=0.):
     """Mühür kâğıda basılır: kuru, yumuşak, küçük."""
     _orn('muhur', t, g*DNK['muhur'], p, .10)
@@ -594,12 +594,12 @@ def adim_tas(t, g=.2, p=0., y=.35):
     else: x = ay('hali', rg.uniform(.97, 1.04), 850, .026)
     ef(x, t-.01, g*DNK['cadir']*rg.uniform(.85, 1.08), p, y*.6)
 _ADM = np.array((.15, .51, .89, 1.26, 1.65, 2.04, 2.40, 2.77, 3.11, 3.49, 3.90, 4.27, 4.64))                                                             # yürüyen at kaydında ayakların yere bastığı anlar
-def atyuru(t, s, g=.04, p0=0., p1=0., d=1.16, e=None):
+def atyuru(t, s, g=.04, p0=0., p1=0., d=1.16, e=None, tiz=None):
     """Yürüyen at: toprakta gerçek bir atın kendi yürüyüşü; ayaklar arası tempoya göre kısalır, yerin hışırtısı hiç kesilmez."""
     x0 = _ky.al('yuru')[0][0]; q = d/4; N = int(s*SR); y = np.zeros(N+SR); k = int(t*3) % 3*4; z = 0.
     while z < s:
         b0, b1 = _ADM[k], _ADM[k+1]; h = float(np.clip((b1-b0)/q, 1., 1.12)); x = _hiz(x0[int((b0-.05)*SR):int((b1+.06)*SR)], h); n = min(len(x), int((q+.07)*SR)); w = zarf(n, .035, .06); i = int(z*SR); m = min(n, len(y)-i); y[i:i+m] += (x[:n]*w)[:m]; z += q*rg.uniform(.97, 1.03); k = (k+1) % 12
-    v = np.linspace(0, 1, 60); y = y[:N]*np.interp(np.linspace(0, 1, N), v, [e(u) if e else min(1., .4+u/.2, .35+(1-u)/.25) for u in v])*zarf(N, .05, .25); P = np.linspace(0, 1, N)
+    v = np.linspace(0, 1, 60); y = y[:N]*np.interp(np.linspace(0, 1, N), v, [e(u) if e else min(1., .4+u/.2, .35+(1-u)/.25) for u in v])*zarf(N, .05, .25); y = alcak(y, tiz) if tiz else y; P = np.linspace(0, 1, N)
     if p0 == p1: ef(y, t, g*DNK['yuru'], p0, .04)
     else: ef(y*(1-P), t, g*DNK['yuru'], p0, .04); ef(y*P, t, g*DNK['yuru'], p1, .04)
 def esele(t, g=.03, p=0., i=0):
