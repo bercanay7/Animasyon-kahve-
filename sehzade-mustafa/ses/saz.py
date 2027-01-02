@@ -567,10 +567,10 @@ def kasik_s(t, g=.16, p=0., tiz=1.):
     """Tahta kaşık sofraya konur: hesaptan. Resimle birlikte dinletilince iki sırada da bu kazandı (gerçek kaydı örtünün üstüne konmuş gibi boğuktu); bir adım geriye alındı."""
     _H['kasik_s'](t, g*.90, p, tiz)
 def hali_s(t, g=.1, p=0.):
-    """Halıya düşen tahta. Hesapla yapılan vuruşun perdesi var: ne kadar kısılsa da altı dinlemenin altısında taşa ya da parkeye düşmüş gibi duyuldu. Büyük düşüş bu yüzden halıya basan yumuşak tabanın kaydı, küçültülmüş; tahta tıkı da kalkınca (2 Ocak) halı halı oldu."""
+    """Halıya düşen tahta. Hesapla yapılan vuruşun perdesi var: ne kadar kısılsa da altı dinlemenin altısında taşa ya da parkeye düşmüş gibi duyuldu. Büyük düşüş bu yüzden halıya basan yumuşak tabanın kaydı, küçültülmüş; tahtadan yalnız belli belirsiz bir tık kalır. Tıkı da silip büsbütün boğuklaştıran sürüm (2 Ocak) kör dinlemede iki sırada da kaybetti."""
     if g < .055: _H['hali_s'](t, g, p); return
-    K = _ky.al('hali'); x = _hiz(K[_sira('halid', len(K), t)][0], 1.22*rg.uniform(.96, 1.05)); x = alcak(x, 300)[:int(.30*SR)].copy(); n = int(.026*SR); x[:n] *= np.linspace(0, 1, n)**1.5; x *= zarf(len(x), .001, .15); ef(x/np.sqrt((x*x).mean())*.034, t-.022, g*.62, p, .03)
-    b = alcak(_ky.al('kar')[_sira('halib', 13, t)][0][:int(.22*SR)], 1500).copy(); b *= zarf(len(b), .03, .12); ef(b/np.sqrt((b*b).mean())*.034, t-.02, g*.16, p, .03)          # havın hışırtısı
+    K = _ky.al('hali'); x = _hiz(K[_sira('halid', len(K), t)][0], 1.22*rg.uniform(.96, 1.05)); x = alcak(x, 620)[:int(.34*SR)].copy(); n = int(.014*SR); x[:n] *= np.linspace(0, 1, n)**1.3; x *= zarf(len(x), .001, .16); ef(x/np.sqrt((x*x).mean())*.034, t-.014, g, p, .10)
+    m = int(.09*SR); u = np.arange(m)/SR; ef(alcak(np.sin(2*np.pi*610*u)+.5*np.sin(2*np.pi*940*u), 1100)*np.exp(-u*110)*(1-np.exp(-u/.002)), t, g*.022, p, .08)
 def kir_s(t, g=.4, p=0.):
     """Tahta kaşık kırılır: gövdesi hesaptan (küçük, tok), kuru çıtırtısı kayıttan. Ondan önceki küçük çatırtılar yalnız hesap. Kamış kalem aynı sesin incesi."""
     _H['kir_s'](t, g, p)
@@ -609,6 +609,10 @@ def kanat_s(t, s=.6, g=.05, p=0., hz_=15, y=.5):
     """Küçük kuşların çırpışı hesaptan: kayıttaki kanat serçe için fazla iri. Uzun süreni ağır çırpan büyük kuştur, o kayıttan."""
     if hz_ < 9: _ak('kanat', t, min(s, 1.5), g*.72*DNK['kanat'], p, .05, 0., 1, hiz=.78, giris=.15, cikis=.5)
     else: _H['kanat_s'](t, s, g*(.84 if 155 < t < 165 else 1.), p, hz_, y)
+def kanat_ince(t, s=.45, g=.03, p=0., p1=None, hz_=18):
+    """Serçe eyerden kalkar: ince, kuru, hızlı bir pır; uzaklaşırken söner. Pes çırpış, kapalı çadırın önünde içeriden gelen boğuk bir boğuşma sanıldı; burada altı yok."""
+    r = np.random.default_rng(int(t*31)); n = int(s*hz_); q = t; p1 = p if p1 is None else p1
+    for i in range(n): v = i/max(1, n-1); m = int(.036*SR); u = np.linspace(0, 1, m); x = gur(m); ef((bant(x, 850, 2100, 1)+.42*bant(x, 2100, 4300, 1))*np.sin(np.pi*u**.8)**1.8, q, g*(1-.78*v)*min(1., .55+.3*i)*r.uniform(.72, 1.1), p+(p1-p)*v, .03); q += r.uniform(.90, 1.12)/hz_*(1+.18*v)
 def saka(t, g=.02, p=0., tohum=1):
     """Bahçede ötücü kuş: her seferinde başka bir cümle."""
     _orn('kus', t, g*DNK['saka'], p, .10, hiz=.96+.015*(tohum % 5), i=tohum*5, tiz=7500)
