@@ -65,7 +65,7 @@ GIT_U = [((-2400, -702, 0, 498), 1.2), ((-2400, -498, 0, 386), 1.2), ((-1404, -7
 HALE = [((498, 1404), 3), ((498, 1200), 1), ((702, 1200), 2), ((498, 1200), 2), ((702, 1200), 2), ((498, 906), 1), ((702, 906), 1)]                     # doruklarda CEV'in üstündeki ince yaylılar
 def kanca():
     """Ok bezi deler, kâğıt açılır: 'gitme'. Perdenin önüne kadar yalnız birkaç tel; 'neden gitti' sorusu havada kalır."""
-    k = kel; kok(0); mekan(1.); g = k('A20', 'gitme'); an, do = k('A22', 'Annesi'), k('A22', 'Dostları'); cirpi(.3, an-1.2, .0040); mum_c(.5, 9., .006); oksap(.10, .21, .25); ud(0, .13, .16, 0, 4., okt=-2); kumas(.26, .7, .012, .2); kagit_s(.66, .9, .011); dem(-204, .5, an-1.6, .018, atak=.8); tanbur(150, g+.04, .20, 0, 3.6); tanbur(0, k('A20', 'öldürtecek')+.05, .20, 0, 4)
+    k = kel; kok(0); mekan(1.); g = k('A20', 'gitme'); an, do = k('A22', 'Annesi'), k('A22', 'Dostları'); cirpi(.3, an-1.2, .0040); mum_c(.5, 9., .006); oksap(.10, .16, .25); ud(0, .13, .16, 0, 4., okt=-2); kumas(.26, .7, .012, .2); kagit_s(.66, .9, .011); dem(-204, .5, an-1.6, .018, atak=.8); tanbur(150, g+.04, .20, 0, 3.6); tanbur(0, k('A20', 'öldürtecek')+.05, .20, 0, 4)
     tanbur(294, k('A21', 'Şehzade')+.1, .12, -.2, 4.5, sert=.3); ogulp([(294, 1), (150, 1), (0, 2.2)], k('A21', 'okudu')-.1, .8, .050); kagit_s(k('A21', 'kesesine')-.5, .5, .008); kumas(k('A21', 'koydu')+.1, .6, .014, .1)
     ninni([(294, 1.5), (150, 2.6)], an+.1, .74, .060, -.35); tanbur(498, do+.1, .14, .4, 5); tanbur(294, do+.52, .10, .4, 5, sert=.3); kumas(s0('A23')-.55, .7, .012)
     x = s0('A23'); y = k('A23', 'gitti'); n = s0('A24'); ogul(rast(GITTI), x-.1, .72, .088, .1, son=.8); uygu((-1200, -498, 0), x-.3, n-x+.3, .010, .7, .5); [adim_tas(y-.1+.42*i, .024*(1-.14*i), 0, .25) for i in range(4)]; perde_(y+.30, .9, .022, 0); tanbur(150, s1('A24')+.05, .15, 0, 4, sert=.35)
@@ -74,7 +74,7 @@ def a():
     kanca(); a1, a2, a3, a5, a6, a7, a8, a9, a10, a11 = (s0(i) for i in ('A01', 'A02', 'A03', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11')); k = kel; R = rast(KASIK); kok(0); mekan(.75)
     # sabah, üç kaşık: her kaşık bir ses. Altında hiçbir şey yok; oda yakın ve kuru
     oda(PS, a6-PS-.5, .007); [saka(x, g, p, n) for x, g, p, n in ((PS+.6, .012, .6, 3), (PS+3.1, .009, -.5, 11), (a2-1.2, .008, .6, 23))]; kase_s(SOF_K, .13); kumas(SOF_K-.5, .6, .013, .1); kan(R, PS+.45, .60, .060, 0, 4, p=-.25, yum=.25)
-    for i in range(3): T = SOF_U[i]; kasik_s(T, .15, -.3+.3*i, 1+.06*i); tanbur(U3[i], T+.12, .24, -.2+.2*i, 1.9 if i == 1 else 4.5)
+    for i in range(3): T = SOF_U[i]; kasik_k(T, .075, -.3+.3*i, i); tanbur(U3[i], T+.12, .24, -.2+.2*i, 1.9 if i == 1 else 4.5)
     # sofra akar: doku, üstünde ezgi. Ezgi son notasına varmadan durur; 'çocuk yemiyordu'da kimse çalmaz
     b1, u_, ck = k('A02', 'ilk kaşığı'), k('A02', 'uzattı'), k('A03', 'Çocuk'); q = .56; T0 = a2-.15; n = int((k('A03', 'duruyordu')+.2-T0)/q*2)/2
     sofra_(T0, q, n, .047, e=lambda v: 1-.55*max(0, (v-.72)/.28)); ezg(R, T0, q, .125, 0, 12, p=-.15); [kudum(T0+i*q, (.026, .010, .018, .010)[i % 4], 'dttt'[i % 4], .15) for i in range(12)]
@@ -83,14 +83,14 @@ def a():
     # babanın eli: sevgisinin ezgisi ilk kez, basın ilk üç basamağı
     ka = k('A05', 'kaşığı'); kasik_s(ka+.10, .08, 0, 1.05); kumas(ka+.3, .7, .015, .1); baba(rast(CEVAP[:5]), ka-.1, .66, .070, 0, son=.7); yatak(CEV[:3], ka-.1, .66, .009, son=1.); tanbur(702, k('A05', 'Ye')+.1, .13, 0, 4.5)
     # kırılış: önce her şey susar
-    mekan(.70); kr = k('A06', 'Kırdı')+.18; at = max(kr+.42, k('A06', 'attı')+.05); ha = k('A06', 'attı')+.95; kumas(a6-.3, .5, .013); [kir_s(kr-d, w_) for d, w_ in ((.50, .010), (.24, .022))]; kir_s(kr, .105); kumas(at-.1, .3, .012); [hali_s(ha+d, .085*g, p) for d, g, p in ((0, 1, -.3), (.16, .7, .3))]
+    mekan(.70); kr = k('A06', 'Kırdı')+.18; at = max(kr+.42, k('A06', 'attı')+.05); ha = k('A06', 'attı')+.95; kumas(a6-.3, .5, .013); [kir_s(kr-d, w_) for d, w_ in ((.50, .010), (.24, .022))]; kir_s(kr, .092); kumas(at-.1, .3, .012); [dus_s(ha+d, .095*g, p) for d, g, p in ((0, 1, -.3), (.16, .6, .3))]
     # paşa alttan alır: ince yay, tatlı ud. Çocuk karşılık verir: kanun ve küçük davul
     mekan(.75); oda(a7-1, a10-a7, .007); kb7 = k('A07', 'Ben babanın'); ibr(rast(IBR), a7-.1, uyq(IBR, a7, kb7+.6, 0, 99, .55, .78), .046); [ud(c, t, .12, .25, 3.) for c, t in ((0, a7), (-294, k('A07', 'Baban')), (0, kb7+.05), (-498, k('A07', 'senin')))]
     kb = k('A08', 'Ben kul'); bd = k('A08', 'bir de'); kan(rast(KUL), kb-.05, .52, .078, p=-.25, yum=.25); [kudum(kb+i*.52, (.038, .018, .028, .018)[i % 4], 'dttt'[i % 4], -.1) for i in range(int((bd-kb-.2)/.52))]; kan(R, bd-.05, .46, .056, 4, 9, p=-.25, yum=.4); tanbur(386, s1('A08')+.25, .15, -.1, 5)
     # yeni kaşık: cevap. Çocuk yer; sofra yeniden akar
     z = k('A09', 'Çocuk'); kumas(a9+.2, .7, .015, -.4); q = uyq(CEVAP, a9-.1, z-.05, 0, 5, .40, .7); baba(rast(CEVAP[:5]), a9-.1, q, .070, 0, son=.5); yatak(CEV[:3], a9-.1, q, .011, son=.8); sofra_(z-.05, .56, int((a10-.5-z)/.56*2)/2, .056, e=lambda v: 1-.5*v**2); ogul(rast([(702, 1), (996, 2.4)]), z+.5, .70, .046, -.2, parlak=.8); kasik_s(z+1.02, .05, -.1, .8); damla(z+1.08, .012, -.1); kasik_s(z+1.95, .03, .2, 1.3)
     # rapor: yalnız kalem ve iki tel; 'babası onu çok seviyor'da ezgi
-    mekan(.9); y = k('A10', 'Babası'); kagit_s(a10-1.4, 1.1, .012); kalem_s(a10+.4, 2.6, .011, .15); kalem_s(y-.1, s1('A10')-y-.3, .012, .2); oda(a10-.6, a11-a10, .006); tanbur(498, a10+.1, .13, -.2, 5); tanbur(702, a10+2.5, .12, .1, 5); q = uyq(CEVAP, y-.15, a11-.9, 0, 5, .46, .74); baba(rast(CEVAP[:5]), y-.15, q, .066, -.1, son=.7); yatak(CEV[:3], y-.15, q, .009, son=1.); tanbur(386, s1('A10')+.5, .13, 0, 5)
+    mekan(.9); y = k('A10', 'Babası'); kagit_s(a10-1.4, 1.1, .012); ys = (k('A10', 'yazmış', 1)-a10-.2)/4; satirlar([(a10+.2+ys*i, a10+.2+ys*(i+1), 430, 1370-60*(i == 3)) for i in range(4)], 30, 31, .036, .15, bati=True); yaz_s(y, s1('A10')-.1, 560, 1240, 40, 77, .042, .2, bati=True); oda(a10-.6, a11-a10, .006); tanbur(498, a10+.1, .13, -.2, 5); tanbur(702, a10+2.5, .12, .1, 5); q = uyq(CEVAP, y-.15, a11-.9, 0, 5, .46, .74); baba(rast(CEVAP[:5]), y-.15, q, .066, -.1, son=.7); yatak(CEV[:3], y-.15, q, .009, son=1.); tanbur(386, s1('A10')+.5, .13, 0, 5)
     # taht: aynı ezgi, kararmış perdeler, büyük boş oda
     mekan(1.5); t0 = a11-1.; am = k('A11', 'Ama'); e = s1('A11'); oda(t0, am-t0, .009); dem(-204, t0, am-t0-.6, .020); udk(KASIK, a11-.5, .74, .14, 0, 5, p=-.1)
     # çocuğun göz hizası: kuru, yakın. Kararsız elin iki teli: biri sağda, biri solda. 'Uzanacak'tan sonra sessizlik
