@@ -536,13 +536,21 @@ def yaz_s(t0, t1, x0, x1, h=27, tohum=1, g=.010, p=.2, v=1., bati=False):
 def satirlar(L, h, tohum, g=.030, p=.2, **k):
     """Karede yazılan satırların sesi: L = [(başlar, biter, x0, x1[, yazılan oran])], filmdeki sayıların aynısı."""
     [yaz_s(t0, t1, x0, x1, h, tohum+i, g, p, *(v or (1.,)), **k) for i, (t0, t1, x0, x1, *v) in enumerate(L) if t1 > t0]
+def _tane(m, yog, r, bol=(.34, .44, .22), L=(.006, .024), sap=.75):
+    """Kumaşın sürtünmesi düz bir uğultu değildir: lif life takılır, bırakır. Binlerce küçük tane; yog(0..1): o andaki hız."""
+    H = [alcak(bant(gur(m), lo, hi, 1), hi*1.15) for lo, hi in ((190, 430), (380, 800), (700, 1250))]; H = [.105*h/np.sqrt((h*h).mean()+1e-12) for h in H]; x = np.zeros(m); s = m/SR; n = int(s*330); tt = r.random(n)
+    for q in tt:
+        w = yog(q)
+        if r.random() > w: continue
+        l = int(r.uniform(*L)*SR); i = int(q*(m-l-1)); k = r.choice(3, p=bol); x[i:i+l] += H[k][i:i+l]*np.hanning(l)**.8*r.lognormal(0, sap)*w**.6
+    return x
 def perde_(t, s=1.2, g=.03, p=0., otur=1.):
-    """Çadırın ağır perdesi: kalın kumaş kat kat kayar, katlar birbirine değer; sonunda kendi ağırlığıyla salınıp durur. Gök gürültüsü ya da taş kapı sanılıyordu: 150 Hz'in altı gitti, sürtünme öne geldi."""
-    m = int(s*SR); u = np.linspace(0, 1, m); n = int(s*9)+4; k = _yum(np.interp(u, np.linspace(0, 1, n), rg.uniform(.20, 1, n)), 1900)[:m]; z = np.sin(np.pi*u**.72)**1.25; ef((alcak(bant(gur(m), 210, 640, 1), 760)*(.35+.65*k)+.62*alcak(bant(gur(m), 560, 1250, 1), 1300)*k*k)*z*1.25, t, g, p, .22)
-    q = rg.uniform(.10, .18)
-    while q < s*.86: w = np.sin(np.pi*(q/s)**.72); f = int(.20*SR); v = np.arange(f)/SR; ef(alcak(bant(gur(f), 190, 560, 1), 620)*(1-np.exp(-v/.016))*np.exp(-v*24), t+q, g*1.05*w*rg.uniform(.45, 1.), p+rg.uniform(-.12, .12), .24); q += rg.uniform(.13, .27)
+    """Çadırın ağır perdesi: kalın kumaş kat kat kayar, katlar birbirine değer; sonunda kendi ağırlığıyla salınıp durur. Düz gürültüyle yapılınca gök gürültüsü, sonra rüzgâr sanıldı: sürtünme artık tane tane."""
+    r = rg; m = int(s*SR); u = np.linspace(0, 1, m); z = lambda q: np.sin(np.pi*np.clip(q, 0, 1)**.72)**1.1; ef((_tane(m, z, r)*.62+.30*alcak(bant(gur(m), 170, 420, 1), 460)*z(u)*(.6+.4*_yum(np.interp(u, np.linspace(0, 1, 9), r.uniform(.2, 1, 9)), 1500)[:m]))*.62, t, g, p, .20)
+    q = r.uniform(.10, .18)
+    while q < s*.86: w = z(q/s); f = int(.20*SR); v = np.arange(f)/SR; ef(alcak(bant(gur(f), 190, 560, 1), 620)*(1-np.exp(-v/.014))*np.exp(-v*26), t+q, g*1.15*w*r.uniform(.4, 1.), p+r.uniform(-.12, .12), .24); q += r.uniform(.14, .30)
     if otur:
-        for d, a_ in ((0, 1.), (.26, .42), (.50, .20)): f = int(.42*SR); v = np.arange(f)/SR; ef((alcak(bant(gur(f), 200, 520, 1), 600)*1.15+.30*alcak(bant(gur(f), 520, 1000, 1), 1050))*(1-np.exp(-v/.030))*np.exp(-v*13), t+s*.84+d, g*.85*otur*a_, p, .28)
+        for d, a_ in ((0, 1.), (.30, .45), (.58, .22)): f = int(.40*SR); v = np.arange(f)/SR; ef((alcak(bant(gur(f), 170, 480, 1), 540)*1.0+.34*_tane(f, lambda q: np.sin(np.pi*q)**1.2, r))*(1-np.exp(-v/.028))*np.exp(-v*12), t+s*.84+d, g*.85*otur*a_, p, .28)
 def kasik_k(t, g=.10, p=0., no=0):
     """Sofraya konan üç kaşık, üç ayrı el: önce çanağı değer, sapı sonra yatar; ya da tersi; üçüncüsü küçüktür, bir kez seker. Hafif tahta."""
     b = (1., .90, 1.13)[no]
