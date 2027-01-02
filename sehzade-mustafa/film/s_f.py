@@ -70,8 +70,20 @@ def sal_(t, a, b): return sm(t, a, a+.25)*(1-sm(t, b-.35, b))
 # ---- F04: yalvaranlar
 def _cadiri(b): b.boya(tum(), rgb('8a5f48')); d = dik(-100, -100, W+100, H+100); b.desen(d, karanfil(rgb('b07a54'), rgb('6f7a5a')), 0, 0, 1.6, a=.8); [b.yika(egri([(x-10, -100), (x+60, -100), (x+80, H+100), (x+4, H+100)]), MUREKKEP, .4, 18) for x in (240, 760, 1300, 1760)]; k = dik(-100, 860, W+100, H+100); b.boya(k, NAR); b.desen(k, saz(rgb('d9a25a'), LACIVERT), 0, 850, 1.4); b.kontur(dik(-100, 856, W+100, 880), 5, en=80); b.hat(firca([(1010, -100), (1014, 880)], 34, uc=(1, 1), us=.05), rgb('6a4630')); b.kontur(dik(994, -100, 1030, 880), 4, en=90)
 KISI['yaver'] = dict(KISI['kapici'], sac=rgb('cfc8ba'), tel=rgb('8f877a'), yas=1., burun=10, en=-6, zayif=.5, renk=rgb('4a5a6a')); GIY['yaver'] = (rgb('6a5a72'), lambda: nokta(rgb('b9a888')), KUM, None, rgb('8a6a3a'))
+def _dilek(b, t):
+    """Adamların önerdiği buluşma mumun arkasındaki bezde: açık ovada iki atlı, herkesin gözü önünde. O çadır deyince babanın yerini çadır alır; oğul tek başına kalır, sonunda ona doğru sürer."""
+    from s_l import _asker_g
+    k1, hr, ca, gv, e = kel('F04', 'Babanla'), kel('F04', 'herkesin'), kel('F04', 'O çadıra'), kel('F10', 'babama'), s1('F10')+1.1
+    if not k1-.3 < t < e+.4: return
+    gi, ka, cd, su = sm(t, k1-.2, k1+1.5), sm(t, hr-.15, hr+.75), sm(t, ca-.1, ca+1.0), sm(t, gv-.2, e-.1); sl = 4*math.sin(t*5); L = []; yu = lambda a, z: sm(t, a, a+.3)*(1-sm(t, z-.5, z))
+    bx, mx, y = lerp(560, 940, gi), lerp(1660, 1236, gi)-250*su, 584
+    if cd < 1: L.append((atli_g(b, bx+sl, y, .54, 1, t*6.2, 'babay', yu(k1-.2, k1+1.5)), (1-cd)*sm(gi, 0, .35)))
+    if ka*(1-cd) > 0: L += [(koy_(_asker_g(), x+sl, y+70+150*(1-ka)+170*cd, .40), sm(ka, 0, .5)*(1-cd)) for x in (772, 1132)]
+    if cd > 0: L.append((cadir_g(930+sl, y+20+30*(1-cd), 1.22*lerp(.86, 1, cd)), cd))
+    if su < 1: L.append((atli_g(b, mx+sl, y+8*su, .54*lerp(1, .82, su), -1, t*6.2+1, 'mus', max(yu(k1-.2, k1+1.5), yu(gv-.2, e+.4))), sm(gi, 0, .35)*(1-sm(su, .72, 1))))
+    kat_golge(b, .74, L, 4.)
 def yalvar(t, S):
-    a, e = s0('F04'), s1('F04'); h = s0('F10'); y_ = sm(t, h-.5, h+1.3); b = Tuval(S); f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); kamera(b, lerp(940, 1330, y_), lerp(540, 490, y_), lerp(1.02+.06*sm(t, a-1, e+1), 1.50+.05*ln(t, h, s1('F10')+1), y_)); sakla(b, 'cadiri', _cadiri, 1.1); k1 = kel('F04', 'Babanla'); mumlu(b, 1090, 800, 1500*f); duvar(b, 1700, 330, 1.35, -1, .5, 18); isikver(b, 1090, 800, 1400*f)
+    a, e = s0('F04'), s1('F04'); h = s0('F10'); y_ = sm(t, h-.5, h+1.3); b = Tuval(S); f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); kamera(b, lerp(940, 1330, y_), lerp(540, 490, y_), lerp(1.02+.06*sm(t, a-1, e+1), 1.50+.05*ln(t, h, s1('F10')+1), y_)); sakla(b, 'cadiri', _cadiri, 1.1); k1 = kel('F04', 'Babanla'); mumlu(b, 1090, 800, 1500*f); duvar(b, 1700, 330, 1.35, -1, .5, 18); isikver(b, 1090, 800, 1400*f); _dilek(b, t)
     ca_ = kel('F04', 'O çadıra'); yz = sm(t, ca_-.25, ca_+.35); uz_ = sm(t, k1-.35, k1+.45)*(1-.55*sm(t, e-.2, e+.9)); q = .5+.5*math.sin(t*2.2+2.1)
     asker_(b, 128, 455+nef(t, 0), .98, 1, rgb('7c5a44'), 61, bak=(lerp(-.95, .9, yz), lerp(-.05, .12, yz)), yuz=dict(huz=.55, cat=.35, gul=-.35, goz=goz_kirp(t, 7)), sag=dict(b=(lerp(92, 205, yz), lerp(486, 402, yz)), a=lerp(.25, -.35, yz), p='dur' if yz < .4 else 'ver'), egil=lerp(-.10, .55, yz), alt='bagdas', golge=(-46, 26, .4, 24))
     kisi(b, 712, 418+nef(t, 1), 1.02, 1, 'yaver', dict(bak=(.85, lerp(.05, .45, sm(t, k1+.6, e))), huz=.8, cat=.1, gul=-.4, goz=lerp(1., .72, sm(t, k1+.6, e))*goz_kirp(t, 3)), egil=.28+.14*math.sin(t*1.1+1.), sag=dict(b=(30+4*math.sin(t*1.1), 372), a=-.28, p='dur'), alt='bagdas', golge=(-46, 26, .4, 24))

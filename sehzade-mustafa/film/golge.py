@@ -38,8 +38,18 @@ def golge_b(b, x, y, s, yon, t, uz=0., a=.74, kas=1., tur='hunkar', blur=6., kol
     b.save(); b.tasi(x, y); b.don(egil*.12*yon); b.olc(s*yon*(1+.006*math.sin(t*11)), s); b.yika(yol_b(t, uz, kas, tur, kol, ek), c, a, blur/s); b.restore()
 def kat_golge(b, a, L, blur=6., c=KG):
     """Üst üste binen gölgeler tek lekede: L = [(yol, koyuluk)]. Kenarlar arasında ışık çizgisi kalmaz."""
-    b.C.saveLayer(None, skia.Paint(Alphaf=a, BlendMode=skia.BlendMode.kMultiply)); [b.C.drawPath(p, skia.Paint(AntiAlias=True, Color=renk(c, u), MaskFilter=bul(blur))) for p, u in L]; b.C.restore()
+    b.C.saveLayer(None, skia.Paint(Alphaf=a, BlendMode=skia.BlendMode.kMultiply)); [p(b.C, u) if callable(p) else b.C.drawPath(p, skia.Paint(AntiAlias=True, Color=renk(c, u), MaskFilter=bul(blur))) for p, u in L]; b.C.restore()
+def atli_g(b, x, y, s, yon, faz, kim, yur=1., blur=4., c=KG):
+    """Atlının gerçek çizimi tek renk lekeye döner: kat_golge'nin listesine yol yerine bu konur."""
+    from at import atli
+    z = min(1., max(.3, b.S*s*b.olcek()*1.1)); q = Tuval(z, 760, 800, True); atli(q, 380, 770, 1., 1, faz, kim, rgb('3a2a20'), MUREKKEP, yur=yur, t=0.); im = q.yu[0].makeImageSnapshot()
+    def ciz(C, u): C.save(); C.translate(x, y); C.scale(s*yon/z, s/z); C.translate(-380*z, -770*z); bl = blur*z/s; C.drawImage(im, 0, 0, SO, skia.Paint(Alphaf=u, ColorFilter=skia.ColorFilters.Blend(renk(c), skia.BlendMode.kSrcIn), ImageFilter=skia.ImageFilters.Blur(bl, bl))); C.restore()
+    return ciz
+def cadir_g(x, y, s):
+    """Büyük çadırın gölgesi: tepesi, saçağı, topuzu."""
+    U = lambda a, d: (x+a*s, y+d*s); L = [(*U(-150, 0), 's'), (*U(-150, -118), 's'), U(-96, -174), U(-40, -234), (*U(0, -284), 's'), U(40, -234), U(96, -174), (*U(150, -118), 's'), (*U(150, 0), 's')]
+    return birles([egri(L), daire(x, y-306*s, 9*s, 13*s), firca([(x, y-270*s), (x, y-334*s)], 7*s, uc=(1, .3), us=.1)]+[egri([(*U(-156+39*i, -124), 's'), (*U(-117+39*i, -124), 's'), (*U(-136+39*i, -96), 's')]) for i in range(8)])
 def golge_k(b, x, y, s, yon, t, uz=0., a=.74, blur=6., c=KG):
     """Çocuk; uz: eli kaşığa uzanır."""
     b.save(); b.tasi(x, y); b.olc(s*yon*(1+.006*math.sin(t*11+1)), s); b.yika(yol_k(uz), c, a, blur/s); b.restore()
-__all__ = ['el_yol', 'kol_yol', 'golge_b', 'golge_k', 'yol_b', 'yol_k', 'koy_', 'birles', 'KG', 'kat_golge']
+__all__ = ['el_yol', 'kol_yol', 'golge_b', 'golge_k', 'yol_b', 'yol_k', 'koy_', 'birles', 'KG', 'kat_golge', 'atli_g', 'cadir_g']

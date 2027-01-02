@@ -1,7 +1,7 @@
 """D: Hâşâ. Kış; renk çekilmiş, çoğu mürekkep. Bu kez öpülen el onunki. Sonra bir baba, boş bir kâğıt."""
 from ortak import *
 from s_b import golge_c, tepeler, KISI, GIY
-from golge import birles
+from golge import birles, golge_b
 KA = (rgb('dfe3e4'), rgb('c6cdd2'), rgb('a7b0b8'), rgb('8b939c'))
 def kis_zemin(b, x1=3000):
     d = dik(-400, -200, x1, 800); b.boya(d, rgb('8f9aa6'), ton=(0, 0, 0, 640, rgb('d9dad4'))); dag(b, 101, 420, 130, rgb('aab3bb'), rgb('e3e5e3'), 1400, 2.6, x0=-400, x1=x1); dag(b, 102, 540, 130, rgb('b9c0c4'), rgb('ebebe6'), 1400, 2.4, x0=-400, x1=x1); dag(b, 103, 690, 90, rgb('cfd4d5'), rgb('f0efe8'), 1400, 1.4, x0=-400, x1=x1); r = rg(104)
@@ -138,6 +138,8 @@ def cihan(t, S):
     """Oğlu kendine güler, baba da onunla; sonra babanın içi çekilir, kolu oğlunun omzuna iner."""
     a, k1, k2, ic, k3, k4, e = s0('D16'), kel('D16', 'Benden'), kel('D16', 'Bana'), kel('D16', 'Babası içini'), kel('D16', 'Mustafa'), kel('D16', 'hepinizin'), s1('D16'); b = Tuval(S); pu = sm(t, ic-.3, e+.8); f = 1+.03*math.sin(t*9)+.02*math.sin(t*21)
     b.save(); kamera(b, lerp(1060, 930, pu), lerp(560, 520, pu), lerp(1.10, 1.34, pu)); sakla(b, 'cihoda', _cihoda, 1.35); gu = sm(t, k1-.2, k1+.6)*(1-sm(t, ic+.2, ic+1.2)); ah = sal(t, ic-.2, ic+1.7, 1); ag = sm(t, ic+.3, ic+1.8); ko = abs(math.sin(t*8.3))*(k1-.05 < t < ic-.35); kb = abs(math.sin(t*7.1))*(k3-.05 < t < e-.1); kol = sm(t, k4-.9, k4+.9); ss = sm(t, k3+.2, k4+.6); yk = 26*kol
+    gg = sm(t, k3-.2, k4+.5)                                                              # korktuğu şey: duvarda yalnız bir gölge, kendisi yok
+    if gg > 0: golge_b(b, lerp(1960, 1478, gg)+4*math.sin(t*5), 486, .96, -1, t, 0., .62*sm(gg, 0, .3), 0., 'ak', 9., kol=False)
     bx, by = 700, 384-10*ah+nef(t)*1.3; cx, cy = 1200-yk, 500+nef(t, 2)*1.1+8*kol
     kisi(b, bx, by, 1.30, 1, 'babay', dict(bak=(lerp(.85, .35, ag*(1-kol*.6)), lerp(.45, .80, ag*(1-kol*.5))), gul=lerp(.12+.75*gu, -.55, ag), kas=.25*gu, huz=.2+.9*ag, goz=(lerp(.95, .62, max(ah, .35*ag)))*goz_kirp(t, 2), agiz=.22*kb+.10*ah), egil=.35-.35*ah+.5*ag, alt='bagdas', golge=(-46, 24, .42, 26))
     ku = sm(t, k4-1.0, k4-.1)
