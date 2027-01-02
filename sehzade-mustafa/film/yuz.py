@@ -140,7 +140,15 @@ def _sarik(b, M, c, L, z, tohum, ak=False, n=6):
 def _serpus_arka(b, K, L, tohum):
     sp = K.get('serpus')
     if sp == 'ortu':
-        c = K['renk']; p = egri([(20, -176), (-50, -168), (-98, -116), (-112, -40), (-112, 40), (-126, 130), (-150, 230), (-20, 250), (40, 230), (-30, 120), (-60, 60)]); b.boya(p, c); b.yika(egri([(-130, -60), (-80, -40), (-70, 60), (-60, 250), (-160, 250)]), SEPYA, .45, 14); [b.hat(firca([(-100+10*i, -90+30*i), (-104+14*i, 40), (-122+28*i, 236)], 3.2*L), MUREKKEP, .7) for i in range(4)]
+        c = K['renk']; p = egri([(20, -178), (70, -164), (97, -118), (106, -54), (103, 20), (90, 78), (84, 122), (104, 170), (40, 176), (-40, 170), (-100, 196), (-130, 130), (-116, 40), (-114, -40), (-98, -116), (-50, -168)]); bo = egri([(-58, 40, 's'), (-50, 104), (-26, 166), (12, 236), (48, 168), (62, 110), (66, 40, 's')]); p = skia.Op(p, bo, skia.kDifference_PathOp) or p; b.yika(daire(6, 96, 58, 34), K['golge'], .45, 9); b.boya(p, kar(c, MUREKKEP, .22)); b.hat(firca([(-58, 84), (-50, 112), (-30, 160)], 3.6*L)); b.hat(firca([(64, 84), (60, 114), (50, 160)], 3.6*L)); b.yika(egri([(70, -130), (108, -90), (106, 20), (88, 90), (70, 60)]), MUREKKEP, .30, 8)
+        b.hat(firca([(72, -160), (97, -118), (106, -54), (103, 20), (90, 78), (84, 122), (102, 166)], 4.4*L, n=44, uc=(.3, .2), us=.3))
+def ortu_sirt(b, K, L):
+    """Örtünün sırta inen ucu: gövdenin arkasında durur, omzun dışından görünür."""
+    c = K['renk']; p = egri([(-60, -60), (-116, 20), (-132, 110), (-170, 190), (-206, 300), (-226, 420), (-232, 520), (-120, 540), (-40, 300), (0, 120)]); b.boya(p, kar(c, MUREKKEP, .14)); b.save(); b.kirp(p); b.yika(egri([(-60, 60), (-120, 180), (-150, 330), (-160, 540), (0, 540), (20, 100)]), MUREKKEP, .45, 16); b.restore(); [b.hat(firca([(-128+14*i, 130+10*i), (-176+18*i, 290), (-206+26*i, 520)], 2.8*L), MUREKKEP, .6) for i in range(3)]; b.kontur(p, 4.4*L, en=60)
+def ortu_omuz(b, K, L):
+    """Örtünün yakın omuzdan sırta inen kenarı: koldan sonra çizilir, omuzda yuvarlak leke kalmaz."""
+    c = K['renk']; D_ = [(-108, -24), (-118, 44), (-130, 110), (-166, 186), (-202, 292), (-222, 410), (-230, 512)]; I_ = [(-203, 516), (-192, 410), (-168, 306), (-132, 232), (-92, 176), (-66, 126), (-62, 84), (-72, 36), (-77, -6)]; p = egri(D_+I_); b.boya(p, c, ton=(-170, 60, -70, 250, kar(c, MUREKKEP, .22))); b.save(); b.kirp(p); b.yika(egri([(-78, 0), (-58, 90), (-70, 160), (-140, 260), (-190, 420), (-200, 530), (-216, 420), (-176, 290), (-120, 190), (-88, 110)]), MUREKKEP, .36, 8); b.restore()
+    b.hat(firca(D_, 4.4*L, n=60, uc=(.12, .5), us=.3)); b.hat(firca(I_, 4.2*L, n=60, uc=(.5, .2), us=.3)); [b.hat(firca(Q, 2.8*L), MUREKKEP, .6) for Q in ([(-98, 20), (-108, 100), (-146, 190), (-184, 300), (-206, 430)], [(-84, 50), (-90, 120), (-124, 192), (-160, 270)])]
 def _serpus_on(b, K, L, z, tohum, d):
     sp = K.get('serpus'); H_ = lambda P, w, c=MUREKKEP, a=1., **q: b.hat(firca(P, w*L, **q), c, a)
     if sp in ('hunkar', 'ak'):                                                             # mücevveze: uzun kavuk, bol dolama, sorguç

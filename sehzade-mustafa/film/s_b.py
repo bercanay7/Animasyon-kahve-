@@ -1,6 +1,6 @@
 """B: İzin. Yol mektup olur, mektup yola döner. Atlar gider, kendisi kalır."""
 from ortak import *
-from golge import golge_b
+from golge import golge_b, yol_b, koy_, kat_golge
 from kapi import *
 def tepeler(b, x1=3400, y0=-500, y1=1400, altin_=False):
     """Yazın ülkesi: üst üste binen dağlar."""
@@ -87,11 +87,14 @@ def gecey(t, S):
     a, n, e = s0('B07'), s0('B14'), s1('B14'); b = Tuval(S); X, Y = 1560, 700; f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); z = lerp(1.0, 1.08, sm(t, a-.6, n))*lerp(1., .95, sm(t, n+.6, e)); kamera(b, lerp(1000, 905, sm(t, a+1.5, n)), 520, z); b.save(); b.tasi(-420, -160); b.olc(1.5); sakla(b, 'gecez', _gecez, 1.1); b.restore()
     oz = sm(t, kel('B07', 'özür')-.2, kel('B07', 'özür')+.4); su = sm(t, kel('B14', 'suçu')-.2, e+.3); bg = sm(t, kel('B07', 'seferden')-.3, kel('B07', 'izin')+.3); v = sm(t, kel('B07', 'dönünce')-.1, kel('B07', 'izin')+.5); uz = sm(t, kel('B07', 'Gelip')-.35, kel('B07', 'göreyim')+.2); eg = sm(t, kel('B07', 'özür')-.25, kel('B07', 'dileyeyim')+.8); u = sm(t, kel('B14', 'çocuk')-.45, kel('B14', 'çocuk')+.45); gt = sm(t, kel('B14', 'uzaklaşınca')-.3, kel('B14', 'kendinde')+.5); ba = lerp(.45, .95, oz)*(1-su)
     mumlu(b, X, Y, lerp(2350, 2750, bg)*f, a=lerp(.80, .70, bg)); tm = kel('B07', 'Mustafa')+.1; yn = math.cos(math.pi*sm(t, tm-.2, tm+.2)); yn = math.copysign(max(.5, abs(yn)), yn)
-    if bg > 0: golge_b(b, lerp(-420, 222, bg)-800*gt+4*math.sin(t*4.3), 372, .98, 1, t, .95*uz*(1-gt), .82*bg, 0., 'hunkar', 7.)
+    L_ = []; w_ = uz*(1-gt); bx = lerp(-420, 222, bg)-800*gt+4*math.sin(t*4.3); gs_ = 1+.006*math.sin(t*11)
+    if bg > 0: L_.append((koy_(yol_b(t, 0., 0., 'hunkar', dict(B=(lerp(236, 356, w_), lerp(560, 318, w_)), a=lerp(1.1, .16, w_), poz='uzat')), bx, 372, .98*gs_, .98), bg))
     if u < 1:
         gx, gy, gs = lerp(lerp(430, 830, v), 742, eg)+5*math.sin(t*5)*(1-v), lerp(lerp(270, 424, v), 640, eg), lerp(1.95, .88, v)*(1+.008*math.sin(t*9))
         if t < tm: duvar(b, gx, gy, gs, yn, .76*(1-u), lerp(20, 9, v))
-        else: golge_b(b, gx, gy, gs, yn, t, 0., .78*(1-u), 0., 'ak', lerp(18, 7, v), kol=False, egil=2.9*eg)
+        elif v < .98: golge_b(b, gx, gy, gs, yn, t, 0., .78*(1-u), 0., 'ak', lerp(18, 7, v), kol=False, egil=2.9*eg)
+        else: L_.append((koy_(yol_b(t, 0., 0., 'ak', False), gx, gy, gs*yn*gs_, gs, 2.9*.12*eg), 1-u))
+    if L_: kat_golge(b, .80, L_, 7.)
     if u > 0: golge_c(b, lerp(778, 640, u), lerp(600, 500, u), lerp(1.0, 1.28, u), t, .86*u, lerp(1., -.9, su), -1)
     isikver(b, X, Y, 1750*f, g=.80)
     kisi(b, 1210, 480+nef(t)*1.4, 1.72, 1, 'musg', dict(bak=(lerp(lerp(.45, .8, oz), .55, su), lerp(lerp(.9, .05, oz), .85, su)), gul=-.25-.25*oz, huz=.25+.5*oz, goz=lerp(lerp(.72, 1., oz), .62, su)*goz_kirp(t, 4)), egil=.6-.5*oz+.45*su, golge=(-60, 20, .5, 30)); isik_(b, X+260, Y+120, 640*f, rgb('ffc983'), .36); b.restore(); return b, dict(isik=1300)

@@ -9,12 +9,13 @@ def karo(ad, w, h, ciz, S=2.):
         o = b.resim(); _KR[ad] = (o[0].withDefaultMipmaps(), o[1].withDefaultMipmaps() if o[1] is not None else None, None, S)
     return _KR[ad]
 def _top(b, x, y, r, c, ic):
-    b.altin(daire(x, y, r)) if c is None else b.boya(daire(x, y, r), c); b.boya(daire(x+r*.22, y+r*.22, r*.62), ic); (b.altin(daire(x+r*.36, y+r*.36, r*.30)) if c is None else b.boya(daire(x+r*.36, y+r*.36, r*.30), c))
+    p = skia.Op(daire(x, y, r), daire(x+r*.30, y+r*.20, r*.60), skia.kDifference_PathOp); b.altin(p) if c is None else b.boya(p, c)
 def _dudak(b, x, y, w, c):
     P = [(x-w, y+w*.10), (x-w*.45, y-w*.20), (x+w*.1, y+w*.06), (x+w*.55, y-w*.18), (x+w, y+w*.02)]; p = firca(P, w*.26, bas=(.05, .9, .7, 1., .05)); b.altin(p) if c is None else b.boya(p, c)
 def cintemani(zemin, c=None, ad=''):
-    def f(b): [_top(b, x, y, 11, c, zemin) for x, y in ((0, -20), (-14, 2), (14, 2))]; _dudak(b, 0, 26, 30, c); _dudak(b, 0, 38, 26, c)
-    return karo('cin'+str(zemin)+str(c), 110, 130, f)
+    """Üç benek ve çift dalga, satranç düzeninde ayrı ayrı durur; dalga beneğin dibine gelince göz ile bıyık gibi okunuyordu."""
+    def f(b): [_top(b, x, y-33, 11.5, c, zemin) for x, y in ((0, -11), (-14, 12), (14, 12))]; _dudak(b, 0, 27, 27, c); _dudak(b, 0, 40, 27, c)
+    return karo('cin2'+str(zemin)+str(c), 128, 134, f)
 def lale(c, yp, zemin):
     def f(b):
         b.boya(egri([(0, -34, 's'), (11, -16), (9, 2), (0, 9), (-9, 2), (-11, -16)]), c); b.boya(egri([(0, -24, 's'), (4, -8), (0, 4), (-4, -8)]), zemin, .8); b.tel(egri([(0, 9), (2, 26), (0, 40)], False), yp, 2.4)

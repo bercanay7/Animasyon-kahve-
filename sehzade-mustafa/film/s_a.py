@@ -52,11 +52,11 @@ def sofra(t, S, ver=0., z=1., cx=960, cy=540, **k):
     def yiyen(f, x, y, s, yon, ad, yz, g, eg=0.):
         """Kaşık kâseye iner, ağza kalkar."""
         h = ye*(.5-.5*math.cos(t*1.9+f)); ag = max(0, h-.86)/.14; yz = dict(yz); yz['agiz'] = .28*ag; yz['bak'] = (yz['bak'][0], yz['bak'][1]+.5*ye*(1-h)); kisi(b, x, y, s, yon, ad, yz, sag=dict(b=(lerp(110, lerp(210, 150, h), ye), lerp(500, lerp(430, 232, h), ye)), a=lerp(.1, lerp(.25, -.85, h), ye), p='kalem' if ye > .05 else 'dur', e=(lambda q: tutulan(q, lerp(math.pi-.15, math.pi+.75, h), .74)) if ye > .05 else None), golge=g, egil=eg+.35*ye*(1-h), **({'sol': k['sol_']} if ad == kb and 'sol_' in k else {}))
-    kb = k.get('kimb', 'baba'); k['sol_'] = dict(b=(lerp(210, 330, ver), lerp(510, 352, ver)), a=-.06, p='kalem' if ver > 0 else 'dur', e=e1)
+    kb = k.get('kimb', 'baba'); v_ = dict(b=(lerp(210, 322, ver), lerp(510, 268, ver)), a=lerp(-.06, -.16, ver), p='kalem' if ver > 0 else 'dur', e=e1); k['sol_'] = v_ if ver <= 0 else None
     yiyen(0., 400, 410+nef(t), .92, 1, kb, {**dict(bak=(.7, .15), gul=.2, goz=goz_kirp(t, 2)), **k.get('by', {})}, (46, 26, .42, 24), k.get('be', 0.))
     if ia > 0: b.kat(ia) if ia < 1 else None; yiyen(2.2, 1540, 425+nef(t, 1), .88, -1, k.get('kim', 'ibr'), {**dict(bak=(.5, .25), gul=.5, goz=goz_kirp(t, 5)), **k.get('iy', {})}, (-46, 26, .42, 24)); b.restore() if ia < 1 else None
     if k.get('ca', 1): kisi(b, 985, 588+nef(t, 2), .76, k.get('cyon', -1), 'musc', {**dict(bak=(.2, .6), gul=-.15, goz=goz_kirp(t, 9)), **k.get('cyz', {})}, sag=dict(b=(60, 500), a=.3), golge=(-40, 20, .42, 20), alt='bagdas', egil=k.get('ce', 0.))
-    tahtaat(b, 1250, 802, .58, a=1.78) if k.get('oy', 1) else None
+    (kol_(b, 400, 410+nef(t), .92, 1, kb, v_) if ver > 0 else None); tahtaat(b, 1250, 802, .58, a=1.78) if k.get('oy', 1) else None
     sini(b, 960, 975, 800, 130); kase(b, 930, 915, 1.05); buhar(b, 930, 870, t, .8); (b.yika(firca([(1060, 1002), (1180, 1030), (1290, 1030)], 34, uc=(.4, .2)), SEPYA, .5, 9), kasik(b, 1250, 1000, math.pi+.10, 1.1)) if not k.get('bos') and ver <= 0 else None
     for x_, al_ in k.get('kal', ()): b.yika(daire(x_, 1000, 120, 18), SEPYA, .5*al_, 9); b.kat(al_); kasik(b, x_-60, 992, .06, 1.1); b.restore()
     b.restore(); return b
@@ -69,7 +69,7 @@ def alk(t, S):
     if w <= 0: b.yika(firca([(x-170, y-10), (x+20, y+26), (x+190, y+50)], 46, bas=(.6, 1., .5, .2)), SEPYA, .55, 9); kasik(b, x, y, r, 1.45)
     yatay(b, lerp(lerp(300, K_[0], u), 1430, w), lerp(lerp(980, K_[1], u), 430, w), 1.5, 1, LAL, DB(), rgb('d8c49a'), KISI['baba']['ten'], 'kalem', (lambda q: tutulan(q, lerp(r, math.pi+.02, w), .97)) if w > 0 else None); b.restore(); return b, dict(isik=1200)
 def sofra2(t, S):
-    a = kel('A05', 'kaşığı'); m = kel('A05', 'Ye'); v = sm(t, a+.5, a+1.5); ko = abs(math.sin(t*9))*(m < t < kel('A05', 'dedi')-.1); return sofra(t, S, ver=.35+.65*v, z=lerp(1.14, 1.22, sm(t, a, s1('A05')+1)), cx=820, cy=570, by=dict(bak=(.75, .25), kas=.3, gul=.45, agiz=.3*ko), cyz=dict(bak=(.55, lerp(.5, -.35, v)), cat=.25, gul=-.3), be=.5+.4*v, ce=lerp(.4, -.5, v)), dict(isik=700)
+    a = kel('A05', 'kaşığı'); m = kel('A05', 'Ye'); v = sm(t, a+.5, a+1.5); ko = abs(math.sin(t*9))*(m < t < kel('A05', 'dedi')-.1); return sofra(t, S, ver=.35+.65*v, z=lerp(1.14, 1.20, sm(t, a, s1('A05')+1)), cx=905, cy=570, by=dict(bak=(.75, .25), kas=.3, gul=.45, agiz=.3*ko), cyz=dict(bak=(.55, lerp(.5, -.35, v)), cat=.25, gul=-.3), be=.5+.4*v, ce=lerp(.4, -.5, v)), dict(isik=700)
 # ---- yakın planların arkası: herkes kendi yerinin önünde
 def yakin_kemer(b, t, x, z):
     """Çocuğun arkası: yeşil perdeli kemer (sofradaki yeri). x: kemerin ortası, z: yakınlık."""
@@ -206,12 +206,16 @@ def perde_kapi(b, i, ac, t, sl=.1, k=0.):
         if yn < 0: b.tasi(W, 0); b.olc(-1, 1)
         perde(b, -60, 1010, -60, H+40, c, D, sl, ac, 9, t+(0 if yn > 0 else 1.3), w=6, tohum=3+i); b.restore()
     if k: b.yika(dik(-100, -100, W+100, H+100), MUREKKEP, k)
-def ok_(b, x, y, s=1., kagit_=0.):
-    """Ok; ucu (x,y), gövdesi +x yönünde."""
-    b.save(); b.tasi(x, y); b.olc(s); L = _L(b); b.hat(firca([(0, 0), (330, 0)], 9, uc=(1, 1), us=.05), rgb('a8743c')); b.tel(dik(20, -4.5, 330, 4.5), MUREKKEP, 2.4*L)
-    for yn in (-1, 1): p = egri([(262, 0, 's'), (282, 26*yn), (330, 30*yn, 's'), (322, 0, 's')]); b.boya(p, LAL if yn < 0 else rgb('efe6d4')); b.kontur(p, 3*L); [kivrim(b, [(282+13*i, 2*yn), (292+13*i, 24*yn)], 1.8, a=.6) for i in range(3)]
+IPLIK = rgb('5a4332')                                                                       # kâğıdı oka bağlayan kaba keten iplik (al iplik kan gibi okunuyordu)
+def ok_(b, x, y, s=1., kagit_=0., boy=330):
+    """Ok; ucu (x,y), gövdesi +x yönünde. kagit_: gövdesine sarılı kâğıt. boy: gövdenin uzunluğu; tüyler hep sonda."""
+    b.save(); b.tasi(x, y); b.olc(s); L = _L(b); f = boy-330; b.hat(firca([(0, 0), (boy-8, 0)], 9, uc=(1, 1), us=.05), rgb('a8743c')); b.tel(dik(20, -4.5, boy-8, 4.5), MUREKKEP, 2.4*L)
+    for yn in (-1, 1): p = egri([(236+f, 3*yn, 's'), (256+f, 11*yn), (288+f, 15.5*yn), (318+f, 16*yn, 's'), (326+f, 12*yn, 's'), (318+f, 3*yn, 's')]); b.boya(p, rgb('d6c6a6') if yn < 0 else rgb('b9a682')); b.save(); b.kirp(p); b.yika(dik(296+f, -20, 330+f, 20), rgb('5a4630'), .7, 5); [b.hat(firca([(240+f+9*i, 3*yn), (251+f+9*i, 16*yn)], 1.7), MUREKKEP, .55) for i in range(9)]; b.restore(); b.kontur(p, 2.6*L)
+    b.hat(firca([(boy-6, 0), (boy+4, 0)], 10, uc=(1, 1), us=.05), rgb('7a5230')); b.tel(dik(boy-6, -5, boy+4, 5), MUREKKEP, 2.4*L)
     b.hat(egri([(-6, 0, 's'), (30, -11), (38, 0), (30, 11)]))
-    if kagit_ > 0: p = egri([(120, -16), (176, -18), (182, 0), (176, 18), (120, 16), (114, 0)]); b.boya(p, rgb('f2e6cc'), kagit_); b.kontur(p, 3*L, MUREKKEP, kagit_); [b.hat(firca([(132+14*i, -16), (134+14*i, 16)], 3), NAR, kagit_) for i in range(3)]
+    if kagit_ > 0:
+        p = egri([(84, -13, 's'), (150, -14), (214, -13, 's'), (218, 0), (214, 13, 's'), (150, 14), (84, 13, 's'), (80, 0)]); b.boya(p, rgb('efddb4'), kagit_); b.save(); b.kirp(p); b.yika(dik(76, 2, 222, 18), SEPYA, .5, 4); b.restore(); b.kontur(p, 3*L, MUREKKEP, kagit_)
+        for u in (104, 190): [b.hat(firca([(u+5*i-2, -14.5), (u+5*i+1, 0), (u+5*i-2, 14.5)], 3.4, uc=(.8, .8)), IPLIK, kagit_) for i in range(3)]; [b.hat(firca([(u+5, 13), (u+5+d*.5, 20), (u+5+d, 32)], 2.4, uc=(.9, .3)), IPLIK, kagit_) for d in (-9, 10)]
     b.restore()
 k_ = kel
 PLAN = [('kasiklar', PS, kasiklar, None), ('sofra1', k_('A03', 'Çocuk')-.35, sofra1, None), ('alk', k_('A05', 'kaşığı')-.55, alk, None), ('sofra2', k_('A05', 'kaşığı')+.72, sofra2, None), ('kirma', s0('A06')-.75, kirma, None), ('yerde', k_('A06', 'attı')+.55, yerde, None), ('pasa', s0('A07')-.9, pasa, None), ('kulmul', s0('A08')-.5, kulmul, None), ('yenikasik', s0('A09')-.5, yenikasik, None),

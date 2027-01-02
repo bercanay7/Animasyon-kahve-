@@ -2,7 +2,7 @@
 from yuz import *
 from yuz import _isikyeri
 from kumas import *
-from el import el, POZ, MANSET
+from el import el, el_yine, POZ, MANSET
 GIY = {   # dış kaftan, desen, içlik, içlik deseni, kuşak
  'baba': (LAL, lambda: cintemani(LAL), rgb('d8c49a'), lambda: nokta(HARDAL), ZUMRUT), 'babay': (NAR, lambda: cintemani(NAR), rgb('8a7a5c'), lambda: nokta(KUM), MUREKKEP),
  'ibr': (LACIVERT, lambda: bulut(), SOMON, lambda: nokta(NAR), SAFRAN), 'rus': (ZUMRUT, lambda: karanfil(KUM, rgb('6f9a7f')), HARDAL, lambda: nokta(NAR), LACIVERT),
@@ -49,6 +49,7 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
     c, D, ic, Di, ku = giy or GIY[k]; D = D() if callable(D) else D; Di = Di() if callable(Di) else Di; K_ = KISI[k]; ce_, cb_, cg_ = _can(k, SAAT[0]); egil += ce_; bk = (bk[0]+cb_, bk[1]); yuz = dict(yuz or {}); _b = yuz.get('bak', (0., 0.)); yuz['bak'] = (_b[0]+cg_[0], _b[1]+cg_[1]); coc = K_.get('cocuk', 0); gs = gs or (.70 if coc else .92 if K_.get('kadin') else 1.); b.save(); b.tasi(x, y); b.olc(s*yon, s)
     if golge: q = egri([(-190, -40), (-120, -190), (40, -230), (150, -120), (130, 60), (230, 220), (250, 560), (-240, 560), (-240, 240), (-130, 80)]); b.save(); b.tasi(golge[0]*yon, golge[1]); b.yika(q, SEPYA, golge[2] if len(golge) > 2 else .5, golge[3] if len(golge) > 3 else 26); b.restore()
     isk = ISIK[0]; sgi = (1 if _isikyeri(b)[0] > 0 else -1) if isk else 0; ([q.saveLayer(None, None) for q in b.k] if isk else None)
+    ort = K_.get('serpus') == 'ortu'; (b.save(), b.tasi(bk[0], bk[1]), b.don(egil*.05), ortu_sirt(b, K_, _L(b)), b.restore()) if ort else None
     ty = 128-26*coc; b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); L = _L(b); T = K_['ten']; n = nefes*3; ak = sum(c) > 735; Z = lambda q: (q[0]/1., q[1])
     if alt == 'bagdas': p = egri([(-120, 430), (-250, 500), (-350, 575), (-340, 640), (-180, 660), (0, 655), (200, 662), (350, 640), (360, 580), (260, 505), (120, 430)]); kumas(b, p, c, D, .95, kay=(0, 430)); [kivrim(b, P, 3.6) for P in ([(-60, 470), (-190, 540), (-310, 590)], [(60, 470), (190, 545), (320, 590)], [(-20, 500), (-120, 590), (-230, 640)], [(30, 500), (120, 595), (230, 645)])]
     if alt == 'ayak':
@@ -56,9 +57,9 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
         for fx, f in ((60, f2), (-52, f1)): q = egri([(fx-40+f, 1060), (fx+20+f, 1056), (fx+62+f, 1100), (fx+92+f, 1122), (fx+84+f, 1138), (fx-36+f, 1138)]); b.boya(q, kar(NAR, SEPYA, .3) if not ak else rgb('e9dfcc')); b.kontur(q, 4*L)
         q = egri([(-190, 470), (186, 470), (214, 700), (252+sw[0], 1000), (258+sw[1], 1088), (130+sw[2], 1106), (0+sw[3], 1094), (-130+sw[4], 1108), (-262+sw[5], 1090), (-254+sw[0], 1000), (-214, 700)]); kumas(b, q, c, D, .95, kay=(0, 470)); b.save(); b.kirp(q); i_ = egri([(10, 470), (40, 470), (70+sw[1], 800), (104+sw[2], 1120), (-10+sw[3], 1120), (4, 800)]); b.boya(i_, ic); (b.desen(i_, Di, 10, 470, .8) if Di else None); b.yika(egri([(-20, 470), (16, 470), (24, 800), (40, 1120), (-30, 1120)]), SEPYA, .4 if not ak else .16, 7); b.restore(); kivrim(b, [(8, 470), (2, 800), (-10+sw[3], 1096)], 4.2, uc=(.5, .4)); kivrim(b, [(42, 470), (72+sw[1], 800), (104+sw[2], 1100)], 4.2, uc=(.5, .4))
         [kivrim(b, P, 3.4) for P in ([(-150, 500), (-176, 780), (-196+sw[4], 1086)], [(-84, 510), (-92, 760), (-104+sw[4], 1060)], [(128, 500), (150, 800), (178+sw[1], 1080)], [(-120, 700), (-136, 900), (-150+sw[4], 1096)], [(170, 640), (196, 860), (216+sw[1], 1084)])]
-    O_u, O_y = (108, 240-n), (-134, 244-n)
+    O_u, O_y = (108, 240-n), (-130, 252-n)
     def kolu(O, v, yakin):
-        v = dict(v); B = v['b']; D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 128 if yakin else 112, 66, c, D, .95, tohum=7 if yakin else 11, kol_agzi=ic, gv=g if yakin else None); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), T, K_['golge'], elde=v.get('e'))
+        v = dict(v); B = v['b']; D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 116 if yakin else 112, 66, c, D, .95, tohum=7 if yakin else 11, kol_agzi=ic, gv=g if yakin else None); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), T, K_['golge'], elde=v.get('e'))
     if sol and not sol.get('on'): kolu(O_u, sol, False)
     g = egri([(-50, 148-n), (-110, 172-n), (-176, 208-n), (-206, 300), (-212, 420), (-196, 520), (0, 540), (190, 520), (192, 420), (184, 300), (152, 208-n), (96, 172-n), (46, 148-n)]); kumas(b, g, c, D, .95, kay=(-20, 150))
     b.save(); b.kirp(g); i_ = egri([(-36, 130), (44, 130), (62, 190), (52, 300), (44, 420), (40, 560), (6, 560), (4, 420), (-4, 300), (-26, 190)]); b.boya(i_, ic); (b.desen(i_, Di, 10, 150, .8) if Di else None); b.yika(egri([(-40, 130), (-10, 130), (10, 300), (16, 560), (0, 560)]), SEPYA, .35 if not ak else .18, 6); b.restore()
@@ -78,8 +79,13 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
     bas(b, bk[0], bk[1]-n*.6+egil*18, 1., 1, egil*.16, k, **(yuz or {}))
     if sag or ara or (sol and sol.get('on')):
         b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); (kolu(O_u, sol, False) if sol and sol.get('on') else None); (ara(b) if ara else None); (kolu(O_y, sag, True) if sag else None); b.restore()
+    (b.save(), b.tasi(bk[0], bk[1]-n*.6+egil*18), b.don(egil*.16), ortu_omuz(b, K_, _L(b)), b.restore()) if ort else None
     if isk: uzak_golge(b); b.restore()
     b.restore()
+def kol_(b, x, y, s, yon, k, v, uzak=True, giy=None, gs=None):
+    """kisi ile aynı yerde duran birinin tek kolu: araya başka biri girdiğinde kol onun önünden geçsin diye sonradan çizilir."""
+    c, D, ic, _, _ = giy or GIY[k]; D = D() if callable(D) else D; K_ = KISI[k]; coc = K_.get('cocuk', 0); gs = gs or (.70 if coc else .92 if K_.get('kadin') else 1.); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.tasi(0, 128-26*coc); b.olc(gs); b.tasi(0, -150); O = (108, 240) if uzak else (-130, 252); v = dict(v); B = v['b']
+    D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 112, 66, c, D, .95, tohum=11, kol_agzi=ic); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), K_['ten'], K_['golge'], elde=v.get('e')); b.restore()
 def sirt(b, x, y, s=1., c=None, sarik_=AK, tepe=None, alt='ayak', faz=0., yur=0., kol=None, D=None, ten=None, w=1., egil=0., bas_yok=False, kol2=None):
     """Arkadan: sarık, sırt, kaftan. kol: (bilek x, y, poz, açı) sağ kol uzanıyorsa; kol2 sol kol. c verilmezse Mustafa'nın o günkü kaftanı."""
     tepe = tepe or (AK if c is not None or beyaz() else NAR); kus_ = None if c is not None or beyaz() else LAL; c, D = (c, D) if c is not None else mk()[:2]
