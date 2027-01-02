@@ -85,7 +85,7 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
     if isk: yan_golge(b, sgi)
     bas(b, bk[0], bk[1]-n*.6+egil*18, 1., 1, egil*.16, k, **(yuz or {}))
     if sag or ara or (sol and sol.get('on')):
-        b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); (kolu(O_u, sol, False) if sol and sol.get('on') else None); (ara(b) if ara else None); (kolu(O_y, sag, True) if sag else None); b.restore()
+        ([q.saveLayer(None, None) for q in b.k] if isk else None); b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); (kolu(O_u, sol, False) if sol and sol.get('on') else None); (ara(b) if ara else None); (kolu(O_y, sag, True) if sag else None); b.restore(); ((yan_golge(b, sgi), b.restore()) if isk else None)          # kol da gövdeyle aynı ışığı alır; yoksa omuz başı açık bir leke gibi durur
     (b.save(), b.tasi(bk[0], bk[1]-n*.6+egil*18), b.don(egil*.16), ortu_omuz(b, K_, _L(b)), b.restore()) if ort else None
     if isk: uzak_golge(b); b.restore()
     b.restore()
