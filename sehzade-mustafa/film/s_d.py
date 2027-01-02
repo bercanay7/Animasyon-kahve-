@@ -2,15 +2,6 @@
 from ortak import *
 from s_b import levha, golge_c, rahle, hokka, KISI, GIY
 from s_b import tepeler
-def minik(b, x, y, s=1., c=MUREKKEP, faz=0., miz=True, a=1., bor=None):
-    """Uzaktaki asker: birkaç fırça vuruşu."""
-    k = 7*math.sin(faz); b.save(); b.tasi(x, y); b.olc(s); b.hat(egri([(-15, -72), (13, -72), (25, -8+k*.2), (-27, -8-k*.2)]), c, a); b.hat(firca([(-9, -10), (-10+k, 2)], 9, uc=(1, .6)), c, a); b.hat(firca([(9, -10), (10-k, 2)], 9, uc=(1, .6)), c, a); b.hat(daire(1, -82, 9.5), kar(c, rgb('caa27c'), .55), a); b.hat(egri([(11, -86, 's'), (8, -114), (-8, -118), (-24, -96), (-25, -66, 's'), (-15, -70), (-9, -90)]), bor or kar(c, rgb('cfc6b4'), .55), a)
-    if miz: b.hat(firca([(18, -4), (22, -165)], 4.2, uc=(1, 1), us=.1), c, a); b.hat(egri([(18, -160), (22.5, -192, 's'), (28, -160)]), c, a)
-    b.restore()
-def kar_yag(b, t, n=90, tohum=1, hiz=80, boy=5., a=.95, ruz=40, c=AK):
-    """Kar: boyanmamış benekler."""
-    r = rg(tohum, 77); X, Y, V, B = r.uniform(0, W+200, n), r.uniform(0, H+80, n), r.uniform(.6, 1.5, n), r.uniform(.5, 1.5, n)
-    L = [daire(float((X[i]-ruz*V[i]*t+30*math.sin(t*.9+i)) % (W+200))-100, float((Y[i]+hiz*V[i]*t) % (H+80))-40, float(boy*B[i])) for i in range(n)]; b.boya(topla(L), c, a)
 KA = (rgb('dfe3e4'), rgb('c6cdd2'), rgb('a7b0b8'), rgb('8b939c'))
 def kis_zemin(b, x1=3000):
     d = dik(-400, -200, x1, 800); b.boya(d, rgb('8f9aa6'), ton=(0, 0, 0, 640, rgb('d9dad4'))); dag(b, 101, 420, 130, rgb('aab3bb'), rgb('e3e5e3'), 1400, 2.6, x0=-400, x1=x1); dag(b, 102, 540, 130, rgb('b9c0c4'), rgb('ebebe6'), 1400, 2.4, x0=-400, x1=x1); dag(b, 103, 690, 90, rgb('cfd4d5'), rgb('f0efe8'), 1400, 1.4, x0=-400, x1=x1); r = rg(104)
@@ -141,12 +132,6 @@ def hasa(t, S):
     kisi(b, 760, 450+nef(t)*1.8, 1.72, 1, 'babay', dict(bak=(.55, lerp(lerp(.85, -.15, it), .75, gr)), cat=.5*it*(1-gr), huz=.3+.4*gr, gul=-.3, agiz=.30*kon, goz=lerp(.8, 1.05, it)*goz_kirp(t, 2)*(1-.15*gr)), egil=lerp(.6, -.2, it)+.5*gr, golge=(60, 34, .45, 32))
     px, py = lerp(1190, 1560, it), lerp(800, 900, it); kagit(b, px, py, 400, 300, lerp(-.15, .22, it), rgb('e9dfc8'), 5, 1., 130, 9, altin_=False); b.save(); b.tasi(lerp(1010, 1330, it), lerp(860, 890, it)); b.olc(1.72); yen(b, (-330, 130), (-210, 90), (-96, 2), 160, 78, NAR, cintemani(NAR), .95, tohum=7, kol_agzi=rgb('8a7a5c')); el(b, -100, 0, lerp(-.25, -.1, it), 1.05, 'dur' if it > .15 else 'uzat', 1, KISI['babay']['ten']); b.restore(); b.restore(); return b, dict(isik=700, doy=.6)
 # ---- gölge oyunu kişileri (F06'daki hayal kullanır)
-def sil(b, x, y, s, tur, t=0., c=MUREKKEP, a=.92):
-    """Gölge oyunu kişileri."""
-    b.save(); b.tasi(x, y); b.olc(s)
-    if tur == 'genc': p = egri([(-26, -250), (-32, -292), (4, -318), (40, -290), (36, -252), (46, -236, 's'), (32, -222), (20, -206), (14, -192), (62, -170), (70, -90), (92, 0, 's'), (-84, 0, 's'), (-60, -100), (-58, -168), (-16, -192), (-18, -214)]); b.hat(p, c, a); b.hat(firca([(30, -150), (86, -120), (104, -150)], 26, uc=(.9, .7)), c, a); b.hat(firca([(104, 0), (106, -400)], 8, uc=(1, 1), us=.1), c, a); b.hat(egri([(98, -396), (106, -430, 's'), (114, -396), (128, -340), (112, -300, 's'), (104, -350), (92, -310, 's'), (88, -350)]), c, a)
-    elif tur == 'yasli': p = egri([(-4, -214), (-16, -256), (20, -284), (58, -258), (56, -220), (68, -206, 's'), (58, -190), (62, -150), (40, -136), (30, -168), (26, -130), (60, -80), (80, 0, 's'), (-80, 0, 's'), (-66, -100), (-44, -156), (4, -186)]); b.hat(p, c, a); b.hat(firca([(40, -120), (96, -96), (104, 0)], 10, uc=(1, 1)), c, a)
-    b.restore()
 # ---- D09: söz pencereden çıkar, dağları aşar, onun camına varmadan dağılır
 def _gecekis(b):
     d = dik(-300, -300, 3900, 900); b.boya(d, rgb('2c3350'), ton=(0, 0, 0, 700, rgb('5f6a86'))); r = rg(511); [b.boya(daire(float(x), float(y), float(s)), rgb('e9e4d2'), .75) for x, y, s in zip(r.uniform(-200, 3800, 90), r.uniform(-60, 380, 90), r.uniform(1.4, 3.4, 90))]

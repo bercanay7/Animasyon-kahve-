@@ -12,6 +12,14 @@ def sakla(b, ad, ciz, pay=1.):
         if len(SAK) > 7: SAK.pop(next(iter(SAK)))
         S = b.S*pay; y = Tuval(S, W+160, H+160, saydam=True); y.alt = True; y.tasi(80, 80); ciz(y); SAK[k] = [i.withDefaultMipmaps() for i in y.resim()]
     b.save(); b.tasi(-80, -80); b.koy(SAK[k], 0, 0, b.S*pay); b.restore()
+LV = {}
+def levha(b, ad, ciz, w, h, x=0., y=0., pay=1.):
+    """Ekrandan geniş durağan resim: bir kez çizilir, (x,y)'ye konur."""
+    k = (ad, b.S, pay)
+    if k not in LV:
+        if len(LV) > 3: LV.pop(next(iter(LV)))
+        S = b.S*pay; q = Tuval(S, w, h, saydam=True); q.alt = True; q.tasi(-x, -y); ciz(q); LV[k] = [i.withDefaultMipmaps() for i in q.resim()]
+    b.save(); b.tasi(x, y); b.koy(LV[k], 0, 0, b.S*pay); b.restore()
 def kamera(b, cx, cy, z, x=960., y=540., a=0.): b.tasi(x, y); b.don(a) if a else None; b.olc(z); b.tasi(-cx, -cy)
 def goz_kirp(t, tohum=1, ara=3.7):
     """Göz kırpma çarpanı (1 açık)."""
@@ -32,6 +40,22 @@ def yazi(b, m, x, y, boy, u=1., a=1., orta=True, font='EBGaramond_500Medium.ttf'
         if p is not None and v > 0 and m[i] != ' ':
             p.offset(X, y); (b.altin(p, a*v) if renk_ is None else b.boya(p, renk_, a*v)); (b.tel(p, MUREKKEP, 1.4, .7*a*v) if cev else None)
         X += w
+# ---- uzaktaki asker, kar, gölge oyunu
+def minik(b, x, y, s=1., c=MUREKKEP, faz=0., miz=True, a=1., bor=None):
+    """Uzaktaki asker: birkaç fırça vuruşu."""
+    k = 7*math.sin(faz); b.save(); b.tasi(x, y); b.olc(s); b.hat(egri([(-15, -72), (13, -72), (25, -8+k*.2), (-27, -8-k*.2)]), c, a); b.hat(firca([(-9, -10), (-10+k, 2)], 9, uc=(1, .6)), c, a); b.hat(firca([(9, -10), (10-k, 2)], 9, uc=(1, .6)), c, a); b.hat(daire(1, -82, 9.5), kar(c, rgb('caa27c'), .55), a); b.hat(egri([(11, -86, 's'), (8, -114), (-8, -118), (-24, -96), (-25, -66, 's'), (-15, -70), (-9, -90)]), bor or kar(c, rgb('cfc6b4'), .55), a)
+    if miz: b.hat(firca([(18, -4), (22, -165)], 4.2, uc=(1, 1), us=.1), c, a); b.hat(egri([(18, -160), (22.5, -192, 's'), (28, -160)]), c, a)
+    b.restore()
+def kar_yag(b, t, n=90, tohum=1, hiz=80, boy=5., a=.95, ruz=40, c=AK):
+    """Kar: boyanmamış benekler."""
+    r = rg(tohum, 77); X, Y, V, B = r.uniform(0, W+200, n), r.uniform(0, H+80, n), r.uniform(.6, 1.5, n), r.uniform(.5, 1.5, n)
+    L = [daire(float((X[i]-ruz*V[i]*t+30*math.sin(t*.9+i)) % (W+200))-100, float((Y[i]+hiz*V[i]*t) % (H+80))-40, float(boy*B[i])) for i in range(n)]; b.boya(topla(L), c, a)
+def sil(b, x, y, s, tur, t=0., c=MUREKKEP, a=.92):
+    """Gölge oyunu kişileri."""
+    b.save(); b.tasi(x, y); b.olc(s)
+    if tur == 'genc': p = egri([(-26, -250), (-32, -292), (4, -318), (40, -290), (36, -252), (46, -236, 's'), (32, -222), (20, -206), (14, -192), (62, -170), (70, -90), (92, 0, 's'), (-84, 0, 's'), (-60, -100), (-58, -168), (-16, -192), (-18, -214)]); b.hat(p, c, a); b.hat(firca([(30, -150), (86, -120), (104, -150)], 26, uc=(.9, .7)), c, a); b.hat(firca([(104, 0), (106, -400)], 8, uc=(1, 1), us=.1), c, a); b.hat(egri([(98, -396), (106, -430, 's'), (114, -396), (128, -340), (112, -300, 's'), (104, -350), (92, -310, 's'), (88, -350)]), c, a)
+    elif tur == 'yasli': p = egri([(-4, -214), (-16, -256), (20, -284), (58, -258), (56, -220), (68, -206, 's'), (58, -190), (62, -150), (40, -136), (30, -168), (26, -130), (60, -80), (80, 0, 's'), (-80, 0, 's'), (-66, -100), (-44, -156), (4, -186)]); b.hat(p, c, a); b.hat(firca([(40, -120), (96, -96), (104, 0)], 10, uc=(1, 1)), c, a)
+    b.restore()
 # ---- mürekkep geçişi: yeni resim ıslak kâğıtta bir noktadan yayılır, önünde boya birikir
 @njit(cache=True, fastmath=True, parallel=True)
 def _yay(A, B, KK, S, mx, my, R, en, rk, rg_, rb, guc):
