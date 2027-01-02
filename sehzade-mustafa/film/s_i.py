@@ -28,14 +28,14 @@ def kese6(t, S):
 def _okuoda(b):
     b.boya(tum(), rgb('7a5a56')); d = dik(-100, -100, W+100, H+100); b.desen(d, cintemani(rgb('7a5a56'), rgb('9a7a66')), 0, 0, 1.9); b.yika(d, MUREKKEP, .35); [b.yika(dik(x-26, -100, x+26, H+100), MUREKKEP, .45, 22) for x in (250, 900, 1560)]; z = dik(-100, 880, W+100, H+100); b.boya(z, rgb('6a3a38')); b.desen(z, saz(rgb('a8834e'), LACIVERT), 0, 880, 1.5); b.kontur(dik(-120, 876, W+120, H+200), 5, en=90)
 def babaokur(t, S):
-    a = kel('I07', 'Babası')-.3; o = kel('I07', 'okumuş'); y = kel('I07', 'Yüzü'); d = kel('I07', 'Oğlunu'); g = kel('I07', 'o yine'); e = s1('I07'); b = Tuval(S); ac = yay_(ln(t, a+.1, o+.15), .6) if t > a+.1 else 0.; f = 1+.04*math.sin(t*9)+.03*math.sin(t*23); pu = sm(t, y-.2, e+1.8); ind = sm(t, g+.1, e+1.9); tr = (1.6*math.sin(t*23)+1.1*math.sin(t*31))*sm(t, o, d)
+    a = kel('I07', 'Babası')-.3; o = kel('I07', 'okumuş'); y = kel('I07', 'yüzü'); d = kel('I07', 'Oğlunu'); g = kel('I07', 'o yine'); e = s1('I07'); b = Tuval(S); ac = yay_(ln(t, a+.1, o+.15), .6) if t > a+.1 else 0.; f = 1+.04*math.sin(t*9)+.03*math.sin(t*23); pu = sm(t, y-.2, e+1.8); ind = sm(t, g+.1, e+1.9); tr = (1.6*math.sin(t*23)+1.1*math.sin(t*31))*sm(t, o, d)
     b.save(); kamera(b, lerp(960, 1020, pu), lerp(540, 520, pu)+70*ind, lerp(1.0, 1.24, pu)); sakla(b, 'okuoda', _okuoda, 1.25); mumlu(b, 1700, 690, 1900*f); isikver(b, 1700, 690, 1500*f); mum(b, 1730, 900, 2.0, .75, t); isik_(b, 1730, 680, 520*f, a=.40); nx, ny = 1130, 520+230*ind+tr; notk(b, nx, ny, 900, 590, .02+.05*ind, 1., 1., False, max(.06, ac))
     if ac < .97: yy = ny-295+590*min(1, ac); q = dik(nx-466, yy-22, nx+466, yy+26, 20); b.boya(q, rgb('e2cfa4')); b.yika(dik(nx-466, yy+4, nx+466, yy+30), SEPYA, .45, 7); b.kontur(q, 4, en=80)
     xx, yh = nx+452, ny-190+lerp(0, 330, min(1, ac)); b.save(); b.tasi(xx, yh); b.olc(-1.75, 1.75); yen(b, (-420, 430), (-250, 210), (-90, 8), 170, 84, NAR, KOLR(), .95, tohum=4, kol_agzi=rgb('8a7a5c')); el(b, -98, 4, -.30, 1.05, 'kalem', 1, KISI['babay']['ten']); b.restore()
     sirtbaba(b, 430, 560+nef(t*.8)*2.2+26*ind, 1.95, t, .5+.5*sm(t, o-.3, o+.6)+1.1*ind, ind); b.yika(egri([(-200, -200), (300, -200), (240, 500), (330, 1300), (-200, 1300)]), rgb('1c1224'), .55, 90); b.restore(); z_ = lerp(1., 1.24, pu); return b, dict(isik=1560, doy=.10, yerel=(960+(nx-lerp(960, 1020, pu))*z_, 540+(ny+10-lerp(540, 520, pu)-70*ind)*z_, 520*z_, 300*z_, .95, 1))
 # ---- sessizlik: 1526'nın sofrası, aynı kadraj. İki yer boş. Kâğıt üçüncü kaşığın yanında
 def teksofra(t, S):
-    a = s1('I07')+1.9; e = s0('J03')-1.3; k = a+1.5; b = Tuval(S); u = sm(t, k, e+.3); z = lerp(3.0, 1.0, u); b.save(); kamera(b, lerp(1235, 960, u), lerp(950, 540, u), z); zemin(b, t, .03, .16)
+    a = s1('H06')+2.2; e = s0('J03')-1.3; k = a+1.5; b = Tuval(S); u = sm(t, k, e+.3); z = lerp(3.0, 1.0, u); b.save(); kamera(b, lerp(1235, 960, u), lerp(950, 540, u), z); zemin(b, t, .03, .16)
     ic = sm(t, a+.3, a+1.3); sini(b, 960, 975, 800, 130); kase(b, 930, 915, 1.05); [(b.yika(firca([(x-90, y+6), (x, y+18), (x+80, y+20)], 22, uc=(.4, .2)), SEPYA, .5, 8), kasik(b, x, y, r, 1.05)) for x, y, r in ((520, 952, math.pi+.05), (1470, 958, .12))]
     b.yika(firca([(1060, 1002), (1180, 1030), (1290, 1030)], 34, uc=(.4, .2)), SEPYA, .5, 9); kasik(b, 1250, 1000, math.pi+.10, 1.1); hx = lerp(1180, 1340, ic)
     katli(b, hx, 932-26*(1-ic), .06, .42, .92)
@@ -50,4 +50,4 @@ def bosyer(t, S):
     hx, hy = lerp(cx+150, cx+40, d), lerp(cy+226, 862, d)+2*math.sin(t*1.4); p = serit(ornek([(bx+150, by+270), (lerp(bx+330, bx+300, d), by+250+60*d), (hx-70, hy-18)], 24), np.linspace(150, 104, 24)); kumas(b, p, NAR, cintemani(NAR), .95, kay=(bx+150, by+270)); b.save(); b.tasi(hx-40, hy-6); b.olc(1.24); el(b, -40, 0, lerp(.42, .16, d), 1.05, 'dur', 1, KISI['babay']['ten']); b.restore(); kurk(b, bx, by+(128-150)*1.3, 1.30)
     isik_(b, 420, 1060, 760*f, rgb('ffb870'), .22); b.restore(); karart(b, .42, rgb('242030'), [(860, 640, 1000*f, .9)]); return b, dict(isik=700, doy=.08)
 k_ = kel
-PLAN = [('kese6', s0('I06')-2.6, kese6, None), ('babaokur', k_('I07', 'Babası')-.3, babaokur, None), ('teksofra', s1('I07')+1.9, teksofra, None), ('bosyer', s0('I10')-1.1, bosyer, dict(sure=.9, erit=1, x=960, y=540))]
+PLAN = [('kese6', s0('I06')-2.6, kese6, None), ('babaokur', k_('I07', 'Babası')-.3, babaokur, None), ('teksofra', s1('H06')+2.2, teksofra, None), ('bosyer', s0('I10')-1.1, bosyer, dict(sure=.9, erit=1, x=960, y=540))]

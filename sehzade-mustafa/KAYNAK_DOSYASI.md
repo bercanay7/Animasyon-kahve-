@@ -107,13 +107,13 @@ TDV ve Belleten bu ortamdan açılmıyor; onlardan yalnız yukarıdaki makaleler
 - **Cihangir'in ölümü (I10).** 27 Kasım 1553, Halep. 6 Ekim'den 27 Kasım'a elli iki gün. Nedeni "dediler" ile verilir. [S/A]
 - **Türbe ve ağaç (I04).** Annenin oğlunun yanına gömülmesi belgeli; fidan, yüzyıllar ve avlunun görünüşü bizim. Türbe aslında II. Selim zamanında yapıldı; filmde avlu tek bir resimdir.
 
-## On dördüncü metin: cümle cümle dayanak (2 Ocak 2027, seslendirmeden önceki son denetim)
+## On altıncı metin: cümle cümle dayanak (2 Ocak 2027, seslendirmeden önceki son denetim)
 Kaynak satırları `kaynak/` klasöründeki metinlerden yeniden okundu. "Yorum" olanlar metinde "belki" ya da soru ile durur.
 
 | Satır | Dayanak | Güç |
 |---|---|---|
 | A20, A21, F03 | Anonim 1553: çadır duvarları gerilir gerilmez "dal campo", yani ordugâhtan bir ok atıldı; içindeki kâğıt babasının huzuruna çıkmamasını, onu öldürteceğini yazıyordu. Keseye koyması, kâğıdın keseden çıkmasından | B |
-| A22, E03, E04 | Anonim 1553: yakınları ve annesi gitme dedi; "her şeyde babama itaat etmek isterim". Zehir: Navagero 1553 | B |
+| A22, E03, E04 | Anonim 1553: yakınları ve annesi gitme dedi; "her şeyde babama itaat etmek isterim". Annesinin onu her gün zehirden sakındırması: Navagero 1553 | B |
 | A23, G02 | Anonim 1553: üstte beyaz ve gümüş, altta al atlas | B |
 | A01–A10, J03–J05 | Bragadin 1526 (yukarıda sırasıyla). "Ayağa kalktı" raporda ilk cümledir; film onu sona saklar ve sakladığını söyler (J03) | B |
 | A11 | Çocuğun babasının eline bakması bizim okumamız | yorum |
@@ -130,19 +130,20 @@ Kaynak satırları `kaynak/` klasöründeki metinlerden yeniden okundu. "Yorum" 
 | E05, E07 | Anonim 1553: iki at da binek taşına yanaşmadı; indi, yerden bindi | B |
 | E08 | Mehmed 1548'de yaşıyordu: şair Fazlî, Mustafa'ya o yıl yazdığı duanâmede "Sultan Muhammed'in ömrünün fidanı" için dua eder (Yalçınkaya 2022, dergipark 2844301). Uğurlaması canlandırma | S |
 | F01 | Kılıç 2020: Selim ve Bayezid yolda karşılayıp el öptü | S |
-| F02 | Demirtaş 2010: otağını babasınınkinin yakınına kurdurdu; Anonim 1553: iki mil | B |
+| F02 | Demirtaş 2010: otağını babasınınkinin yakınına kurdurdu; Anonim 1553: iki mil ("bir yürüyüşlük yol") | B |
 | F12 | Anonim 1553: Rüstem'in, kendisini babasına karşı kusurlu düşürme oyunu sandı | B |
-| F14–F15, D20, D21 | Mektup ve kâğıt belgeli; gece ikisini yan yana tutması, bir daha okuması canlandırma ("belki") | yorum |
+| F14, F17, F15, D20, D21 | Mektup ve kâğıt belgeli; gece ikisini yan yana tutması, bir daha okuması canlandırma ("belki") | yorum |
 | D07, D08 | Demirtaş 2010 ve Atçıl 2016, Âlî'den: Rüstem haber yolladı; "Hâşâ ki Mustafa Hânım bu makûle küstahlığı irtikâb ide". Sonradan yazılmış, "şu olmuş" denir | S |
 | D02–D04 | Anonim 1553, Demirtaş, Atçıl | B/S |
 | D06 | Ayas Paşa'ya mektup (Atçıl 2016) | S |
-| D09, F06 | Hastalık: Demirtaş, Zavotçu. Yavuz Selim'in babasını indirmesi: 1512 | S |
-| D12 | Demirtaş 2010, 209; Atçıl 2016, 81: Rüstem'in mühür kazıttığı ve İran'a mektup yazdırdığı anlatısı (Topkapı Arşivi E. 5103) | S |
+| D09, F06 | Hastalık: Demirtaş, Zavotçu. Yavuz Selim'in kendi babasını (II. Bayezid) askerin desteğiyle indirmesi: 1512 | S |
+| D25 | "Vardı": gel mektubunun arkasında başka bir şey olduğu, hemen ardından gelen sahte mektup ve müftü anlatısına dayanır; ikisi de metinde kaynağa bağlanır, hüküm D18'de açık kalır | yorum |
+| D12 | Demirtaş 2010, 209; Atçıl 2016, 81: Mustafa'nın ağzından yazılmış mektup; Rüstem'in mühür kazıttığı ve İran'a mektup yazdırdığı anlatısı (Topkapı Arşivi E. 5103) | S |
 | D13, D23 | **Yalnız Busbecq.** Atçıl (91, dn. 78): başka hiçbir kaynak doğrulamaz. Demirtaş (216): Osmanlı kaynakları hiç söz etmez. Metin "Avusturya elçisinin yazdığına göre" der, açıklamada ayrıca yazılır | A |
 | D22 | Şehzade Mehmed 6 Kasım 1543'te çiçekten öldü; babasının ağıtı (dergipark 2666768) | S |
 | F04, F10, F11, F09 | Anonim 1553: at üstünde, açık ovada görüş; kapalı çadırlara adamları giremezdi. "Beni var edenin benden bu kadar nefret edip öldürteceğine inanmam"; "canımı alırsa, onu bana veren almış olur" | B |
 | F05, F06, F08, F16 | "Belki" ile. Busbecq de gitmemenin suçu kabul sayılacağını yazar | yorum |
-| G01, G05–G09, G11–G16 | Anonim 1553. Yayla bekleyen baba, söylenen sözler ve sonrası filmde yoktur; yalnız "içerideydi, oturuyordu" denir | B |
+| G01, G05–G09, G11–G16 (baş seyis: "padişahın mirahuru") | Anonim 1553. Yayla bekleyen baba, söylenen sözler ve sonrası filmde yoktur; yalnız "içerideydi, oturuyordu" denir | B |
 | G04, H02 | Yahya'nın mersiyesi | B |
 | H01 | Busbecq: o gün oruç tutuldu; Demirtaş: yeniçeriler yemek yemedi | B/S |
 | I05 | Anonim 1553, Demirtaş: asker Rüstem'i suçladı, mühür alındı. Emrin padişahtan olduğu bütün kaynaklarda | B |

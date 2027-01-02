@@ -43,6 +43,13 @@ def yazi(b, m, x, y, boy, u=1., a=1., orta=True, font='EBGaramond_500Medium.ttf'
 def soz(b, m, x, y, boy, u=1., renk_=None, a=1., tohum=777):
     """Okunan söz: önce kendi yazısı görünür, bakarken Türkçeye döner."""
     w = boy*.27*len(m)+boy*.2; k = 1-sm(u, .25, .80); (yaziz(b, x-w, x+w, y-boy*.20, boy*.21, tohum, min(1., u*6+.001), renk_ or HARDAL, .92*a*k, boy*.062) if k > 0 and u > 0 else None); (yazi(b, m, x, y, boy, sm(u, .40, 1.), a, renk_=renk_, ara=boy*.02) if u > .4 else None)
+def gen_(m, boy, font='EBGaramond_500Medium.ttf'): f = _YF.setdefault((font, boy), skia.Font(skia.Typeface.MakeFromFile(os.path.join(YER, 'font', font)), boy)); return sum(f.getWidths(f.textToGlyphs(m)))
+def etiket(b, m, x, y, u=1., boy=58, a=-.02, al=1., w=None):
+    """Resmin yanına yapıştırılmış ad kâğıdı; kişi ilk göründüğünde açılır. m boşsa kâğıt boş kalır."""
+    if u <= 0 or al <= 0: return
+    w = w or gen_(m, boy)+boy*1.25; h = boy*1.5; v = sm(min(1., u*1.5)); b.save(); b.tasi(x, y); b.don(a); b.olc(1, lerp(.86, 1., v)); (b.kat(al) if al < 1 else None); b.save(); b.kirp(dik(-w/2-40, -h, -w/2-40+(w+90)*v, h))
+    p = egri([(-w/2, -h*.48, 's'), (-w*.18, -h*.51), (w*.24, -h*.47), (w/2, -h*.50, 's'), (w/2-5, -h*.14), (w/2+4, h*.20), (w/2-2, h*.50, 's'), (w*.20, h*.47), (-w*.22, h*.51), (-w/2+2, h*.48, 's'), (-w/2+6, h*.1), (-w/2-3, -h*.2)]); b.save(); b.tasi(7, 9); b.yika(p, SEPYA, .55, 9); b.restore(); b.boya(p, rgb('f7ebcf'), ton=(-w/2, -h/2, w/2, h/2, rgb('ecdcb6'))); b.kontur(p, 3.2*_L(b), SEPYA, en=60); b.restore(); (yazi(b, m, 0, boy*.29, boy, ln(u, .22, 1.), renk_=MUREKKEP) if m else None); (b.restore() if al < 1 else None); b.restore()
+def adi(b, m, x, y, t, t0, sure=2.8, **k): etiket(b, m, x, y, ln(t, t0, t0+.75), al=1-sm(t, t0+sure, t0+sure+.5), **k) if t0 < t < t0+sure+.5 else None
 # ---- uzaktaki asker, kar, gölge oyunu
 def minik(b, x, y, s=1., c=MUREKKEP, faz=0., miz=True, a=1., bor=None):
     """Uzaktaki asker: birkaç fırça vuruşu."""
