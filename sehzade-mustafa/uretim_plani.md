@@ -165,3 +165,10 @@ Kulak ve göz bir yerden sonra alışıyor; bundan sonrası ölçüyle ve kör k
 - **Onuncu geçiş kazandı (6/6).** Kısa ve yakın oda, yumuşak tel, kıpırtısız ılık hava. Çalan kişi yakında, yaylı topluluğu arkasında.
 - **On birinci geçiş parça parça sınandı.** Kaybeden dört yer geri alındı, kazanan dört yer kaldı: oyun havasının üç dönüşü üç ayrı hızda, serçe yankısız, bekleyen atın rüzgârı orta sesli, ağzı kapalı mırıltı burun tınılı.
 - Kapı kapanınca çıkan **güvercinler** ahırdaki **ot yığını** gibi sonradan girdi: biri altı saniye kıpırtısız kalan duvarı canlandırdı, öteki havada duran bir nalı örttü.
+
+## Ses: hesaptan kayda (2 Ocak)
+Müzik hesapla kaldı, nesneler gerçeğe geçti.
+- **Kalabalık sürüm elendi.** Söz altına eklenen ince sesler (19–21. kaba) anlatıcıyla birlikte dinletilince eskisine yenildi; eski yatak geri geldi, yalnız kazanan birkaç yer kaldı.
+- **Oda tabanı sabit ve kısık** (yaklaşık −47 LUFS), kısmanın dışında: söz başlayınca kısılıp susunca kabaran oda, yel gibi duyuluyordu.
+- **Nesne sesleri arşivden** (CC0, `VARLIKLAR.md`): `ses/kayit.py` indirir, taban gürültüsünü ayıklar, keser; `ses/saz.py`'nin son bölümü aynı çağrılara gerçek sesi koyar. Kaynak, filmdeki an ve düzey değişmedi; eski ve yeni ses aynı gürlükte ölçüldü.
+- **Altı etiketli dinletme** ile her efektin en iyi kesiti seçildi. Hiçbir kaydı inandırıcı olmayan dört ses tümden çıktı: insan soluğu, hıçkırık, mürekkep damlası, arı.

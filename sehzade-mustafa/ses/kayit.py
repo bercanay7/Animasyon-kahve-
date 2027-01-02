@@ -36,6 +36,7 @@ KES = {  # ad: (arşiv, dosya, alttan kesim Hz, [(baş, son[, vuruşun anı])])
  'bez': (F+'5', 'R27-32-Heavy Cloth Fluttering or Torch', 70, [(9.60, 11.00)]),
  'cek': (F+'3', 'R22-37-Wooden Drawer Slide and Close', 70, [(11.20, 12.45, 11.24)]),
  'muhur': (F+'2', 'R19-11-Set Cup Down on Table', 70, [(3.85, 4.35, 3.955)])}
+SUZ = {'gece': None, 'ugultu': None, 'kus': (1.2, .34), 'cik': (1.2, .34)}          # sürekli ve ince seslerde taban ayıklama az ya da hiç: fazlası teneke gibi çınlıyor
 def oku(ham, ars, dosya):
     """Kaydı indirir (bir kez) ve tek kanal okur."""
     h = os.path.join(ham, dosya.split('/')[-1].replace(' ', '_')+'.flac')
@@ -58,8 +59,9 @@ def kes(x, t0, t1, alt, vur=None):
 if __name__ == '__main__':
     yer = sys.argv[1] if len(sys.argv) > 1 else YER; ham = os.path.join(yer, 'ham'); os.makedirs(ham, exist_ok=True); T = {}; C = {}
     for ad, (ars, dosya, alt, L) in KES.items():
-        if dosya not in T: T[dosya] = temiz(oku(ham, ars, dosya))
-        for i, q in enumerate(L): C[f'{ad}:{i:02d}'], C[f'{ad}:{i:02d}:v'] = kes(T[dosya], q[0], q[1], alt, q[2] if len(q) > 2 else None)
+        z = SUZ.get(ad, (1.6, .10)); a = (dosya, z)
+        if a not in T: T[a] = temiz(oku(ham, ars, dosya), *z) if z else oku(ham, ars, dosya)
+        for i, q in enumerate(L): C[f'{ad}:{i:02d}'], C[f'{ad}:{i:02d}:v'] = kes(T[a], q[0], q[1], alt, q[2] if len(q) > 2 else None)
         print(ad, len(L), 'kesit', flush=True)
     np.savez(os.path.join(yer, 'kesit.npz'), **C)
 _K = {}

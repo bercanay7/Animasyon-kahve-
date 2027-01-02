@@ -280,3 +280,13 @@ Kullanıcının annesi söyledi. Tek kişinin sözü; ama ölçümle ve kendi me
 - **Uzun aradan sonra dönen kişi iki üç saniyelik bir hatırlama planı ister** (ilk göründüğü an, kenarları solmuş). Adını yinelemek yetmiyor.
 - **Eritme, iki kare birbirine çok benzediğinde en kötü sonucu verir:** çift görüntü. Ya iki karedeki kişi aynı noktaya getirilir ya da saat birleştirilip geçiş kaldırılır. Her geçişin dört ara karesini tek levhada görmek yarım dakika sürüyor.
 - **Teslimden önce iki sayım:** `araclar/denetim/sicrama.py` (tek karede beliren ya da kaybolan şey) ve `araclar/denetim/ses_kirintisi.py` (kesimde kopan ünsüz). İkisi de gözün ve kulağın alıştığı kusuru bulur; ilk çizimden önce küçük boy kopyada çalıştırmak ucuzdur. Üçüncüsü `araclar/denetim/titreme.py`: her karede yeniden dizilen resim (Ankara'nın yaprakları). Taramalar son çizimden sonra bir kez daha yapılır ve listenin sonuna kadar bakılır (`--n 300`).
+
+## Ses sınaması (2 Ocak 2027; Şehzade Mustafa, dokuz dinletme)
+- **Kör karşılaştırma iki sırada da yapılır.** Dinleyen model hangi harf önce gelirse ona ya da sonrakine yaslanıyor; tek sırada çıkan sonuç rastlantı olabilir (`sehzade-mustafa/ses/kor_cift.py`, `KOR_TERS`).
+- **Yatak anlatıcıyla birlikte ve uzun parçada sınanır** (en az iki üç dakika). Kısa ve sözsüz çiftte kazanan zengin yatak, söz altında yoruyor.
+- **Nesne sesi gerçek kayıttan alınır.** Kapı, kâğıt, kaşık, nal, kuş gibi sesler hesapla 0–3, CC0 kayıtla 8–10 puan aldı. archive.org'daki USC "Red Library", "Gold Tape" ve "SSE Library" derlemeleri CC0 (`araclar/ASSETS.md`); kesme betiği `sehzade-mustafa/ses/kayit.py` yeniden kullanılabilir.
+- **Kaydı olduğu gibi çal.** Yeniden zarflamak, yavaşlatmak ve yankı eklemek iyi kaydı bozuyor. Kayıtların başında konuşan biri olabilir; kesitin tayfına bakılır.
+- **Efekt tek başına ve adıyla dinletilir** ("ağır bir çadır perdesi açılıyor" yazılı kartla). Adsız dinletmede gerçek kayıt bile yanlış tanınıyor.
+- **Kayıt filmde geriye oturtulur.** Eski sesle aynı gürlükte çalan gerçek kayıt "mikrofona yapışık" duyuluyor: 3–6 dB kısılır, odanın ortak yankısından biraz alır, tizi yumuşar. Cırcır böceği, kalabalık, kuş gibi ince ve sürekli kayıtta taban gürültüsü ayıklanmaz (teneke sesi çıkarıyor).
+- **Son söz resimle ve anlatıcıyla verilir** (`sehzade-mustafa/ses/kor_resim.py`, iki sırada). Resimsiz dinletmede kazanan eski perde, resimle birlikte "gök gürültüsü" diye elendi. Sahne sahne seçilir; iki sürümden biri toptan alınmaz.
+- **Oda tabanı kısmanın dışında tutulur.** Sözle birlikte kısılan oda havası rüzgâr gibi kabarıp iniyor.

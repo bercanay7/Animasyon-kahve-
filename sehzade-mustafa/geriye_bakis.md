@@ -21,6 +21,14 @@
 - **Açık havada yankı yok.** Yankılı serçe martı, tek bir pes uğultu uzak uçak sanılıyor.
 - **Hızlı ezgi eşit vuruşla makine gibi.** Her dönüşü ayrı hızda (1,03 · 0,955 · 1,015) ve dokuz vuruşun içi hafif sallantılı olunca insan elinden çıkmış gibi.
 - **Kör dinleme çift çift yapılır,** sonuç yer yer uygulanır (`ses/kor_cift.py`).
+- **Dinleyen hep aynı harfi seçebiliyor.** Kısa çiftlerde B'yi, uzun çiftte A'yı tuttu. Her çift iki sırada da dinletilir; ikisinde de kazanan kazanmıştır (`KOR_TERS`).
+- **Söz altında ekleme değil çıkarma kazanıyor.** Doluya kaçan iki sürüm, üç dakikalık anlatıcılı karşılaştırmada eskisine yenildi.
+- **Nesne sesi hesapla yapılmaz, kayıttan alınır.** Kapı, kaşık, kalem, kâğıt, perde, nal, at soluğu, kuş: tek başına ve adıyla dinletilince hesapla yapılanlar 0–3, arşivden gelen gerçek kayıtlar 8–10 puan aldı. Hesapla kalanlar: yere bırakılan kılıç, kumaşa saplanan ok, halıya düşen tahta, açık ovanın yeli (rüzgâr kayıtlarının beşi de su ya da fırtına sanıldı).
+- **Kayda ne kadar az dokunulursa o kadar iyi.** İlk denemede kayıtları kısa pencerelere kesip yeniden zarfladım, yavaşlattım, yankı ekledim: 8 puanlık ses 2–4'e düştü. Kaydın kendi cümlesi bütün çalınınca yeniden 8 oldu.
+- **Adsız dinletilen efekt yanlış tanınır.** Aynı gerçek kayıt etiketsizken "plastik", etiketliyken "çadır bezi". Filmde görüntü etiketi zaten veriyor; sınav da öyle yapılır.
+- **Gerçek kayıt filmde geri durmalı.** Aynı gürlükte çalınca resimsiz dinletmede on iki yerden yedisini eskisi aldı ("yapıştırılmış, mikrofon dibinde"). Kısılıp odaya oturtulunca resimli dinletmede kırılma, perdeler, son giriş kayıttan; saray kapısı, ürken atlar, dörtnal ve küçük kuşun kanadı hesaptan kaldı.
+- **Kapanan perdenin ardından kumaş sesi verilmez.** Perde düştükten sonraki hafif salınım, dinleyene içeride boğuşma gibi geldi; çıkarıldı.
+- **Yumuşak adım en zor ses.** Sert tabanlı kayıtların hiçbiri halı olmadı; sonunda deri tabanlı yavaş bir yürüyüş 1500 Hz'de kısılarak oturdu, çocuğunkine halı sürtmesi için biraz kar adımı karıştı.
 
 ## Çekim
 - **Uzun çekim dondurulmuş kopyadan yapılır:** film klasörü çalışma dizinine kopyalanır, çizim oradan koşar. Depoda düzeltme sürer, çizimin yarısı eski yarısı yeni kodla çıkmaz. Sonradan değişen planların dilimleri tek tek yeniden çizilir.
