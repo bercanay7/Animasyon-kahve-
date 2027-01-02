@@ -31,14 +31,14 @@ def _govde(M, tohum, sik, kuru, sur=.28):
     h[0] += kuru; return h
 # tel: (sent, tel başına gecikme ms), T: pesin sönmesi (sn, 200 Hz'te), Th: 2,4 kHz'in sönmesi, be: mızrabın teldeki yeri, gen: mızrabın yumuşaklığı (ms), tik: mızrap sesi, kl: vuruşta perdenin gerilmesi (sent)
 SAZ = dict(
-    ud=dict(tel=((-1.9, 0), (1.6, 5.5)), T=1.9, us=.55, Th=.30, be=.21, gen=.62, tik=.055, tb=(700, 2600), kl=9, vib=5., g=_govde(((98, 2.2, .050), (187, 2.4, .034), (236, 1.5, .030), (318, 1.7, .024), (432, 1.5, .018), (560, 1.1, .014), (742, .9, .010)), 31, 26, .55), ust=5200),
-    tanbur=dict(tel=((-1.2, 0), (1.3, 2.6)), T=2.1, us=.50, Th=.62, be=.12, gen=.34, tik=.085, tb=(1200, 4200), kl=7, vib=6., g=_govde(((172, 1.2, .030), (268, 1.9, .032), (395, 1.9, .026), (538, 1.5, .020), (760, 1.3, .014), (1080, 1.0, .010)), 7, 34, .75), ust=7000),
-    kanun=dict(tel=((-1.7, 0), (.2, 1.3), (1.9, 2.9)), T=2.3, us=.60, Th=.60, be=.14, gen=.26, tik=.075, tb=(1600, 5600), kl=4, vib=0., g=_govde(((214, 1.1, .022), (342, 1.7, .020), (486, 1.8, .017), (690, 1.5, .012), (980, 1.2, .009)), 19, 40, .80), ust=8000))
-def cal(ad, q, s, sert=.5, tohum=0, kay=0., sus=0.):
-    """q: perde (Hz) · sert: vuruşun gücü · kay: notaya kaç sent öteden kayarak girilir · sus: avuç telin üstünde (0-1)."""
+    ud=dict(tel=((-1.9, 0), (1.6, 5.5)), T=1.9, us=.55, Th=.52, be=.18, gen=.36, tik=.085, tb=(800, 3200), kl=9, vib=5., g=_govde(((98, 2.2, .050), (187, 2.4, .034), (236, 1.5, .030), (318, 1.7, .024), (432, 1.5, .018), (560, 1.1, .014), (742, 1.2, .010), (1010, 1.1, .008), (1480, 1.0, .006), (2150, .9, .0045)), 31, 30, .75), ust=6200),
+    tanbur=dict(tel=((-1.2, 0), (1.3, 2.6)), T=2.1, us=.50, Th=.90, be=.12, gen=.22, tik=.085, tb=(1200, 4200), kl=7, vib=6., g=_govde(((172, 1.2, .030), (268, 1.9, .032), (395, 1.9, .026), (538, 1.5, .020), (760, 1.3, .014), (1080, 1.3, .010), (1650, 1.2, .007), (2400, 1.1, .005)), 7, 36, .80), ust=7500),
+    kanun=dict(tel=((-1.7, 0), (.2, 1.3), (1.9, 2.9)), T=2.3, us=.60, Th=.60, tz=.26, be=.14, gen=.26, tik=.075, tb=(1600, 5600), kl=4, vib=0., g=_govde(((214, 1.1, .022), (342, 1.7, .020), (486, 1.8, .017), (690, 1.5, .012), (980, 1.1, .009)), 19, 40, .70), ust=8000))
+def cal(ad, q, s, sert=.5, tohum=0, kay=0., sus=0., carp=0.):
+    """q: perde (Hz) · sert: vuruşun gücü · kay: notaya kaç sent öteden kayarak girilir · carp: üst komşu perdeye değip iner (sent) · sus: avuç telin üstünde (0-1)."""
     S = SAZ[ad]; r = np.random.default_rng(tohum); m = int(s*SR); u = np.arange(m)/SR; y = np.zeros(m); T = S['T']*(200/q)**S['us']; Th = S['Th']*(.8+.4*sert)
     if sus: T = T*(1-sus)+.30*sus; Th = Th*(1-sus)+.045*sus
-    de = S['kl']*(.5+sert)*r.uniform(.8, 1.2)*np.exp(-u/.055)+kay*np.exp(-(u/.050)**1.5)
+    de = S['kl']*(.5+sert)*r.uniform(.8, 1.2)*np.exp(-u/.055)+kay*np.exp(-(u/.050)**1.5)+carp*(.5-.5*np.tanh((u-.072)/.004))
     if S['vib'] and s > 1.5 and not sus: de += S['vib']*r.uniform(.7, 1.2)*np.clip((u-.34)/.5, 0, 1)*np.exp(-u/2.6)*np.sin(2*np.pi*r.uniform(4.6, 5.4)*u+r.uniform(0, 6))
     w = max(3, int(S['gen']*(1.5-sert)*r.uniform(.9, 1.1)*SR/1000)); pu = np.hanning(2*w+1); be = S['be']*r.uniform(.88, 1.12)
     for i, (c, ge) in enumerate(S['tel']):
@@ -46,11 +46,11 @@ def cal(ad, q, s, sert=.5, tohum=0, kay=0., sus=0.):
         for c2, k2, a2 in ((0, 1., .72), (.45, 1.9, .34)):                                     # iki yön: biri güçlü ve kısa, öbürü zayıf ve uzun
             f0 = q*2**((c+c2)/1200); g = 10**(-3/(f0*T*k2)); lo = _lo(f0, g, 2400., Th*k2); L = SR/(f0*2**(de/1200))-lo/(1-lo); x = np.zeros(m); n = len(pu); x[i0:i0+n] += pu*(1+.35*r.normal(0, 1, n)); b = int(be*SR/f0); z = np.zeros(m); z[b:] = x[:m-b]; x = x-.80*z
             y += a*a2*_tel(x, L, g, lo)
-    y = np.diff(y, prepend=0.)*.6+y*.14; y = y/np.abs(y).max(); h = int(.030*SR); t_ = _b(r.normal(0, 1, h), *S['tb'])*np.exp(-np.arange(h)/(.0035*SR)); y[:h] += S['tik']*(.4+1.2*sert)*t_/np.abs(t_).max()*(1-.5*sus)
-    y = fftconvolve(y, S['g'])[:m]; y = _a(sosfilt(butter(2, 62/(SR/2), 'high', output='sos'), y), S['ust']*(.7+.6*sert), 1); e = np.ones(m); n = int(.0008*SR); e[:n] = np.linspace(0, 1, n); n = min(m//3, int(.35*SR)); e[-n:] *= .5+.5*np.cos(np.pi*np.arange(n)/n); y = y*e; return y/np.abs(y).max()
+    y = np.diff(y, prepend=0.)*S.get('tz', .6)+y*.14; y = y/np.abs(y).max(); h = int(.030*SR); t_ = _b(r.normal(0, 1, h), *S['tb'])*np.exp(-np.arange(h)/(.0035*SR)); y[:h] += S['tik']*(.4+1.2*sert)*t_/np.abs(t_).max()*(1-.5*sus)
+    y = fftconvolve(y, S['g'])[:m]; y = _a(sosfilt(butter(2, 62/(SR/2), 'high', output='sos'), y), S['ust']*(.7+.6*sert)*(1-.78*sus), 1); e = np.ones(m); n = int(.0008*SR); e[:n] = np.linspace(0, 1, n); n = min(m//3, int(.35*SR)); e[-n:] *= .5+.5*np.cos(np.pi*np.arange(n)/n); y = y*e; return y/np.abs(y).max()
 
 # ---- yaylı
-GOV = {'baba': _govde(((96, 1.0, .030), (176, 2.0, .020), (232, 1.6, .016), (308, 1.4, .014), (415, 1.5, .012), (548, 1.3, .010), (730, 1.2, .008), (980, 1.1, .0065), (1320, .9, .005), (1850, .9, .004), (2400, .8, .0032)), 43, 46, .35),
+GOV = {'baba': _govde(((96, .6, .030), (176, 1.1, .020), (232, 1.1, .016), (308, 1.3, .014), (415, 1.9, .012), (548, 1.9, .010), (730, 1.7, .008), (980, 1.5, .0065), (1320, 1.1, .005), (1850, 1.0, .004), (2400, .9, .0032)), 43, 46, .35),
        'ince': _govde(((268, 1.3, .016), (402, 1.7, .012), (530, 1.6, .010), (705, 1.3, .009), (960, 1.3, .007), (1280, 1.1, .0055), (1750, 1.0, .0045), (2450, 1.0, .0034), (3100, .7, .0028)), 47, 42, .35)}
 def _yav(r, m, hz_, k=1.):
     """Yavaş gezinti: hz_ hızında, -1..1 arası."""

@@ -100,7 +100,7 @@ def l2():
     # 'Ben kul mul bilmem': sofradaki ezgi, ağır. 'Babasının sorusunda': babası aynı cümleyi aşağıdan bitirir
     mekan(1.1); x = s0('D24'); kan(rast(KUL), x+.1, .50, .084, p=-.2); bb = k('D24', 'babasının'); baba([(498, 1), (294, 1), (150, 1), (0, 2.4)], bb, .66, .056, -.1, son=.9)
     # eski ağıt: saba ilk kez burada, ölen öbür oğlu için; altında iki pes yay
-    mekan(1.5); x = s0('D22'); ar = k('D22', 'ona ağıt'); baba(SABA[:7], x-.9, .80, .070, -.1, son=.9); yatak([((-1200, -498, 0), 4), ((-1200, -906, 0), 3), ((-1200, -498, 0), 3)], x-.9, .80, .009, son=1.4); kalem_s(ar-.1, 1.6, .009, .15); kan([(400, 1.5), (294, .5), (150, 3)], k('D22', 'ağıt'), .6, .052, p=.2)
+    mekan(1.5); x = s0('D22'); ar = k('D22', 'ona ağıt'); baba(SABA[:7], x-.9, .80, .070, -.1, son=.9); yatak([((-1200, -498, 0), 4), ((-1200, -906, 0), 3), ((-1200, -498, 0), 3)], x-.9, .80, .009, son=1.4); kalem_s(ar-1.05, 2.45, .009, .15); kan([(400, 1.5), (294, .5), (150, 3)], k('D22', 'ağıt'), .6, .052, p=.2)
     # aynı iki nota iki kez: altında aydınlık, sonra karanlık. Üçüncüsü yazılır; hiçbir saz yorum yapmaz
     mekan(1.1); x = s0('D18'); kl, oz, ol, g2 = k('D18', 'kelimeyi'), k('D18', 'Özleyen'), k('D18', 'öldürecek'), k('D18', 'Gel'); ud(0, x+.1, .13, 0, okt=-2); ud(498, kl+.1, .11, .1); gel_(oz, .50, .062, OZLEM, .013, 1.3, -.4, .3); gel_(ol, .50, .062, KARA, .015, 1.8, .4, .5); kalem_s(g2-.75, 1.1, .013); tanbur(702, g2+.08, .19, 0, 5); tanbur(996, g2+.58, .15, 0, 6)
 def e():

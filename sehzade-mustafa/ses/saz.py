@@ -271,4 +271,51 @@ def sinsi_(t0, t1, q=.31, g=.09, p=0., okt=-1, e=None, E=(0, None, 0, 102, None,
         c = E[i % len(E)]; v = (t-t0)/(t1-t0)
         if c is not None: bogu(c, t, g*(1. if i % 8 == 0 else .72)*(e(v) if e else min(1., .45+v*3)), p, okt)
         i += 1; t += q
+# ---- sekizinci geçiş (kör karşılaştırma: 'mızraplılar örneklem gibi, pes yaylı korno gibi'): teller baştan kuruldu (teller.py). Aynı perde dört ayrı vuruşla çalınır, güç arttıkça ses parlar
+import teller as _tl
+_rv = np.random.default_rng(73)
+DUZ = {'tanbur': .66, 'ud': .73, 'kanun': .83, 'bogu': 1., 'baba': .90, 'ince': .87, 'yayli': 1.06}                # eski sazla aynı yükseklikte duyulsun (ölçülmüş çarpan)
+def _kg(x):
+    """Kulağın duyduğu düzey (BS.1770 ağırlıklı)."""
+    y = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], x); y = lfilter([1., -2., 1.], [1, -1.99004745483398, .99007225036621], y); return np.sqrt((y*y).mean()+1e-12)
+def _vur(ad, c, s, sert, okt, kay=0., carp=0., sus=0.):
+    """Nota: uzun hâli bellekte durur, gereken yerden kesilip söndürülür."""
+    S_ = 7.2 if s > 3.7 else 3.7 if s > 1.5 else 1.5; h = round(float(np.clip(sert, .15, .9))*5)/5; v = int(_rv.integers(4)); q = hz(pr(c)+12*okt); f = lambda: _tl.cal(ad, q, S_, h, int(abs(c)*7+okt*131+v*1009+KK[0]*17) % (1 << 30), kay, sus, carp).astype(np.float32)
+    x = f() if kay or carp else _son('tl', ad, c, S_, h, okt, KK[0], v, sus, f=f); m = min(len(x), int(s*SR)); x = np.array(x[:m]); n = min(m//2, int(.38*SR)); x[m-n:] *= .5+.5*np.cos(np.pi*np.arange(n)/n); return x
+def tanbur(c, t, g=.2, p=0., s=3.6, y=.35, sert=.5, okt=-1, kay=0., carp=0.): koy(_vur('tanbur', c, s, sert, okt, kay, carp), t+rg.normal(0, .006), g*DUZ['tanbur']*rg.uniform(.9, 1.06), p, y)
+def ud(c, t, g=.2, p=0., s=2.8, y=.38, okt=-1, kay=0., carp=0.): koy(_vur('ud', c, s, .22+g*3.2, okt, kay, carp), t+rg.normal(0, .007), g*DUZ['ud']*rg.uniform(.9, 1.07), p, y)
+def kanun(c, t, g=.12, p=.15, s=2.2, y=.4, okt=0, yum=0.): koy(_vur('kanun', c, s, (.25+g*3.4)*(1-.9*yum), okt), t+rg.normal(0, .005), g*DUZ['kanun']*rg.uniform(.88, 1.08), p, y)
+def bogu(c, t, g=.1, p=0., okt=-1): koy(_vur('tanbur', c, .5, .30+g*1.5, okt, sus=1.), t+rg.normal(0, .006), g*DUZ['bogu']*rg.uniform(.85, 1.1), p, .25)
+def _sus_(L, i, q):
+    """Ezgide insan eli: yakın perdeye ara sıra kayarak ya da üst komşusuna değerek girilir. (kay, carp)"""
+    c, d = L[i]; r = _rv.random()
+    if i == 0 or d*q < .5 or len(L) < 4: return {}
+    D_ = L[i-1][0]-c; return dict(kay=float(np.clip(D_, -200, 200))*.85) if 0 < abs(D_) <= 300 and r < .34 else dict(carp=float(D_) if 100 < D_ < 260 else 180.) if d*q > .8 and .34 <= r < .56 else {}
+def ezg(E, t, q, g=.2, a=0, b=99, s=None, **k):
+    """Ezgi tek telde: yeni perdeye basılınca eskisi susar; yalnız son ses çınlar."""
+    L = E[a:b]
+    for i, (c, d) in enumerate(L): tanbur(c, t, g*(1. if i == 0 or d >= 1 else .86), s=s or (3.6 if i == len(L)-1 else round(d*q+.42, 2)), **{**k, **_sus_(L, i, q)}); t += d*q
+    return t
+def udk(E, t, q, g=.13, a=0, b=99, s=None, **k):
+    L = E[a:b]
+    for i, (c, d) in enumerate(L): ud(c, t, g*(1. if i == 0 or d >= 1 else .86), s=s or (2.8 if i == len(L)-1 else round(d*q+.55, 2)), **{**k, **_sus_(L, i, q)}); t += d*q
+    return t
+def kemence(E, t, q, g=.08, p=-.2, y=.5, okt=0, son=.5):
+    """Yaylı: perdeler kayarak bağlanır, iki üç notada bir yay döner; titretme uzun sesin içinde geç gelir, hızı ve genişliği gezinir."""
+    D = [d*q for _, d in E]; s = sum(D)+son; m = int(s*SR); u = np.arange(m)/SR; T = np.cumsum([0]+D); r = np.random.default_rng(int(t*7)+okt+11); c = np.full(m, float(E[0][0])); vb = np.zeros(m); a = np.ones(m); ba = [0.]; yay_d = 0
+    for i, (k, d) in enumerate(E):
+        i0 = int(T[i]*SR); i1 = m if i == len(E)-1 else int(T[i+1]*SR); v = np.arange(i1-i0)/SR; L_ = (i1-i0)/SR; yay_d += 1; don = i > 0 and (yay_d >= 3 or (yay_d == 2 and r.random() < .5))
+        if i: w = .060+.00016*min(400, abs(k-E[i-1][0]))+r.uniform(-.01, .02); x_ = np.clip((u-(T[i]-w*.6))/w, 0, 1); c += (k-E[i-1][0])*(x_*x_*(3-2*x_))
+        vb[i0:i1] = np.clip((v-.22-r.uniform(0, .10))/.55, 0, 1)*min(1., L_/.7)*r.uniform(.75, 1.15); a[i0:i1] *= (.84+.16*np.sin(np.pi*np.clip(v/max(.4, L_), 0, 1)))*(1-(.50 if don else .14)*np.exp(-((v-.012)/.040)**2)*(i > 0))
+        if don: ba.append(float(T[i])); yay_d = 0
+    if okt >= 0: a = a*(1+.0*u)
+    c = c+np.interp(u, (0, .12), (-22, 0)); hv = 5.15+_tl._yav(r, m, .9, .45); f = hz(pr(0))*2**okt*2**((c+14.*vb*np.sin(2*np.pi*np.cumsum(hv)/SR))/1200); ad = 'baba' if okt < 0 else 'ince'
+    x = _tl.yay(f, a*zarf(m, .11, son+.1), int(t*13)+3, ad, 1. if okt < 0 else .9, 1., ba); koy(x, t, g*DUZ[ad], p, y)
+def yayli(n, t, s, g=.1, p=0., atak=.7, birak=1., parlak=1., y=.4):
+    """Yaylılar: beş ayrı el; her birinin titretmesi, gücü ve girişi biraz başka. Hepsi aynı ağaçtan duyulur."""
+    m = int((s+birak)*SR); u = np.arange(m)/SR; q = hz(n); x = np.zeros(m); nz = np.zeros(m)
+    for i in range(5):
+        r = np.random.default_rng(int(t*11+n*3+i*101) % (1 << 31)); v = (r.normal(0, 4.5)+_tl._yav(r, m, 2.2, 2.6)+(5.+1.6*i)*np.minimum(1, u/1.1)*np.sin(2*np.pi*(4.7+.28*i+_tl._yav(r, m, .7, .2))*u+i*1.7))/1200; ph = np.cumsum(q*2**v)/SR+r.random(); w = ph % 1.; e = 1+_tl._yav(r, m, 1.6, .22); x += (2*w-1)*e; nz += r.normal(0, 1, m)*np.exp(-((w-.1)/.12)**2)*e
+    h = alcak(alcak(x, min(9000, (q*3.4+420)*parlak), 2), min(12000, 2600*parlak+q), 1); x = alcak(x, min(9000, (q*3.4+420)*parlak*1.2), 2)+.16*bant(nz, 700, 3600, 1)*parlak; x = alcak(fftconvolve(x, _tl.GOV['baba' if q < 420 else 'ince'])[:m], min(12000, 2600*parlak+q), 1)
+    koy(x*zarf(m, atak, birak)*.10*_kg(h)/_kg(x), t, g*3.2*DUZ['yayli'], p, y)                                   # gövde perdeden perdeye ses düzeyini oynatmasın
 __all__ = [n for n in globals() if not n.startswith('__')]
