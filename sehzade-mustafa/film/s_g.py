@@ -84,35 +84,39 @@ def _ovas(b):
     q = egri([(-200, 836, 's'), (300, 820), (960, 808), (1600, 822), (2200, 840, 's'), (2200, 1400, 's'), (-200, 1400, 's')]); b.boya(q, rgb('bcc983'), ton=(0, 810, 0, 1080, rgb('93ab66'))); b.kontur(q, 5, en=90); [ot_(b, float(x), float(y), 1.1, r) for x, y in zip(r.uniform(-40, 1960, 60), r.uniform(860, 1070, 60))]; F = [rgb('e06a50'), rgb('f2e2b4'), rgb('d98aa0'), rgb('f0b84a')]
     for i, (x, y) in enumerate(zip(r.uniform(-20, 1940, 90), r.uniform(858, 1066, 90))): x, y = float(x), float(y); b.hat(firca([(x, y+16), (x+1, y)], 2.6), rgb('5f7a44')); [b.boya(daire(x+4.6*math.cos(o*1.257), y+4.6*math.sin(o*1.257), 4), F[i % 4]) for o in range(5)]; b.boya(daire(x, y, 2.6), HARDAL)
 ALTIN1 = rgb('e6c070')
-DAL_BAS, DAL_SUR = (.58, .84, .98, 1.10, 1.21, 1.31), (.30, .20, .17, .15, .14, .13)                   # gövde, sonra dal dal: çocuk dal, anası bitmeden başlamaz
+DAL_BAS, DAL_SUR = (.56, .85, 1.02, 1.16, 1.28, 1.39), (.29, .17, .14, .12, .11, .10)                   # gövde, sonra dal dal: çocuk dal, anası bitmeden başlamaz
 _CK = []
 def _cicekler():
-    """Atlının kendisi çiçeğe durur: her çiçek önce atlının üstünde açar (göğsünden atın ucuna doğru), sonra kalkar, dalındaki yerine konar. Yerler atlının ayak ucuna göre."""
+    """Atlı çiçeğe durur: çiçekler her yerinde birden, seyrekten sıka, yuvarlak bir bahar bulutu gibi açar (at biçiminde kalırsa ya da ayakları en sona kalırsa koyuna benziyor); alttakiler önce kalkar, hepsi dalındaki yerine konar. Yerler atlının ayak ucuna göre."""
     if _CK: return _CK
-    q = Tuval(.25, 1000, 900, True); atli(q, 420, 806, 1.06, 1, 0., 'mus', YAGIZ, MUREKKEP, yur=0., t=0., yuz=dict(bak=(.5, -.1), gul=.25), ortu=rgb('b9ab92')); ys, xs = np.nonzero(q.dizi()[0][:, :, 3] > 90); M = np.stack([xs*4.-420, ys*4.-806], 1)/1.06; r = rg(173); H = []
+    r = rg(173); H = []; X_, Y_ = np.meshgrid(np.arange(-420., 460., 4), np.arange(-760., 60., 4)); th = np.arctan2(Y_+335, X_-22); M = np.stack([X_, Y_], -1)[np.hypot((X_-22)/352, (Y_+335)/352) < 1+.055*np.sin(3*th+1)+.02*np.sin(5*th+2)+.04*np.sin(8*th)]
     for i, (p0, m, p1, w, d, t0) in enumerate(x for x in DAL if x[4] >= 2):
         for j in range(3 if i % 2 else 2): H.append((p1, d, float(r.normal(0, 26)), float(r.normal(0, 22)), float(r.uniform(16, 28)), i, j))
-    P = [M[int(r.integers(len(M)))]]                                                         # silueti aralıksız örten noktalar: her yeni nokta ötekilere en uzak adaydır
+    P = [M[int(r.integers(len(M)))]]                                                         # bulutu aralıksız dolduran noktalar: her yeni nokta ötekilere en uzak adaydır
     while len(P) < len(H): A = M[r.integers(0, len(M), 14)]; P.append(A[int(np.argmax(np.min(np.hypot(A[:, None, 0]-np.array(P)[None, :, 0], A[:, None, 1]-np.array(P)[None, :, 1]), 1)))])
     P = sorted(((float(x), float(y)) for x, y in P), key=lambda p: p[0]+float(r.normal(0, 60))); H.sort(key=lambda h: h[0][0]+h[2])
     for (x, y), (p1, d, dx, dy, s, i, j) in zip(P, H):
-        ac = .02+.40*min(1., math.hypot(x+10, (y+390)*.8)/360)+float(r.uniform(0, .10)); k_ = .70+.30*min(1., -y/620)*float(r.uniform(.2, 1.))+float(r.uniform(0, .22)); _CK.append((p1, d, dx, dy, s, (x, y), ac, k_, max(k_+float(r.uniform(.55, .85)), DAL_BAS[d]+DAL_SUR[d]*.85), float(r.uniform(-1, 1)), i, j))
+        ac = .10*min(1., math.hypot(x-4, y+400)/400)+.27*float(r.random()); k_ = .50+.26*max(0., -y/690)*float(r.uniform(.4, 1.))+float(r.uniform(0, .12)); _CK.append((p1, d, dx, dy, s, (x, y), ac, k_, max(k_+float(r.uniform(.55, .85)), DAL_BAS[d]+DAL_SUR[d]*.85), float(r.uniform(-1, 1)), i, j))
     _CK[:] = [_CK[int(o)] for o in r.permutation(len(_CK))]; return _CK
+def bahar(b, x, y, g, u, ren):
+    """Beş yapraklı bahar çiçeği: dışında ince bir çizgi, ortasında pembelik ve altın tozu."""
+    P = [(x+g*.60*math.cos(q*1.257+u), y+g*.60*math.sin(q*1.257+u)) for q in range(5)]; [b.boya(daire(*p, g*.56+1.3), rgb('b98a80'), .85) for p in P]; [b.boya(daire(*p, g*.56), ren) for p in P]; b.boya(daire(x, y, g*.42), ren)
+    if g > 7: [b.hat(firca([(x+g*.20*math.cos(q*1.257+u+.628), y+g*.20*math.sin(q*1.257+u+.628)), (x+g*.74*math.cos(q*1.257+u+.628), y+g*.74*math.sin(q*1.257+u+.628))], 1.7, uc=(.9, .2), us=.1), rgb('d3a096'), .8) for q in range(5)]; b.boya(daire(x, y, g*.24), rgb('efb3a6'), .9); [b.boya(daire(x+g*.27*math.cos(q*1.257+u), y+g*.27*math.sin(q*1.257+u), max(1., g*.055)), rgb('c98a3a')) for q in range(5)]; b.boya(daire(x, y, g*.09), rgb('b9603f'))
 def agac(t, S):
-    """Şairin gözünde: ak atlı, durduğu yerde çiçek açmış bir ağaca döner. Önce kendisi çiçeğe durur, göğsünden atının ucuna; sonra çiçekler kalkar, altından büyüyen dallara konar."""
-    k0 = kel('G04', 'Çiçek'); a, e = k0-.45, s0('G05')-.6; b = Tuval(S); u = ln(t, a+.15, s1('G04')+1.5); q0 = t-k0; b.save(); kamera(b, 960, 540, lerp(1.10, 1.0, sm(u))+.02*ln(t, a, e)); sakla(b, 'ovas', _ovas, 1.13); ax = lerp(800, 925, sm(t, a-.6, a+1.5)); isik_(b, 960, 440, 860, rgb('fff3d0'), .20+.34*sm(u, .2, .9))
+    """Şairin gözünde: ak atlı, durduğu yerde çiçek açmış bir ağaca döner. Çiçek üstünde tek tek açılır, atıyla birlikte onu içine alır; sonra bulut kalkar, altından büyüyen dallara konar."""
+    k0 = kel('G04', 'Çiçek'); a, e = k0-.45, s0('G05')-.6; b = Tuval(S); u = ln(t, a+.15, s1('G04')+1.5); q0 = (t-k0)/1.28; b.save(); kamera(b, 960, 540, lerp(1.10, 1.0, sm(u))+.02*ln(t, a, e)); sakla(b, 'ovas', _ovas, 1.13); ax = lerp(800, 925, sm(t, a-.6, a+1.5)); isik_(b, 960, 440, 860, rgb('fff3d0'), .20+.34*sm(u, .2, .9))
     b.yika(daire(ax+30, 1012, 330, 30), rgb('4a5a34'), .5, 14); yer_ = lambda p1, d, dx=0, dy=0: (ax+20+1.11*(p1[0]+3*d*math.sin(t*1.3+d)+dx), 1008+1.11*(p1[1]+dy))
     b.save(); b.tasi(ax+20, 1008); b.olc(1.11)
     for p0, m, p1, w, d, t0 in DAL:
         v = ln(q0, DAL_BAS[d], DAL_BAS[d]+DAL_SUR[d]); sw = 3*d*math.sin(t*1.3+d)
         if v > 0: Q = np.array(ornek([(p0[0]+sw*.7, p0[1]), (m[0]+sw*.85, m[1]), (p1[0]+sw, p1[1])], 24)); f = np.linspace(0, v*(len(Q)-1), 12); Q = [(float(x), float(y)) for x, y in zip(np.interp(f, np.arange(len(Q)), Q[:, 0]), np.interp(f, np.arange(len(Q)), Q[:, 1]))]; W_ = w*(1-.34*v*np.linspace(0, 1, 12)); b.hat(serit(Q, W_), rgb('6e4a38')); b.altin(serit(Q, W_*.30), .9)
     b.restore()
-    if q0 < .74:
-        v = sm(q0, .52, .72); b.kat(1-v) if v > 0 else None; atli(b, ax, 1006, 1.06, 1, t*5, 'mus', YAGIZ, MUREKKEP, yur=.8*(1-sm(q0, -.2, .3)), t=t, yuz=dict(bak=(.5, -.1), gul=.25, goz=goz_kirp(t, 4)), ortu=rgb('b9ab92')); b.restore() if v > 0 else None
+    if q0 < .62:
+        v = sm(q0, .44, .60); b.kat(1-v) if v > 0 else None; atli(b, ax, 1006, 1.06, 1, t*5, 'mus', YAGIZ, MUREKKEP, yur=.8*(1-sm(q0, -.2, .3)), t=t, yuz=dict(bak=(.5, -.1), gul=.25, goz=goz_kirp(t, 4)), ortu=rgb('b9ab92')); b.restore() if v > 0 else None
     for p1, d, dx, dy, s, P, ac, k_, kon, sav, i, j in _cicekler():
         if q0 <= ac: continue
-        x, y = yer_(p1, d, dx, dy); X0, Y0 = ax+1.06*P[0], 1006+1.06*P[1]; z = ln(q0, k_, kon); w = z*z*(3-2*z); X = lerp(X0, x, w)+52*sav*math.sin(z*math.pi); Y = lerp(Y0, y, w**.85)-30*math.sin(z*math.pi); g = s*1.13*yay_(ln(q0, ac, ac+.30), 1.4)*(1-.34*math.sin(min(1., z*1.15)*math.pi)**.8)*(1+.16*math.sin(ln(q0, kon-.05, kon+.35)*math.pi)); u_ = i+2.4*sav*w; ren = rgb('f8dcd4') if (i+j) % 4 == 0 else rgb('fffaf2')
-        if g > .6: [b.boya(daire(X+g*.62*math.cos(q*1.257+u_), Y+g*.62*math.sin(q*1.257+u_), g*.56), ren) for q in range(5)]; b.boya(daire(X, Y, g*.26), rgb('d98a7a')); b.tel(daire(X, Y, g*.95), rgb('a8766e'), 1.8, .7)
+        x, y = yer_(p1, d, dx, dy); X0, Y0 = ax+1.06*P[0], 1006+1.06*P[1]; z = ln(q0, k_, kon); w = z*z*(3-2*z); X = lerp(X0, x, w)+52*sav*math.sin(z*math.pi); Y = lerp(Y0, y, w**.85)-30*math.sin(z*math.pi); g = s*1.13*(1.22-.22*w)*yay_(ln(q0, ac, ac+.26), 1.4)*(1-.34*math.sin(min(1., z*1.15)*math.pi)**.8)*(1+.16*math.sin(ln(q0, kon-.05, kon+.35)*math.pi)); u_ = i+2.4*sav*w; ren = rgb('f8dcd4') if (i+j) % 4 == 0 else rgb('fffaf2')
+        if g > .6: bahar(b, X, Y, g, u_, ren)
     r = rg(174)
     for i in range(34): z = ((t-a)*.16+float(r.random())) % 1; x = float(r.uniform(250, 1700))+70*math.sin(t*1.1+i)+160*z; y = 120+float(r.uniform(-60, 200))+900*z; al = sm(q0, 1.9, 2.8); b.save(); b.tasi(x, y); b.don(t*1.6+i); q = egri([(-9, 0), (0, -6), (10, 0), (0, 6)]); b.boya(q, rgb('fffaf2'), al); b.tel(q, rgb('b98a80'), 1.6, .7*al); b.restore()
     b.restore(); return b, dict(isik=960, doy=1.)
@@ -221,7 +225,7 @@ def beklet(t, S):
     b.save(); b.tasi(430, 560+nef(t)*1.6); sirt(b, 0, 0, 1.95, alt='yok', egil=.08*math.sin(t*.9)-.35*ak); b.restore(); b.yika(dik(-300, -300, 760, H+300), rgb('160c14'), .34, 60); b.restore(); karart(b, .34, rgb('120a12'), [(1240, 560, 980*f, .95)]); return b, dict(isik=1560, doy=.82)
 def sonperde(t, S):
     """Filmin adı belirdiğindeki kare. Perde kalkar, ak girer, perde düşer."""
-    a, e = s0('G09')-.9, s1('G12'); kl = e+1.3; gr = e+2.5; du = e+4.1; b = Tuval(S); b.boya(tum(), MUREKKEP); z = lerp(.58, .94, sm(t, s0('G10')+.5, e+2.)); b.save(); kamera(b, 960, 1010, z, 960, 1010); ac = .36*sm(t, kl, kl+1.1)*(1-sm(t, du, du+.7)); ic = sm(t, gr, gr+1.5); q = (t-du-.5); sl = .12+(1.5*math.exp(-max(0, q)*.20) if q > 0 else .30*sm(t, kl, kl+.6)); s = .628; yr = (1-sm(t, a+.4, a+1.2)) if t < e else sm(t, gr-.1, gr+.2)*(1-sm(t, gr+1.6, gr+2.))
+    a, e = s0('G09')-.9, s1('G12'); kl = e+1.3; gr = e+2.5; du = e+4.1; b = Tuval(S); b.boya(tum(), MUREKKEP); z = lerp(.58, .99, sm(t, s0('G10')+.5, e+2.)); b.save(); kamera(b, 960, 1010, z, 960, 1010); ac = .36*sm(t, kl, kl+1.1)*(1-sm(t, du, du+.7)); ic = sm(t, gr, gr+1.5); q = (t-du-.5); sl = .12+.30*sm(t, kl, kl+.6)+(1.5*math.exp(-max(0, q)*.20)-.30)*sm(q, 0, .5); s = .628; yr = (1-sm(t, a+.4, a+1.2)) if t < e else sm(t, gr-.1, gr+.2)*(1-sm(t, gr+1.6, gr+2.))
     if ac > .004: b.boya(dik(300, -60, 1620, 940), rgb('3a1f22')); isik_(b, 960, 420, 620, rgb('c98a4a'), .35); b.boya(dik(300, 860, 1620, 940), rgb('4a1a1e'))
     kk = sm(t, kl-.5, kl+.3)*(1-sm(t, gr+.1, gr+.6)); kol = (lerp(202, 340, kk), lerp(622, 268, kk), 'dur' if kk < .45 else 'tut', lerp(math.pi/2, -.95, kk), (lerp(180, 292, kk), lerp(438, 398, kk))) if kk > 0 else None; fig = lambda: sirtg(b, t, lerp(s, s*.90, ic), y=lerp(1035, 914, ic), yr=yr, kol=kol)
     gc_ = gr+.66

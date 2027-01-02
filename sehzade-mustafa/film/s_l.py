@@ -111,8 +111,10 @@ def tahtgolge(t, S):
     a, yv, ak, ti, e = kel('D09', 'Babası')-.6, kel('D09', 'Yavuz'), kel('D09', 'askerle'), kel('D09', 'tahttan'), s1('D09'); b = Tuval(S); f = fl(t); gi = sm(t, a+.1, yv+.5); ra = sm(t, ak-.35, ak+.45)*(1-sm(t, e+.1, e+.9)); it = sm(t, ti-.25, ti+.45); dus = sm(t, ti+.05, e-.1); otu = sm(t, ti+.5, e+.35); yeni = sm(t, e+.75, e+1.85); b.save(); kamera(b, 960, 540, 1.02+.05*ln(t, a, e+3)); sakla(b, 'duvarh', _duvarh, 1.1); mumlu(b, 960, 640, 2500*f)
     sl = 4*math.sin(t*5); T_ = koy_(TAHT_(), 560+sl, 470, .80); P = [T_]; yu = sm(t, ti+.42, e+.50); dn = sm(t, e+.20, e+.56); sx = lerp(-.84, .82, dn); sx = math.copysign(max(.09, abs(sx)), sx)
     if dus < 1: P.append(koy_(yol_b(t, 0., 0., 'yasli', False), 560+sl-430*dus, 470+560*dus*dus, .78, a=-.5*dus))
-    X = lerp(lerp(2150, 1390, gi), 560, yu); ad_ = math.sin(math.pi*yu)
-    kat_golge(b, .80, [(birles(P), 1.)]+([(koy_(yol_b(t, it*(1-sm(yu, 0, .35)), 0., 'yavuz', yu < .5), X+sl, lerp(430, 470, dn)-16*ad_*abs(math.sin((t-ti)*9)), sx, .84, a=-.05*ad_), 1.)] if gi > 0 else [])+([(koy_(_asker_g(), 1560+sl, 640+520*(1-ra), 1.), 1.)] if ra > 0 else []), 6.)
+    X = lerp(lerp(2150, 1390, gi), 560, yu); ad_ = math.sin(math.pi*yu); Yy = lerp(430, 470, dn)-16*ad_*abs(math.sin((t-ti)*9)); yvz = lambda k: koy_(yol_b(t, it*(1-sm(yu, 0, .35)), 0., 'yavuz', yu < .5), X+sl, Yy, k, .84, a=-.05*ad_)
+    def oz(C, u): C.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(6, 6))); C.clipPath(yvz(-.84), True); C.drawPath(yvz(.82), skia.Paint(AntiAlias=True, Color=renk(KG, u))); C.restore()
+    oz_ = [(oz, 1.)] if 0 < dn < 1 else []                       # dönerken gövdesi ve sarığı incelmez: yalnız yüzü bir yandan öbür yana geçer
+    kat_golge(b, .80, [(birles(P), 1.)]+(oz_+[(yvz(sx), 1.)] if gi > 0 else [])+([(koy_(_asker_g(), 1560+sl, 640+520*(1-ra), 1.), 1.)] if ra > 0 else []), 6.)
     (golge_b(b, lerp(2250, 1390, yeni)+sl, 430, .84, -1, t, 0., .80, 0., 'ak', 6., kol=False) if yeni > 0 else None)
     isik_(b, 960, 700, 620*f, rgb('ffc983'), .34); isikver(b, 960, 560, 1700*f); sirtbaba(b, 960, 806+nef(t)*1.6+10*yeni, .84, t, egil=.1+.25*yeni); b.restore(); return b, dict(isik=960, doy=lerp(.80, .6, yeni))
 # ---- D11: o babanın yerine geç. Gözleri kapanır, açıldığında iki el bizim
