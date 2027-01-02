@@ -24,4 +24,4 @@ def C(S):
     import s_a; o = s_a.kamera; s_a.kamera = lambda b, x, y, z, *q, **k: o(b, x-330, y-30, 1.32); b, L = kirma(kel('A06', 'Kırdı')+.18+.36, S); s_a.kamera = o
     b.yika(dik(-100, -100, 900, H+100), rgb('1a0c12'), .72, 200); metin(b, 'KUL MUL', 84, 560, 372); metin(b, 'BİLMEM', 84, 915, 372, KIZ); return b, dict(isik=1500, doy=1.)
 if __name__ == '__main__':
-    S = float(sys.argv[3]) if len(sys.argv) > 3 else 1.; SAAT[0] = 0.; b, L = {'A': A, 'B': B, 'C': C}[sys.argv[1]](S); im = np.ascontiguousarray(bas_(b, **L))[..., ::-1]; im = cv2.resize(im, (1280, 720), interpolation=cv2.INTER_AREA) if S >= .667 else im; cv2.imwrite(sys.argv[2], im, [1, 94])
+    S = float(sys.argv[3]) if len(sys.argv) > 3 else 1.; SAAT[0] = 0.; KIYAFET[0] = 'sonperde' if sys.argv[1] == 'A' else ''; b, L = {'A': A, 'B': B, 'C': C}[sys.argv[1]](S); im = np.ascontiguousarray(bas_(b, **L))[..., ::-1]; im = cv2.resize(im, (1280, 720), interpolation=cv2.INTER_AREA) if S >= .667 else im; cv2.imwrite(sys.argv[2], im, [1, 94])
