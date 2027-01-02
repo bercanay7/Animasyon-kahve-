@@ -164,13 +164,13 @@ def _yuru(h, w, S, ox, oy, g):
     return _MP[a]
 KAGIT = (.985, .952, .880)
 def bas_(b, doy=1., tane=.085, leke=.15, kenar=.55, yuru=.95, ofs=(0., 0.), isik=960., koyu=1., cer=.35, kagit=KAGIT, yerel=None):
-    """Kâğıda bas. doy: boyanın rengi (0 yalnız mürekkep). ofs: kâğıdın kayması (kamera). isik: altının parladığı yer. yerel: (x, y, rx, ry, doy[, 1]) içinde renk ayrı; altıncı değer varsa yalnız kırmızı olan yer renk alır."""
+    """Kâğıda bas. doy: boyanın rengi (0 yalnız mürekkep). ofs: kâğıdın kayması (kamera). isik: altının parladığı yer. yerel: (x, y, rx, ry, doy[, 1]) içinde renk ayrı; altıncı değer 1 ise yalnız kırmızı olan yer, 2 ise yalnız mavi ve açık yerler (koyu duvar değil) renk alır."""
     C, A = b.dizi() if isinstance(b, Tuval) else b; h, w = C.shape[:2]; S = w/W; C = C[..., :3]
     if yuru: mx, my = _yuru(h, w, S, *ofs, yuru); C = cv2.remap(C, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); A = cv2.remap(A[..., 0], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     else: A = A[..., 0]
     T = cv2.LUT(C, _LG); dm = T.mean(-1); kk = cv2.resize(dm, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); B = cv2.resize(cv2.GaussianBlur(kk, (0, 0), 3.2*S), (w, h), interpolation=cv2.INTER_LINEAR)
     DM = np.full((1, 1), doy, np.float32)
-    if yerel: x0, y0, rx, ry, d_ = yerel[:5]; X = (np.arange(w, dtype=np.float32)/S-x0)/rx; Y_ = (np.arange(h, dtype=np.float32)/S-y0)/ry; q = np.sqrt(np.maximum(np.abs(X)[None]**6+np.abs(Y_)[:, None]**6, 1e-9))**(1/3.); q = np.clip((1.12-q)/.24, 0, 1); q = q*q*(3-2*q); q = q*np.clip((1-C[..., 1:].max(-1)/np.maximum(C[..., 0], 1.)-.42)/.22, 0, 1) if len(yerel) > 5 else q; DM = (doy+(d_-doy)*q).astype(np.float32)
+    if yerel: x0, y0, rx, ry, d_ = yerel[:5]; X = (np.arange(w, dtype=np.float32)/S-x0)/rx; Y_ = (np.arange(h, dtype=np.float32)/S-y0)/ry; q = np.sqrt(np.maximum(np.abs(X)[None]**6+np.abs(Y_)[:, None]**6, 1e-9))**(1/3.); q = np.clip((1.12-q)/.24, 0, 1); q = q*q*(3-2*q); q = q*(np.clip((1-C[..., 1:].max(-1)/np.maximum(C[..., 0], 1.)-.42)/.22, 0, 1) if yerel[5] == 1 else np.maximum(np.clip((C[..., 2]/np.maximum(C[..., 0], 1.)-1.10)/.14, 0, 1), np.clip((C[..., 1]-92.)/24, 0, 1))) if len(yerel) > 5 else q; DM = (doy+(d_-doy)*q).astype(np.float32)
     return _son(T, B, A.astype(np.float32)/255., K, np.array(kagit, np.float32), DM, float(tane), float(leke), float(kenar), float(ofs[0]+40960), float(ofs[1]+40960), float(S), float(isik), float(koyu), float(cer))
 def yaz(f, im): cv2.imwrite(f, im[..., ::-1])
 __all__ = [n for n in globals() if not n.startswith('__')]

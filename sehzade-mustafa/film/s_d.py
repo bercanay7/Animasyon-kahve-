@@ -1,6 +1,7 @@
 """D: Hâşâ. Kış; renk çekilmiş, çoğu mürekkep. Bu kez öpülen el onunki. Sonra bir baba, boş bir kâğıt."""
 from ortak import *
 from s_b import golge_c, tepeler, KISI, GIY
+from golge import birles
 KA = (rgb('dfe3e4'), rgb('c6cdd2'), rgb('a7b0b8'), rgb('8b939c'))
 def kis_zemin(b, x1=3000):
     d = dik(-400, -200, x1, 800); b.boya(d, rgb('8f9aa6'), ton=(0, 0, 0, 640, rgb('d9dad4'))); dag(b, 101, 420, 130, rgb('aab3bb'), rgb('e3e5e3'), 1400, 2.6, x0=-400, x1=x1); dag(b, 102, 540, 130, rgb('b9c0c4'), rgb('ebebe6'), 1400, 2.4, x0=-400, x1=x1); dag(b, 103, 690, 90, rgb('cfd4d5'), rgb('f0efe8'), 1400, 1.4, x0=-400, x1=x1); r = rg(104)
@@ -68,7 +69,7 @@ def altinlar(t, S):
         u = (t-k)/D-i
         if -.15 < u < 1.15 or (i == n-1 and u >= 1):
             ge = sm(u, -.15, .12); gi = sm(u, .88, 1.15) if i < n-1 else 0; x, y = 900-1200*(1-ge)-1300*gi, 690+6*math.sin(t*1.7+i); b.save(); b.tasi(x, y); b.olc(2.5); yen(b, (-460, 210), (-290, 120), (-104, 10), 176, 84, ck[i], None, .95, tohum=4+i, kol_agzi=KUM); el(b, -112, 4, -.02, 1.1, 'ver', 1, kar(KISI['asker']['ten'], rgb('b5805a'), .35*i)); b.restore()
-            in_ = sm(u, .10, .34); ka = sm(u, .50, .66); up = sm(u, .84, 1.06) if i < n-1 else 0; X, Y = lerp(1900, 812, in_)+760*up, lerp(150, 548, in_)-46*sm(u, .34, .46)*(1-ka)+14*ka-460*up; al = u > .36
+            in_ = sm(u, .10, .34); ka = sm(u, .50, .66); up = sm(u, .84, 1.06) if i < n-1 else 0; X, Y = lerp(2500, 812, in_)+760*up, lerp(40, 548, in_)-46*sm(u, .34, .46)*(1-ka)+14*ka-460*up; al = u > .36
             if al: q = daire(x-128, y-30, 40, 20); b.yika(daire(x-126, y-20, 44, 16), SEPYA, .5, 6); b.altin(q); b.kontur(q, 4); b.altin(daire(x-128, y-30, 27, 12), 1., 3); isik_(b, x-128, y-30, 190, a=.55*(1-ka))
             b.save(); b.tasi(X, Y); b.olc(-2.4, 2.4); b.don(lerp(.34, .10, ka)); yen(b, (-520, -210), (-300, -110), (-100, -6), 176, 86, *mk()[:2], .95, tohum=9, kol_agzi=mk()[2]); el(b, -106, -8, .10, 1.1, 'kalem' if not al else 'dur', 1, KISI['mus']['ten'], elde=(lambda q: (q.altin(daire(112, 22, 17)), q.kontur(daire(112, 22, 17), 2.6))) if not al else None); b.restore()
     return b, dict(isik=1000, doy=.56)
@@ -131,12 +132,14 @@ def cihan(t, S):
     b.save(); kamera(b, lerp(1060, 930, pu), lerp(560, 520, pu), lerp(1.10, 1.34, pu)); sakla(b, 'cihoda', _cihoda, 1.35); gu = sm(t, k1-.2, k1+.6)*(1-sm(t, ic+.2, ic+1.2)); ah = sal(t, ic-.2, ic+1.7, 1); ag = sm(t, ic+.3, ic+1.8); ko = abs(math.sin(t*8.3))*(k1-.05 < t < ic-.35); kb = abs(math.sin(t*7.1))*(k3-.05 < t < e-.1); kol = sm(t, k4-.9, k4+.9); ss = sm(t, k3+.2, k4+.6); yk = 26*kol
     bx, by = 700, 384-10*ah+nef(t)*1.3; cx, cy = 1200-yk, 500+nef(t, 2)*1.1+8*kol
     kisi(b, bx, by, 1.30, 1, 'babay', dict(bak=(lerp(.85, .35, ag*(1-kol*.6)), lerp(.45, .80, ag*(1-kol*.5))), gul=lerp(.12+.75*gu, -.55, ag), kas=.25*gu, huz=.2+.9*ag, goz=(lerp(.95, .62, max(ah, .35*ag)))*goz_kirp(t, 2), agiz=.22*kb+.10*ah), egil=.35-.35*ah+.5*ag, alt='bagdas', golge=(-46, 24, .42, 26))
-    if kol > 0: p = serit(ornek([(bx+150, by+270), (bx+330, by+250), (cx+40, cy+190)], 24), np.linspace(150, 110, 24)); b.kat(min(1, kol*2)); kumas(b, p, NAR, cintemani(NAR), .95, kay=(bx+150, by+270)); b.restore()
+    ku = sm(t, k4-1.0, k4-.1)
+    if ku > 0: p = serit(ornek([(bx+150, by+270), (lerp(bx+210, bx+330, ku), lerp(by+350, by+250, ku)), (lerp(bx+216, cx+40, ku), lerp(by+420, cy+190, ku))], 24), np.linspace(150, 110, 24)); kumas(b, p, NAR, cintemani(NAR), .95, kay=(bx+150, by+270))
     kurk(b, bx, by+(128-150)*1.3, 1.30)
     km = egri([(cx+40, cy+150), (cx+120, cy+96), (cx+196, cy+140), (cx+232, cy+250), (cx+210, cy+380), (cx+60, cy+400)]); kumas(b, km, GOK, nokta(AK), .95, kay=(cx, cy+100)); kivrim(b, [(cx+150, cy+140), (cx+186, cy+220), (cx+184, cy+320)], 3.4)        # sırtı kambur
     kisi(b, cx, cy, 1.14, -1, 'cih', dict(bak=(lerp(.7, .25, ss), lerp(-.35, .75, ss)), gul=lerp(.35+.55*gu, -.25, ss), kas=.35*gu, huz=.75*ss, goz=goz_kirp(t, 6), agiz=.28*ko), egil=.75+.25*ss, alt='bagdas', golge=(40, 24, .42, 24), sag=dict(b=(lerp(70, lerp(190, 90, ss), gu if ss < .5 else 0.), lerp(470, 356, gu*(1-ss))), a=lerp(.2, -.35, gu*(1-ss)), p='ver' if gu*(1-ss) > .3 else 'dur'))
-    if kol > 0: b.save(); b.tasi(lerp(cx+250, cx+168, kol), lerp(cy+150, cy+236, kol)); b.olc(-1.24, 1.24); b.kat(min(1, kol*1.6)); el(b, 0, 0, lerp(.5, .62, kol), 1.05, 'dur', 1, KISI['babay']['ten']); b.restore(); b.restore()
-    isik_(b, 420, 1060, 900*f, rgb('ffb870'), .34); b.restore(); karart(b, .30, rgb('2c2238'), [(lerp(900, 860, pu), 620, 1050*f, .95)]); return b, dict(isik=700, doy=lerp(.72, .5, ss))
+    ke = sm(t, k4-.35, k4+.75)
+    if ke > 0: b.save(); b.kirp(birles([km, daire(cx+50, cy+300, 176, 210)])); b.tasi(lerp(cx+330, cx+168, ke), lerp(cy+190, cy+236, ke)); b.olc(-1.24, 1.24); el(b, 0, 0, lerp(.40, .62, ke), 1.05, 'dur', 1, KISI['babay']['ten']); b.restore()
+    isik_(b, 420, 1060, 900*f, rgb('ffb870'), .34); b.restore(); karart(b, .30, rgb('2c2238'), [(lerp(900, 860, pu), 620, 1050*f, .95)]); adi(b, 'Cihangir', 1640, 700, t, kel('D16', 'Cihangir')-.1, 3., boy=82, a=.02); return b, dict(isik=700, doy=lerp(.72, .5, ss))
 # ---- D17: yaşayan dört kardeş, dört kaşık. Biri yerinden kalkar, ötekilerin yüzü kapanır
 def kasikt(b, x, y, a, s, c):
     """Yüzüstü kapanmış kaşık: sırtı görünür."""

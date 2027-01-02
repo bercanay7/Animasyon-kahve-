@@ -75,8 +75,8 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
         b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); (kolu(O_u, sol, False) if sol and sol.get('on') else None); (ara(b) if ara else None); (kolu(O_y, sag, True) if sag else None); b.restore()
     if isk: uzak_golge(b); b.restore()
     b.restore()
-def sirt(b, x, y, s=1., c=None, sarik_=AK, tepe=None, alt='ayak', faz=0., yur=0., kol=None, D=None, ten=None, w=1., egil=0., bas_yok=False):
-    """Arkadan: sarık, sırt, kaftan. kol: (bilek x, y, poz, açı) sağ kol uzanıyorsa. c verilmezse Mustafa'nın o günkü kaftanı."""
+def sirt(b, x, y, s=1., c=None, sarik_=AK, tepe=None, alt='ayak', faz=0., yur=0., kol=None, D=None, ten=None, w=1., egil=0., bas_yok=False, kol2=None):
+    """Arkadan: sarık, sırt, kaftan. kol: (bilek x, y, poz, açı) sağ kol uzanıyorsa; kol2 sol kol. c verilmezse Mustafa'nın o günkü kaftanı."""
     tepe = tepe or (AK if c is not None or beyaz() else NAR); kus_ = None if c is not None or beyaz() else LAL; c, D = (c, D) if c is not None else mk()[:2]
     b.save(); b.tasi(x, y); b.olc(s); L = _L(b); ak = sum(c) > 735; T = ten or KISI['mus']['ten']; gk = rgb('b9ab92'); ce_, cb_, _ = _can('sirt', SAAT[0]); egil += ce_*1.2
     isk = ISIK[0]; kn = []; ([q.saveLayer(None, None) for q in b.k] if isk else None)
@@ -90,7 +90,7 @@ def sirt(b, x, y, s=1., c=None, sarik_=AK, tepe=None, alt='ayak', faz=0., yur=0.
         O = (150*si, 250); sw_ = yur*math.sin(faz)*si; B = B or ((196+10*abs(sw_))*si, 606-62*max(0, sw_)+8*max(0, -sw_)); yen(b, O, d_ or dirsek(O, B, 190, 185, 1 if si < 0 else -1), B, 124, 74, c, D, tohum=3+si, kol_agzi=c); q = (B[0], B[1]); el(b, q[0], q[1], math.pi/2 if a is None else a, 1., poz, -si, T)
     if kol: yk(1, kol[:2], *kol[2:])
     else: yk(1, None, 'tut')
-    yk(-1, None, 'tut'); kumas(b, g, c, D, .95, kay=(0, 150)); [kivrim(b, P, 3.4, c=gk if ak else None) for P in ([(0, 190), (4, 330), (0, 500)], [(-96, 210), (-80, 330), (-70, 470)], [(96, 210), (80, 330), (70, 470)], [(-160, 260), (-136, 360), (-140, 450)], [(160, 260), (136, 360), (140, 450)])]
+    yk(-1, kol2[:2], *kol2[2:]) if kol2 else yk(-1, None, 'tut'); kumas(b, g, c, D, .95, kay=(0, 150)); [kivrim(b, P, 3.4, c=gk if ak else None) for P in ([(0, 190), (4, 330), (0, 500)], [(-96, 210), (-80, 330), (-70, 470)], [(96, 210), (80, 330), (70, 470)], [(-160, 260), (-136, 360), (-140, 450)], [(160, 260), (136, 360), (140, 450)])]
     ku = kar(c, SEPYA, .12) if ak else kus_ or ZUMRUT; kq = egri([(-206, 440), (0, 458), (206, 440), (204, 492), (0, 512), (-204, 492)]); kumas(b, kq, rgb('f0e9da') if ak else ku, None, w=3.8); [kivrim(b, [(-195, 452+12*i), (0, 470+12*i), (195, 452+12*i)], 2.4, a=.6) for i in range(3)]
     bn = egri([(-46, 40), (46, 40), (48, 130), (60, 160), (0, 178), (-60, 160), (-48, 130)]); b.boya(bn, T); b.yika(bn, rgb('cf9468'), .5, 6); b.kontur(bn, 3.8*L); ya = egri([(-64, 138), (0, 160), (64, 138), (72, 166), (0, 196), (-72, 166)]); kumas(b, ya, c, None, w=3.8)
     if isk: lx = _isikyeri(b)[0]; sgi = 0 if abs(lx) < 190 else 1 if lx > 0 else -1; (yan_golge(b, 1, 900., 300., 1.) if not sgi else yan_golge(b, sgi, 210., -90., 1.)); [kenar_isigi(b, q_, sgi) for q_ in ([g, q] if alt == 'ayak' else [g])]

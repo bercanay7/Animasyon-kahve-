@@ -44,7 +44,7 @@ def kasiklar(t, S):
     p1 = m1+.25; u = sm(t, kel('A02', 'sadrazamı')-.2, m1+.05)*(1-sm(t, p1+.1, p1+.8))
     if u > 0: yatay(b, lerp(2350, 1330, u), lerp(700, 566, u), 1.5, -1, LACIVERT, bulut(), SOMON, KISI['ibr']['ten'], 'kalem', (lambda q: kasik(q, 128, 14, -.06, sp)) if t >= p1 else None)
     if t > al[0]-.6 and t < al[1]+1.1: yatay(b, x, y, 1.5, 1, LAL, DB(), rgb('d8c49a'), KISI['baba']['ten'], 'kalem', e_)
-    b.restore(); return b, dict(isik=lerp(500, 1300, sm(t, PS, a3)))
+    b.restore(); adi(b, 'Süleyman', 340, 985, t, kel('A02', 'Kanuni')+.1, 2.3, boy=76); adi(b, 'İbrahim Paşa', 1560, 905, t, kel('A02', 'İbrahim')-.1, 2.1, boy=76, a=.02); adi(b, 'Mustafa', 1330, 985, t, kel('A03', 'Mustafa')+.15, 2.2, boy=76); return b, dict(isik=lerp(500, 1300, sm(t, PS, a3)))
 # ---- sofra: geniş
 def sofra(t, S, ver=0., z=1., cx=960, cy=540, **k):
     """ver: babanın uzattığı kaşık. ye: yemek yiyenler. ia: Paşa'nın varlığı (F10'da silinir)."""
@@ -62,7 +62,7 @@ def sofra(t, S, ver=0., z=1., cx=960, cy=540, **k):
     b.restore(); return b
 def sofra1(t, S):
     """A03-A05: yemeyen çocuk; babası fark eder."""
-    a = kel('A03', 'Çocuk'); f = kel('A05', 'fark'); g = sm(t, a-1.2, f); d = sm(t, f-.3, f+.3); return sofra(t, S, ye=sm(t, a-3, a-2)*(1-sm(t, f, f+.6)), z=lerp(1.0, 1.10, g), cx=lerp(960, 940, g), cy=lerp(540, 560, g), by=dict(bak=(lerp(.95, .6, d), .1), kas=.5*d, gul=.2), cyz=dict(bak=(.1, .8), cat=.25, gul=-.35), ce=.5, be=.4*d), dict(isik=700)
+    a = kel('A03', 'Çocuk'); f = kel('A05', 'fark'); g = sm(t, a-1.2, f); d = sm(t, f-.3, f+.3); b = sofra(t, S, ye=sm(t, a-3, a-2)*(1-sm(t, f, f+.6)), z=lerp(1.0, 1.10, g), cx=lerp(960, 940, g), cy=lerp(540, 560, g), by=dict(bak=(lerp(.95, .6, d), .1), kas=.5*d, gul=.2), cyz=dict(bak=(.1, .8), cat=.25, gul=-.35), ce=.5, be=.4*d); c0 = s0('A03')+2.55; [adi(b, m_, x_, y_, t, c0+.14*i_, 2.3, boy=62, a=a_) for i_, (m_, x_, y_, a_) in enumerate((('Süleyman', 340, 905, -.03), ('Mustafa', 1010, 812, .01), ('İbrahim Paşa', 1580, 905, .03)))]; return b, dict(isik=700)
 def alk(t, S):
     """Babanın eli üçüncü kaşığı sofradan alır."""
     a = kel('A05', 'kaşığı'); b = Tuval(S); b.save(); kamera(b, 1270, 690, 1.32+.03*sm(t, a-1, a+1)); sakla(b, 'yakin', _yakin, 1.3); sini(b, 960, 880, 1120, 330); kase(b, 960, 690, 1.25); buhar(b, 960, 640, t, .7, 220); kafes_isik(b, 300, 560, 1300, 520, .8, .22, 5); x, y, r = KAS[2]; u = sm(t, a-.75, a+.12); w = sm(t, a+.24, a+.95); K_ = (x+176*math.cos(r), y+176*math.sin(r))

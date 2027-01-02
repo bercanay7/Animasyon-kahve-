@@ -24,7 +24,7 @@ def _on(b): dag(b, 34, 985, 26, CAGLA, rgb('c9cf8c'), 1400, 1., 90, x0=-400, x1=
 def yolda(t, S):
     a = s0('B02'); b = Tuval(S); k = (t-a+1)*46; b.save(); b.tasi(-k*.35, 0); levha(b, 'yakinyol', _yakinyol, 2760, 1280, -80, -100); b.restore(); b.save(); b.tasi(-k, 0); levha(b, 'on', _on, 2760, 400, -80, 880); b.restore(); z = 1+.05*sm(t, a-1, a+5); b.save(); kamera(b, 900, 560, z)
     g = sm(t, a+.8, a+1.5)*(1-sm(t, a+3.0, a+3.8)); atli(b, 1180, 1030, 1.42, 1, t*6.4, 'musg', YAGIZ, MUREKKEP, t=t, yuz=dict(bak=(.5-.2*g, .1), gul=.1, goz=goz_kirp(t, 3)), kulak=.15*math.sin(t*1.7)); atli(b, 560, 1052, 1.36, 1, t*5.5+2.6, 'anne', DORU, YAGIZ, t=t, ortu=MOR, yuz=dict(bak=(lerp(.5, -1., g), .1), gul=-.35, huz=.5, goz=goz_kirp(t, 6))); b.restore()
-    return b, dict(isik=lerp(700, 1200, sm(t, a-1, a+5)))
+    adi(b, 'Mahidevran', 455, 150, t, kel('B02', 'Mahidevran')-.1, 2.1, boy=82); return b, dict(isik=lerp(700, 1200, sm(t, a-1, a+5)))
 # ---- B02b: pencere. Yeni aile, uzaklaşan ak nokta
 KISI['k1'] = dict(KISI['musc'], serpus='akc', renk=SAFRAN, sarikr=rgb('e6c58a'), goz=rgb('4a5a3a'), en=6); KISI['k2'] = dict(KISI['musc'], serpus='akc', renk=GOK, sarikr=rgb('b9c9c4'), goz=rgb('3a2617'), en=14, burun=-14); GIY['k1'] = (ZUMRUT, lambda: nokta(SAFRAN), KUM, None, NAR); GIY['k2'] = (SOMON, lambda: nokta(AK), KUM, None, LACIVERT)
 def _penc(b):
@@ -36,7 +36,7 @@ def pencere(t, S):
     b.yika(egri([(1330, 1000), (1400, 640), (1500, 330), (1640, 250), (1760, 420), (1860, 1000)]), SEPYA, .34, 26)
     kisi(b, 800, 640+nef(t, 2)-10*abs(math.sin(t*3.4))*(1-dn), .80, -1, 'k1', dict(bak=(.3, -.8), gul=.8, agiz=.2*abs(math.sin(t*5)), goz=goz_kirp(t, 9)), sag=dict(b=(120, 380-40*math.sin(t*3.4)), a=-.7, p='uzat'), golge=(-30, 20, .42, 20)); kisi(b, 1370, 690+nef(t, 4), .74, -1, 'k2', dict(bak=(.5, -.4), gul=.5, goz=goz_kirp(t, 12)), sag=dict(b=(60, 500), a=.3), golge=(-30, 20, .42, 20))
     kisi(b, 1620, 440+nef(t, 3), 1.10, -1, 'hur', dict(bak=(lerp(.7, .6, dn), lerp(.75, .1, dn)), gul=lerp(.55, .2, dn), goz=goz_kirp(t, 5)), sag=dict(b=(205, 404), a=.15, p='dur'), sol=dict(b=(150, 480), a=.2), golge=None, egil=.45*(1-dn))
-    b.yika(daire(960, 1076, 1180, 200), MUREKKEP, .4, 30); sini(b, 960, 1092, 1180, 190); kase(b, 1090, 976, .86); buhar(b, 1090, 946, t, .3, 100); kasik(b, 700, 1000, .12, .92); kasik(b, 1400, 1006, 3.0, .92); b.restore(); return b, dict(isik=700)                       # önlerinde yeni ailenin sofrası
+    b.yika(daire(960, 1076, 1180, 200), MUREKKEP, .4, 30); sini(b, 960, 1092, 1180, 190); kase(b, 1090, 976, .86); buhar(b, 1090, 946, t, .3, 100); kasik(b, 700, 1000, .12, .92); kasik(b, 1400, 1006, 3.0, .92); b.restore(); adi(b, 'Hürrem', 1400, 120, t, kel('B02', 'Hürrem')-.1, 2.9, boy=82, a=.02); return b, dict(isik=700)                       # önlerinde yeni ailenin sofrası
 # ---- B03-B04: babanın mektubu; kenarda mürekkepten açılan resimler
 def _kirmizi(b): b.boya(tum(), LAL); d = dik(-100, -100, W+100, H+100); b.desen(d, cintemani(LAL), 0, 0, 1.9); b.yika(d, MUREKKEP, .38); b.yika(daire(960, 540, 1200, 700), SEPYA, .3, 150)
 def hokka(b, x, y, s, u):

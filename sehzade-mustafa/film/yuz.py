@@ -4,7 +4,7 @@ from murekkep import *
 R_ = rgb
 def _k(ten, golge, sac, goz='3b2a1c', dudak='b4584c', **g): return dict(ten=R_(ten), golge=R_(golge), sac=R_(sac[0]), tel=R_(sac[1]), goz=R_(goz), dudak=R_(dudak), **g)
 # Mustafa'nın üstü: her gün firuze; beyaz yalnız çocukken ve son sabah. film.tek planın adını KIYAFET'e yazar.
-AK_PLAN = {'kanca5', 'giydi', 'hediye', 'yuru', 'yahya', 'agac', 'veda', 'cadirlar', 'sonperde', 'sonyuru'}; KIYAFET = ['']
+AK_PLAN = {'kanca5', 'giydi', 'hediye', 'yuru', 'yahya', 'agac', 'veda', 'cadirlar', 'koridor', 'beklet', 'sonperde', 'sonyuru'}; KIYAFET = ['']
 def beyaz(): return KIYAFET[0] in AK_PLAN
 # ---- gece ışığı: bir mumun yeri sahne biriminde verilir; kişi ve yüz kendi yarısını karanlığa bırakır. film.tek her planda sıfırlar.
 ISIK = [None]; MODU = skia.BlendMode.kModulate; ATOP = skia.BlendMode.kSrcATop

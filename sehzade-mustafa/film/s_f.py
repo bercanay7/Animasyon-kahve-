@@ -65,7 +65,7 @@ def okkagit(t, S):
 # ---- F12: boş kalan yere Rüstem oturur
 def yenisofra(t, S):
     a, e = s0('F12')-.9, kel('F12', 'Mustafa')-.3; k = kel('F12', 'Rüstem'); b = Tuval(S); al = sm(t, k-.75, k+.55); u = 1-sm(t, a+.5, k+.9); gr = .78; sofra(t*.5, S, b=b, kim='rus', kimb='babay', ca=0, ia=al, bos=1, kal=[(1370, 1-sm(t, k-.1, k+.5)), (1040, 1.)], z=lerp(1.02, 1.30, u)+.03*ln(t, a, e), cx=lerp(1000, 1170, u), cy=lerp(548, 640, u), by=dict(bak=(.6, .55), gul=-.25, huz=.3), iy=dict(bak=(.55, .3), gul=.3*sm(t, k+.9, k+1.8), cat=.15))
-    b.yika(dik(-200, -200, W+200, H+200), rgb('241c30'), .44); isik_(b, lerp(1250, 1380, u), 900, 620, rgb('ffd89a'), .26); return b, dict(isik=1300, doy=.45)
+    b.yika(dik(-200, -200, W+200, H+200), rgb('241c30'), .44); isik_(b, lerp(1250, 1380, u), 900, 620, rgb('ffd89a'), .26); adi(b, 'Rüstem Paşa', 1500, 960, t, k-.05, 2.2, boy=80); return b, dict(isik=1300, doy=.45)
 def oyun(t, S):
     """Kâğıdı Rüstem'in oyunu sanır. Duvarda kendi gölgesi, karşısında babasınınki; gitmezse araları açılır."""
     a, r, g, e = kel('F12', 'Mustafa')-.35, kel('F12', 'oyunu'), kel('F12', 'Gitmesin'), s1('F12'); b = Tuval(S); f = 1+.04*math.sin(t*9)+.03*math.sin(t*23); X, Y = 1180, 740; b.save(); ac = sm(t, kel('F12', 'arası')-.25, e+.9); gb = sm(t, g-.45, g+.5); kamera(b, lerp(930, 1016, gb), 532, lerp(1.20, 1.02, gb)); sakla(b, 'cadiri', _cadiri, 1.2); mumlu(b, X, Y-120*gb, lerp(1600, 2150, gb)*f*(1-.16*ac)); bs = math.sin((t-r)*5.0)*sal_(t, r-.2, r+1.0)

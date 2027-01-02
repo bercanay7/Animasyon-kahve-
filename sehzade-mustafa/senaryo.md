@@ -126,7 +126,7 @@ RESİM: Çadır duvarında gölge oyunu: dede, babasının tahtına yürür. Cih
 
 - D13 Avusturya elçisinin yazdığına göre, padişah yola çıkmadan önce müftüye bir soru sormuş. Ama oğlunun adını vermemiş.
 - D23 Demiş ki: Bir tüccar, çok sevdiği kölesine evini emanet etse, köle de onun canına kastetse, cezası nedir? Cevap gelmiş: Ölüm.
-- D24 Ben kul mul bilmem diyen çocuk, babasının sorusunda adsız bir köleydi.
+- D24 Ben kul mul bilmem diyen çocuk, babasının sorusunda adı olmayan bir köleydi.
 
 RESİM: Padişahın sorusu, sayfanın kenarında küçük bir resim olur: yola çıkan tüccar, kapıda elinde anahtarla duran köle. Yaklaştıkça köle başını kaldırır: elinde kaşık, beyazlar içinde o çocuk.
 
