@@ -529,7 +529,8 @@ _H = {n: globals()[n] for n in ('perde_', 'at_nefes', 'kanat_s', 'kir_s', 'kasik
 _GEZ = {}
 def _sira(ad, n, t):
     """Kesitler sırayla gelir, aynısı arka arkaya çalmaz; her bölüm kendi başından sayar."""
-    if _GEZ.get('_') is not _cg.IZ['ef']: _GEZ.clear(); _GEZ['_'] = _cg.IZ['ef']
+    iz = _cg.IZ.get('ef')
+    if _GEZ.get('_') is not iz or not _GEZ: _GEZ.clear(); _GEZ['_'] = iz
     _GEZ[ad] = (_GEZ[ad]+1 if ad in _GEZ else int(t*10)) % n; return _GEZ[ad]
 def _hiz(x, h): return x if h == 1. else np.interp(np.arange(int(len(x)/h))*h, np.arange(len(x)), x)
 def _orn(ad, t, g, p=0., y=.1, hiz=1., i=None, pes=None, tiz=None):
