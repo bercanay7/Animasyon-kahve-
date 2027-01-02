@@ -52,16 +52,22 @@ def _karsi(b):
     for x0, y0, x1, y1 in S_: b.hat(firca([(x0, y0), ((x0+x1)/2, (y0+y1)/2-6), (x1, y1)], 5), rgb('5f7a44')); [b.boya(egri([(x1, y1+12), (x1+21*math.sin(g-.34), y1-25*math.cos(g-.34)), (x1+21*math.sin(g+.34), y1-25*math.cos(g+.34))]), rgb('e2553f') if h % 2 else rgb('f07a58')) for h, g in enumerate((-1.1, -.55, 0, .55, 1.1))]; b.boya(daire(x1, y1+8, 8, 10), rgb('6f8f4e'))
     b.boya(v, AK); b.save(); b.kirp(v); [b.hat(firca([(1510, y), (1568, y+9), (1626, y)], 5), GOK) for y in (360, 404, 444)]; b.restore(); b.kontur(v, 4.4, en=50); rf = dik(1452, 468, 1684, 492); b.boya(rf, SAFRAN); b.kontur(rf, 4.5, en=70)
     b.boya(yol([(330, 636), (760, 636), (1750, 1400), (900, 1400)], True), rgb('fff0c4'), .16, blur=46)
-def petal(b, t, t0, n=22):
-    """Pencereden odaya dolan birkaç çiçek yaprağı."""
+def petal(b, t, t0, n=22, yuz=None, arka=False):
+    """Pencereden odaya dolan birkaç çiçek yaprağı. yuz(t): yüzün yeri; yolu yüzden geçen yapraklar arkada kalır (arka=True yalnız onları çizer)."""
+    yer_ = lambda i, t, u: (470+1150*u+60*math.sin(t*1.2+i*2.1), 190+((i*97) % 240)+520*u*u+44*math.sin(t*1.7+i))
     for i in range(n):
-        u = (t-t0-i*.34)/5.2
-        if 0 < u < 1: x = 470+1150*u+60*math.sin(t*1.2+i*2.1); y = 190+((i*97) % 240)+520*u*u+44*math.sin(t*1.7+i); a_ = min(1, u*7, (1-u)*5); s_ = .9+((i*37) % 10)*.07; b.save(); b.tasi(x, y); b.don(t*1.5+i*1.3); b.olc(s_*(1 if i % 3 else -1), s_*(.55+.45*abs(math.cos(t*1.9+i)))); q = egri([(-12, 0), (0, -8), (13, 0), (0, 8)]); b.boya(q, rgb('fffaf2') if i % 3 else rgb('f8dcd4'), a_); b.tel(q, rgb('b98a80'), 1.8, .8*a_); b.restore()
+        t1 = t0+i*.34; u = (t-t1)/5.2
+        if 0 < u < 1:
+            if yuz is not None:
+                ge = any(math.hypot((p[0]-f[0])/150, (p[1]-f[1])/185) < 1 for p, f in ((yer_(i, t1+5.2*h/40, h/40), yuz(t1+5.2*h/40)) for h in range(41)))
+                if ge != arka: continue
+            x, y = yer_(i, t, u); a_ = min(1, u*7, (1-u)*5); s_ = .9+((i*37) % 10)*.07; b.save(); b.tasi(x, y); b.don(t*1.5+i*1.3); b.olc(s_*(1 if i % 3 else -1), s_*(.55+.45*abs(math.cos(t*1.9+i)))); q = egri([(-12, 0), (0, -8), (13, 0), (0, 8)]); b.boya(q, rgb('fffaf2') if i % 3 else rgb('f8dcd4'), a_); b.tel(q, rgb('b98a80'), 1.8, .8*a_); b.restore()
 def kalkti(t, S):
     """Babası ayağa kalkar, kollarını açar; çocuk koşar. Sarılma: baba eğilir, yanağı sarığa değer, iki kol sırtta kapanır."""
     a = s0('J05')-.5; k = kel('J05', 'ayağa')-.5; e = s1('J05'); b = Tuval(S); r = ln(t, k, k+3.4); rr = r*r*(3-2*r); yu = sm(t, e+1.5, e+3.9); bu = sm(t, e+2.7, e+4.9); til = rr*300; ss = 1.5*math.sin(t*1.5)
     b.save(); ya = sm(t, e+2.3, e+8.6); kamera(b, lerp(lerp(900, 950, rr), 930, ya), lerp(lerp(600, 545, rr), 620, ya), lerp(1.17, 1.02, rr)+.24*ya); levhaj(b, til); isik_(b, 520, 200+til, 720, rgb('fff2c8'), .22+.20*rr); karart(b, .14+.34*bu, rgb('54382f'), [(820, 560, 900, .95)]); s = lerp(1.14, 1.34, rr); on = .55*sal(t, k-.3, k+1.2); y = lerp(585, 318, rr)+118*bu; hx = lerp(1130, 1062, bu)
     b.yika(egri([(hx-420, 1200), (hx-330, y+200), (hx, y-60), (hx+360, y+200), (hx+460, 1200)]), rgb('3a2430'), .30, 60)
+    yuz_ = lambda q: (lerp(1130, 1062, sm(q, e+2.7, e+4.9)), lerp(585, 318, sm(q, k, k+3.4))+118*sm(q, e+2.7, e+4.9)+30); petal(b, t, e+1.2, yuz=yuz_, arka=True)     # yüzünün önünden hiçbir yaprak geçmez
     el1 = sm(t, e+.7, e+2.0); sar = sm(t, e+3.5, e+5.0); yk_ = sm(t, k+1, e+2); eg = 1.1*on*(1-rr)+.25*rr+2.3*bu
     yk = sm(yu, 0, .05)*(1-sm(yu, .93, 1.)); cs = lerp(1.10, .78, yu); cx, cy = lerp(520, 850, yu), lerp(720, 648, yu)+5*abs(math.sin(t*5.5))*yk+nef(t, 2)
     sag_, sol_ = KISI['baba']['ten'], KISI['baba']['golge']; yo = y+nef(t)*1.5; son_ = lambda q: (q[0], q[1])
@@ -85,7 +91,7 @@ def kalkti(t, S):
     if sar > 0: kolu_(); kolc()
     b.save(); b.tasi(cx, cy); b.olc(cs); sirt_bas(b, -.5-.9*rr+.3*yu+2.2*bu); b.restore()
     if el1 > 0 and sar <= 0: kolc()
-    petal(b, t, e+1.2); isik_(b, 700, 420, 900, rgb('ffe9b4'), .16*bu); b.restore(); return b, dict(isik=lerp(700, 1150, rr), doy=1.)
+    petal(b, t, e+1.2, yuz=yuz_); isik_(b, 700, 420, 900, rgb('ffe9b4'), .16*bu); b.restore(); return b, dict(isik=lerp(700, 1150, rr), doy=1.)
 def levhaj(b, til): b.save(); b.tasi(0, til); levha(b, 'karsi', _karsi, 2240, 1760, -160, -460, 1.26); b.restore()
 # ---- J06-K01: tek plan. Ak giymiş çocuk perdeye yürürken adam olur; aralıkta babası oturuyordur. Sonra perdenin önü boş kalır
 from kisi import sirt, sirt_bas
