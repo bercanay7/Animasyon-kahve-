@@ -194,7 +194,7 @@ RESİM: Ok kâğıdı, babanın elinde.
 
 RESİM: Aynı kapı, aynı anne, aynı çocuk; uzakta bir atlı. Tahta atıyla oynayan çocuğun yeri boşalır. Uzun sessizlik.
 
-- I03 Mahidevran, oğlunun gömüldüğü bu şehirde kaldı. On yıla yakın, evinin kirasını ödeyemedi. Borcunu sonunda padişah ödedi. Yazdığı buyrukta Mustafa'yı iki kelimeyle andı: Merhum oğlum.
+- I03 Mahidevran, oğlunun gömüldüğü bu şehirde kaldı. On yıla yakın, evinin kirasını ödeyemedi. Borcunu sonunda padişah ödedi. Buyruğunda Mustafa'yı iki kelimeyle andı: Merhum oğlum.
 - H06 Padişah, hastalıktan ölen oğluna ağıt yazmıştı. Mustafa'ya da yazmış mı diye aradım. Bulamadım.
 
 RESİM: İki sayfa yan yana: Gözümün nuru, oğlum / Merhum oğlum. Sonra boş kâğıt, kurumuş kalem.

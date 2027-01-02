@@ -156,7 +156,7 @@ def sual(t, S):
         if ck < 1: kisi(q, 738, lerp(404, 392, kl)+nef(t, 2)*.4, .33, -1, 'kul', dict(bak=(.4, lerp(.95, -.05, kl)), goz=lerp(.12, 1.05, kl)*goz_kirp(t, 9), huz=.5, gul=-.15), egil=lerp(1.9, .0, kl), sag=dict(b=(lerp(150, 190, ve), lerp(470, 404, ve)), a=-.15, p='kalem', e=(lambda c: anahtar(c, 120, 26, 1.1, .2)) if em+.15 <= t else None), alt='ayak', golge=(10, 8, .4, 10))
         if ck > 0:                                                                         # köle, o sofradaki çocuk olur; sonra üstüne kölenin rengi çöker, yüzü kalır
             CY = 470+nef(t, 2)*.4; ge = lambda giy: kisi(q, 738, CY, .36, -1, 'musc', dict(bak=(.35, -.12), goz=1.05*goz_kirp(t, 9), gul=lerp(.10, -.25, kh), huz=.35*kh), egil=-.05, sag=dict(b=(150, 330), a=-.55, p='kalem', e=lambda c: tutulan(c, -.9, 1.25)), alt='ayak', golge=(10, 8, .4, 10), giy=giy)
-            R = 30+330*ck; q.save(); (q.kirp(daire(738, 420, R*.8, R)) if ck < 1 else None); q.boya(dik(620, 110, 800, 700), rgb('e8cf9e'), .0); ge(None); q.restore()
+            R = 30+330*ck; q.save(); (q.kirp(daire(738, 420, R*.8, R)) if ck < 1 else None); _ev(q); ge(None); q.restore()
             if kh > 0: q.save(); q.kirp(egri([(560, 740, 's'), (560, lerp(730, 508, kh)+6*math.sin(t*1.7)), (700, lerp(724, 500, kh)), (800, lerp(734, 512, kh)), (900, lerp(728, 506, kh)), (900, 740, 's')])); ge((rgb('9a7450'), None, rgb('b89a6c'), None, rgb('5a3c28'))); q.restore()
     b.save(); b.tasi(900, 590); b.don(-.012); b.tasi(-900, -590); minyat(b, 322, 130, 800, 650, ciz); b.restore()
     st = [(a-.5, a+1.6, 870, 1300), (a+1.5, a+3.4, 870, 1420), (a+3.5, ad+.1, 1120, 1420), (kel('D13', 'vermemiş')-.1, s1('D13')+.5, 870, 1040), (q0+1., cz+1.3, 870, 1420)]; uc = (1300, 250)
@@ -167,7 +167,9 @@ def sual(t, S):
     soz(b, 'ölüm', 1140, 830, 190, ln(t, ol-.75, ol+.25), rgb('1c1218')) if t > ol-.75 else None
     d_ = sm(t, cz+.4, cz+1.4); hv = sm(t, ad+.05, ad+.5)*(1-sm(t, kel('D13', 'vermemiş')-.3, kel('D13', 'vermemiş')))
     if d_ < 1: el_yazan(b, uc[0]+900*d_-20*hv, uc[1]+760*d_-34*hv+3*math.sin(t*17)*(hv < .1 and d_ <= 0), 1.62, NAR, cintemani(NAR), rgb('8a7a5c'), KISI['babay']['ten'])
-    etiket(b, '', 712, 690, ln(t, kel('D24', 'adsız')-.35, kel('D24', 'adsız')+.45), 50, -.035, w=236); b.restore(); return b, dict(isik=lerp(900, 600, sm(t, q0, q0+1)), doy=.72)
+    kn = kel('D24', 'adsız'); etiket(b, '', 712, 690, ln(t, kn-.35, kn+.45), 50, -.035, w=236); pg, pc = sm(t, kn+.1, kn+1.2), sm(t, e+.9, e+1.9)
+    if 0 < pg and pc < 1: el_yazan(b, lerp(lerp(1500, 654, pg), 1500, pc)+5*math.sin(t*2.3)*pg, lerp(lerp(1130, 664, pg), 1130, pc)-10*abs(math.sin(t*1.7))*pg, 1.62, NAR, cintemani(NAR), rgb('8a7a5c'), KISI['babay']['ten'])
+    b.restore(); return b, dict(isik=lerp(900, 600, sm(t, q0, q0+1)), doy=.72)
 # ---- D22: ağıt. İlk mektubun sayfası; kenardaki bahçede çocuk yok
 def agit(t, S):
     a, o, k, e = s0('D22'), kel('D22', 'On yıl'), kel('D22', 'ona'), s1('D22'); b = Tuval(S); z = sm(t, a-.6, o+.6); b.save(); kamera(b, lerp(600, 930, sm(t, k-1., k+.9)), lerp(400, 540, sm(t, k-1., k+.9)), lerp(1.78, 1.08, sm(t, k-1., k+.9))+.06*ln(t, a, e+1)); sakla(b, 'kirmizi', _kirmizi, 1.1); kagit(b, 900, 590, 1240, 1180, -.012, altin_=True)
