@@ -74,7 +74,7 @@ def muhury(t, S):
     b.restore(); karart(b, .36, rgb('120e16'), [(900, 620, 1000, .95)]); cx_, cy_ = lerp(960, 1010, sm(t, a, e+1.6)), lerp(540, 590, sm(t, a, e+1.6)); return b, dict(isik=1000, doy=.10, yerel=(960+(hx+760-cx_)*z, 540+(hy+190-cy_)*z, 900*z, 520*z, .95, 1))
 # ---- I01: aynı eşik, aynı yol. Uzakta bir nokta belirir; gelen o değildir
 def yoldan(t, S):
-    a, g, e = s0('I01')-1.3, kel('I01', 'Annesi'), s0('I02')-1.0; b = Tuval(S); u = ln(t, a-.2, g+.2); v = lerp(1., .50, u**.8); z = 1.16; b.save(); kamera(b, lerp(900, 880, sm(t, a, e)), 560, z+.05*sm(t, a, e)); sakla(b, 'uzak', _uzak, 1.15); p = YG[min(299, int(40+259*v))]; s = float(np.interp(v, [0, .35, .7, .9, 1], [.52, .26, .09, .03, .012])); al = sm(t, a, a+.5)
+    a, g, e = s0('I01')-1.3, kel('I01', 'Annesi'), s0('I02')-1.0; b = Tuval(S); u = ln(t, a-.2, g+.2); v = lerp(1., .50, u**.8); z = 1.16; b.save(); kamera(b, lerp(900, 880, sm(t, a, e)), 560, z+.05*sm(t, a, e)); sakla(b, 'uzak', _uzak, 1.15); p = ara_(YG, (40+259*v)/299); s = float(np.interp(v, [0, .35, .7, .9, 1], [.52, .26, .09, .03, .012])); al = sm(t, a, a+.5)
     if s < .05: b.boya(daire(float(p[0]), float(p[1])-170*s, 7, 9), MUREKKEP, al)
     else: atli(b, float(p[0]), float(p[1]), s, -1 if YG[min(299, int(44+259*v))][0] >= p[0] else 1, t*8, 'haber', YAGIZ, MUREKKEP, t=t, yuz=dict(bak=(.5, .5)))
     kl = sm(t, a+.7, a+1.5)*(1-sm(t, g-.7, g+.8)); sr = sm(t, g+.2, g+1.6); um = sm(t, a+.5, a+1.4)*(1-sm(t, g-.6, g+.3)); hx, hy = lerp(150, 318, kl), lerp(262, -42, kl)

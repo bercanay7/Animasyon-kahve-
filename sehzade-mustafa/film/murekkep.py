@@ -109,10 +109,12 @@ def ornek(P, n=40, kapali=False):
     return np.array([(q.x(), q.y()) for q in o+[o[-1]]*(n-len(o))])
 def serit(P, w):
     P = np.asarray([q[:2] for q in P], float) if not isinstance(P, np.ndarray) else P[:, :2].astype(float); d = turev(P); l = np.hypot(d[:, 0], d[:, 1]); l[l < 1e-6] = 1e-6; k = np.asarray(w, float)*.5/l; N_ = np.stack([-d[:, 1]*k, d[:, 0]*k], 1); p = skia.Path(); p.addPoly([skia.Point(*q) for q in np.concatenate([P+N_, (P-N_)[::-1]]).tolist()], True); return p
+def ara_(Q, t): L = max(0., min(1., t))*(len(Q)-1); k = min(len(Q)-2, int(L)); return Q[k]+(Q[k+1]-Q[k])*(L-k)     # nokta dizisinde t oranındaki yer; adım adım değil, sürekli
+def kes_(Q, w, t): L = max(.02, min(1., t)*(len(Q)-1)); k = min(len(Q)-2, int(L)); f = max(.02, L-k); return np.vstack([Q[:k+1], Q[k]+(Q[k+1]-Q[k])*f]), np.append(w[:k+1], w[k]+(w[k+1]-w[k])*f)     # çizginin baştan t kadarı
 def firca(P, w, uc=(.15, .05), n=26, us=.75, bas=None, t=1.):
     """Fırça vuruşu: iner, basar, kalkar. uc: iki uçtaki kalınlık payı. t<1: çizgi çizilirken."""
     Q = ornek(P, n); u = _ls(n); z = np.sin(np.pi*np.clip(u, .0, 1))**us if bas is None else np.interp(u, np.linspace(0, 1, len(bas)), bas); z = np.maximum(z, uc[0]*(1-u)+uc[1]*u)
-    if t < 1: m = max(2, int(round(n*t))); return serit(Q[:m], (w*z)[:m])
+    if t < 1: return serit(*kes_(Q, w*z, t))
     return serit(Q, w*z)
 def kontur(p, w, adim=7., uc=.5, aci=.8, tohum=3, en=26):
     """Hazır bir yolun çevresini kamış kalemle çizer: kalınlık çizginin yönüyle değişir."""

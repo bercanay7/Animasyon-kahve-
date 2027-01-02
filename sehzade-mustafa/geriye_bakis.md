@@ -36,6 +36,9 @@
 
 ## Çekim
 - **Uzun çekim dondurulmuş kopyadan yapılır:** film klasörü çalışma dizinine kopyalanır, çizim oradan koşar. Depoda düzeltme sürer, çizimin yarısı eski yarısı yeni kodla çıkmaz. Sonradan değişen planların dilimleri tek tek yeniden çizilir.
+- **Kareye bakan göz tek karelik sıçramayı görmez.** Film izlenip beğenildikten sonra yapılan yerel tarama (`araclar/denetim/yerel_sicrama.py`) kırk beş küçük kusur buldu: biçimi bir karede değişen el, elden ele geçerken zıplayan kaşık, birden koyulaşan duvar, kapanırken kırpılan göz. Tarama bundan sonra teslimden önce değil, ilk tam çekimden önce yapılır (`film/sicrama_ara.py` kodla çizip bakar).
+- **Sıçramanın hep aynı birkaç nedeni var:** büyüklüğü `if` ile açılan hareket · katman açılınca rengi değişen çarpım gölgesi · elini değiştirmek için aynalanan figür · iki elde ayrı açı ve ölçüyle çizilen nesne · eşikten geçince biçim değiştiren gözkapağı · sırası değişince rastgele sayıları da kayan yapraklar · on ikide bir adımla uzayan dal.
+- **Kare yalnız zamana bağlı olmalı.** Saklanan durağan resimlerdeki kişiler, resim ilk ne zaman çizildiyse o anki soluklarıyla kalıyordu; film parça parça çizilince iki parçanın sınırında bütün başlar oynadı. `film/durum_bak.py` bunu yarım dakikada yakalıyor.
 - **Çiçekle örtülen biçim oyuncak hayvana döner.** Bir figür başka şeye dönüşecekse arada kendi biçimini bırakmalı: önce dağılır, sonra bulut, sonra yeni şey.
 - **Gölge, eni daraltılarak döndürülmez.** Sıfıra inen en, kartondan kesilmiş gibi duruyor. İki yönün ortak gövdesi kalır, yalnız ayırt eden yer (burun, bıyık) taraf değiştirir.
 - **Bir hareketin büyüklüğü bir karede değişmesin.** Perdenin sallanışı `if` ile başlatılınca kapandığı an bütün kıvrımlar sıçradı; geçiş her zaman yumuşak bir eğriyle yapılır.

@@ -136,7 +136,7 @@ def _uzak(b): tepeler(b, 2400, -200, 1300); dag(b, 53, 640, 110, rgb('d9c08f'), 
 YG = ornek(_YOL, 300)
 def gidis(t, S):
     """Babası uzakta bir noktaya döner. Çocuk oyuncak atını kaldırır, tam orada sürer."""
-    a = s0('E08')-.9; e = s0('F01')-.7; b = Tuval(S); m = s1('E08')+.9; u = ln(t, a-.6, m+.9); z = lerp(1., 1.16, sm(t, a, e)); b.save(); kamera(b, lerp(960, 900, sm(t, a, e)), lerp(540, 560, sm(t, a, e)), z); sakla(b, 'uzak', _uzak, 1.15); v = 1-(1-u)**1.5; p = YG[min(299, int(40+259*v))]; s = float(np.interp(v, [0, .35, .7, .9, 1], [.52, .26, .09, .03, .012]))
+    a = s0('E08')-.9; e = s0('F01')-.7; b = Tuval(S); m = s1('E08')+.9; u = ln(t, a-.6, m+.9); z = lerp(1., 1.16, sm(t, a, e)); b.save(); kamera(b, lerp(960, 900, sm(t, a, e)), lerp(540, 560, sm(t, a, e)), z); sakla(b, 'uzak', _uzak, 1.15); v = 1-(1-u)**1.5; p = ara_(YG, (40+259*v)/299); s = float(np.interp(v, [0, .35, .7, .9, 1], [.52, .26, .09, .03, .012]))
     if s > .05: atli(b, float(p[0]), float(p[1]), s, 1 if YG[min(299, int(44+259*v))][0] >= p[0] else -1, t*7, 'mus', YAGIZ, MUREKKEP, t=t, yuz=dict(bak=(.5, 0)))
     r = lerp(0, 9, sm(s, .13, .03)) if s < .13 else 0; so = 1-sm(t, m+.9, m+1.7)
     if r > 0 and so > 0: px, py = float(p[0]), float(p[1])-170*s; isik_(b, px, py, 120, AK, .55*sm(s, .13, .03)*so); b.boya(daire(px, py, r*.8, r), AK, so); b.tel(daire(px, py, r*.8, r), SEPYA, 1.6, .6*so)

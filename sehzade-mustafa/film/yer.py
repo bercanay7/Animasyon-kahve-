@@ -78,7 +78,7 @@ def yaziz(b, x0, x1, y, h=16, tohum=1, u=1., c=MUREKKEP, a=.92, w=None):
     P, N = satir(x0, x1, y, h, tohum); n = len(P); uc = (x1, y); k = u*n; w = w or h*.26; L = []
     for i, q in enumerate(P):
         if k <= i: break
-        v = min(1., k-i); Q = ornek(q, 14); m = max(2, int(round(14*v))); z = w*(.55+.5*np.abs(np.sin(np.linspace(.4, 3.0, 14)+i))); L.append(serit(Q[:m], z[:m])); uc = tuple(Q[m-1])
+        v = min(1., k-i); z = w*(.55+.5*np.abs(np.sin(np.linspace(.4, 3.0, 14)+i))); Q, z = kes_(ornek(q, 14), z, v); L.append(serit(Q, z)); uc = tuple(Q[-1])
     [L.append(daire(*q, w*.42)) for q in N if q[0] > uc[0]]; (b.hat(topla(L), c, a) if L else None); return uc
 def kagit(b, x, y, w, h, a=0., c=rgb('f4e6c8'), satirlar=0, u=1., tohum=3, sh=20, golge=True, altin_=True, ic=None, kiv=0.):
     """Bir yaprak kâğıt; (x,y) ortası. ic(b): kâğıdın üstüne çizer (orta 0,0)."""
@@ -100,7 +100,7 @@ def ucu(x0, x1, y, h, tohum, u):
     """yaziz satırı u oranında yazıldığında kalemin ucu."""
     P, _ = satir(x0, x1, y, h, tohum); k = min(u, 1.)*len(P); i = math.ceil(k)-1
     if i < 0: return float(x1), float(y)
-    Q = ornek(P[i], 14); return tuple(Q[max(2, int(round(14*(k-i))))-1])
+    return tuple(ara_(ornek(P[i], 14), k-i))
 def el_yeri(t, L, d=.28, kalk=30, uc=ucu):
     """Sırayla yazılan satırlarda her satırın yazılan oranı ve kalemin ucu. L: (başlar, biter, x0, x1, y, h, tohum[, dict(o=oran, c=renk)]).
     Satır değişirken kalem kalkar ve öbür satırın başına süzülür (tek karede atlamaz); mürekkep kalem inince başlar."""
