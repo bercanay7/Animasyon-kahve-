@@ -83,7 +83,7 @@ def a():
     # babanın eli: sevgisinin ezgisi ilk kez, basın ilk üç basamağı
     ka = k('A05', 'kaşığı'); kasik_s(ka+.10, .08, 0, 1.05); kumas(ka+.3, .7, .015, .1); baba(rast(CEVAP[:5]), ka-.1, .66, .070, 0, son=.7); yatak(CEV[:3], ka-.1, .66, .009, son=1.); tanbur(702, k('A05', 'Ye')+.1, .13, 0, 4.5)
     # kırılış: önce her şey susar
-    mekan(.70); kr = k('A06', 'Kırdı')+.18; at = max(kr+.42, k('A06', 'attı')+.05); ha = k('A06', 'attı')+.95; kumas(a6-.3, .5, .013); [kir_s(kr-d, w_) for d, w_ in ((.50, .010), (.24, .022))]; kir_s(kr, .105); kumas(at-.1, .3, .012); [hali_s(ha+d, .085*g, p) for d, g, p in ((0, 1, -.3), (.16, .7, .3))]
+    mekan(.70); kr = k('A06', 'Kırdı')+.18; at = max(kr+.42, k('A06', 'attı')+.05); ha = k('A06', 'attı')+.95; kumas(a6-.3, .5, .009); [kir_s(kr-d, w_) for d, w_ in ((.50, .010), (.24, .022))]; kir_s(kr, .105); kumas(at-.1, .3, .012); [hali_s(ha+d, .085*g, p) for d, g, p in ((0, 1, -.3), (.16, .7, .3))]
     # paşa alttan alır: ince yay, tatlı ud. Çocuk karşılık verir: kanun ve küçük davul
     mekan(.75); oda(a7-1, a10-a7, .007); kb7 = k('A07', 'Ben babanın'); ibr(rast(IBR), a7-.1, uyq(IBR, a7, kb7+.6, 0, 99, .55, .78), .046); [ud(c, t, .12, .25, 3.) for c, t in ((0, a7), (-294, k('A07', 'Baban')), (0, kb7+.05), (-498, k('A07', 'senin')))]
     kb = k('A08', 'Ben kul'); bd = k('A08', 'bir de'); kan(rast(KUL), kb-.05, .52, .078, p=-.25, yum=.25); [kudum(kb+i*.52, (.038, .018, .028, .018)[i % 4], 'dttt'[i % 4], -.1) for i in range(int((bd-kb-.2)/.52))]; kan(R, bd-.05, .46, .056, 4, 9, p=-.25, yum=.4); tanbur(386, s1('A08')+.25, .15, -.1, 5)

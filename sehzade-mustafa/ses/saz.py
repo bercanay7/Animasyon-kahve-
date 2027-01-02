@@ -441,13 +441,13 @@ def kalem_s(t, s, g=.04, p=.2):
             d = float(np.clip(rg.lognormal(np.log(.12), .5), .05, .34)); m = int(d*SR); u = np.linspace(0, 1, m); b = rg.uniform(.75, 1.25); k = _yum(np.interp(u, np.linspace(0, 1, 7), rg.uniform(.35, 1, 7)), 300)[:m]; ef(alcak(bant(gur(m), 380*b, 1050*b, 1), 1050*b)*k*np.sin(np.pi*u**rg.uniform(.6, 1.4))**1.6, q, g*.24*rg.uniform(.3, 1), p+rg.uniform(-.05, .05), .22); q += d+rg.uniform(.02, .11)
         q += rg.uniform(.14, .46)
 def ova_(t, s, g=.05, tohum=1, bas=3., son=1.):
-    """Ovada yel: üç dar ses ağır ağır gezinir; otların hışırtısı yok denecek kadar az. Dalga gibi kabarıp çekilmez, hiç de kesilmez."""
-    m = int(s*SR); r = np.random.default_rng(tohum); a = np.arange(m); gez = lambda T, lo, hi: _yum(np.interp(a, np.linspace(0, m, int(s/T)+3), r.uniform(lo, hi, int(s/T)+3)), int(1.1*SR))[:m]; ort = gez(5., .55, 1.)
+    """Ovada yel: üç dar ses ağır ağır gezinir; otların hışırtısı yok denecek kadar az. Dalga gibi kabarıp çekilmez, hiç de kesilmez: kabarınca deniz, üstü açık kalınca mikrofona üfleyen gürültü sanılıyor."""
+    m = int(s*SR); r = np.random.default_rng(tohum); a = np.arange(m); gez = lambda T, lo, hi: _yum(np.interp(a, np.linspace(0, m, int(s/T)+3), r.uniform(lo, hi, int(s/T)+3)), int(1.1*SR))[:m]; ort = gez(5., .80, 1.)
     for p in (-.75, .75):
         y = np.zeros(m)
         for f0, w, T in ((215, .62, 2.9), (330, .80, 2.2), (520, .42, 1.7)):
-            n = r.normal(0, 1, m); alt, ust = bant(n, f0*.80, f0*.98, 1), bant(n, f0*1.06, f0*1.30, 1); k = gez(T, 0., 1.); x = alt*(1-k)+ust*k; y += w*gez(T*1.3, .35, 1.)*x/np.sqrt((x*x).mean())
-        o = bant(r.normal(0, 1, m), 1100, 3600, 1); ef((y*.044+o/np.sqrt((o*o).mean())*.0030*gez(4., .55, 1.))*ort*zarf(m, min(bas, s/3), min(son, s/3)), t, g, p, .10)
+            n = r.normal(0, 1, m); alt, ust = bant(n, f0*.80, f0*.98, 1), bant(n, f0*1.06, f0*1.30, 1); k = gez(T, 0., 1.); x = alcak(alt*(1-k)+ust*k, 1.9*f0, 1); y += w*gez(T*1.3, .60, 1.)*x/np.sqrt((x*x).mean())
+        o = bant(r.normal(0, 1, m), 1100, 3600, 1); ef((y*.036+o/np.sqrt((o*o).mean())*.0022*gez(4., .70, 1.))*ort*zarf(m, min(bas, s/3), min(son, s/3)), t, g, p, .10)
 # ---- on birinci geçiş (kör dinleyici mırıltıyı ney sandı, oyun havasını makine gibi düzgün, yaylıların girişini kuru buldu)
 def _burun(f):
     """Ağzı kapalı sesin geçtiği yol: kalın bir burun tınısı, üstü kısık. Ortası çukur bırakılınca ses inceliyor, kamış gibi vızıldıyordu."""
@@ -565,11 +565,12 @@ def sayfa_s(t, s=.42, g=.02, p=0.):
     _orn('sayfa', t-.16, g*DNK['sayfa'], p, .06, hiz=.9*rg.uniform(.95, 1.06), tiz=3600)
 def kasik_s(t, g=.16, p=0., tiz=1.):
     """Tahta kaşık sofraya konur: hesaptan. Resimle birlikte dinletilince iki sırada da bu kazandı (gerçek kaydı örtünün üstüne konmuş gibi boğuktu); bir adım geriye alındı."""
-    _H['kasik_s'](t, g*.80, p, tiz)
+    _H['kasik_s'](t, g*.90, p, tiz)
 def hali_s(t, g=.1, p=0.):
-    """Halıya düşen tahta. Sert düşeni kalın tüy yutar: tak diye değil, tok. (İlk hâli dört dinlemenin dördünde taşa düşmüş gibi duyuldu.)"""
+    """Halıya düşen tahta. Hesapla yapılan vuruşun perdesi var: ne kadar kısılsa da altı dinlemenin altısında taşa ya da parkeye düşmüş gibi duyuldu. Büyük düşüş bu yüzden halıya basan yumuşak tabanın kaydı, küçültülmüş; tahtadan yalnız belli belirsiz bir tık kalır."""
     if g < .055: _H['hali_s'](t, g, p); return
-    m = int(.30*SR); u = np.arange(m)/SR; w = rg.uniform(.94, 1.06); ef((alcak(bant(gur(m), 90, 430, 1), 430)*np.exp(-u*34)*1.3+.5*np.sin(2*np.pi*(150+50*np.exp(-u*60))*u*w)*np.exp(-u*34)+.13*np.sin(2*np.pi*452*u*w)*np.exp(-u*60)+.04*np.sin(2*np.pi*760*u*w)*np.exp(-u*85))*(1-np.exp(-u/.003)), t, g, p, .22)
+    K = _ky.al('hali'); x = _hiz(K[_sira('halid', len(K), t)][0], 1.22*rg.uniform(.96, 1.05)); x = alcak(x, 620)[:int(.34*SR)].copy(); n = int(.014*SR); x[:n] *= np.linspace(0, 1, n)**1.3; x *= zarf(len(x), .001, .16); ef(x/np.sqrt((x*x).mean())*.034, t-.014, g, p, .10)
+    m = int(.09*SR); u = np.arange(m)/SR; ef(alcak(np.sin(2*np.pi*610*u)+.5*np.sin(2*np.pi*940*u), 1100)*np.exp(-u*110)*(1-np.exp(-u/.002)), t, g*.022, p, .08)
 def kir_s(t, g=.4, p=0.):
     """Tahta kaşık kırılır: gövdesi hesaptan (küçük, tok), kuru çıtırtısı kayıttan. Ondan önceki küçük çatırtılar yalnız hesap. Kamış kalem aynı sesin incesi."""
     _H['kir_s'](t, g, p)

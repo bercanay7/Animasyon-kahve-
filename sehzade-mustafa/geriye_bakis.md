@@ -28,6 +28,9 @@
 - **Adsız dinletilen efekt yanlış tanınır.** Aynı gerçek kayıt etiketsizken "plastik", etiketliyken "çadır bezi". Filmde görüntü etiketi zaten veriyor; sınav da öyle yapılır.
 - **Gerçek kayıt filmde geri durmalı.** Aynı gürlükte çalınca resimsiz dinletmede on iki yerden yedisini eskisi aldı ("yapıştırılmış, mikrofon dibinde"). Kısılıp odaya oturtulunca resimli dinletmede kırılma, perdeler, son giriş kayıttan; saray kapısı, ürken atlar, dörtnal ve küçük kuşun kanadı hesaptan kaldı.
 - **Yazan el görünüyorsa kalem sesi gerçek, satır kendiliğinden beliriyorsa belli belirsiz.** Aynı kalem kaydı elçinin sahnesinde iki sırada da kazandı, kendiliğinden yazılan mektupta iki sırada da kaybetti. Kaşık da tersine döndü: tek başına 0–3 alan hesaplı tıkırtı, resimle birlikte gerçek kaydı geçti.
+- **Kör dinletmede iki sürümde de geçen şikâyet, hangisinin kazandığından değerli.** Halıya düşen tahta ve açık ova yeli dört dinlemenin dördünde, iki sürümde de ilk üç kusur arasındaydı; eski–yeni seçimi bunu göstermiyordu.
+- **Sessiz sahne kendi düzeyinde dinletilir.** Çiftleri aynı gürlüğe getirince yirmi saniyelik bekleyişin yeli on iki desibel büyüdü ve fırtına sanıldı. Kısık sahne, önündeki sözle birlikte ve filmdeki düzeyinde sorulur.
+- **Yel kesilmez, diner.** Bir saniyede biten yel kurgu hatası gibi; resimdeki yelle birlikte üç saniyede sönünce duruş anlaşılıyor.
 - **Kapanan perdenin ardından kumaş sesi verilmez.** Perde düştükten sonraki hafif salınım, dinleyene içeride boğuşma gibi geldi; çıkarıldı.
 - **Yumuşak adım en zor ses.** Sert tabanlı kayıtların hiçbiri halı olmadı; sonunda deri tabanlı yavaş bir yürüyüş 1500 Hz'de kısılarak oturdu, çocuğunkine halı sürtmesi için biraz kar adımı karıştı.
 

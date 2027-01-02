@@ -173,6 +173,7 @@ Müzik hesapla kaldı, nesneler gerçeğe geçti.
 - **Nesne sesleri arşivden** (CC0, `VARLIKLAR.md`): `ses/kayit.py` indirir, taban gürültüsünü ayıklar, keser; `ses/saz.py`'nin son bölümü aynı çağrılara gerçek sesi koyar. Kaynak, filmdeki an ve düzey değişmedi; eski ve yeni ses aynı gürlükte ölçüldü.
 - **Altı etiketli dinletme** ile her efektin en iyi kesiti seçildi. Hiçbir kaydı inandırıcı olmayan dört ses tümden çıktı: insan soluğu, hıçkırık, mürekkep damlası, arı.
 - **Son seçim resimle yapıldı:** on dört sahne, eski ve yeni ses, iki sırada, anlatıcı ve görüntü yerinde. Yeni (kayıtlı) ses sekizinde iki sırada da kazandı: elçinin kalemi, gece mektupları, son perde, bekleyiş, Cihangir, çocuğun girişi, son yürüyüş, aranan yapraklar. Üçünde eskisi kazandı ve geri geldi: sofraya konan kaşık, İstanbul kapısının sürgüsü, kendiliğinden yazılan satırlar. Üçü berabere; nöbetçinin adımı kısıldı, öbür ikisi olduğu gibi kaldı.
+- **İki sürümde de aynı şikâyet:** karşılaştırmanın asıl kazancı buydu. İki göz de, hangi sürüm olursa olsun, halıya düşen kırık kaşığı parkeye düşmüş gibi, bekleyiş sahnesinin yelini mikrofona üfleyen gürültü gibi duydu. Düşüş gerçek bir yumuşak taban kaydına çevrildi; yelin üstü kısıldı, kabarması alındı, kuş kaçarken kesilmek yerine üç saniyede diniyor. Sofraya konan kaşık yarım adım öne geldi.
 
 ## Son çizim düzeltmeleri (2 Ocak)
 Yeni görüntü eskisiyle yavaşlatılıp kör karşılaştırıldı; beş değişikliğin dördü iki sırada da kazandı. Kaybeden ve kazanan sahnelerde iki göz de aynı kusurları gösterdi, üçü düzeltildi:
