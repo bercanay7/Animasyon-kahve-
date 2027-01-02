@@ -165,7 +165,7 @@ def sual(t, S):
     b.save(); b.tasi(900, 590); b.don(-.012); b.tasi(-900, -590); minyat(b, 322, 130, 800, 650, ciz); b.restore()
     st = [(a-.5, a+1.6, 870, 1300), (a+1.5, a+3.4, 870, 1420), (a+3.5, ad+.1, 1120, 1420), (kel('D13', 'vermemiş')-.1, s1('D13')+.5, 870, 1040), (q0+1., cz+1.3, 870, 1420)]; uc = yaz_el(b, t, [(p, q, x0, x1, 238+96*(i if i < 3 else 2 if i == 3 else 3), 27, 160+i) for i, (p, q, x0, x1) in enumerate(st)], .30)
     sa = sm(t, ad+.05, ad+.8)*(1-sm(t, kel('D13', 'vermemiş')-.1, s1('D13')+.4)); (yazi(b, 'Mustafa', 984, 446, 74, 1., .92*sa, renk_=rgb('b98a62')) if sa > 0 else None)
-    soz(b, 'ölüm', 1140, 830, 190, ln(t, ol-.75, ol+.25), rgb('1c1218')) if t > ol-.75 else None
+    sl_ = 1-sm(t, k0-.3, k0+.75); soz(b, 'ölüm', 1140, 830, 190, ln(t, ol-.75, ol+.25), rgb('1c1218'), sl_) if t > ol-.75 and sl_ > 0 else None     # kadraj çocuğa dönerken söz söner; yarım harf kalmaz
     d_ = sm(t, cz+.4, cz+1.4); hv = sm(t, ad+.05, ad+.5)*(1-sm(t, kel('D13', 'vermemiş')-.3, kel('D13', 'vermemiş')))
     if d_ < 1: el_yazan(b, uc[0]+900*d_-20*hv, uc[1]+760*d_-34*hv+3*math.sin(t*17)*(hv < .1 and d_ <= 0), 1.62, NAR, cintemani(NAR), rgb('8a7a5c'), KISI['babay']['ten'])
     kn = kel('D24', 'adı olmayan'); etiket(b, '', 712, 690, ln(t, kn-.35, kn+.45), 50, -.035, w=236); pg, pc = sm(t, kn+.1, kn+1.2), sm(t, e+.9, e+1.9)
