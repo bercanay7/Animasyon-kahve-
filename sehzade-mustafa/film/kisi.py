@@ -46,11 +46,15 @@ def dirsek(O, B, l1, l2, yon=1):
 def dirsek_alt(O, B, l1=190, l2=185):
     """İki çözümden aşağıda kalan dirsek: kalkan kol kanat gibi yukarı kırılmaz."""
     return max((dirsek(O, B, l1, l2, i) for i in (1, -1)), key=lambda p: p[1])
+def _dusen(b, yon, golge, guc=1.): q = egri([(-190, -40), (-120, -190), (40, -230), (150, -120), (130, 60), (230, 220), (250, 560), (-240, 560), (-240, 240), (-130, 80)]); b.save(); b.tasi(golge[0]*yon, golge[1]); b.yika(q, SEPYA, (golge[2] if len(golge) > 2 else .5)*guc, golge[3] if len(golge) > 3 else 26); b.restore()
+def zemin_golgesi(b, x, y, s, yon, golge, guc=1.):
+    """Figürün duvara düşen gölgesi, figürden ayrı. Çarpım gölgesi b.kat(alfa) içinde çizilirse katman açıldığı karede duvarın rengi değişiyor; silinen figürün gölgesi bu yüzden katmanın dışında, kendi gücüyle söner."""
+    b.save(); b.tasi(x, y); b.olc(s*yon, s); _dusen(b, yon, golge, guc); b.restore()
 def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., alt='yok', gs=None, bk=(0., 0.), nefes=0., giy=None, faz=0., yur=0., golge=None, kusak=True, ara=None):
     """Bir kişi. ara(b): gövde biriminde, iki kolun arasında çizilen nesne (elde tutulan). (x,y) baş merkezi. alt: 'yok' belden yukarı · 'bagdas' · 'ayak' ayakta. gs: gövdenin başa oranı (çocukta küçük).
     sag (yakın kol), sol (uzak kol): dict(b=(bilek), a=açı, p=poz, e=elde çizici, y=ayna, d=dirsek)."""
     c, D, ic, Di, ku = giy or GIY[k]; D = D() if callable(D) else D; Di = Di() if callable(Di) else Di; K_ = KISI[k]; ce_, cb_, cg_ = _can(k, SAAT[0]); egil += ce_; bk = (bk[0]+cb_, bk[1]); yuz = dict(yuz or {}); _b = yuz.get('bak', (0., 0.)); yuz['bak'] = (_b[0]+cg_[0], _b[1]+cg_[1]); coc = K_.get('cocuk', 0); gs = gs or (.70 if coc else .92 if K_.get('kadin') else 1.); b.save(); b.tasi(x, y); b.olc(s*yon, s); ((b.tasi(0, 1130), b.don(.013*yur*math.sin(faz)), b.tasi(0, -1130)) if yur and alt == 'ayak' else None)
-    if golge: q = egri([(-190, -40), (-120, -190), (40, -230), (150, -120), (130, 60), (230, 220), (250, 560), (-240, 560), (-240, 240), (-130, 80)]); b.save(); b.tasi(golge[0]*yon, golge[1]); b.yika(q, SEPYA, golge[2] if len(golge) > 2 else .5, golge[3] if len(golge) > 3 else 26); b.restore()
+    if golge: _dusen(b, yon, golge)
     isk = ISIK[0]; sgi = (1 if _isikyeri(b)[0] > 0 else -1) if isk else 0; ([q.saveLayer(None, None) for q in b.k] if isk else None)
     ort = K_.get('serpus') == 'ortu'; (b.save(), b.tasi(bk[0], bk[1]), b.don(egil*.05), ortu_sirt(b, K_, _L(b)), b.restore()) if ort else None
     ty = 128-26*coc; b.save(); b.tasi(0, ty); b.olc(gs); b.tasi(0, -150); L = _L(b); T = K_['ten']; n = nefes*3; ak = sum(c) > 735; Z = lambda q: (q[0]/1., q[1])
