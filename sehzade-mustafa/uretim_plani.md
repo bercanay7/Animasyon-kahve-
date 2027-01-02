@@ -114,3 +114,21 @@ Kullanıcı sordu: Zweig, Yalom, Goldsworthy ya da Dostoyevski bu hikâyeyi nas�
 - İki çadırın gecesinde (F19) aynı ezginin notalarını bölüşürler; oğlunun mumu sönünce onun notaları eksilir, ezgi delik deşik sürer.
 - İbrahim Paşa'nın cümlesi her geçişinde yarıda kesilir. "Oturuyordu"nun tek pes teli son planda bir kez daha duyulur.
 - Çadır bölümünde hiçbir vuruş yok; önceki sürümdeki nal, kuş ve rüzgâr girişleri dış göze yüksek gelmişti, yumuşatıldı.
+
+## On beşinci ve on altıncı sürüm: kilit, ses, gerçek saat (2 Ocak)
+- Metin iki okurdan daha geçti (biri metni ilk kez görüyordu), on altıncı sürümde kilitlendi. Kaynak denetimi seslendirmeden önce bitti.
+- **Seslendirme:** Emrullah, `eleven_v4`, akış `GM6k3D0IYk1up5KtU5JV`. Kredi düşük olduğu için iki tam çekim yerine bir tam çekim ve yalnız kusurlu satırların okunduğu kısa bir düzeltme çekimi yapıldı: 8.856 + 419 = **9.275 kredi** (onay 15.800'dü, kalan kullanılmadı).
+- Saat artık gerçek sesten çıkıyor (`ses/zamanla.py` → `film/zaman.json`): cümle içi nefesler, satır düzeyleri, yamalar ayrı dosyalarda. Film 16:21.
+- Babanın bütün "Gel"leri aynı kayıt. Kelime değişmiyor, üstüne düştüğü yer değişiyor.
+- Gerçek sesin saatine göre tartışmalı sahneler yeniden çizildi: el öpme, ok, ova, üç yol, gece duvarındaki gölgeler, ad kâğıtları, giyinme, mühür, son oğul, ayağa kalkış.
+
+### Müzik baştan yazıldı
+Önceki müzik sahneleri taşıyordu ama dış kulağa tekdüze gelmişti: aynı ağır arpej, uzun uğultular, sofra ile ölüm gecesi arasında az fark. Yenisi filmin kendi yapısından kuruldu:
+- **Karar perdesi babaya uzaklıktır.** Sofra re. Manisa ve Ereğli sol, Amasya do, Bursa fa. Babası yazınca ya da elini uzatınca müzik bir an re'ye döner.
+- **Sevgi ezgisinin altında basamak basamak inen bir bas** var. Her sahnede bir yerde kesilir; son basamağına ancak J06'nın son kelimesinde basar.
+- **"Gel" hep aynı iki nota**, altındaki uygu değişir: açık, boş, karanlık. Karanlık olanla aydınlık arasında yalnız yarım ses var.
+- **Sofranın dokusu** (kanunda akan sekizlikler) çocuk mutluyken akar, yemediğinde durur; sonra duvar arkasından, sonra bir askere, sonra Mustafa'nın düşünde duyulur, sonda geri gelir.
+- **Ritim yolculuklarda var, gecelerde yok.** Nal dört notalık bir yürüyüşe dönüşür; binek taşında iki kez kurulup iki kez kırılır.
+- **Bekleyen atın sahnesinde müzik yok**, yalnız dünya; sonra o da susar.
+- Çalgılar ve efektler tek tek ölçülüp birbirine göre ayarlandı (`ses/bolum_a.py` başındaki katsayılar). Aynı anda çınlayan ve birbirine yarım ses sürten notalar hesapla bulunup ayıklandı.
+- **Karışım:** yatak sözün altında en az 12,5 dB kalıyor, söz susunca yavaşça yükseliyor ama sözü geçmiyor. Yalnız yedi yerde geçer (filmin adı, el, ağaç, iki kelime, kucaklaşma, gidiş, kart): her yer yüksekse hiçbir yer doruk değildir.
