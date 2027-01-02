@@ -11,7 +11,7 @@ from golge import *
 from esya import tahtaat
 def satirb(t, S):
     a, k2, k3, e = s0('J03')-1.3, kel('J03', 'sofrayı'), kel('J03', 'bir satır'), s1('J03'); b = Tuval(S); z0 = 1/RSZ; v = sm(t, a+1.25, k2+1.0); u = sm(t, k3-1.0, k3+.6); ka = 1-sm(t, k3-.05, k3+1.15); z = math.exp(lerp(math.log(z0), 0., v)); w = (1/z-1/z0)/(1-1/z0)
-    b.save(); kamera(b, lerp(lerp(RX, 960, w), 900, u), lerp(lerp(RSY+RSZ*H/2, 540, w), 232, u), z*lerp(1., 1.52, u)+.03*ln(t, a, e)); sakla(b, 'masa', _masa, 1.); rsayfa(b); k = ('sofra_kucuk', S); ta = s0('A10')
+    b.save(); kamera(b, lerp(lerp(RX, 960, w), 900, u), lerp(lerp(RSY+RSZ*H/2, 540, w), 232, u), z*lerp(1., 1.52, u)+.03*ln(t, a, e)); b.boya(dik(-600, -600, W+600, H+600), rgb('6a4630')); [b.hat(firca([(-600, y_+20), (700, y_-8), (1400, y_+14), (W+600, y_)], 5, uc=(.6, .6)), MUREKKEP, .35) for y_ in (-176, -296)]; sakla(b, 'masa', _masa, 1.); rsayfa(b); k = ('sofra_kucuk', S); ta = s0('A10')
     if k not in SAK: q = sofra(ta-1.7, S, cyz=dict(bak=(.5, -.5), gul=.4), ye=1., bos=1); SAK[k] = [i.withDefaultMipmaps() for i in q.resim()[:1]]+[q.yu[1].makeImageSnapshot().withDefaultMipmaps()]
     x0, y0 = RX-RSZ*W/2, RSY; b.save(); b.tasi(x0, y0); b.olc(RSZ); b.kirp(dik(0, 0, W, H)); b.koy(SAK[k], 0, 0, S); b.restore(); b.kontur(dik(x0, y0, x0+W*RSZ, y0+H*RSZ), 5.1, SEPYA, en=80)
     for i in range(4): latin(b, 430, 1370-60*(i == 3), RMY+78*i, 30, 31+i, 1.)

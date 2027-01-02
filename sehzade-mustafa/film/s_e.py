@@ -121,7 +121,7 @@ def alin_(b, t, a, e, kol=True, gi=1.):
     b.restore()
     at_bas(b, hx, hy, 3.05, 0, YAGIZ, MUREKKEP, goz=.16 if gi > .8 else 1., kulak=.15+.1*math.sin(t*1.7), dizgin=NAR, soluk=.4+.4*math.sin(t*1.5)) if 0 else (b.save(), b.tasi(hx, hy), b.olc(-1, 1), at_bas(b, 0, 0, 3.05, lerp(.1, .60, gi), YAGIZ, MUREKKEP, goz=lerp(1., .30, sm(gi, .6, 1.))*goz_kirp(t, 7), kulak=.15+.1*math.sin(t*1.7), dizgin=NAR, soluk=.4+.4*math.sin(t*1.5)), b.restore())
     kisi(b, lerp(560, 700, gi), 470+n, 1.62, 1, 'mus', dict(bak=(.8, lerp(0, .5, gi)), goz=lerp(1, .08, sm(gi, .5, .95)), gul=.25, huz=.35*gi), egil=lerp(.1, 1.35, gi)); 
-    if kol: b.save(); b.tasi(lerp(900, 1080, gi), lerp(900, 742, gi)+n*.6); b.olc(1.62); yen(b, (-420, 190), (-250, 190), (-96, 10), 150, 84, mk()[0], None, .95, tohum=7, kol_agzi=mk()[2]); el(b, -104, 8, -.45, 1.05, 'uzat', 1, KISI['mus']['ten']); b.restore()
+    if kol: b.save(); b.tasi(lerp(900, 1080, gi), lerp(900, 742, gi)+n*.6); b.olc(1.62); yen(b, (-420, 190), (-250, 190), (-96, 10), 150, 84, *mk()[:2], .95, tohum=7, kol_agzi=mk()[2]); el(b, -104, 8, -.45, 1.05, 'uzat', 1, KISI['mus']['ten']); b.restore()
 def alin(t, S):
     a, e = s0('E07'), s1('E07'); b = Tuval(S); b.save(); kamera(b, 980, 500, lerp(1., 1.1, sm(t, a-1, e))); sakla(b, 'gokalin', _gokalin, 1.1); alin_(b, t, a, e, gi=sm(t, a-.5, a+1.1)); b.restore(); return b, dict(isik=1000, doy=.92)
 def uzengi(t, S):
