@@ -147,3 +147,12 @@ Kaba film iki kez dışarıdan izlendi, her iddia karede ya da sesin ölçümün
 - Taht gölgesi çizilen altın tahtın biçimini aldı; öncekinin topuzları ayı kulağı gibi okunuyordu.
 - Oka bağlı iplik al değil keten: al iplik küçük boyda kan gibi okunuyordu.
 
+
+## İki taze göz (2 Ocak)
+Filmi hiç bilmeyen iki göz 203 sessiz kareye baktı: biri görüntü yönetmeni gibi, biri yanlış okunabilecek simge arayarak. Öykü karelerden anlaşılıyordu; el, kol ve eşya düzeltildi:
+- **Her elin bir kolu, her kolun bir dirseği var.** Öpülen el dudağın altında, kucaklayan kol sırttan görünerek çıkıyor, dizgin baştan beri elinde ve seyisin avucuna geçiyor.
+- **Kaşığın reddi:** D03 "elini çekmedi" diyor; resimde el artık geri çekilmiyor, yalnız geriliyor.
+- **Kapının ardında bahçe var.** Çocuk duvardan değil, gerçek bir eşikten giriyor.
+- **Mektubu okurken görülen gece, filmin ilk karesinin aynısı.** İzleyici başa döndüğünü görsün.
+- Açık havada figürün arkasına düşen yumuşak gölge kaldırıldı; gökyüzünü kirletiyordu.
+- Altın gök sakinleşti, yol iki kenarı mürekkepli toprak bir yol oldu ve atlının önünde kendini çiziyor.
