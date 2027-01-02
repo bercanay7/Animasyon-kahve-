@@ -49,11 +49,11 @@ def sofra(t, S, ver=0., z=1., cx=960, cy=540, **k):
     b = k.get('b') or Tuval(S); b.save(); kamera(b, cx, cy, z); zemin(b, t, perde_sal(t)*.9); ye, ia = k.get('ye', 0.), k.get('ia', 1.); e1 = (lambda q: tutulan(q, math.pi+.08, .95)) if 0 < ver else None
     def yiyen(f, x, y, s, yon, ad, yz, g, eg=0.):
         """Kaşık kâseye iner, ağza kalkar."""
-        h = ye*(.5-.5*math.cos(t*1.9+f)); ag = max(0, h-.86)/.14; yz = dict(yz); yz['agiz'] = .28*ag; yz['bak'] = (yz['bak'][0], yz['bak'][1]+.5*ye*(1-h)); kisi(b, x, y, s, yon, ad, yz, sag=dict(b=(lerp(110, lerp(210, 150, h), ye), lerp(500, lerp(430, 232, h), ye)), a=lerp(.1, lerp(.25, -.85, h), ye), p='kalem' if ye > .05 else 'dur', e=(lambda q: tutulan(q, lerp(math.pi-.15, math.pi+.75, h), .74)) if ye > .05 else None), golge=g, egil=eg+.35*ye*(1-h), **({'sol': k['sol_']} if ad == 'baba' and 'sol_' in k else {}))
-    k['sol_'] = dict(b=(lerp(210, 330, ver), lerp(510, 352, ver)), a=-.06, p='kalem' if ver > 0 else 'dur', e=e1)
-    yiyen(0., 400, 410+nef(t), .92, 1, 'baba', {**dict(bak=(.7, .15), gul=.2, goz=goz_kirp(t, 2)), **k.get('by', {})}, (46, 26, .42, 24), k.get('be', 0.))
-    if ia > 0: b.kat(ia) if ia < 1 else None; yiyen(2.2, 1540, 425+nef(t, 1), .88, -1, 'ibr', {**dict(bak=(.5, .25), gul=.5, goz=goz_kirp(t, 5)), **k.get('iy', {})}, (-46, 26, .42, 24)); b.restore() if ia < 1 else None
-    kisi(b, 985, 588+nef(t, 2), .76, k.get('cyon', -1), 'musc', {**dict(bak=(.2, .6), gul=-.15, goz=goz_kirp(t, 9)), **k.get('cyz', {})}, sag=dict(b=(60, 500), a=.3), golge=(-40, 20, .42, 20), alt='bagdas', egil=k.get('ce', 0.))
+        h = ye*(.5-.5*math.cos(t*1.9+f)); ag = max(0, h-.86)/.14; yz = dict(yz); yz['agiz'] = .28*ag; yz['bak'] = (yz['bak'][0], yz['bak'][1]+.5*ye*(1-h)); kisi(b, x, y, s, yon, ad, yz, sag=dict(b=(lerp(110, lerp(210, 150, h), ye), lerp(500, lerp(430, 232, h), ye)), a=lerp(.1, lerp(.25, -.85, h), ye), p='kalem' if ye > .05 else 'dur', e=(lambda q: tutulan(q, lerp(math.pi-.15, math.pi+.75, h), .74)) if ye > .05 else None), golge=g, egil=eg+.35*ye*(1-h), **({'sol': k['sol_']} if ad == kb and 'sol_' in k else {}))
+    kb = k.get('kimb', 'baba'); k['sol_'] = dict(b=(lerp(210, 330, ver), lerp(510, 352, ver)), a=-.06, p='kalem' if ver > 0 else 'dur', e=e1)
+    yiyen(0., 400, 410+nef(t), .92, 1, kb, {**dict(bak=(.7, .15), gul=.2, goz=goz_kirp(t, 2)), **k.get('by', {})}, (46, 26, .42, 24), k.get('be', 0.))
+    if ia > 0: b.kat(ia) if ia < 1 else None; yiyen(2.2, 1540, 425+nef(t, 1), .88, -1, k.get('kim', 'ibr'), {**dict(bak=(.5, .25), gul=.5, goz=goz_kirp(t, 5)), **k.get('iy', {})}, (-46, 26, .42, 24)); b.restore() if ia < 1 else None
+    if k.get('ca', 1): kisi(b, 985, 588+nef(t, 2), .76, k.get('cyon', -1), 'musc', {**dict(bak=(.2, .6), gul=-.15, goz=goz_kirp(t, 9)), **k.get('cyz', {})}, sag=dict(b=(60, 500), a=.3), golge=(-40, 20, .42, 20), alt='bagdas', egil=k.get('ce', 0.))
     tahtaat(b, 1250, 802, .58, a=1.78) if k.get('oy', 1) else None
     sini(b, 960, 975, 800, 130); kase(b, 930, 915, 1.05); buhar(b, 930, 870, t, .8); (b.yika(firca([(1060, 1002), (1180, 1030), (1290, 1030)], 34, uc=(.4, .2)), SEPYA, .5, 9), kasik(b, 1250, 1000, math.pi+.10, 1.1)) if not k.get('bos') and ver <= 0 else None
     for x_, al_ in k.get('kal', ()): b.yika(daire(x_, 1000, 120, 18), SEPYA, .5*al_, 9); b.kat(al_); kasik(b, x_-60, 992, .06, 1.1); b.restore()

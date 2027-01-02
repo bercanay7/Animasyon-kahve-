@@ -1,7 +1,7 @@
 """Bütün film: bölümlerdeki PLAN listeleri tek saatte. python cek.py film cikti.mp4"""
 from ortak import *
 import importlib
-BOLUM = [n for n in 'abcdefghijk' if os.path.exists(os.path.join(YER, f's_{n}.py'))]; _P = None
+BOLUM = [n for n in 'abcdefghijkl' if os.path.exists(os.path.join(YER, f's_{n}.py'))]; _P = None
 def plan():
     global _P
     if _P is None: _P = sorted([p for n in BOLUM for p in importlib.import_module('s_'+n).PLAN], key=lambda p: p[1])

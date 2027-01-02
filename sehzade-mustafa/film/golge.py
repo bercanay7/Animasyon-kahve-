@@ -1,0 +1,24 @@
+"""Duvardaki gölgeler: genç baba, Paşa, çocuk. Yandan, tek parça; kollar ve kaşık aynı lekede birleşir."""
+from ortak import *
+KG = rgb('1a1024')
+COC = [(-118, -84), (-138, -130), (-118, -186), (-60, -214), (-22, -216), (-16, -250, 's'), (34, -250, 's'), (40, -216), (88, -206), (126, -160), (118, -112), (84, -88, 's'), (80, -50), (74, -26, 's'), (98, 2), (78, 12, 's'), (88, 24), (78, 36), (82, 50), (66, 84), (20, 98), (-4, 94, 's'), (0, 126, 's'), (62, 146), (118, 190), (150, 430), (-170, 430), (-150, 200), (-96, 150), (-52, 130, 's'), (-52, 80), (-92, 20), (-92, -60)]
+def birles(P):
+    p = P[0]
+    for q in P[1:]: p = skia.Op(p, q, skia.kUnion_PathOp) or p
+    return p
+def _kasikg(x, y, a, s=1.):
+    """Gölge kaşık: sapın ucu (x,y), kepçe a yönünde ileride."""
+    ca, sa = math.cos(a), math.sin(a); R = lambda u, v: (x+s*(u*ca-v*sa), y+s*(u*sa+v*ca)); return [firca([R(-30, 0), R(90, 0), R(190, 0)], 17*s, uc=(.9, .9), us=.1), egri([R(236+58*math.cos(w*.3927), 38*math.sin(w*.3927)) for w in range(16)])]
+def golge_b(b, x, y, s, yon, t, uz=0., a=.74, kas=1., tur='hunkar', blur=6., kol=True, egil=0., c=KG):
+    """tur: 'hunkar' baba · 'yasli' sakalı uzun baba · 'kavuk' Paşa · 'ak' oğul. uz: kolu uzanır; kas: elinde kaşık."""
+    sr = [(-74, -96), (-136, -112), (-166, -160), (-158, -222), (-108, -270), (-42, -288), (-36, -346), (4, -358), (42, -346), (48, -286), (112, -262), (154, -212), (156, -156), (124, -112), (80, -96)] if tur != 'kavuk' else [(-74, -96), (-142, -112), (-176, -160), (-170, -224), (-122, -276), (-54, -300), (-22, -304), (-14, -330), (22, -330), (30, -304), (70, -298), (132, -270), (170, -216), (168, -156), (130, -110), (80, -96)]
+    yz = [(80, -60), (88, -30), (104, 6), (84, 18), (86, 44), (72, 66), (64, 104), (30, 140)] if tur != 'yasli' else [(80, -60), (88, -30), (104, 4), (84, 18), (88, 44), (84, 110), (50, 200), (14, 190)]
+    P = [egri(sr+yz+[(54, 176), (150, 210), (208, 320), (226, 560), (230, 780), (-250, 780), (-234, 600), (-210, 320), (-150, 212), (-58, 176), (-66, 100), (-92, 40), (-84, -60)])]
+    if tur in ('hunkar', 'yasli'): P.append(firca([(96, -226), (132, -330), (104, -424)], 32, bas=(.3, 1., .06)))
+    if kol: B = (lerp(214, 470, uz), lerp(590, 330, uz)); P += [firca([(70, 320), (lerp(170, 280, uz), lerp(500, 440, uz)), B], 104, uc=(.95, .55), us=.2), daire(B[0]+30, B[1]-8, 46, 30)]; P += _kasikg(B[0]+44, B[1]-20, -.10) if kas > .5 else []
+    b.save(); b.tasi(x, y); b.don(egil*.12*yon); b.olc(s*yon*(1+.006*math.sin(t*11)), s); b.yika(birles(P), c, a, blur/s); b.restore()
+def golge_k(b, x, y, s, yon, t, uz=0., a=.74, blur=6., c=KG):
+    """Çocuk; uz: eli kaşığa uzanır."""
+    E = (lerp(140, 300, uz), lerp(420, 190, uz)); P = [egri(COC), firca([(50, 210), (lerp(110, 190, uz), lerp(330, 270, uz)), E], 64, uc=(.9, .6), us=.2), daire(E[0]+16, E[1]-8, 32, 24)]
+    b.save(); b.tasi(x, y); b.olc(s*yon*(1+.006*math.sin(t*11+1)), s); b.yika(birles(P), c, a, blur/s); b.restore()
+__all__ = ['golge_b', 'golge_k', 'birles', 'KG']
