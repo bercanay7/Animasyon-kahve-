@@ -70,7 +70,8 @@ def sofra1(t, S):
 def alk(t, S):
     """Babanın eli üçüncü kaşığı sofradan alır."""
     a = kel('A05', 'kaşığı'); b = Tuval(S); b.save(); kamera(b, 1270, 690, 1.32+.03*sm(t, a-1, a+1)); sakla(b, 'yakin', _yakin, 1.3); sini(b, 960, 880, 1120, 330); kase(b, 960, 690, 1.25); buhar(b, 960, 640, t, .7, 220); kafes_isik(b, 300, 560, 1300, 520, .8, .22, 5); x, y, r = KAS[2]; u = sm(t, a-.75, a+.12); w = sm(t, a+.24, a+.95); K_ = (x+176*math.cos(r), y+176*math.sin(r))
-    if w <= 0: b.yika(firca([(x-170, y-10), (x+20, y+26), (x+190, y+50)], 46, bas=(.6, 1., .5, .2)), SEPYA, .55, 9); kasik(b, x, y, r, 1.45)
+    g_ = 1-sm(w, 0., .5); dx = (1430-K_[0])*w; (b.yika(firca([(x-170+dx, y-10), (x+20+dx, y+26), (x+190+dx, y+50)], 46, bas=(.6, 1., .5, .2)), SEPYA, .55*g_, 9+26*w) if g_ > 0 else None)          # gölge kaşıkla birlikte kalkar, tek karede yok olmaz
+    if w <= 0: kasik(b, x, y, r, 1.45)
     yatay(b, lerp(lerp(300, K_[0], u), 1430, w), lerp(lerp(980, K_[1], u), 430, w), 1.5, 1, LAL, DB(), rgb('d8c49a'), KISI['baba']['ten'], 'kalem', (lambda q: tutulan(q, lerp(r, math.pi+.02, w), .97)) if w > 0 else None); b.restore(); return b, dict(isik=1200)
 def sofra2(t, S):
     a = kel('A05', 'kaşığı'); m = kel('A05', 'Ye'); v = sm(t, a+.5, a+1.5); ko = abs(math.sin(t*9))*(m < t < kel('A05', 'dedi')-.1); return sofra(t, S, ver=.35+.65*v, z=lerp(1.14, 1.20, sm(t, a, s1('A05')+1)), cx=905, cy=570, by=dict(bak=(.75, .25), kas=.3, gul=.45, agiz=.3*ko), cyz=dict(bak=(.55, lerp(.5, -.35, v)), cat=.25, gul=-.3), be=.5+.4*v, ce=lerp(.4, -.5, v)), dict(isik=700)
