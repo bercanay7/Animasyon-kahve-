@@ -144,8 +144,8 @@ def avlu(t, S):
     va = 1.
     if va > 0:
         b.kat(va); ot = sm(t, dk-.5, dk+.7); ks = 'annei' if yas < .45 else 'anney'; sc = lerp(.66, .56, yas); ey = sal(t, a-.5, dk-.2)
-        if ot < .5: kisi(b, 700, 600+nef(t)*.5, .70, 1, 'annei', dict(bak=(.6, .9), huz=.8, gul=-.3, goz=.75*goz_kirp(t, 3)), egil=1.3+.5*ey, alt='bagdas', sag=dict(b=(250, 420+20*ey), a=.5, p='uzat'), sol=dict(b=(270, 440+20*ey), a=.5, p='uzat'))
-        else: b.kat(sm(ot, .5, 1.)); kisi(b, 500, lerp(498, 556, yas)+nef(t)*.5, sc, 1, ks, dict(bak=(.9, lerp(.3, -.25, yas)), huz=.7, gul=lerp(-.3, .05, yas), goz=lerp(.95, .7, yas)*goz_kirp(t, 3, 4.4)), egil=lerp(.3, 1.6, yas), alt='bagdas', sag=dict(b=(70, 470), a=.2, p='dur')); b.restore()
+        if ot < .64: b.kat(1-sm(ot, .34, .64)); kisi(b, 700, 600+nef(t)*.5, .70, 1, 'annei', dict(bak=(.6, .9), huz=.8, gul=-.3, goz=.75*goz_kirp(t, 3)), egil=1.3+.5*ey, alt='bagdas', sag=dict(b=(250, 420+20*ey), a=.5, p='uzat'), sol=dict(b=(270, 440+20*ey), a=.5, p='uzat')); b.restore()
+        if ot > .36: b.kat(sm(ot, .36, .70)); kisi(b, 500, lerp(498, 556, yas)+nef(t)*.5, sc, 1, ks, dict(bak=(.9, lerp(.3, -.25, yas)), huz=.7, gul=lerp(-.3, .05, yas), goz=lerp(.95, .7, yas)*goz_kirp(t, 3, 4.4)), egil=lerp(.3, 1.6, yas), alt='bagdas', sag=dict(b=(70, 470), a=.2, p='dur')); b.restore()
         b.restore()
     if ak_ > 0: b.yika(tum(), rgb('3a3a66'), .55*ak_); isik_(b, 420, 560, 700, rgb('ffc98a'), .16*ak_)
     b.restore(); return b, dict(isik=900, doy=lerp(.16, .60, max(son, sm(yz, 0, .05))))

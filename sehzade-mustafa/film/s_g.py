@@ -207,10 +207,12 @@ def sonperde(t, S):
     """Filmin adı belirdiğindeki kare. Perde kalkar, ak girer, perde düşer."""
     a, e = s0('G09')-.9, s1('G12'); kl = e+1.3; gr = e+2.5; du = e+4.1; b = Tuval(S); b.boya(tum(), MUREKKEP); z = lerp(.58, .94, sm(t, s0('G10')+.5, e+2.)); b.save(); kamera(b, 960, 1010, z, 960, 1010); ac = .36*sm(t, kl, kl+1.1)*(1-sm(t, du, du+.7)); ic = sm(t, gr, gr+1.5); q = (t-du-.5); sl = .12+(1.3*math.exp(-max(0, q)*.34) if q > 0 else .30*sm(t, kl, kl+.6)); s = .628; yr = (1-sm(t, a+.4, a+1.2)) if t < e else sm(t, gr-.1, gr+.2)*(1-sm(t, gr+1.6, gr+2.))
     if ac > .004: b.boya(dik(300, -60, 1620, 940), rgb('3a1f22')); isik_(b, 960, 420, 620, rgb('c98a4a'), .35); b.boya(dik(300, 860, 1620, 940), rgb('4a1a1e'))
-    kk = sm(t, kl-.5, kl+.3)*(1-sm(t, gr+.1, gr+.6)); kol = (lerp(202, 340, kk), lerp(622, 268, kk), 'dur' if kk < .45 else 'tut', lerp(math.pi/2, -.95, kk), (lerp(180, 292, kk), lerp(438, 398, kk))) if kk > 0 else None; fig = lambda: sirtg(b, t, lerp(s, s*.90, ic), y=lerp(1035, 925, ic), yr=yr, kol=kol)
-    if t > gr+.35 and t < du+.9: fig(); b.yika(dik(700, -60, 1220, 940), MUREKKEP, .45*ic)
+    kk = sm(t, kl-.5, kl+.3)*(1-sm(t, gr+.1, gr+.6)); kol = (lerp(202, 340, kk), lerp(622, 268, kk), 'dur' if kk < .45 else 'tut', lerp(math.pi/2, -.95, kk), (lerp(180, 292, kk), lerp(438, 398, kk))) if kk > 0 else None; fig = lambda: sirtg(b, t, lerp(s, s*.90, ic), y=lerp(1035, 914, ic), yr=yr, kol=kol)
+    gc_ = gr+.66
+    if t > gc_ and t < du+.9: fig(); b.yika(dik(700, -60, 1220, 940), MUREKKEP, .45*sm(t, gc_, gr+1.6))
     perdeg(b, 3, ac, t, sl); b.boya(dik(-900, 930, W+900, H+900), NAR); b.kontur(dik(-62, -66, W+62, 932), 9, en=80)
-    if t <= gr+.35: fig()
+    if t <= gc_: fig()
+    elif t < gr+1.6: b.save(); b.kirp(dik(500, 926, 1420, 1200)); fig(); b.restore()                        # ayakları eşikten en son geçer
     b.restore(); return b, dict(isik=lerp(1700, 960, sm(t, e, e+5)), doy=lerp(1., .9, sm(t, du, du+2)))
 # ---- bekleyen at
 def ruz(t): return lerp(1., 0., sm(t, RZ0, RZ0+1.6)) if t < RZ1 else sm(t, RZ1, RZ1+2.2)

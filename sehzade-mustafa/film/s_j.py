@@ -106,9 +106,9 @@ def sonyuru(t, S):
     if ac > .004:
         b.boya(dik(200, -60, 1720, 940), rgb('7a3a2c')); isik_(b, 1130, 430, 760, rgb('ffcf86'), .74); b.boya(dik(200, 860, 1720, 940), rgb('5a2422'))
         if t < du+.8: b.yika(birles([koy_(TAHT_(), 1120, 486, -.58, .58), koy_(yol_b(t, 0., 0., 'yasli', False), 1120, 486, -.565, .565)]), rgb('2a1018'), .92, 3.)
-    hd = kel('J06', 'sabah')+.1; br = sm(t, hd-.02, hd+.55); kol = (lerp(176, 202, br), lerp(448, 622, br), 'tut' if br < .2 else 'dur', lerp(-.5, math.pi/2, br)) if br < 1 else None; x = lerp(960, 800, sm(t, kl-.9, kl+.5)); fig = lambda: buyur(b, t, g, x+120*ic, lerp(Y, 926, ic), k*lerp(1., .90, ic), yr, kol)
-    onde = t <= gr+.35
-    if not onde and t < du+.9: fig(); b.yika(dik(200, -60, 1720, 940), MUREKKEP, .45*ic)
+    hd = kel('J06', 'sabah')+.1; br = sm(t, hd-.02, hd+.55); kol = (lerp(176, 202, br), lerp(448, 622, br), 'tut' if br < .2 else 'dur', lerp(-.5, math.pi/2, br)) if br < 1 else None; x = lerp(960, 800, sm(t, kl-.9, kl+.5)); fig = lambda: buyur(b, t, g, x+120*ic, lerp(Y, 914, ic), k*lerp(1., .90, ic), yr, kol)
+    onde = t <= gr+.35; ayak = lambda: (b.save(), b.kirp(dik(300, 926, 1620, 1200)), fig(), b.restore()) if gr+.35 < t < gr+1.45 else None       # ayakları eşikten en son geçer
+    if not onde and t < du+.9: fig(); b.yika(dik(200, -60, 1720, 940), MUREKKEP, .45*sm(t, gr+.35, gr+1.5))
     if kz < 1: prd(b, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), ac, t, sl)
     if kz > 0: prd(b, LAL, cintemani(LAL), ac, t, sl, kz)
     b.boya(dik(-900, 930, W+900, H+900), NAR); b.desen(dik(-900, 930, W+900, H+900), saz(rgb('d9a25a'), LACIVERT), 0, 940, 1.3); b.yika(dik(-900, 924, W+900, 966), MUREKKEP, .5, 10); b.kontur(dik(-62, -66, W+62, 932), 9, en=80)
@@ -117,7 +117,7 @@ def sonyuru(t, S):
     if v <= 0: tx, ty = x+(150*.66+34)*.54*k, Y-250*k; fig() if onde else None; tahtaat(b, tx, ty, .52*k, a=.12+.06*math.sin(t*6.2), golge=False)
     else:
         tx0, ty0 = lerp(960, 960, 0)+(150*.66+34)*.54*lerp(1.34, 1., ln(hd, a-.3, w1)), lerp(1136, 1036, ln(hd, a-.3, w1))-250*lerp(1.34, 1., ln(hd, a-.3, w1)); tx, ty = lerp(tx0, 1330, v), lerp(ty0, 1000, v*v)-16*abs(math.sin(min(math.pi, max(0., t-hd-.42)*13)))*math.exp(-max(0., t-hd-.42)*5); al_ = lambda: tahtaat(b, tx, ty, .54, a=lerp(.12, 1.72, v), golge=v >= 1)
-        (fig() if onde else None); (al_() if t < KART_AT-3.2 else kapanis(b, t, tx, ty, ak))
+        (fig() if onde else ayak()); (al_() if t < KART_AT-3.2 else kapanis(b, t, tx, ty, ak))
     b.restore(); karart(b, .26*kz*(1-ak), rgb('2a1420'), [(960, 620, 1150, .95)]); return b, dict(isik=960, doy=1.)
 # ---- K02: aynı yerde akşam olur. Kuryenin eli düşmüş oyuncak atı doğrultur, yanına yeni bir mektup bırakır; feneri orada kalır
 def atg():
