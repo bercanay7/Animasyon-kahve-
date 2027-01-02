@@ -77,7 +77,7 @@ def yazar(b, t, x, y, s, k, u, yz, sat=4, tohum=80, dur=0., gl=(-54, 20, .5, 26)
 def _yazar2(b, t, x, y, s, k, u, sat, dur):
     rx, ry = x+250*s, y+560*s*.80; rahle(b, rx, ry, 620*s); p = egri([(rx-210*s, ry+4, 's'), (rx+60*s, ry-26*s), (rx+230*s, ry-4*s, 's'), (rx+210*s, ry+26*s, 's'), (rx-200*s, ry+28*s, 's')]); b.boya(p, KUM); b.kontur(p, 4); i = min(sat-1, int(u*sat)); v = u*sat-i
     w = sm(v, 0, .17) if i else 1.; v = ln(v, .17, 1.) if i else v; ux, uy = rx+lerp(-90, 150-240*v, w)*s, ry+(-8+7*(i-1+w)-15*math.sin(math.pi*w))*s   # satır başına kalkıp döner
-    [b.hat(firca([(rx+150*s, ry+(-8+7*j)*s), (rx+20*s, ry+(-13+7*j)*s), (rx+(150-240*(1 if j < i else v))*s, ry+(-8+7*j)*s)], 3.4*s, uc=(.6, .6)), MUREKKEP, .85) for j in range(i+1)]
+    [b.hat(firca([(rx+150*s, ry+(-8+7*j)*s), (rx+(150-130*v_)*s, ry+(-8-5*v_+7*j)*s), (rx+(150-240*v_)*s, ry+(-8+7*j)*s)], 3.4*s, uc=(.6, .6)), MUREKKEP, .85) for j, v_ in ((j, 1. if j < i else v) for j in range(i+1)) if v_ > .02]          # satır uçtan uca değil, kalemin ucundan uzar
     kx, ky = (ux-x)/s, (uy-y)/s; b.save(); b.tasi(x, y); b.olc(s); bx, by = kx-96, ky-28-60*dur; B, a_ = yen(b, (-134, 218), (-150, 410), (bx, by), 128, 66, *GIY[k][:2], .95, tohum=7, kol_agzi=mk()[2] if k[:3] == 'mus' else KUM); el(b, bx+6, by+2, .28-.3*dur, 1.02, 'kalem', 1, KISI[k]['ten'], elde=lambda q: kalem(q, 112, 44, -2.3, .62)); b.restore()
 def gece(t, S):
     a, e = s0('B05'), s1('B05'); b = Tuval(S); X, Y = 1236, 588; f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); kamera(b, 900, 560, lerp(1.0, 1.08, sm(t, a-1, e+1))); sakla(b, 'gece', _gece, 1.1); mumlu(b, X, Y, 1550*f, a=.88); duvar(b, 330+4*math.sin(t*5), 210, 1.42*(1+.008*math.sin(t*9)), 1, .5, 18); isikver(b, X, Y, 1550*f, g=.72)

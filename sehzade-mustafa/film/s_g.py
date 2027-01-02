@@ -8,6 +8,7 @@ from s_c import kilic
 from s_f import _cadiri
 from s_a import yatay
 from esya import kese_
+from el import MANSET, SON_EL
 KISI['bekci'] = dict(KISI['kapici'], sac=rgb('3a2618'), tel=MUREKKEP, sakal='kisa', renk=rgb('7a5a74'), burun=9, en=-6, kk=1.5, yas=.2); GIY['bekci'] = (rgb('5f6b8a'), lambda: nokta(KUM), KUM, None, HARDAL)
 KISI['ulak'] = dict(KISI['kapici'], sakal='yok', biyik=1., sac=rgb('3a2618'), tel=MUREKKEP, renk=CAGLA, burun=2, en=4); GIY['ulak'] = (rgb('8a6a4a'), None, KUM, None, LACIVERT)
 KISI['gor'] = dict(KISI['kapici'], sakal='kisa', sac=rgb('6e655c'), tel=rgb('4e463f'), renk=rgb('8a7a6a'), burun=4, en=0, yas=.55); GIY['gor'] = (rgb('8f8272'), lambda: nokta(rgb('6e6254')), KUM, None, rgb('5d5346'))
@@ -130,10 +131,10 @@ def veda(t, S):
     se = d*g2 > 0; E_ = (lerp(ax-88, xs+214, v), lerp(ay+14, ys+34+sy, v)) if se or t < k else (R_[0]-70, 1260)
     def seyis_(f):
         b.save(); b.tasi(xs+130, ys+40+sy); b.olc(-1.7, 1.7); f(); b.restore()
-    if se: seyis_(lambda: (yen(b, (-420, 200), (-250, 120), (-96, 6), 160, 84, rgb('7a8a5c'), nokta(KUM), .95, tohum=4, kol_agzi=KUM), el(b, -104, 2, -.05, 1.05, 'ver', 1, KISI['asker']['ten']) if v < .8 else None))
+    if se: seyis_(lambda: (yen(b, (-420, 200), (-250, 120), (-96, 6), 160, 84, rgb('7a8a5c'), nokta(KUM), .95, tohum=4, kol_agzi=KUM), (b.kat(1-ln(v, .76, .92)) if v > .76 else None), el(b, -104, 2, -.05, 1.05, 'ver', 1, KISI['asker']['ten']) if v < .92 else None, (b.restore() if v > .76 else None)))
     b.hat(firca([R_, ((R_[0]+E_[0])/2-20, max(R_[1], min(E_[1], 980))+lerp(70, 34, v)*(se or t < k)), E_], 12, uc=(.8, .8)), NAR)
     if se or t < k: b.hat(firca([E_, (E_[0]-24, E_[1]+70), (E_[0]-14, E_[1]+150)], 11, uc=(.8, .5)), NAR)
-    if se and v >= .8: seyis_(lambda: el(b, -104, 2, -.05, 1.05, 'tut', 1, KISI['asker']['ten']))
+    if se and v > .62: MANSET[0] = MANSET[0] or SON_EL[0][2]; seyis_(lambda: ((b.kat(ln(v, .62, .82)) if v < .82 else None), el(b, -104, 2, -.05, 1.05, 'tut', 1, KISI['asker']['ten']), (b.restore() if v < .82 else None)))          # avuç dizginin üstüne kapanır
     b.save(); b.tasi(ax, ay); b.olc(1.62); yen(b, (-420, lerp(190, 250, w)), (-250, lerp(190, 140, w)), (-96, 10), 155, 84, *mk()[:2], .95, tohum=7, kol_agzi=mk()[2]); el(b, -104, 8, lerp(-.45, -.1, w), 1.05, pz('tut', 'uzat', v, .3), 1, KISI['mus']['ten']); b.restore()
     b.restore(); return b, dict(isik=980, doy=.92)
 # ---- G06-G09: çadır çadır
@@ -242,6 +243,9 @@ def sonperde(t, S):
     b.restore(); return b, dict(isik=lerp(1700, 960, sm(t, e, e+5)), doy=lerp(1., .9, sm(t, du, du+2)))
 # ---- bekleyen at
 def ruz(t): return lerp(1., 0., sm(t, RZ0, RZ0+1.6)) if t < RZ1 else sm(t, RZ1, RZ1+2.2)
+def atz(t):
+    """Atın kendi saati: ruz'un toplamı. Rüzgâr kesilince yavaşlayıp durur, dönünce kaldığı yerden başlar; kuyruk tek karede yer değiştirmez."""
+    u, w = min(1., max(0., (t-RZ0)/1.6)), min(1., max(0., (t-RZ1)/2.2)); return min(t, RZ0)+1.6*(u-u**3+u**4/2)+2.2*(w**3-w**4/2)+max(0., t-RZ1-2.2)
 def _disari(b): b.boya(tum(), rgb('c3c0b4'), ton=(0, 0, 0, 640, rgb('efdcb4'))); dag(b, 181, 500, 60, rgb('b3aa9c'), rgb('e0cfae'), 1000, 1.); dag(b, 182, 590, 30, rgb('c9b48a'), rgb('e6d6ae'), 1000, .8, 12); q = dik(-100, 640, W+100, H+100); b.boya(q, rgb('dac699'), ton=(0, 640, 0, 1080, rgb('c6ad7c'))); b.kontur(dik(-100, 638, W+100, H+200), 4, en=90); r = rg(183); [kivrim(b, [(float(x), float(y)), (float(x)+30, float(y)-5), (float(x)+float(w), float(y)+2)], 2.6, SEPYA, .4) for x, y, w in zip(r.uniform(0, 1900, 40), r.uniform(700, 1060, 40), r.uniform(60, 160, 40))]; ordugah(b, 184, 655, 690, 12, .12, .2, None, 0., bos=lambda x, y: x > 900)
 def atgolge(b, x, y, s, u):
     """Atın yerdeki gölgesi; u: uzama."""
@@ -274,7 +278,7 @@ def disari(t, S, k=None):
     for x, y in zip(r.uniform(0, 1900, 26), r.uniform(1000, 1078, 26)): [b.hat(firca([(float(x)+6*j, float(y)), (float(x)+9*j+5*sl, float(y)-16), (float(x)+13*j+13*sl, float(y)-30)], 4, uc=(.9, .05)), rgb('7f8a5c'), .8) for j in (-1, 0, 1)]
     if not k.get('atsiz'):
         bo = lerp(.62, .0, sm(t, bq(21.3), bq(23))) if t < RZ1+3 else k.get('boyun', lerp(0., .25, sm(t, RZ1+3, RZ1+7))); ku = .9*max(0, sal(t, bq(3.2), bq(4.4), 2))+.8*max(0, sal(t, bq(9.0), bq(10.1), 2))+.7*max(0, sal(t, bq(17.4), bq(18.4), 2)); kl = .9*max(0, sal(t, bq(6.3), bq(6.8)))+.9*sm(t, bq(19.0), bq(19.3))*(1-sm(t, bq(20.3), bq(20.8)))+.8*sm(t, bq(21.5), bq(22))*(1-sm(t, RZ1+5, RZ1+6)); ax, ay, yn = k.get('ax', 470), 985, k.get('yon', 1); atgolge(b, ax, ay, 1.5, u)
-        at(b, ax, ay, 1.5, yn, k.get('faz', .0), YAGIZ, MUREKKEP, k.get('yur', 0.), bas=lerp(.25, -.08, sm(t, bq(21.3), bq(23.2))), boyun=bo, goz=goz_kirp(t, 7, 4.6) if not RZ0 < t < RZ1 else 1., kuyruk=ku+.25*sl, kulak=kl, t=t*min(1, .25+rz) if 0 else (t if rz > .99 else RZ0+(t-RZ0)*0 if RZ0+1.6 < t < RZ1 else t), ortu=rgb('b9ab92'), golge=False, soluk=.5*max(0, math.sin(t*1.5))*rz)
+        at(b, ax, ay, 1.5, yn, k.get('faz', .0), YAGIZ, MUREKKEP, k.get('yur', 0.), bas=lerp(.25, -.08, sm(t, bq(21.3), bq(23.2))), boyun=bo, goz=goz_kirp(t, 7, 4.6) if not RZ0 < t < RZ1 else 1., kuyruk=ku+.25*sl, kulak=kl, t=atz(t), ortu=rgb('b9ab92'), golge=False, soluk=.5*max(0, math.sin(t*1.5))*rz)
         if 'dizgin' in k: k['dizgin'](b)
         elif yn > 0: bx, by = ax+1.5*(300-70*bo), ay-1.5*(318-150*bo); b.hat(firca([(bx, by), ((bx+YK[0])/2+30, max(by+150, 930)), (YK[0]-4, YK[1]-30)], 7, uc=(.9, .9), n=40), NAR)
         if 'ax' not in k: eyerkusu(b, t)
@@ -284,19 +288,19 @@ def disari(t, S, k=None):
 def bekle(t, S): return disari(t, S)
 def gorevli(t, S):
     """Aynı kare: görevli çıkar, yüzünü kapar."""
-    a, e = s0('G13'), s1('G13'); o = sm(t, a-.5, a+.2)*(1-sm(t, a+2.2, a+3.)); g = sm(t, a-.2, a+2.2)
+    a, e = s0('G13'), s1('G13'); o = sm(t, a-.5, a+.2)*(1-sm(t, a+2.2, a+3.)); g = sm(t, a-.2, a+2.2); gd = 1-sm(t, e+.25, e+1.25)          # aynı kadrajda sonraki plana geçilir: görevli bir anda kaybolmaz, dağılır
     def ek(b):
-        h = sm(t, a+.5, a+1.3); sr = (4.5*math.sin(t*9.5)+2.5*math.sin(t*6.1))*h*(.55+.45*math.sin(t*1.7)); x, y, s = lerp(1400, 1180, g), lerp(930, 1018, g), lerp(.36, .50, g); b.yika(daire(x, y, 130, 13), SEPYA, .5*g, 8); b.kat(sm(t, a-.2, a+.25))
+        h = sm(t, a+.5, a+1.3); sr = (4.5*math.sin(t*9.5)+2.5*math.sin(t*6.1))*h*(.55+.45*math.sin(t*1.7)); x, y, s = lerp(1400, 1180, g), lerp(930, 1018, g), lerp(.36, .50, g); b.yika(daire(x, y, 130, 13), SEPYA, .5*g*gd, 8); b.kat(sm(t, a-.2, a+.25)*gd)
         kisi(b, x, y-1110*s+sr, s, -1, 'gor', dict(bak=(.4, .95), goz=lerp(1, .05, h), huz=1., gul=-.8, agiz=.10*h), alt='ayak', yur=1-sm(t, a+1.6, a+2.3), faz=t*4.2, egil=1.9*h, sag=dict(b=(lerp(110, 84, h), lerp(490, 92, h)), d=(lerp(120, 150, h), lerp(380, 300, h)), a=lerp(.1, -1.75, h), p='dur'), sol=dict(b=(lerp(200, 90, h), lerp(490, 420, h)), a=.2, p='tut')); b.restore()
     return disari(t, S, dict(ac=.9*o, ek=ek, renk=0.))
 def seyisbasi(t, S):
     """Dizgini alır, atı çadırın önünden geçirir. At kapının önünde bir an durur."""
-    a = s0('G14'); k = kel('G14', 'dizgininden'); ge = sm(t, a-.7, a+1.9); al = sm(t, k-.3, k+.2); v = t-k-.8; R_ = lambda q: 0. if q <= 0 else q*q/.7 if q < .35 else q-.175; d = 205*(R_(v)-R_(v-2.7)+R_(v-4.0)); hz = ln(v, 0, .35)-ln(v, 2.7, 3.05)+ln(v, 4.0, 4.35); du = sal(t, k+3.5, k+4.9); ax = 470+d; xs = lerp(2150, 1060, ge)+d; dn = ln(t, k+.42, k+.58); yo = -math.cos(math.pi*dn); yo = math.copysign(max(.5, abs(yo)), yo); wa = max(1-sm(ge, .90, .99), hz); ip = sm(t, k-.3, k+.5)
+    a = s0('G14'); k = kel('G14', 'dizgininden'); ge = sm(t, a-.7, a+1.9); al = sm(t, k-.3, k+.2); v = t-k-.8; R_ = lambda q: 0. if q <= 0 else q*q/.7 if q < .35 else q-.175; d = 205*(R_(v)-R_(v-2.7)+R_(v-4.0)); hz = ln(v, 0, .35)-ln(v, 2.7, 3.05)+ln(v, 4.0, 4.35); du = sal(t, k+3.5, k+4.9); ax = 470+d; xs = lerp(2150, 1060, ge)+d; dn = ln(t, k+.42, k+.58); yo = -math.cos(math.pi*dn); yo = math.copysign(max(.5, abs(yo)), yo); wa = max(1-sm(ge, .90, .99), hz); ip = sm(t, k-.3, k+.5); bo_ = lerp(.25, .16, sm(t, a-.5, a+.6))*(1-du)          # önceki planla aynı boyun: kesmede baş oynamaz
     def dz(b):
-        bo = .16*(1-du); bx, by = ax+1.5*(300-70*bo), 985-1.5*(318-150*bo); hx, hy = xs+lerp(-75, -31, dn), 985-1110*.50+225; Q0 = ornek([(bx, by), ((bx+700)/2+30, max(by+150, 930)), (696, 970)], 40)
+        bo = bo_; bx, by = ax+1.5*(300-70*bo), 985-1.5*(318-150*bo); hx, hy = xs+lerp(-75, -31, dn), 985-1110*.50+225; Q0 = ornek([(bx, by), ((bx+700)/2+30, max(by+150, 930)), (696, 970)], 40)
         Q = Q0*(1-ip)+ornek([(bx, by), ((bx+hx)/2, max(by, hy)+26), (hx, hy), (hx+5, hy+90), (hx-5, hy+180)], 40)*ip if ip > 0 else Q0; b.hat(firca([tuple(q_) for q_ in Q], 7, uc=(.9, .9), n=40), NAR)               # ip kazıktan çözülür, ucu adamın elinden sarkar
     def ek(b): b.yika(daire(xs, 990, 130, 13), SEPYA, .5, 8); kisi(b, xs, 990-1110*.50+4*math.sin(t*5)*wa, .50, yo, 'seyisb', dict(bak=(.6, .55), huz=.6, gul=-.3, goz=goz_kirp(t, 3)), alt='ayak', yur=wa, faz=t*5.2, egil=.3, sag=dict(b=(lerp(-55, lerp(-75, -35, dn), al)/.5/yo, lerp(490, lerp(430, 470, dn), al)), a=-.1 if yo < 0 else 2.8, p='tut'))
-    return disari(t, S, dict(renk=0., ek=ek, dizgin=dz, boyun=.16*(1-du), ax=ax, yon=1, yur=.64*hz, faz=d/41))
+    return disari(t, S, dict(renk=0., ek=ek, dizgin=dz, boyun=bo_, ax=ax, yon=1, yur=.64*hz, faz=d/41))
 # ---- boş eyer
 PB, PO = kel('G14', 'babasının')-.1, kel('G15', 'o attan')-.5
 def _yolcad(b):
@@ -320,7 +324,7 @@ def ordu(t, S):
         if -74 < y-yy < 40+46*(y-yy > 0): continue
         L.append((y, x, math.hypot(x-p[0], (y-p[1])*1.8), float(r.random())))
     for y, x, d, q in sorted(L)+[]: 
-        k = sm((float(p[0])+300-x)/260+q*.4); s = lerp(.30, .78, (y-470)/600); b.save(); b.tasi(x, y); b.yika(daire(6*s, 2, 60*s, 9*s), SEPYA, .5, 3); b.restore(); b.save(); b.tasi(x, y); b.olc(s*1.6*(1 if x < p[0] else -1), s*1.6); iq = int(q*997); minik(b, 0, 0, 1.12, None, 0., iq % 3 == 1 and k > .05, k=k, tohum=iq, huz=.7*k); b.restore()
+        k = sm((float(p[0])+300-x)/260+q*.4); s = lerp(.30, .78, (y-470)/600); b.save(); b.tasi(x, y); b.yika(daire(6*s, 2, 60*s, 9*s), SEPYA, .5, 3); b.restore(); b.save(); b.tasi(x, y); yo = (float(p[0])-x)/55; yo = math.copysign(max(.64, min(1., abs(yo))), yo); b.olc(s*1.6*yo, s*1.6); iq = int(q*997); minik(b, 0, 0, 1.12, None, 0., sm(k, .05, .75) if iq % 3 == 1 else 0., k=k, tohum=iq, huz=.7*k); b.restore()
     s = float(np.interp(p[1], [585, 870], [.21, .38])); at(b, float(p[0]), float(p[1])+20, s, 1, t*5, YAGIZ, MUREKKEP, 1., boyun=.28, t=t, ortu=rgb('b9ab92')); kisi(b, float(p[0])+390*s, float(p[1])+14-1110*s*.40, s*.40, 1, 'seyisb', dict(bak=(.3, .8)), alt='ayak', yur=1., faz=t*5); b.restore(); return b, dict(isik=300, doy=.09)
 # ---- ahır
 def _ahir(b):

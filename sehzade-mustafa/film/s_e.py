@@ -42,7 +42,7 @@ def zehir(t, S):
         if not t0 <= t < t1+.12: continue
         u = (t-t0)/(t1-t0); gi = 1. if i == 0 else sm(u, -.10, .20); ce = ln(u, .55, 1.0); ce = ce*ce*(3-2*ce); bx, by = lerp(1000, 880, gi)-1250*ce, lerp(-240, 650, gi)+110*ce; v = sm(u, .30, .48); D_ = mk()
         b.save(); b.tasi(bx, by); b.olc(1.95); (kase(b, 0, 0, 1.) if i == 0 else kase(b, 0, 0, 1., AK, NAR, rgb('b5763a'))); b.restore(); buhar(b, bx, by-85, t, .75*(1-v)*gi, 220)
-        g = sm(u, .02, .30); ge = sm(u, .66, 1.0); du = .5*sm(u, .42, .56); x, y = lerp(1950, xs, g)+(150*du+760*ge), ys-34*du+70*ge+4*math.sin(t*2.3)
+        g = sm(u, .02, .30); ge = sm(u, .66, 1.0); du = .5*sm(u, .42, .56); x, y = lerp(2170, xs, g)+(150*du+960*ge), ys-34*du+70*ge+4*math.sin(t*2.3)          # kadrajın dışından girer, dışına çıkar: iki el aynı kenarda yer değiştirmez
         b.save(); b.tasi(x, y); b.olc(-s_, s_); yen(b, (-760, 190), (-400, 90), (-96, 2), 170, 84, AK if i == 0 else D_[0], None if i == 0 else D_[1], .95, tohum=6, kol_agzi=D_[2]); el(b, -104, 0, .06, .94, 'kalem', 1, KISI[kim]['ten'], elde=lambda q: tutulan(q, math.pi+lerp(.42, .10, du), 1.05)); b.restore()
         if v > 0: b.save(); b.tasi(lerp(-240, 985, v)+(bx-880), lerp(1060, 578, v)+(by-650)*gi); b.olc(1.85); yen(b, (-560, 420), (-300, 190), (-96, 4), 176, 84, MOR, karanfil(HARDAL, CAGLA), .95, tohum=5, kol_agzi=GUL if i == 0 else KULRENGI); el(b, -104, 0, -.02, 1., 'uzat', 1, KISI[an]['ten']); b.restore()
     if t >= k-.1:
@@ -73,7 +73,7 @@ KISI['torun'] = dict(KISI['musc'], sarikr=rgb('cdbf9f'), renk=CAGLA, burun=-9, k
 def toz_(b, x, y, u, s=1., yon=1, tohum=1):
     """Toynağın altından kalkan toz: yassı bulut ve iki üç kıvrım; açılıp dağılır. u: geçen sn."""
     if not 0 < u < 1.5: return
-    r = rg(77, tohum); so = 1-sm(u, .3, 1.45)
+    r = rg(77, tohum); so = (1-sm(u, .3, 1.45))*sm(u, 0., .16)
     for i in range(6):
         h = float(r.uniform(.5, 1.)); d = 1-math.exp(-u*3.2*h); px = x+yon*s*(20+140*float(r.uniform(.2, 1.)))*d; py = y-s*(4+44*float(r.uniform(.1, 1.)))*d; w = s*(14+40*h*d); b.boya(daire(px, py, w*1.5, w*.66), rgb('eadcb6'), .55*so*h, blur=.28*w)
         if i % 2 == 0: b.hat(firca([(px-w*.9, py+w*.25), (px-w*.2, py-w*.62), (px+w*.85, py-w*.1), (px+w*.35, py+w*.18)], 3.4, uc=(.15, .1)), SEPYA, .55*so*min(1., u*6))
