@@ -172,3 +172,10 @@ Müzik hesapla kaldı, nesneler gerçeğe geçti.
 - **Oda tabanı sabit ve kısık** (yaklaşık −47 LUFS), kısmanın dışında: söz başlayınca kısılıp susunca kabaran oda, yel gibi duyuluyordu.
 - **Nesne sesleri arşivden** (CC0, `VARLIKLAR.md`): `ses/kayit.py` indirir, taban gürültüsünü ayıklar, keser; `ses/saz.py`'nin son bölümü aynı çağrılara gerçek sesi koyar. Kaynak, filmdeki an ve düzey değişmedi; eski ve yeni ses aynı gürlükte ölçüldü.
 - **Altı etiketli dinletme** ile her efektin en iyi kesiti seçildi. Hiçbir kaydı inandırıcı olmayan dört ses tümden çıktı: insan soluğu, hıçkırık, mürekkep damlası, arı.
+- **Son seçim resimle yapıldı:** on dört sahne, eski ve yeni ses, iki sırada, anlatıcı ve görüntü yerinde. Yeni (kayıtlı) ses sekizinde iki sırada da kazandı: elçinin kalemi, gece mektupları, son perde, bekleyiş, Cihangir, çocuğun girişi, son yürüyüş, aranan yapraklar. Üçünde eskisi kazandı ve geri geldi: sofraya konan kaşık, İstanbul kapısının sürgüsü, kendiliğinden yazılan satırlar. Üçü berabere; nöbetçinin adımı kısıldı, öbür ikisi olduğu gibi kaldı.
+
+## Son çizim düzeltmeleri (2 Ocak)
+Yeni görüntü eskisiyle yavaşlatılıp kör karşılaştırıldı; beş değişikliğin dördü iki sırada da kazandı. Kaybeden ve kazanan sahnelerde iki göz de aynı kusurları gösterdi, üçü düzeltildi:
+- **Çiçek açan atlı:** çiçekler atın biçimini örtünce oyuncak koyuna benziyordu. Artık her yerinde birden açıp kendi bulutunu kuruyor, bulut kalkarken altından gövde büyüyor. Çiçek de beş yapraklı oldu.
+- **Dönen gölge:** eni sıfırdan geçince karton çubuğa dönüyordu. Sağa ve sola bakan biçimlerin ortak gövdesi yerinde duruyor, yalnız yüz öbür yana geçiyor.
+- **Kapanan perde:** kapandığı karede sallanış bir anda büyüyor, kenarda ince bir boşluk kalıyordu. İkisi de gitti; filmin sonundaki perdede de aynı sıçrama vardı.
