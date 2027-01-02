@@ -18,6 +18,11 @@ def goz_kirp(t, tohum=1, ara=3.7):
     i = int((t+tohum*.77)//ara); q = (t+tohum*.77)-i*ara-.3-1.7*float(rg(tohum, i).random()); return 1-.94*max(0., 1-abs(q)/.085) if abs(q) < .085 else 1.
 def nef(t, k=0.): return math.sin(t*1.55+k)
 def sal(t, a, b, n=1.): return math.sin((t-a)/(b-a)*math.pi*n) if a < t < b else 0.
+def anah(t, K):
+    """Anahtar kareler: [(an, değer), …] arasında yumuşak geçer."""
+    for (a, u), (b_, v) in zip(K, K[1:]):
+        if t < b_: return lerp(u, v, sm(t, a, b_))
+    return K[-1][1]
 def yay_(u, k=1.7): u = max(0., min(1., u)); return 1+(k+1)*(u-1)**3+k*(u-1)**2
 _YF = {}
 def yazi(b, m, x, y, boy, u=1., a=1., orta=True, font='EBGaramond_500Medium.ttf', ara=0., renk_=None, cev=False):
