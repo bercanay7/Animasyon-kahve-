@@ -34,8 +34,8 @@ def kanca():
 def a():
     kanca(); a1, a2, a3, a5, a6, a7, a8, a9, a10, a11 = (s0(i) for i in ('A01', 'A02', 'A03', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11')); k = kel; R = rast(KASIK)
     # sabah ışığı, üç kaşık: her kaşık bir ses
-    oda(PS, a10-PS, .008); [kus(x, g, p, n) for x, g, p, n in ((PS+.5, .010, .6, 3), (PS+2.7, .008, -.5, 2), (a3-.9, .008, .6, 3))]; dem(0, PS+.2, k('A02', 'ilk kaşığı')-PS, .024, atak=1.4); u3 = k('A01', 'üç')-.85; kan(R, PS+.45, .60, .075, 0, 4, p=-.25)
-    for i in range(3): T = u3+.62*i+.45; kasik_s(T, .15, -.3+.3*i, 1+.06*i); tanbur(U3[i], T+.12, .24, -.2+.2*i, 4.5)
+    oda(PS, a10-PS, .008); [kus(x, g, p, n) for x, g, p, n in ((PS+.5, .010, .6, 3), (PS+2.7, .008, -.5, 2), (a3-.9, .008, .6, 3))]; dem(0, PS+.2, k('A02', 'ilk kaşığı')-PS, .024, atak=1.4); kase_s(SOF_K, .13); kumas(SOF_K-.5, .6, .014, .1); kan(R, PS+.45, .60, .075, 0, 4, p=-.25)
+    for i in range(3): T = SOF_U[i]; kasik_s(T, .15, -.3+.3*i, 1+.06*i); tanbur(U3[i], T+.12, .24, -.2+.2*i, 4.5)
     b1, u_ = k('A02', 'ilk kaşığı'), k('A02', 'uzattı'); kasik_s(b1+.05, .07, -.4, 1.2); kumas(b1+.3, .7, .016, -.3); kasik_s(u_+.30, .05, .2, 1.3); kumas(u_+.4, .7, .016, .4); kasik_s(u_+.62, .07, -.3, 1.15)
     ezg(R, a2+.3, Q*1.1, .125, 0, 8, p=-.15); kan(rast([(294, 2), (150, 3)]), k('A03', 'Mustafa')-.1, .8, .075, p=-.25); tanbur(386, s1('A03')+.3, .18, 0, 5)                # üçüncü kaşığın sesi: tek başına
     # babanın eli

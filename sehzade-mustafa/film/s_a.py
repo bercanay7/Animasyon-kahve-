@@ -24,8 +24,10 @@ def kasiklar(t, S):
     sakla(b, 'yakin', _yakin, 1.3); kx0, kx1 = 660, 1260; kp = dik(kx0-70, -100, kx1+70, 470); b.boya(kp, LAL); b.desen(kp, nokta(None, 30), 0, 0, 1.6); b.kontur(kp, 6, en=60); ic = dik(kx0, -100, kx1, 452); b.boya(ic, rgb('2c2622')); b.save(); b.kirp(ic); perde(b, kx0-20, kx1+20, -140, 430, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), 1.7*perde_sal(t), 0, 7, t, w=5); kz = 1-sm(t, PS+.05, PS+1.5)
     if kz > 0: b.kat(kz); perde(b, kx0-20, kx1+20, -140, 430, LAL, cintemani(LAL), 1.7*perde_sal(t), 0, 7, t, w=5); b.restore()         # kancanın kırmızı perdesi aynı kıvrımlarla yeşile döner
     b.restore(); b.kontur(ic, 6, en=60); tahtaat(b, 1338, 513, .50, a=1.72)
-    sini(b, 960, 880, 1120, 330); kase(b, 960, 690, 1.25); buhar(b, 960, 640, t, .7, 220); kafes_isik(b, 300, 560, 1300, 520, .8, .22, 5)
-    u3 = kel('A01', 'üç')-.85; T = [(u3, u3+.8), (u3+.62, u3+1.42), (u3+1.24, u3+2.1)]; al = [kel('A02', 'ilk kaşığı')-.1, kel('A02', 'uzattı')+.5, 1e9]; G = sm(t, a3-.5, m3+.3)
+    sini(b, 960, 880, 1120, 330); kafes_isik(b, 300, 560, 1300, 520, .8, .22, 5); uk = sm(t, SOF_K-.80, SOF_K); gk = sm(t, SOF_K+.10, SOF_K+.70)*ln(t, SOF_K+.10, SOF_K+.75)
+    if uk > 0: kase(b, 960, 690+760*(1-uk), 1.25); (buhar(b, 960, 640, t, .7*sm(t, SOF_K, SOF_K+1.2), 220) if t > SOF_K else None)
+    if 0 < uk and gk < 1: [el_koy(b, 960+y_*(132+46*min(1, gk*5)), 668+10*min(1, gk*5), uk*(1-gk), HARDAL, lale(NAR, ZUMRUT, HARDAL), KUM, KISI['kapici']['ten'], None, a=-.92, yon=-y_) for y_ in (-1, 1)]   # kâseyi koyan iki el
+    T = [(q-.45, q+.35) for q in SOF_U]; al = [kel('A02', 'ilk kaşığı')-.1, kel('A02', 'uzattı')+.5, 1e9]; G = sm(t, a3-.5, m3+.3)
     for i, (x, y, r) in enumerate(KAS):
         if t > T[i][0]+.45 and t < al[i]+.35:
             L_ = lerp(1, 2.5, G) if i == 2 else 1; d = np.array([math.cos(r), math.sin(r)]); b.yika(firca([(x+8, y+16), (x-60, y+30+30*(L_-1)*.5), (x-190, y+30*(r-math.pi)*-3+24)] if L_ < 1.02 else [(x-170, y-10), (x+20, y+26), (x+130*L_, y+40+46*(L_-1)), (x+250*L_, y+64+80*(L_-1))], 46, bas=(.6, 1., .5, .2)), SEPYA, .55, 9); kasik(b, x, y, r, 1.45)

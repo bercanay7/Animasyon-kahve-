@@ -23,6 +23,8 @@ def kel(i, s, son=False):
     m = SOZ[i]; p = m.index(s)+(len(s) if son else 0); a, b = Z[i]
     if KEL.get(i): q = [w for w in KEL[i] if (w[0] < p if son else w[0] <= p)][-1]; return q[2] if son else q[1]
     return a+(b-a)*p/len(m)
+# 1526 sofrası: kâsenin ve üç kaşığın sofraya konduğu anlar; görüntü de ses de buradan okur
+SOF_K = kel('A01', 'sofrada')+.35; SOF_U = (kel('A01', 'önce')+.40, (kel('A01', 'önce')+kel('A01', 'üç')+.85)/2, kel('A01', 'üç')+.45)
 # G12'den sonra: perde iner, sonra dışarıda bekleyen at. bq(x): bekleyişin içindeki an (x eski saniye, bekleyiş kısaltılınca birlikte daralır)
 BK = s1('G12')+12.3; BQ = .594; RZ0, RZ1 = BK+14.6, BK+18.4                                    # rüzgârın kesildiği ve döndüğü an
 def bq(x): return BK+BQ*x

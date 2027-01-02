@@ -41,7 +41,7 @@ RESİM: Sofra, rapor sayfasının resmi olur; sayfanın üst kenarı katlı. Son
 
 RESİM: Saraydan çıkan mürekkep çizgisi yol olur. Arkada sofra, başka çocuklarla. Babanın eli yazar; genç Mustafa yazar.
 
-- B07 Babası uzun bir seferden dönünce izin istedi: Gelip seni göreyim, özür dileyeyim.
+- B07 Babası uzun bir seferden dönünce Mustafa izin istedi: Gelip seni göreyim, özür dileyeyim.
 - B14 Neyin özrüydü, belki kendisi de bilmiyordu. Babası uzaklaşan çocuk, kaç yaşına gelse suçu kendinde arar.
 - B08 İstanbul'dan cevap geldi: Olmaz.
 - B15 Bunu Hürrem'den bildiler. Oysa âdet de böyleydi.

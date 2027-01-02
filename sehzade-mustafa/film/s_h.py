@@ -147,7 +147,7 @@ def _yaprak(b, i, t, ters=False):
     n = int((h-90-y0)/66)
     for j in range(n): [yaziz(b, x0, x1, y0+66*j, 18, 700+97*i+7*j+k+(50 if ters else 0), 1., MUREKKEP, .85) for k, (x0, x1) in enumerate(((w/2+22, w-70), (70, w/2-22)))]
 def bos(t, S):
-    a, ar, bl, e = s0('H06')-.8, kel('H06', "Mustafa'ya"), kel('H06', 'Bulamadım'), s1('H06'); b = Tuval(S); N = 6; T0, T1 = ar-.1, bl+.25; u = sm(t, bl-.1, bl+2.6); b.save(); kamera(b, lerp(lerp(700, 960, sm(t, ar-1.2, ar+.1)), 640, u), lerp(500, 540, sm(t, ar-1., ar)), lerp(lerp(1.52, 1.04, sm(t, ar-1.2, ar+.1)), 1.24, u)); sakla(b, 'defter', _defter, 1.1); w = YP1-YP0
+    a, ar, bl, e = s0('H06')-.8, kel('H06', "Mustafa'ya"), kel('H06', 'Bulamadım'), s1('H06'); b = Tuval(S); N = 6; T0, T1 = ar-.1, bl+.25; u = sm(t, bl-.1, bl+2.6); b.save(); kamera(b, lerp(lerp(700, 960, sm(t, ar-1.2, ar+.1)), 704, u), lerp(500, 540, sm(t, ar-1., ar)), lerp(lerp(1.52, 1.04, sm(t, ar-1.2, ar+.1)), 1.24, u)); sakla(b, 'defter', _defter, 1.1); w = YP1-YP0
     q = 0. if t < T0 else N*(ln(t, T0, T1)**.92); i = min(N, int(q)); f = q-i if i < N else 0.; f = f*f*(3-2*f); th = math.pi*f
     b.save(); b.tasi(964, YPY); _yaprak(b, 1+(i % 5) if i else 5, t, True); b.yika(dik(0, 0, 46, YPB-YPY), SEPYA, .5, 18); b.restore()                                    # sağ: çevrilmiş yaprakların arkası
     b.save(); b.tasi(YP0, YPY); _yaprak(b, min(6, i+1) if f > 0 else i, t); b.yika(dik(w-46, 0, w, YPB-YPY), SEPYA, .5, 18); b.restore()
@@ -156,6 +156,6 @@ def bos(t, S):
         if c > 0: b.tasi(-w, 0); _yaprak(b, i, t); b.yika(dik(0, 0, w, YPB-YPY), SEPYA, .34*math.sin(th))
         else: b.tasi(4, 0); _yaprak(b, 1+((i+1) % 5), t, True); b.yika(dik(0, 0, w, YPB-YPY), SEPYA, .34*math.sin(th))
         b.restore()
-    gx = lerp(-700, 900, ln(t, bl, e+3.5)); b.save(); b.kirp(dik(YP0, YPY, YP1, YPB)); [b.yika(egri([(gx+230*j, -200), (gx+150+230*j, -200), (gx-170+230*j, 1300), (gx-320+230*j, 1300)]), rgb('fff6dc'), .5*sm(t, bl, bl+1.), 16) for j in range(4)]; b.restore(); b.restore(); karart(b, .42, rgb('1c1824'), [(lerp(960, 620, u), 540, 1050, .95)]); return b, dict(isik=600, doy=.10)
+    gx = lerp(-700, 900, ln(t, bl, e+3.5)); b.save(); b.kirp(dik(YP0, YPY, YP1, YPB)); [b.yika(egri([(gx+230*j, -200), (gx+150+230*j, -200), (gx-170+230*j, 1300), (gx-320+230*j, 1300)]), rgb('fff6dc'), .5*sm(t, bl, bl+1.), 16) for j in range(4)]; b.restore(); b.restore(); karart(b, .42, rgb('1c1824'), [(lerp(960, 540, u), 540, 1050, .95)]); return b, dict(isik=600, doy=.10)
 k_ = kel
 PLAN = [('lokma', s0('H01')-1.2, lokma, dict(sure=1.0, erit=1, x=960, y=540)), ('yahyaz', s0('H02')-1.3, yahyaz, None), ('meded', k_('H02', 'Meded')-.5, meded, None), ('muhur', s0('I05')-1.0, muhur, None), ('yoldan', s0('I01')-1.3, yoldan, dict(sure=.9, erit=1)), ('kucuk', s0('I02')-1.0, kucuk, None), ('avlu', AV0, avlu, dict(sure=1.1, erit=1)), ('oglum', k_('I03', 'sonunda')-.2, oglum, None), ('bos', s0('H06')-.8, bos, dict(sure=.8, erit=1))]

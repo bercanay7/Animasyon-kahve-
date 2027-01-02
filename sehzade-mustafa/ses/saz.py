@@ -53,6 +53,9 @@ def hali_s(t, g=.1, p=0.):
 def kasik_s(t, g=.16, p=0., tiz=1.):
     """Tahta kaşığın bakıra konması: kuru tahta, altında ince maden."""
     m = int(.9*SR); u = np.arange(m)/SR; ef(sum(w*np.sin(2*np.pi*f*tiz*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((620, .8, 46), (1180, .6, 62), (2050, .3, 90))))*.8+bant(gur(m), 700, 4200)*np.exp(-u*150)*.6+sum(w*np.sin(2*np.pi*f*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((418, .10, 5), (977, .07, 7), (1610, .04, 9)))), t, g, p, .4)
+def kase_s(t, g=.12, p=0.):
+    """Dolu çini kâsenin bakır siniye konması: tok bir vuruş, kısa bir çini tınısı, altında sininin inlemesi."""
+    m = int(1.6*SR); u = np.arange(m)/SR; ef(.9*np.sin(2*np.pi*(150+40*np.exp(-u*60))*u)*np.exp(-u*30)+sum(w*np.sin(2*np.pi*f*u+i)*np.exp(-u*d) for i, (f, w, d) in enumerate(((742, .34, 22), (1490, .16, 30), (2310, .07, 40), (209, .16, 3.4), (331, .09, 4.2), (523, .05, 5.))))+bant(gur(m), 300, 2400)*np.exp(-u*120)*.5, t, g, p, .4)
 def kir_s(t, g=.4, p=0.):
     """Kaşık kırılır: iki kısa çatırtı, lif sesi."""
     for dt, k in ((-.045, .35), (-.02, .5), (0, 1.)): m = int(.16*SR); u = np.arange(m)/SR; ef(alcak(bant(gur(m), 420, 3200)*np.exp(-u*110)+.55*np.sin(2*np.pi*610*u)*np.exp(-u*80)+.25*np.sin(2*np.pi*1180*u)*np.exp(-u*110), 2900), t+dt, g*k, p, .42)
