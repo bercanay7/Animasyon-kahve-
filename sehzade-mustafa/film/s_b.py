@@ -1,5 +1,6 @@
 """B: İzin. Yol mektup olur, mektup yola döner. Atlar gider, kendisi kalır."""
 from ortak import *
+from golge import golge_b
 from kapi import *
 def tepeler(b, x1=3400, y0=-500, y1=1400, altin_=False):
     """Yazın ülkesi: üst üste binen dağlar."""
@@ -82,11 +83,18 @@ def gece(t, S):
     a, e = s0('B05'), s1('B05'); b = Tuval(S); X, Y = 1236, 588; f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); kamera(b, 900, 560, lerp(1.0, 1.08, sm(t, a-1, e+1))); sakla(b, 'gece', _gece, 1.1); mumlu(b, X, Y, 1550*f, a=.88); duvar(b, 330+4*math.sin(t*5), 210, 1.42*(1+.008*math.sin(t*9)), 1, .5, 18); isikver(b, X, Y, 1550*f, g=.72)
     oz = sm(t, kel('B05', 'Seni')-.1, kel('B05', 'özledim')+.4)*(1-sm(t, kel('B05', 'Gelmeme')-.1, kel('B05', 'Gelmeme')+.5)); yazar(b, t, 720, 410, 1.0, 'musg', ln(t, a-.6, e+.6)*.9, dict(bak=(lerp(.5, .9, oz), lerp(.95, -.1, oz)), gul=lerp(-.1, .15, oz), goz=lerp(.8, 1., oz)*goz_kirp(t, 4)), dur=oz); mum(b, X, 800, 1.3, .9, t); isik_(b, X, Y, 400*f, rgb('ffc983'), .34); b.restore(); return b, dict(isik=1150)
 def gecey(t, S):
-    """B07-B14: yüzü. Duvardaki gölgesi, 'babası uzaklaşan çocuk'ta çocuk olur; kaşığı elinde."""
-    a, n, e = s0('B07'), s0('B14'), s1('B14'); b = Tuval(S); X, Y = 1560, 700; f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); z = lerp(1.0, 1.10, sm(t, a-.6, n))*lerp(1., .93, sm(t, n+.6, e)); kamera(b, lerp(1000, 900, sm(t, n, e)), 520, z); b.save(); b.tasi(-420, -160); b.olc(1.5); sakla(b, 'gecez', _gecez, 1.1); b.restore()
-    oz = sm(t, kel('B07', 'özür')-.2, kel('B07', 'özür')+.4); c = kel('B14', 'babası'); u = sm(t, c-.5, kel('B14', 'çocuk')+.4); su = sm(t, kel('B14', 'suçu')-.2, e+.3); mumlu(b, X, Y, 2350*f, a=.80); duvar(b, 430+5*math.sin(t*5), lerp(270, 430, u), lerp(1.95, 1.3, u)*(1+.008*math.sin(t*9)), 1, .74*(1-sm(u, .25, 1.)), 20); (golge_c(b, 400, 440, lerp(1.9, 1.55, u), t, .86*sm(u, .1, .9), lerp(1., -.9, su)) if u > 0 else None); isikver(b, X, Y, 1750*f, g=.80)
+    """B07-B14: yüzü ve duvar. Dilediği buluşma gölgelerde olur: babasının gölgesi elini uzatır, kendi gölgesi eğilir. Baba çekilince duvarda eli kaşıklı bir çocuk kalır."""
+    a, n, e = s0('B07'), s0('B14'), s1('B14'); b = Tuval(S); X, Y = 1560, 700; f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); z = lerp(1.0, 1.08, sm(t, a-.6, n))*lerp(1., .95, sm(t, n+.6, e)); kamera(b, lerp(1000, 905, sm(t, a+1.5, n)), 520, z); b.save(); b.tasi(-420, -160); b.olc(1.5); sakla(b, 'gecez', _gecez, 1.1); b.restore()
+    oz = sm(t, kel('B07', 'özür')-.2, kel('B07', 'özür')+.4); su = sm(t, kel('B14', 'suçu')-.2, e+.3); bg = sm(t, kel('B07', 'seferden')-.3, kel('B07', 'izin')+.3); v = sm(t, kel('B07', 'dönünce')-.1, kel('B07', 'izin')+.5); uz = sm(t, kel('B07', 'Gelip')-.35, kel('B07', 'göreyim')+.2); eg = sm(t, kel('B07', 'özür')-.25, kel('B07', 'dileyeyim')+.8); u = sm(t, kel('B14', 'çocuk')-.45, kel('B14', 'çocuk')+.45); gt = sm(t, kel('B14', 'uzaklaşınca')-.3, kel('B14', 'kendinde')+.5); ba = lerp(.45, .95, oz)*(1-su)
+    mumlu(b, X, Y, lerp(2350, 2750, bg)*f, a=lerp(.80, .70, bg)); tm = kel('B07', 'Mustafa')+.1; yn = math.cos(math.pi*sm(t, tm-.2, tm+.2)); yn = math.copysign(max(.5, abs(yn)), yn)
+    if bg > 0: golge_b(b, lerp(-420, 222, bg)-800*gt+4*math.sin(t*4.3), 372, .98, 1, t, .95*uz*(1-gt), .82*bg, 0., 'hunkar', 7.)
+    if u < 1:
+        gx, gy, gs = lerp(lerp(430, 830, v), 742, eg)+5*math.sin(t*5)*(1-v), lerp(lerp(270, 424, v), 640, eg), lerp(1.95, .88, v)*(1+.008*math.sin(t*9))
+        if t < tm: duvar(b, gx, gy, gs, yn, .76*(1-u), lerp(20, 9, v))
+        else: golge_b(b, gx, gy, gs, yn, t, 0., .78*(1-u), 0., 'ak', lerp(18, 7, v), kol=False, egil=2.9*eg)
+    if u > 0: golge_c(b, lerp(778, 640, u), lerp(600, 500, u), lerp(1.0, 1.28, u), t, .86*u, lerp(1., -.9, su), -1)
+    isikver(b, X, Y, 1750*f, g=.80)
     kisi(b, 1210, 480+nef(t)*1.4, 1.72, 1, 'musg', dict(bak=(lerp(lerp(.45, .8, oz), .55, su), lerp(lerp(.9, .05, oz), .85, su)), gul=-.25-.25*oz, huz=.25+.5*oz, goz=lerp(lerp(.72, 1., oz), .62, su)*goz_kirp(t, 4)), egil=.6-.5*oz+.45*su, golge=(-60, 20, .5, 30)); isik_(b, X+260, Y+120, 640*f, rgb('ffc983'), .36); b.restore(); return b, dict(isik=1300)
-# ---- B07c-B09: satırın yolculuğu
 def _panorama(b):
     tepeler(b, 3500, -700, 1600); dag(b, 41, 800, 110, rgb('b9a784'), rgb('e3d6a8'), 1700, 2.4, 60, x0=-400, x1=3900); dag(b, 42, 960, 60, rgb('a9bb84'), rgb('dfe0ae'), 1700, 1.6, 80, x0=-400, x1=3900); [servi(b, x, y, h) for x, y, h in ((140, 810, 200), (830, 800, 150), (1560, 800, 170), (2000, 840, 150), (2400, 800, 190), (2880, 800, 200), (3330, 820, 170))]; saray(b, 420, 800, 1.05, pencere=rgb('ffe7b0')); ev(b, 1760, 800, 1.); ev(b, 3080, 812, 1.0); [yazi(b, m, x, y, 84, renk_=MUREKKEP, a=.88) for m, x, y in (('İstanbul', 420, 884), ('Manisa', 1700, 884), ('Amasya', 3030, 896))]; [bulut_(b, *q) for q in ((900, 60, 1.2), (1900, 10, 1.), (2600, 90, 1.3))]
 def _panorama2(b):
@@ -139,9 +147,9 @@ def kapi3(t, S):
     kapi(b, t, ac, golge=lerp(.44, .74, gun)*(1-.55*sm(t, g, g+1.2)), ton=kar(rgb('4650a4'), rgb('3a3474'), gun), on=on if v < 1 else None); b.restore(); gz = sm(t, g+.35, e+1.); (isik_(b, 960, 520, 300+1300*gz, rgb('fff0c0'), .85*gz) if gz > 0 else None); return b, dict(isik=960, doy=.95)
 # ---- B10: gölgesi dokuz yaşında
 def _duvar(b): b.boya(tum(), rgb('d8a65c')); d = dik(-100, -100, W+100, H+100); b.desen(d, nokta(rgb('c08a44'), 46), 0, 0, 1.6, a=.6); k = dik(-100, 800, W+100, 836); b.boya(k, LACIVERT); b.desen(k, bulut(), 0, 800, .6); b.kontur(k, 5, en=80); h = dik(-100, 836, W+100, H+100); b.boya(h, NAR); b.desen(h, saz(rgb('d9a25a'), LACIVERT), 0, 830, 1.5)
-def golge_c(b, x, y, s, t, a=.75, kas=0.):
+def golge_c(b, x, y, s, t, a=.75, kas=0., yon=1):
     """Duvardaki çocuk gölgesi; elinde kalem yerine kaşık."""
-    b.save(); b.tasi(x, y+2*math.sin(t*7)); b.olc(s*(1+.006*math.sin(t*11)), s); p = egri([(-118, -84), (-138, -130), (-118, -186), (-60, -214), (-22, -216), (-16, -250, 's'), (34, -250, 's'), (40, -216), (88, -206), (126, -160), (118, -112), (84, -88, 's'), (80, -50), (74, -26, 's'), (98, 2), (78, 12, 's'), (88, 24), (78, 36), (82, 50), (66, 84), (20, 98), (-4, 94, 's'), (0, 126, 's'), (62, 146), (118, 190), (150, 430), (-170, 430), (-150, 200), (-96, 150), (-52, 130, 's'), (-52, 80), (-92, 20), (-92, -60)])
+    b.save(); b.tasi(x, y+2*math.sin(t*7)); b.olc(s*yon*(1+.006*math.sin(t*11)), s); p = egri([(-118, -84), (-138, -130), (-118, -186), (-60, -214), (-22, -216), (-16, -250, 's'), (34, -250, 's'), (40, -216), (88, -206), (126, -160), (118, -112), (84, -88, 's'), (80, -50), (74, -26, 's'), (98, 2), (78, 12, 's'), (88, 24), (78, 36), (82, 50), (66, 84), (20, 98), (-4, 94, 's'), (0, 126, 's'), (62, 146), (118, 190), (150, 430), (-170, 430), (-150, 200), (-96, 150), (-52, 130, 's'), (-52, 80), (-92, 20), (-92, -60)])
     c_, s_ = math.cos(-1.32), math.sin(-1.32); ky = 208-60*kas; R = lambda u, v: (206+u*c_-v*s_, ky+u*s_+v*c_); q = [firca([(-120, 190), (40, 300), (200, 214-60*kas)], 64, uc=(.9, .7), us=.2), firca([R(-10, 0), R(150, 0)], 15, uc=(.9, .9), us=.1), egri([R(192+62*math.cos(w*.3927), 44*math.sin(w*.3927)) for w in range(16)])]
     for q_ in q: p = skia.Op(p, q_, skia.kUnion_PathOp) or p                                # üst üste binen yer koyulaşmasın
     b.yika(p, MUREKKEP, a, 7/s); b.restore()
