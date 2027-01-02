@@ -212,7 +212,11 @@ def cek_(t, s=.8, g=.03, p=0.):
     m = int(s*SR); u = np.linspace(0, 1, m); k = np.interp(u, np.linspace(0, 1, int(s*34)+4), rg.uniform(.45, 1, int(s*34)+4)); ef((alcak(bant(gur(m), 240, 980, 1), 1100)+.10*np.sin(2*np.pi*np.cumsum(331+9*np.sin(9*u))/SR))*k*np.sin(np.pi*u**.7)**1.2, t, g, p, .3); m = int(.5*SR); u = np.arange(m)/SR; ef((np.sin(2*np.pi*742*u)*np.exp(-u*16)+.5*np.sin(2*np.pi*523*u)*np.exp(-u*9))*(1-np.exp(-u/.002)), t+s*.95, g*.35, p, .4)
 def uyq(E, t0, t1, a=0, b=99, lo=.5, hi=1.1): return float(np.clip((t1-t0)/sum(d for _, d in E[a:b]), lo, hi))                  # ezgi iki an arasına sığsın
 # ---- yedinci geçiş (dış kulağın bütün filmi dinleyişi): kumaş naylon, kalem zımpara, uzun tanbur çan gibi duyuluyordu
-def _yum(k, n): w = np.hanning(2*n+1); return np.convolve(np.pad(k, n, 'edge'), w/w.sum(), 'valid')
+def _yum(k, n):
+    """Kenarı koruyan yumuşatma; uzun pencerede FFT ile (doğrudan çarpım dakikalar sürüyordu)."""
+    w = np.hanning(2*n+1); w /= w.sum(); x = np.pad(k, n, 'edge')
+    if n < 400: return np.convolve(x, w, 'valid')
+    N = 1 << int(np.ceil(np.log2(len(x)+2*n))); return np.fft.irfft(np.fft.rfft(x, N)*np.fft.rfft(w, N), N)[2*n:len(x)]
 def kumas(t, s=.8, g=.05, p=0.):
     """Kumaş: koyu, yumuşak bir sürtünme; çıtırtısı yok."""
     m = int(s*SR); u = np.linspace(0, 1, m); n = int(s*11)+4; k = _yum(np.interp(u, np.linspace(0, 1, n), rg.uniform(.35, 1, n)), 1500)[:m]; ef(alcak(bant(gur(m), 240, 980, 1), 1250)*k*np.sin(np.pi*u**.6)**1.6*1.15, t, g, p, .12)

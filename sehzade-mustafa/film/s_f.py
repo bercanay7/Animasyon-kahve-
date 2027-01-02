@@ -89,8 +89,12 @@ def hayal1(b, t, v, e):
     for i in range(3): g = ln(t, e+.25*i, e+1.9+.25*i); (yaziz(b, 850-30*i-lerp(0, 300-40*i, g), 850-30*i, 330+84*i+10*math.sin(t*1.3+i), 24, 320+i, 1., rgb('e08a6c'), .95*min(1, g*3)) if g > .05 else None)
 def hayal2(b, t, v, k):
     """Kalkan mızraklar; duvardaki gölge oyununun iki kişisi."""
-    leke_(b, 1530, 420, 450*(.4+.6*v), 340*(.4+.6*v), rgb('a88f6c'), .62*v, 4); [minik(b, 1200+60*i+26*(j % 2), 560+66*j+5*math.sin(t*3+i*2+j), 1.75+.30*j, kar(MUREKKEP, rgb('6b5c48'), (.55, .30, 0)[j]), 0, True, v*(.55, .78, 1)[j], kar(MUREKKEP, rgb('cfc6b4'), (.42, .30, .22)[j])) for j in range(3) for i in range(12)]
-    if k > 0: b.kat(k*v); sil(b, 1420, 420, .84, 'genc', t); sil(b, 1640+60*k, 420, .78, 'yasli', t); b.restore()
+    leke_(b, 1530, 410, 470*(.4+.6*v), 380*(.4+.6*v), rgb('a88f6c'), .55*v, 4)
+    if k > 0: b.kat(k*v); sil(b, 1400, 392, .80, 'genc', t); sil(b, 1650+70*k, 392, .82, 'yasli', t); b.restore()
+    b.kat(v); b.yika(daire(1560, 742, 470, 44), SEPYA, .45, 14)
+    for j in range(3):
+        for i in range(12): i_ = i*5+j*3; minik(b, 1190+66*i+30*(j % 2)+9*math.sin(i_*2.1), 600+70*j+4*math.sin(t*3+i*2+j), 1.42+.24*j, kar(MINIK[(i_*7+3) % 6], rgb('b9a888'), (.42, .22, 0.)[j]), 0, i_ % 4 != 0, tohum=i_)
+    b.restore()
 def hayal3(b, t, v, g):
     """Çocukken uzatılan kaşık, babasının elinde, ışığın içinde. g: dokununca dağılır."""
     BX_, BY_ = 1262, 452; isik_(b, BX_, BY_, 560*v*(1+.35*g), rgb('ffe7a8'), .95*v*(1-g)); b.kat(v*(1-g)); X = BX_+221+lerp(190, 0, v)+70*g; yatay(b, X, BY_+6*math.sin(t*1.6)-26*g, 1.75, -1, LAL, cintemani(LAL), rgb('d8c49a'), KISI['baba']['ten'], 'kalem', lambda q: tutulan(q, math.pi+.05, 1.05), a=.10); b.restore()

@@ -80,7 +80,7 @@ DAL = _dal()
 def _ovas(b):
     """Şairin gözündeki sayfa: turkuaz gök, çiçekli çayır, iki yanda dizilmiş ordu."""
     b.boya(tum(), rgb('3c9290'), ton=(0, 0, 0, 780, rgb('bfe0c8'))); [bulut_(b, x, y, s, rgb('f6e2b0'), 1., rgb('b98a4a')) for x, y, s in ((300, 180, 1.35), (1560, 250, 1.5), (1180, 110, .9), (620, 340, .7))]; dag(b, 174, 700, 46, rgb('7fb09a'), rgb('cfe0b4'), 1000, 1., 24); ordugah(b, 176, 742, 772, 20, .20, .34, [rgb('c0785a'), rgb('d9b46a'), rgb('7f93a8'), rgb('b98a9a')], 0., bos=lambda x, y: 560 < x < 1360); r = rg(172); C = [rgb('6d7f8f'), rgb('8a5f48'), rgb('5f7a6a'), rgb('a8704a'), rgb('7a6a8a')]
-    [minik(b, x, 842+8*math.sin(i*1.7), 1.5+.2*((i*7) % 3), C[(i*3) % 5], 0, i % 3 == 0, 1., rgb('efe6d2')) for i, x in enumerate(np.linspace(-40, 1960, 32)) if abs(x-960) > 330]
+    [minik(b, x, 842+8*math.sin(i*1.7), 1.5+.2*((i*7) % 3), None, 0, i % 3 == 0, tohum=i*3, yon=1 if x < 960 else -1) for i, x in enumerate(np.linspace(-40, 1960, 32)) if abs(x-960) > 330]
     q = egri([(-200, 836, 's'), (300, 820), (960, 808), (1600, 822), (2200, 840, 's'), (2200, 1400, 's'), (-200, 1400, 's')]); b.boya(q, rgb('bcc983'), ton=(0, 810, 0, 1080, rgb('93ab66'))); b.kontur(q, 5, en=90); [ot_(b, float(x), float(y), 1.1, r) for x, y in zip(r.uniform(-40, 1960, 60), r.uniform(860, 1070, 60))]; F = [rgb('e06a50'), rgb('f2e2b4'), rgb('d98aa0'), rgb('f0b84a')]
     for i, (x, y) in enumerate(zip(r.uniform(-20, 1940, 90), r.uniform(858, 1066, 90))): x, y = float(x), float(y); b.hat(firca([(x, y+16), (x+1, y)], 2.6), rgb('5f7a44')); [b.boya(daire(x+4.6*math.cos(o*1.257), y+4.6*math.sin(o*1.257), 4), F[i % 4]) for o in range(5)]; b.boya(daire(x, y, 2.6), HARDAL)
 ALTIN1 = rgb('e6c070')
@@ -274,12 +274,6 @@ def boseyer(t, S):
 # ---- ordu ayağa kalkar
 def _genis(b): b.boya(tum(), rgb('d8cfbc'), ton=(0, 0, 0, 400, rgb('ece0c6'))); dag(b, 195, 250, 40, rgb('b3aa9c'), rgb('d8ccb4'), 1100, 1.); q = dik(-100, 300, W+100, H+100); b.boya(q, rgb('d9cba8'), ton=(0, 300, 0, 1080, rgb('c6b48c'))); ordugah(b, 196, 320, 430, 40, .18, .34, [rgb('bfae90'), rgb('a9a294'), rgb('c8b8a0'), rgb('9fa0a0')]); b.yika(egri([(1960, 560), (1300, 610), (700, 760), (-60, 830), (-60, 900), (720, 830), (1320, 670), (1960, 610)]), rgb('efe3c4'), .8, 14)
 YRD = ornek([(-160, 870), (700, 795), (1300, 640), (2050, 585)], 200)
-def _er(b, k, i):
-    """Uzaktaki yeniçeri: k=0 bağdaş kurmuş, k=1 ayakta. Yüzü, kuşağı, kolu seçilir."""
-    c = [rgb('8f8272'), rgb('7f8a98'), rgb('9a8a78'), rgb('86796e')][i % 4]; h = lerp(44, 84, k); d = lerp(40, 22, k); g = egri([(-13, -h), (13, -h), (18, -h*.5), (d, -5), (0, 1), (-d, -5), (-18, -h*.5)])
-    b.boya(g, c); b.kontur(g, 2.6); b.hat(firca([(-15, -h*.52), (16, -h*.50)], 5), rgb('5b4a44')); b.hat(firca([(10, -h*.86), (17, -h*.62), (6, -h*.50)], 3), MUREKKEP, .8); (b.hat(firca([(-26, -13), (4, -7), (28, -14)], 2.6), MUREKKEP, .7*(1-k)) if k < .9 else None)
-    if i % 3 == 1 and k > .05: b.hat(firca([(24, 2), (27, -70-95*k)], 4, uc=(1, 1), us=.1), MUREKKEP, .9); b.hat(egri([(22, -66-95*k), (27.5, -98-95*k, 's'), (32, -66-95*k)]), MUREKKEP, .9)      # mızrak: uzaktan taş değil asker
-    b.boya(daire(1, -h-11, 10, 11.5), rgb('d9b48e')); b.kontur(daire(1, -h-11, 10, 11.5), 2.2); (b.hat(firca([(-5, -h-4), (6, -h-3)], 6), rgb('4a3a30'), .8) if i % 3 == 0 else None); q = egri([(12, -h-16, 's'), (10, -h-44), (-6, -h-48), (-20, -h-34), (-22, -h-4, 's'), (-12, -h-8), (-9, -h-17, 's')]); b.boya(q, rgb('e6dcc6')); b.kontur(q, 2.4)
 def ordu(t, S):
     a, e = PO, s0('G16')-.8; u = ln(t, a-1.5, e+1.5); b = Tuval(S); b.save(); kamera(b, 960, 560, lerp(1.10, 1.0, sm(t, a, e))); sakla(b, 'genis', _genis, 1.12); p = YRD[int(199*u)]; r = rg(197); L = []
     for i in range(150):
@@ -287,7 +281,7 @@ def ordu(t, S):
         if -74 < y-yy < 40+46*(y-yy > 0): continue
         L.append((y, x, math.hypot(x-p[0], (y-p[1])*1.8), float(r.random())))
     for y, x, d, q in sorted(L)+[]: 
-        k = sm((float(p[0])+300-x)/260+q*.4); s = lerp(.30, .78, (y-470)/600); b.save(); b.tasi(x, y); b.yika(daire(6*s, 2, 60*s, 9*s), SEPYA, .5, 3); b.restore(); b.save(); b.tasi(x, y); b.olc(s*1.6*(1 if x < p[0] else -1), s*1.6); _er(b, k, int(q*99)); b.restore()
+        k = sm((float(p[0])+300-x)/260+q*.4); s = lerp(.30, .78, (y-470)/600); b.save(); b.tasi(x, y); b.yika(daire(6*s, 2, 60*s, 9*s), SEPYA, .5, 3); b.restore(); b.save(); b.tasi(x, y); b.olc(s*1.6*(1 if x < p[0] else -1), s*1.6); iq = int(q*997); minik(b, 0, 0, 1.12, None, 0., iq % 3 == 1 and k > .05, k=k, tohum=iq, huz=.7*k); b.restore()
     s = float(np.interp(p[1], [585, 870], [.21, .38])); at(b, float(p[0]), float(p[1])+20, s, 1, t*5, YAGIZ, MUREKKEP, 1., boyun=.28, t=t, ortu=rgb('b9ab92')); kisi(b, float(p[0])+390*s, float(p[1])+14-1110*s*.40, s*.40, 1, 'seyisb', dict(bak=(.3, .8)), alt='ayak', yur=1., faz=t*5); b.restore(); return b, dict(isik=300, doy=.09)
 # ---- ahır
 def _ahir(b): b.boya(tum(), rgb('7a6450')); [b.kontur(dik(-100, -40+74*i, W+100, 34+74*i), 3.4, en=90) for i in range(12)]; q = dik(-100, 860, W+100, H+100); b.boya(q, rgb('b39a6c')); r = rg(201); [b.hat(firca([(float(x), float(y)), (float(x)+float(w), float(y)-8)], 3), rgb('8a7450'), .7) for x, y, w in zip(r.uniform(0, 1900, 120), r.uniform(890, 1070, 120), r.uniform(20, 70, 120))]; k = dik(90, 170, 560, 900); b.boya(k, rgb('ecdcb8')); b.kontur(k, 9, en=90); [b.boya(dik(x, 0, x+30, 870), rgb('5a4636')) for x in (700, 1120, 1540)]; [b.kontur(dik(x, 0, x+30, 870), 5, en=90) for x in (700, 1120, 1540)]; b.yika(egri([(90, 900), (560, 900), (1300, 1080), (200, 1080)]), rgb('f6e6c0'), .6, 26)

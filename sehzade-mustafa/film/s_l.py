@@ -97,8 +97,8 @@ def babagece(t, S):
 def _duvarh(b):
     b.boya(tum(), rgb('b07a72')); d = dik(-100, -100, W+100, H+100); b.desen(d, karanfil(rgb('d3a184'), rgb('8f8f74')), 20, 0, 1.9); [b.yika(egri([(x-10, -100), (x+60, -100), (x+80, H+100), (x+4, H+100)]), MUREKKEP, .22, 22) for x in (60, 1840)]; k = dik(-100, 926, W+100, 956); b.boya(k, HARDAL); b.kontur(k, 5, en=80); h = dik(-100, 956, W+100, H+100); b.boya(h, NAR); b.desen(h, saz(rgb('d9a25a'), LACIVERT), 0, 940, 1.5)
 def TAHT_():
-    """Çizilen altın tahtın (s_a.taht_) yandan gölgesi: iki direk, üstlerinde topuz, arada kemerli arkalık; kolçak ve oturak."""
-    return birles([dik(-448, -56, -408, 780), dik(-198, -56, -158, 780), daire(-428, -84, 31), daire(-178, -84, 31), egri([(-428, 780, 's'), (-428, 46, 's'), (-366, 12), (-303, -2), (-240, 12), (-178, 46, 's'), (-178, 780, 's')]), dik(-448, 560, 330, 780), firca([(-190, 470), (60, 452), (330, 470)], 52, uc=(1, 1), us=.1), daire(344, 462, 42, 42), dik(296, 470, 340, 780)])
+    """Çizilen altın tahtın (s_a.taht_) yandan gölgesi: iki direk, üstlerinde topuz, arada kemerli arkalık; altta dolu oturak (kolçak çubuğu bedenden uzanan kol gibi okunuyordu)."""
+    return birles([dik(-448, -56, -408, 780), dik(-198, -56, -158, 780), daire(-428, -84, 31), daire(-178, -84, 31), egri([(-428, 780, 's'), (-428, 46, 's'), (-366, 12), (-303, -2), (-240, 12), (-178, 46, 's'), (-178, 780, 's')]), egri([(-448, 560, 's'), (-60, 566), (300, 560), (336, 590), (342, 780, 's'), (-448, 780, 's')])])
 def _asker_g(n=9):
     r = rg(731); L = []
     for i in range(n):

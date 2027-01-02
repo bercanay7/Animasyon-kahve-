@@ -15,7 +15,7 @@ def cagri(t, S):
     """Ulak Amasya'ya iner; uzaktaki sırtta babasının ordusu yürür."""
     a, e = CG, s0('E02')-.4; b = Tuval(S); u = ln(t, a-.4, e+.3); x = lerp(1440, 2860, 1-(1-u)**1.2); z = 1.06; b.save(); kamera(b, min(3590-960/z, x+190), 690, z); levha(b, 'panorama2', _panorama2, 3700, 2200, -100, -650, .9)
     for i in range(64):
-        xi = 1180+36*i+70*(t-a); yi = float(np.interp(xi, [q[0] for q in _S41], [q[1] for q in _S41])); minik(b, xi, yi+8+1.5*math.sin(t*6+i), .50, kar(MUREKKEP, [LAL, LACIVERT, ZUMRUT][i//9 % 3], .55), t*6+i*1.7, True, .92)
+        xi = 1180+36*i+70*(t-a); yi = float(np.interp(xi, [q[0] for q in _S41], [q[1] for q in _S41])); minik(b, xi+6*math.sin(i*2.3), yi+8+1.5*math.sin(t*6+i), .52, None, t*6+i*1.7, i % 4 != 0, tohum=i*5)
     iz_(b, x-70, 1330, t); y = sirt_y(x)+34; atli(b, x, y, .46, 1, t*12.5, 'ulak', DORU, YAGIZ, t=t, kos=1., yuz=dict(bak=(.9, .1), huz=.2), kuyruk=.6); zarf(b, x+24, y-176+4*math.sin(t*12.5), .5, .40); b.restore(); b.yika(tum(), rgb('f0b060'), .34); return b, dict(isik=900, doy=.92)
 _S41 = sirt_yolu(41, 800, 110, -400, 3900); CG = max(kel('E01', 'Sefere')+.7, kel('E01', 'Gel')+1.75)
 # ---- E02: mektup onun elinde; kenardaki resimde o gün

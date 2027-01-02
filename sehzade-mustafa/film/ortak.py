@@ -51,20 +51,32 @@ def etiket(b, m, x, y, u=1., boy=58, a=-.02, al=1., w=None):
     p = egri([(-w/2, -h*.48, 's'), (-w*.18, -h*.51), (w*.24, -h*.47), (w/2, -h*.50, 's'), (w/2-5, -h*.14), (w/2+4, h*.20), (w/2-2, h*.50, 's'), (w*.20, h*.47), (-w*.22, h*.51), (-w/2+2, h*.48, 's'), (-w/2+6, h*.1), (-w/2-3, -h*.2)]); b.save(); b.tasi(7, 9); b.yika(p, SEPYA, .55, 9); b.restore(); b.boya(p, rgb('f7ebcf'), ton=(-w/2, -h/2, w/2, h/2, rgb('ecdcb6'))); b.kontur(p, 3.2*_L(b), SEPYA, en=60); b.restore(); (yazi(b, m, 0, boy*.29, boy, ln(u, .22, 1.), renk_=MUREKKEP) if m else None); (b.restore() if al < 1 else None); b.restore()
 def adi(b, m, x, y, t, t0, sure=2.8, **k): etiket(b, m, x, y, ln(t, t0, t0+.75), al=1-sm(t, t0+sure, t0+sure+.5), **k) if t0 < t < t0+sure+.5 else None
 # ---- uzaktaki asker, kar, gölge oyunu
-def minik(b, x, y, s=1., c=MUREKKEP, faz=0., miz=True, a=1., bor=None):
-    """Uzaktaki asker: birkaç fırça vuruşu."""
-    k = 7*math.sin(faz); b.save(); b.tasi(x, y); b.olc(s); b.hat(egri([(-15, -72), (13, -72), (25, -8+k*.2), (-27, -8-k*.2)]), c, a); b.hat(firca([(-9, -10), (-10+k, 2)], 9, uc=(1, .6)), c, a); b.hat(firca([(9, -10), (10-k, 2)], 9, uc=(1, .6)), c, a); b.hat(daire(1, -82, 9.5), kar(c, rgb('caa27c'), .55), a); b.hat(egri([(11, -86, 's'), (8, -114), (-8, -118), (-24, -96), (-25, -66, 's'), (-15, -70), (-9, -90)]), bor or kar(c, rgb('cfc6b4'), .55), a)
-    if miz: b.hat(firca([(18, -4), (22, -165)], 4.2, uc=(1, 1), us=.1), c, a); b.hat(egri([(18, -160), (22.5, -192, 's'), (28, -160)]), c, a)
-    b.restore()
+MINIK = [rgb('94433a'), rgb('3f5a7c'), rgb('4c6d54'), rgb('93703c'), rgb('6d4c66'), rgb('7c8a92')]
+def minik(b, x, y, s=1., c=None, faz=0., miz=True, a=1., bor=None, k=1., tohum=0, yon=1, huz=0.):
+    """Uzaktaki yeniçeri: börkü, yüzü, kuşağı, mızrağı tutan kolu seçilir. k: 1 ayakta, 0 bağdaş kurmuş. faz: 0 duruyor."""
+    t_ = int(tohum); c = c or MINIK[(t_*7+3) % 6]; kk = rgb('3a2f28'); ko = kar(c, MUREKKEP, .45); d = 46*(1-k); q = 8*math.sin(faz); ten = [rgb('d9b48e'), rgb('cfa27a'), rgb('dfbf9c')][t_ % 3]; b.save(); b.tasi(x, y); b.olc(s*yon, s); b.don(.02*((t_*5) % 5-2)); (b.kat(a) if a < 1 else None)
+    if k > .5:
+        for i in (-1, 1): f = i*7+i*q; b.hat(firca([(i*7, -32), (i*7+(f-i*7)*.6, -18), (f, -5)], 13, uc=(1, .8), us=.2), kk); b.hat(firca([(f-4, -3), (f+9, -2)], 8, uc=(.9, .7), us=.2), rgb('8a6430'))
+    else: p = egri([(-36, -8), (-22, -24), (20, -24), (37, -8), (22, 2), (-20, 2)]); b.boya(p, ko); b.kontur(p, 2.6, en=30); b.hat(firca([(-24, -4), (2, -13), (28, -3)], 2.4), kk, .7)
+    e = lerp(-22, -12, k)+(0 if k > .5 else 8); g = egri([(-12, -80+d), (10, -80+d), (18, -67+d), (16, -47+d), (21, -24+d*.35, 's'), (-21, -24+d*.35, 's'), (-16, -47+d), (-18, -67+d)]); b.boya(g, c); b.save(); b.kirp(g); b.hat(firca([(-15, -84+d), (-15, -18+d*.3)], 11, uc=(.9, .9)), ko, .7); b.hat(firca([(3, -47+d), (5, -20+d*.3)], 2.4), kk, .7); b.hat(firca([(-20, -49+d), (20, -47+d)], 7.5, uc=(1, 1), us=.1), [rgb('b9893c'), rgb('a8453a'), rgb('d9c69a')][t_ % 3]); b.restore(); b.kontur(g, 2.6, en=34)
+    if miz: b.hat(firca([(20, 3), (24, -166)], 4.2, uc=(1, 1), us=.05), rgb('4a3526')); b.hat(egri([(18.5, -162), (24.5, -196, 's'), (30, -162), (24.5, -152)]), rgb('56606a')); b.hat(firca([(24, -150), (20, -138), (23, -130)], 5, uc=(.8, .2)), rgb('a8453a'))
+    el_ = (21, -64+d) if miz else (11, -45+d); A = [(-8, -71+d), (4 if miz else -6, -54+d), el_]; b.hat(firca(A, 13.5, uc=(.9, .75), us=.15), kk); b.hat(firca(A, 9.6, uc=(.9, .75), us=.15), kar(c, AK, .14)); b.boya(daire(el_[0]+1, el_[1], 4.6), ten); b.tel(daire(el_[0]+1, el_[1], 4.6), kk, 1.5)
+    y0 = -90+d+5*huz; b.boya(daire(3+2*huz, y0, 9.4, 10.8), ten); b.tel(daire(3+2*huz, y0, 9.4, 10.8), kk, 1.9); b.boya(daire(8.2+2*huz, y0-1+2*huz, 1.35), kk)
+    b.hat(egri([(-5, y0-2), (-3, y0+8), (5, y0+14), (12, y0+8), (11, y0+3), (5, y0+5), (0, y0+2)]) if t_ % 3 else firca([(4, y0+4), (11, y0+4)], 3.2), [rgb('3a2a20'), rgb('5a4330'), rgb('8f867a')][(t_//3) % 3])
+    bk = egri([(13, y0-5, 's'), (13, y0-23), (7, y0-37), (-6, y0-39), (-18, y0-27), (-25, y0-7), (-26, y0+15, 's'), (-14, y0+13, 's'), (-10, y0-1), (-4, y0-8)]); b.boya(bk, bor or rgb('ece3cf')); b.hat(firca([(-6, y0-32), (-15, y0-12), (-18, y0+10)], 2.), rgb('a39a86'), .8); b.kontur(bk, 2.5, en=34); b.hat(firca([(13, y0-7), (3, y0-11), (-8, y0-7)], 5.2, uc=(.8, .7), us=.2), rgb('c2933c')); (b.restore() if a < 1 else None); b.restore()
 def kar_yag(b, t, n=90, tohum=1, hiz=80, boy=5., a=.95, ruz=40, c=AK):
     """Kar: boyanmamış benekler."""
     r = rg(tohum, 77); X, Y, V, B = r.uniform(0, W+200, n), r.uniform(0, H+80, n), r.uniform(.6, 1.5, n), r.uniform(.5, 1.5, n)
     L = [daire(float((X[i]-ruz*V[i]*t+30*math.sin(t*.9+i)) % (W+200))-100, float((Y[i]+hiz*V[i]*t) % (H+80))-40, float(boy*B[i])) for i in range(n)]; b.boya(topla(L), c, a)
+def _birl(L):
+    p = L[0]
+    for q in L[1:]: p = skia.Op(p, q, skia.kUnion_PathOp) or p
+    return p
 def sil(b, x, y, s, tur, t=0., c=MUREKKEP, a=.92):
-    """Gölge oyunu kişileri."""
+    """Gölge oyunu kişileri: ikisi de sarıklı; biri dik ve elinde mızrak, öbürü beli bükük, bastonuna dayanmış."""
     b.save(); b.tasi(x, y); b.olc(s)
-    if tur == 'genc': p = egri([(-26, -250), (-32, -292), (4, -318), (40, -290), (36, -252), (46, -236, 's'), (32, -222), (20, -206), (14, -192), (62, -170), (70, -90), (92, 0, 's'), (-84, 0, 's'), (-60, -100), (-58, -168), (-16, -192), (-18, -214)]); b.hat(p, c, a); b.hat(firca([(30, -150), (86, -120), (104, -150)], 26, uc=(.9, .7)), c, a); b.hat(firca([(104, 0), (106, -400)], 8, uc=(1, 1), us=.1), c, a); b.hat(egri([(98, -396), (106, -430, 's'), (114, -396), (128, -340), (112, -300, 's'), (104, -350), (92, -310, 's'), (88, -350)]), c, a)
-    elif tur == 'yasli': p = egri([(-4, -214), (-16, -256), (20, -284), (58, -258), (56, -220), (68, -206, 's'), (58, -190), (62, -150), (40, -136), (30, -168), (26, -130), (60, -80), (80, 0, 's'), (-80, 0, 's'), (-66, -100), (-44, -156), (4, -186)]); b.hat(p, c, a); b.hat(firca([(40, -120), (96, -96), (104, 0)], 10, uc=(1, 1)), c, a)
+    if tur == 'genc': b.hat(_birl([egri([(-26, -262), (-22, -232), (-16, -206), (-60, -176), (-72, -100), (-88, 0, 's'), (96, 0, 's'), (74, -100), (60, -176), (20, -204), (24, -214), (36, -222), (42, -236), (52, -246), (44, -262, 's')]), egri([(-52, -268), (-60, -306), (-34, -338), (4, -346), (44, -336), (62, -304), (50, -262), (0, -252)]), egri([(-14, -334, 's'), (-10, -378), (16, -378), (20, -334, 's')]), firca([(40, -318), (64, -356), (52, -392)], 11, uc=(.7, .1)), firca([(30, -158), (88, -124), (112, -156)], 30, uc=(.9, .7))]), c, a); b.hat(firca([(112, 0), (114, -420)], 8, uc=(1, 1), us=.1), c, a); b.hat(egri([(104, -416), (115, -462, 's'), (125, -416), (115, -402)]), c, a)
+    elif tur == 'yasli': b.hat(_birl([egri([(6, -196), (14, -176), (6, -160), (-40, -140), (-66, -92), (-80, 0, 's'), (78, 0, 's'), (58, -76), (40, -118), (56, -132), (66, -150), (76, -172), (82, -188), (74, -204, 's')]), egri([(-18, -196), (-30, -230), (-8, -262), (30, -272), (68, -262), (86, -234), (76, -200), (28, -188)]), egri([(16, -262, 's'), (22, -300), (46, -300), (48, -262, 's')]), egri([(54, -166), (84, -170), (80, -128), (58, -104), (46, -130)]), firca([(20, -110), (66, -86), (104, -104)], 24, uc=(.9, .7))]), c, a); b.hat(firca([(100, -116), (108, 0)], 9, uc=(1, 1)), c, a)
     b.restore()
 # ---- mürekkep geçişi: yeni resim ıslak kâğıtta bir noktadan yayılır, önünde boya birikir
 @njit(cache=True, fastmath=True, parallel=True)

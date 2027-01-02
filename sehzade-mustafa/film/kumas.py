@@ -26,8 +26,10 @@ def karanfil(c, yp):
     return karo('kar'+str(c)+str(yp), 96, 116, f)
 def bulut(c=None):
     def f(b):
-        for P in ([(-34, 6), (-18, -8), (0, 2), (18, -10), (36, -2)], [(-18, -8), (-24, -20), (-12, -22), (-10, -12)], [(18, -10), (14, -22), (26, -24), (28, -14)], [(0, 2), (-4, 14), (10, 18), (12, 6)]): p = firca(P, 7, uc=(.2, .2)); b.altin(p) if c is None else b.boya(p, c)
-    return karo('bulut'+str(c), 104, 84, f)
+        P0 = ([(0, -4), (10, -21), (25, -18), (25, -4), (14, -4), (15, -12)], [(4, 9), (22, 4), (40, 11), (47, 2)])      # ortası sivri, iki yana açılan bulut; sağı solunun aynısı, hiçbir yöne dönmez
+        for P in [[(q[0]*i, q[1]) for q in p_] for p_ in P0 for i in (-1, 1)]: p = firca(P, 6.4, uc=(.55, .25)); b.altin(p) if c is None else b.boya(p, c)
+        p = daire(0, 17, 4.2); b.altin(p) if c is None else b.boya(p, c)
+    return karo('bulut2'+str(c), 104, 84, f)
 def nokta(c=None, w=34):
     def f(b): p = topla([daire(0, -4, 2.6), daire(-4, 3, 2.6), daire(4, 3, 2.6)]); b.altin(p) if c is None else b.boya(p, c)
     return karo('nok'+str(c)+str(w), w, w, f)

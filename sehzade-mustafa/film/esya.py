@@ -41,6 +41,7 @@ def kese_(b, x, y, s=1., ag=0., ic=0., sal_=0., c=rgb('7a4a3a')):
     if ic > 0: b.save(); b.tasi(6, -110*ic); b.don(.10); q = dik(-44, -10, 44, 130, 3); b.boya(q, rgb('f2e3c2')); b.yika(dik(-44, -10, -14, 130), SEPYA, .25, 6); b.kontur(q, 4*L, SEPYA, en=40); b.restore()
     w = lerp(30, 62, ag); g = egri([(-w, 0), (-w-10, 26), (-96, 84), (-108, 156), (-66, 214), (0, 226), (66, 214), (108, 156), (96, 84), (w+10, 26), (w, 0), (0, 12*ag+4)]); b.boya(g, c); b.desen(g, nokta(rgb('c99a5a'), 30), 0, 0, 1.5, a=.9); b.save(); b.kirp(g); b.yika(egri([(-120, 40), (-60, 60), (-50, 200), (-120, 240)]), MUREKKEP, .45, 16); [kivrim(b, [(u*w*.8, 4), (u*w*1.0, 50), (u*84, 120)], 3.4, a=.7) for u in (-.9, -.45, 0, .45, .9)]; b.restore(); b.kontur(g, 5*L, en=70)
     b.hat(firca([(-w-8, 24), (0, 34), (w+8, 24)], 10, uc=(.8, .8), us=.1), HARDAL); b.kontur(firca([(-w-8, 24), (0, 34), (w+8, 24)], 10, uc=(.8, .8), us=.1), 2.6*L, en=30)
-    for i in (-1, 1): b.hat(firca([(i*20, 32), (i*40, 76), (i*34, 118)], 6, uc=(.9, .7), us=.1), HARDAL); b.altin(daire(i*34, 124, 9)); b.kontur(daire(i*34, 124, 9), 2.8*L, en=16)
+    for u, v in ((62, 86), (80, 66)):                                                          # ip yana sarkar, ucu püskül
+        b.hat(firca([(w-6, 28), (w+22, 34), (w+u*.5, v)], 5, uc=(.9, .7), us=.1), HARDAL); X_, Y_ = w+u*.5, v; b.hat(firca([(X_, Y_-4), (X_+1, Y_+9)], 10, uc=(.9, .9), us=.1), rgb('a8742c')); [b.hat(firca([(X_-4+2.7*j, Y_+6), (X_-7+4.6*j, Y_+30)], 2.8, uc=(.9, .4), us=.2), HARDAL if j % 2 else rgb('a8742c')) for j in range(4)]
     b.restore()
 __all__ = [n for n in globals() if not n.startswith('_')]+['_L']
