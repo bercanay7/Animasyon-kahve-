@@ -17,9 +17,15 @@ def at_bas(b, x, y, s=1., a=0., col=DORU, yele=YAGIZ, goz=1., kulak=0., agiz=0.,
         for q in ([(14, -14), (4, 30), (20, 94)], [(70, 26), (62, 68), (52, 106)], [(8, 8), (38, 4), (66, 22)], [(36, 102), (70, 98), (100, 78)]): b.hat(firca(q, 8*L**.5, uc=(.8, .8), us=.15), dizgin); b.hat(firca(q, 2.*L, uc=(.8, .8), us=.15), MUREKKEP, .6)
         for q in ((56, 78), (38, 102), (68, 23), (9, 10)): b.altin(daire(*q, 7)); b.tel(daire(*q, 7), MUREKKEP, 2*L)
     b.restore()
-def at(b, x, y, s=1., yon=1, faz=0., col=DORU, yele=YAGIZ, yur=1., kos=0., bas=0., boyun=0., goz=1., eyer=True, ortu=LAL, ortud=None, dizgin=NAR, t=0., kuyruk=0., kulak=0., tohum=2, golge=True, seki=None, agiz=0., soluk=0., kalem=1., yal=1., eyc=rgb('6a3a24')):
+def at(b, x, y, s=1., yon=1, faz=0., col=DORU, yele=YAGIZ, yur=1., kos=0., bas=0., boyun=0., goz=1., eyer=True, ortu=LAL, ortud=None, dizgin=NAR, t=0., kuyruk=0., kulak=0., tohum=2, golge=True, seki=None, agiz=0., soluk=0., kalem=1., yal=1., eyc=rgb('6a3a24'), yer=None, yas=0., cok=0., geri=0.):
+    """yer: dört toynağın yerdeki noktası [(x, kalkış)] x4 (sol arka, sağ ön, sol ön ...: F sırası); verilince ayaklar yere kilitli. yas: geri yaslanma (rad), cok: gövdenin çökmesi, geri: boynun geri çekilmesi."""
     b.save(); b.tasi(x, y-4*abs(math.sin(faz))*yur-16*kos*abs(math.sin(faz))); b.olc(s*yon, s); L = _L(b)*kalem; ak = sum(col) > 735; K = rgb('cbbfa8') if ak else kar(col, SEPYA, .55); uz_ = kar(col, K, .55) if not ak else rgb('efe7d8')
     if golge: b.yika(daire(10, 4, 215, 20), SEPYA, .42, 14)
+    if cok or yas: b.tasi(0, cok); b.don(-yas)
+    def ayaky(kx, ky, i, on):
+        """Toynak yerde durur; diz ve topuk ona göre kırılır."""
+        X, kl = yer[i]; ca, sa = math.cos(yas), math.sin(yas); wy = -cok-kl; N = np.array([X*ca-wy*sa, X*sa+wy*ca])+np.array([0, -8.]); L1, L2, L3 = (70, 58, 32) if on else (76, 63, 34); a3 = (.30 if on else .16)-.9*min(1., kl/40); m = N-L3*np.array([math.sin(a3), math.cos(a3)]); v = m-np.array([kx, ky]); D = float(np.hypot(*v)); u = max(1., D/((L1+L2)*.995)); L1, L2 = L1*u, L2*u; be = math.acos(max(-1., min(1., (L1*L1+D*D-L2*L2)/(2*L1*D+1e-6)))); a1 = math.atan2(v[0], v[1])+(be if on else -be); k = (kx+L1*math.sin(a1), ky+L1*math.cos(a1))
+        p, Q = bacak([(kx, ky-16), k, tuple(m), tuple(N)], [56 if on else 78, 31 if on else 36, 18, 15, 16]); q, d = Q[-1], Q[-1]-Q[-3]; d = d/(np.hypot(*d)+1e-6); h = np.array([-d[1], d[0]]); g = lambda u, v: tuple(q+d*u+h*v); return p, yol([g(-2, 9), g(13, 13), g(13, -12), g(-2, -9)], True), Q
     def ayak(kx, ky, f, on):
         A = (.40+.45*kos)*yur; q = math.sin(f)*A; ge = max(0, math.cos(f))*yur; L1, L2, L3 = (74, 62, 34) if on else (78, 66, 36); a1 = q+(.05 if on else -.20); dz = (-.95*ge if on else .75*ge)*(1+.5*kos); k = (kx+L1*math.sin(a1), ky+L1*math.cos(a1)); a2 = a1+(.0 if on else .42)+(dz if on else -.25-(.50+.40*min(1, 2*kos))*ge); m = (k[0]+L2*math.sin(a2), k[1]+L2*math.cos(a2)); a3 = a2+(.18-.5*ge); n = (m[0]+L3*math.sin(a3), min(-8, m[1]+L3*math.cos(a3)))
         p, Q = bacak([(kx, ky-16), k, m, n], [56 if on else 78, 31 if on else 36, 18, 15, 16]); q, d = Q[-1], Q[-1]-Q[-3]; d = d/(np.hypot(*d)+1e-6); h = np.array([-d[1], d[0]]); g = lambda u, v: tuple(q+d*u+h*v); return p, yol([g(-2, 9), g(13, 13), g(13, -12), g(-2, -9)], True), Q
@@ -27,11 +33,11 @@ def at(b, x, y, s=1., yon=1, faz=0., col=DORU, yele=YAGIZ, yur=1., kos=0., bas=0
         p, tn, Q = A; b.boya(p, c)
         if seki is not None: b.boya(serit(Q[15:22], np.full(7, 17.)), seki)
         b.boya(tn, MUREKKEP if not ak else rgb('b9ab92')); (b.kontur(p, 4.2*L, en=40), b.kontur(tn, 3*L)) if kon else None
-    F = (0, math.pi, math.pi*.5, math.pi*1.5) if kos < .5 else (0, .5, 2.6, 3.1); boyaayak(ayak(-106, -170, faz+F[1], 0), uz_); boyaayak(ayak(100, -166, faz+F[3], 1), uz_)
+    F = (0, math.pi, math.pi*.5, math.pi*1.5) if kos < .5 else (0, .5, 2.6, 3.1); AY = (lambda kx, ky, i, on: ayaky(kx, ky, i, on)) if yer is not None else (lambda kx, ky, i, on: ayak(kx, ky, faz+F[i], on)); boyaayak(AY(-106, -170, 1, 0), uz_); boyaayak(AY(100, -166, 3, 1), uz_)
     kf = kuyruk+.10*math.sin(t*2.1+faz); r = rg(31, tohum); T0 = (-152, -232)
     for i in range(7): v = i/6; U = (-198-90*kf-70*kos+34*v, -66-70*kos+14*math.sin(i*2.1)); M = (-196-30*kf-44*kos+26*v, -176-26*kos); b.hat(firca([T0, M, U], 24, uc=(.5, .05), bas=(.5, 1., .8, .05)), yele if i % 2 else kar(yele, K, .4))
-    ex, ey = 212-60*boyun, -396+130*boyun; bn = boyun; G = egri([(-158, -176), (-166, -226), (-126, -258), (-50, -246), (30, -250), (92, -272), (142, -250), (164, -206), (148, -160), (96, -138), (0, -130), (-96, -142)]); B_ = egri([(64, -258), (108, -312+30*bn), (150-20*bn, -372+70*bn), (ex-24, ey-8), (ex+6, ey+4), (ex+22, ey+46), (206-20*bn, -300+60*bn), (184, -240), (156, -178), (96, -170)])
-    on1, on2 = ayak(-112, -168, faz+F[0], 0), ayak(108, -166, faz+F[2], 1); gv = skia.Op(G, B_, skia.kUnion_PathOp) or G
+    ex, ey = 212-60*boyun-58*geri, -396+130*boyun-16*geri; bn = boyun; G = egri([(-158, -176), (-166, -226), (-126, -258), (-50, -246), (30, -250), (92, -272), (142, -250), (164, -206), (148, -160), (96, -138), (0, -130), (-96, -142)]); B_ = egri([(64, -258), (108, -312+30*bn), (150-20*bn, -372+70*bn), (ex-24, ey-8), (ex+6, ey+4), (ex+22, ey+46), (206-20*bn, -300+60*bn), (184, -240), (156, -178), (96, -170)])
+    on1, on2 = AY(-112, -168, 0, 0), AY(108, -166, 2, 1); gv = skia.Op(G, B_, skia.kUnion_PathOp) or G
     for A in (on1, on2): gv = skia.Op(gv, A[0], skia.kUnion_PathOp) or gv
     b.boya(gv, col); b.save(); b.kirp(gv); b.yika(egri([(-180, -170), (-90, -158), (0, -150), (100, -158), (170, -190), (190, -110), (-180, -90)]), K, .6 if not ak else .35, 12); b.yika(egri([(150, -350), (196, -320), (176, -220), (150, -190), (164, -270)]), K, .5 if not ak else .3, 10); b.yika(egri([(-172, -230), (-140, -210), (-150, -150), (-180, -150)]), K, .5 if not ak else .3, 9); b.restore()
     for A in (on1, on2): boyaayak(A, col, False); b.kontur(A[1], 3*L)
@@ -49,4 +55,10 @@ def atli(b, x, y, s=1., yon=1, faz=0., k='mus', col=YAGIZ, yele=MUREKKEP, yur=1.
     p = egri([(-58, -268), (-20, -300), (30, -296), (62, -250), (86, -176), (80, -120), (44, -112), (30, -150), (-16, -196), (-62, -222)]); kumas(b, p, c, D, .45, w=4., kay=(0, -250)); q_ = egri([(48, -120), (80, -120), (86, -98), (112, -84), (106, -74), (58, -74)]); b.boya(q_, HARDAL if sum(c) < 735 else rgb('efe7d8')); b.kontur(q_, 4*L); b.restore()
     b.save(); b.tasi(x+(-10)*s*yon, y-(474+bo)*s); kisi(b, 0, 0, s*.40, yon, k, yuz, sag=dict(b=(190, 430), p='tut', a=.0), sol=dict(b=(210, 420), p='tut', a=.0), giy=giy); b.restore()
     b.save(); b.tasi(x, y-bo*s); b.olc(s*yon, s); dz = q.get('boyun', 0.); b.hat(firca([(72, -312), (130, -296), (200-50*dz, -330+110*dz), (262-60*dz, -318+130*dz)], 6, uc=(.8, .8), us=.1), NAR if sum(c) < 735 else SEPYA); b.restore()
+def adimla(X, adim=150., kalk=26., duz=.62, taban=(-104, -112, 112, 104)):
+    """Gövde X yolunu gidince dört toynağın yerdeki noktası (gövdeye göre x, kalkış): basan ayak yerde kalır, kayma olmaz. X: gövdenin aldığı yol (at ölçüsünde); ileri artar, geri azalır."""
+    R = []
+    for i, (fz, tb) in enumerate(zip((0., .5, .75, .25), taban)):
+        u = X/adim+fz; n = math.floor(u); f = u-n; g = sm(f, duz, 1.); wx = (n-fz+g)*adim+adim*.31; R.append((tb+wx-X, kalk*math.sin(math.pi*ln(f, duz, 1.))))
+    return R
 __all__ = [n for n in globals() if not n.startswith('_')]+['_L']

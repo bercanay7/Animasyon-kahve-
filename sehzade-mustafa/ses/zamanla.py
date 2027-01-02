@@ -4,6 +4,7 @@ import sys, os, json, wave, subprocess, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); from bolumler import BOL, idler, SOZ, OKU, SAY
 S = os.environ['SES']; VO = S+'/vo'; SR = 48000; SEC = {k: 'a' for k in BOL}; SEC.update(json.load(open(D+'/secim.json')) if os.path.exists(D+'/secim.json') else {})
 sys.path.insert(0, D+'/../film'); from saat import ARA; SONU = 10.                                # satır önü nefesler filmin saatindedir (sözsüz yerler)
+KES = json.load(open(D+'/kesik.json')) if os.path.exists(D+'/kesik.json') else {}                  # {kayıt: [[t0, t1], ..]}: kelimenin içine düşmüş nefes ("Hürrem … 'deydi") kesilir
 IC = json.load(open(D+'/nefes.json')) if os.path.exists(D+'/nefes.json') else {}                   # {id: [[söz, saniye] ya da [söz, önce, araya giren satır, sonra], ..]}
 def dalga(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 def esle(q, w):
@@ -27,6 +28,8 @@ def parcalar():
     P = {}
     for k in BOL:
         J = json.load(open(f'{VO}/{k}_{SEC[k]}.json'))['soz']; x = dalga(f'{VO}/{k}_{SEC[k]}.mp3'); i = 0; U = []
+        for c0, c1 in sorted(KES.get(f'{k}_{SEC[k]}', []), reverse=True):
+            m, u0, u1 = int(.008*SR), int(c0*SR), int(c1*SR); r = np.linspace(0, 1, m); x = np.concatenate([x[:u0], x[u0:u0+m]*(1-r)+x[u1:u1+m]*r, x[u1+m:]]); J = [[w, u-(c1-c0)*(u >= c1), v-(c1-c0)*(v >= c1)] for w, u, v in J]
         for q in idler(k): n = len(OKU[q].split()); assert [w[0] for w in J[i:i+n]] == OKU[q].split(), q; U.append((q, J[i:i+n])); i += n
         for j, (q, w) in enumerate(U):
             a = max(0., w[0][1]-.12) if j == 0 else max((U[j-1][1][-1][2]+w[0][1])/2, w[0][1]-.12); b = len(x)/SR if j == len(U)-1 else min((w[-1][2]+U[j+1][1][0][1])/2, w[-1][2]+.30)
