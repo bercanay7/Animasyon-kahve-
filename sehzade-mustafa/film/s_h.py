@@ -162,7 +162,7 @@ def _yaprak(b, i, t, ters=False):
     n = int((h-90-y0)/66)
     for j in range(n): [yaziz(b, x0, x1, y0+66*j, 18, 700+97*i+7*j+k+(50 if ters else 0), 1., MUREKKEP, .85) for k, (x0, x1) in enumerate(((w/2+22, w-70), (70, w/2-22)))]
 def bos(t, S):
-    a, ar, bl, e = s0('H06')-.8, kel('H06', "Mustafa'ya"), kel('H06', 'Bulamadım'), s1('H06'); b = Tuval(S); N = 6; T0, T1 = ar-.1, bl+.25; u = sm(t, bl-.1, bl+2.6); b.save(); kamera(b, lerp(lerp(700, 960, sm(t, ar-1.2, ar+.1)), 704, u), lerp(500, 540, sm(t, ar-1., ar)), lerp(lerp(1.52, 1.04, sm(t, ar-1.2, ar+.1)), 1.24, u)); sakla(b, 'defter', _defter, 1.1); w = YP1-YP0
+    a, ar, bl, e = s0('H06')-.8, kel('H06', "Mustafa'ya"), kel('H06', 'Bulamadım'), s1('H06'); b = Tuval(S); N = 6; T0, T1 = ar-.1, bl+.25; u = sm(t, bl-.1, bl+2.6); b.save(); kamera(b, lerp(lerp(700, 960, sm(t, ar-1.2, ar+.1)), 704, u), lerp(500, 540, sm(t, ar-1., ar)), lerp(lerp(1.52, 1.04, sm(t, ar-1.2, ar+.1))*(1+.085*(1-ln(t, a, ar+.4))), 1.24, u)); sakla(b, 'defter', _defter, 1.1); w = YP1-YP0
     q = 0. if t < T0 else N*(ln(t, T0, T1)**.92); i = min(N, int(q)); f = q-i if i < N else 0.; f = f*f*(3-2*f); th = math.pi*f
     b.save(); b.tasi(964, YPY); _yaprak(b, 1+(i % 5) if i else 5, t, True); b.yika(dik(0, 0, 46, YPB-YPY), SEPYA, .5, 18); b.restore()                                    # sağ: çevrilmiş yaprakların arkası
     b.save(); b.tasi(YP0, YPY); _yaprak(b, min(6, i+1) if f > 0 else i, t); b.yika(dik(w-46, 0, w, YPB-YPY), SEPYA, .5, 18); b.restore()

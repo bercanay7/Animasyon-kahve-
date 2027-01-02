@@ -142,10 +142,18 @@ def _ir(s, a, b, tohum):
     m = int(s*SR); r = np.random.default_rng(tohum); u = np.arange(m)/SR; o = []
     for k in range(2): x = r.normal(0, 1, m); lo, hi = alcak(x, 1800, 1), yuksek(x, 1800, 1); y = lo*np.exp(-u*a)+hi*np.exp(-u*b)*.7; y *= np.minimum(1, u/.018); o.append(y/np.sqrt((y**2).sum()))
     return o
+def _oda_ir(rt, erken, tohum):
+    """Gerçek bir yerin yankısı: önce duvarlardan dönen birkaç tek ses, ardından her bandı kendi hızında sönen kuyruk. rt: 250 altı, 250–1000, 1000–3500, üstü (saniye)."""
+    m = int((max(rt)*1.25+.1)*SR); r = np.random.default_rng(tohum); u = np.arange(m)/SR; o = []
+    for k in range(2):
+        x = r.normal(0, 1, m); B = (alcak(x, 250, 1), bant(x, 250, 1000, 1), bant(x, 1000, 3500, 1), yuksek(x, 3500, 1)); y = sum(b*w*10**(-3*u/q) for b, w, q in zip(B, (.44, .56, .74, .40), rt)); y *= .5-.5*np.cos(np.pi*np.clip((u-.012)/.045, 0, 1)); y /= np.sqrt((y**2).sum()); z = np.zeros(m)
+        for i in range(10): d = .0065*1.235**(i+r.uniform(-.35, .35))*(1+.05*k); j = int(d*SR); w = np.hanning(int(18+i*7)); z[j:j+len(w)] += w/np.sqrt((w*w).sum())*r.choice((-1, 1))*(.0065/d)**.62
+        z = yuksek(alcak(z, 4200, 1), 170, 1); o.append((y*np.sqrt(1-erken)+z/np.sqrt((z*z).sum())*np.sqrt(erken))*.82)
+    return o
 def karistir(sure, sus=(), soz=None):
     """İki veri yolunu yankısıyla toplar. sus: [(a,b)] tam sessizlik. soz: konuşma varken müziği kısan zarf (dizi, 0-1)."""
     o = {}
-    for k, ir in (('mz', _ir(3.4, 1.9, 4.2, 5)), ('ef', _ir(2.6, 2.4, 5.5, 6))): x = IZ[k].copy(); [x.__setitem__((slice(None), c), x[:, c]+fftconvolve(IZ[k+'y'][:, c], ir[c])[:len(x)]*1.1) for c in range(2)]; o[k] = x
+    for k, ir, kt in (('mz', _oda_ir((1.7, 1.75, 1.2, .6), .34, 5), .95), ('ef', _oda_ir((.9, 1.0, .75, .42), .40, 6), .90)): x = IZ[k].copy(); [x.__setitem__((slice(None), c), x[:, c]+fftconvolve(IZ[k+'y'][:, c], ir[c])[:len(x)]*kt) for c in range(2)]; o[k] = x
     n = int(sure*SR); mz, e = o['mz'][:n], o['ef'][:n]
     for a, b in sus:
         w = np.ones(n); i, j = int(a*SR), int(b*SR); f = int(.35*SR); w[i:j] = 0; w[max(0, i-f):i] = np.linspace(1, 0, f)[-min(f, i):]; w[j:j+f] = np.linspace(0, 1, f)[:max(0, n-j)]; mz = mz*w[:, None]

@@ -137,10 +137,10 @@ def kapanis(b, t, tx, ty, ak):
     g = koy_(atg(), x-196, 930-96*1.02*lerp(.35, 1., kal)+30*(1-kal), 1.02, 1.02, a); b.yika(g, rgb('150c1a'), .70*fe, 5.+1.2*ti); _sondur(b, g, .72*fe, 5.)                                       # perdedeki gölge: küçük at doğrulunca koca bir at olur
     b.yika(egri([(x-30, y+50), (x+40, y+54), (x-150, y-14), (x-250, y-18)]), rgb('150c1a'), .5*fe, 9)
     tahtaat(b, x, y, s, a=a, golge=kal < .05 or kal > .95)
-    q = sm(t, m-.95, m-.02); bir = sm(t, m+.10, m+.95); ca, sa = math.cos(a), math.sin(a)
+    q = sm(t, m-.95, m-.02); bir = sm(t, m+.10, m+1.45); ca, sa = math.cos(a), math.sin(a)
     if t >= m-1.0: lx, ly = lerp(1960, 1478, q), lerp(1000, 1046, q)-26*math.sin(math.pi*q); zarf(b, lx, ly, -.05+.14*(1-q), .66)
     ten = KISI['baba']['ten']; kolu = lambda X, Y, p, a_: yatay(b, X, Y, .72, -1, KURYE, nokta(rgb('a97a50'), 24), rgb('d8c49a'), ten, p, a=a_, tohum=4)
-    gi, ck = sm(t, k-1.85, k-1.10), sm(t, k+.14, k+.92)
+    gi, ck = sm(t, k-1.85, k-1.10), sm(t, k+.14, k+1.38)
     if 0 < gi and ck < 1: gx, gy = x+s*(-6*ca+46*sa), y+s*(-6*sa-46*ca); kolu(gx-34*ca*.4-30*abs(sa)+720*(1-gi)+760*ck, gy+12+60*(1-gi)-46*ck, 'tut', lerp(.02, .50, kal)-.3*ck)
     if t >= m-1.0 and bir < 1: kolu(lx-26+700*bir, ly+8-40*bir, 'kalem' if bir < .04 else 'dur', .16-.1*bir)
     if ak > 0: mumlu(b, 1436, 984, 560*ti, rgb('100c22'), .96*ak, .16, .46, rgb('ffdca6'), rgb('a05a48')); isik_(b, 1420, 1006, 300*ti, rgb('ffcf86'), .26*fe)

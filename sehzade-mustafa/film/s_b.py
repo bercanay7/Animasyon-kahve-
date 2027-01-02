@@ -138,10 +138,22 @@ def ulak2(t, S):
     b.restore(); mevsim(b, t, lerp(0, 5., sm(t, a+.2, o+.1))); return b, dict(isik=900, doy=.9)
 # ---- kapı: yüzüne kapanır · karda kapalı · atlara aralanır
 def _sert(t, k, s=.42): u = ln(t, k, k+s); return u*u                                           # kanat hızlanarak çarpar
+def guvercin(b, x, y, s, yon, t, a=0.):
+    """Ak güvercin: gövde, kuyruk, iki kanat; kanat çırpar."""
+    k = math.sin(t*9); b.save(); b.tasi(x, y); b.don(a*yon); b.olc(s*yon, s); ak_ = rgb('f6eedd'); go = rgb('d9cdb8')
+    for i in (1, 0):
+        w = egri([(9, -3, 's'), (2-3*i, -20*k-7), (-16-5*i, -40*k-5*i-2, 's'), (-22-3*i, -26*k), (-16, -9*k+1), (-11, 3, 's')]); g = egri([(-46, 9, 's'), (-44, -3, 's'), (-22, 0), (-4, -8), (14, -8), (22, -6), (30, -1, 's'), (22, 3), (8, 9), (-14, 8)])
+        b.boya(w, go if i else ak_); b.kontur(w, 2.0, en=30)
+        if i: b.boya(g, ak_); b.kontur(g, 2.0, en=36); b.boya(daire(19, -4, 1.3), MUREKKEP)
+    b.restore()
 def kapi1(t, S):
     a, o = s0('B08')-.9, kel('B08', 'Olmaz'); h, d_ = s0('B15'), kel('B15', 'Oysa'); b = Tuval(S); ac = .70*(1-_sert(t, o-.05)); ac += .022*math.exp(-(t-o-.37)*9)*abs(math.sin((t-o-.37)*22)) if t > o+.37 else 0.; v = sm(t, h-.45, h+.55); w = sm(t, d_-.35, d_+.95); ti = math.exp(-max(0, t-o-.37)*7)*math.sin((t-o)*60)*(t > o+.37)
-    b.save(); kamera(b, lerp(lerp(960, 1752, v), 960, w), lerp(lerp(560, 62, v), 250, w)+5*ti, lerp(lerp(lerp(1.0, 1.07, sm(t, a, o+1.)), 2.55, v), .64, w)); y = sm(t, a-.3, a+.9); u = sm(t, a+.5, a+1.2)*(1-sm(t, o+.5, o+1.4))
-    kapi(b, t, ac, ic=lambda q: sirt(q, 960, 543-10*ln(t, a, o), .040*(1-.12*ln(t, a, o)), c=LAL, yur=.8, faz=t*6), pen=sm(t, h-.3, h+.2)*(1-sm(t, d_-.3, d_+.3)), hur=sm(t, h-.1, h+.5)*(1-sm(t, d_-.3, d_+.3)), kit=sm(t, d_+.1, d_+.7), kisi_=lambda q: ulak_s(q, t, 960, lerp(690, 600, y), lerp(.47, .40, y), u, 0., sm(t, o+.6, o+1.4))); b.restore(); return b, dict(isik=960, doy=.95)
+    b.save(); kamera(b, lerp(lerp(960, 1752, v), 960, w), lerp(lerp(560, 62, v), 250+38*ln(t, d_+.4, d_+8.), w)+5*ti, lerp(lerp(lerp(1.0, 1.07, sm(t, a, o+1.)), 2.55, v), .64, w)*(1+.075*ln(t, d_+.4, d_+8.))); y = sm(t, a-.3, a+.9); u = sm(t, a+.5, a+1.2)*(1-sm(t, o+.5, o+1.4))
+    kapi(b, t, ac, ic=lambda q: sirt(q, 960, 543-10*ln(t, a, o), .040*(1-.12*ln(t, a, o)), c=LAL, yur=.8, faz=t*6), pen=sm(t, h-.3, h+.2)*(1-sm(t, d_-.3, d_+.3)), hur=sm(t, h-.1, h+.5)*(1-sm(t, d_-.3, d_+.3)), kit=sm(t, d_+.1, d_+.7), kisi_=lambda q: ulak_s(q, t, 960, lerp(690, 600, y), lerp(.47, .40, y), u, 0., sm(t, o+.6, o+1.4)*(1-sm(t, d_+1.9, d_+2.7)) - 1.1*sm(t, d_+2.1, d_+3.1)))
+    for i, (x0, y0, x1, y1, s_, g_) in enumerate(((430, -30, 60, -520, 3.0, 0.), (560, 70, 330, -560, 2.7, .30), (250, 60, -190, -455, 2.9, .62), (480, -50, 470, -500, 2.5, 1.05), (330, -60, -330, -560, 2.6, 1.6))):          # ağaçtan kalkan güvercinler surun üstünden içeri geçer; o aşağıda kalır
+        q_ = ln(t, d_+1.5+g_, d_+5.4+g_)
+        if 0 < q_ < 1: w_ = q_**.9; yn_ = 1 if x1 > x0 else -1; guvercin(b, lerp(x0, x1, w_)-yn_*60*math.sin(math.pi*w_), lerp(y0, y1, w_)-70*math.sin(math.pi*min(1, q_*1.15))*(1-q_), s_*lerp(1., .30, w_)*min(1, q_*10), yn_, t*1.15+i*.9, -.55*(1-q_))
+    b.restore(); return b, dict(isik=960, doy=.95)
 def kapi2(t, S):
     a, e = kel('B09', 'yine')-.2, s0('B10')-.9; b = Tuval(S); z = sm(t, a-.5, e+.6); b.save(); kamera(b, lerp(930, 860, z), lerp(560, 480, z), lerp(1.06, .82, z)); kapi(b, t, 0., kis=1, golge=.34, ton=rgb('4a62c4'), kisi_=lambda q: ulak_s(q, t, 960, 600, .40, 0., 1., .5+.5*z)); b.restore(); return b, dict(isik=960, doy=.72)
 def kapi3(t, S):
