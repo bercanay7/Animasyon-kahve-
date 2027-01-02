@@ -182,7 +182,7 @@ def _taht(b):
     b.save(); b.tasi(1330, 0); taht_(b); b.restore(); b.yika(daire(1330, 900, 420, 40), MUREKKEP, .6, 20)
 def taht(t, S):
     """Herkesin baktığı yer: boş taht. Çocuk kenarda, küçücük."""
-    b = Tuval(S); a, e = s0('A11')-1.2, kel('A11', 'Ama'); u = sm(t, a, e+.6); b.save(); kamera(b, lerp(1120, 1060, u), lerp(500, 540, u), lerp(1.16, 1.0, u)); sakla(b, 'taht', _taht, 1.1)
+    b = Tuval(S); a, e = s0('A11')-1.2, kel('A11', 'Ama'); u = sm(t, a, e+.6); b.save(); kamera(b, lerp(1100, 1032, u), lerp(500, 540, u), lerp(1.16, 1.0, u)); sakla(b, 'taht', _taht, 1.1)
     tahtaat(b, 560, 838, .78, yon=1); kisi(b, 380, 452+nef(t), .70, 1, 'musc', dict(bak=(.3, .45), gul=-.12, huz=.25, goz=goz_kirp(t, 9)), sag=dict(b=(60, 500), a=.3), alt='ayak', egil=.2, golge=(40, 20, .5, 26)); b.restore(); return b, dict(isik=lerp(1700, 1330, u))
 def gozhiza(t, S):
     """Çocuğun göz hizası: büyüklerin yüzü kadraja girmez, yalnız elleri. Kaşıklı el havada, kime gideceği belli değil. Sonra büyükler silinir; çocuk sofranın önünde kalır, filmin adı."""

@@ -107,7 +107,7 @@ def babamdan(t, S):
     el_yazan(b, uc[0], uc[1]+3*math.sin(t*17), 1.55, *mk(), KISI['mus']['ten']); b.restore(); return b, dict(isik=lerp(500, 1000, ln(t, a, e)), doy=.62)
 # ---- D07: damla, kuş
 def damla(t, S):
-    a = s0('D07'); k = kel('D07', 'haber'); b = Tuval(S); z = 1.0+.10*sm(t, a-1, k+1.5); b.save(); kamera(b, 860, 560, z); sakla(b, 'masad', _masad); kagit(b, 820, 600, 1240, 1240, -.012, altin_=False, c=rgb('e9dfc8')); uc = (1330, 300)
+    a = s0('D07'); k = kel('D07', 'haber'); b = Tuval(S); z = 1.03+.08*sm(t, a-1, k+1.5); b.save(); kamera(b, 860, 560, z); sakla(b, 'masad', _masad); kagit(b, 820, 600, 1240, 1240, -.012, altin_=False, c=rgb('e9dfc8')); uc = (1330, 300)
     for i in range(3): v = ln(t, a-1.2+.9*i, a-.3+.9*i); uc = yaziz(b, 300, 1340, 300+92*i, 26, 130+i, v) if v > 0 else uc
     q = sm(t, k-.1, k+1.9); cx, cy = 430, 600; r = 300*q**1.6
     if t > k-.1: h = ln(t, k-.1, k+.12); b.boya(daire(cx, lerp(490, cy, h), 12, 17), MUREKKEP) if h < 1 else None
@@ -166,7 +166,7 @@ def bes(t, S):
 def _kara(b): b.boya(tum(), rgb('3a3640')); d = dik(-100, -100, W+100, H+100); b.desen(d, saz(rgb('6a5f58'), rgb('4f4a58')), 0, 0, 2.2); b.yika(d, MUREKKEP, .45)
 def sahte(t, S):
     """Yazan elin önüne geçeriz. Geri çekilince yanındaki gerçek mektup görünür: imza ona bakılarak atılıyor."""
-    a, k1, d0, k2, k5, e = s0('D12'), kel('D12', 'Mustafa'), kel('D12', 'Düşmanla'), kel('D12', 'Sahte'), s1('D12')-.35, s1('D12'); b = Tuval(S); f = 1+.03*math.sin(t*9)+.02*math.sin(t*23); ac = sm(t, k1+.5, k1+2.5); pu = sm(t, k2-.5, k2+1.5); b.save(); kamera(b, lerp(lerp(1300, 960, ac), 845, pu), lerp(lerp(420, 540, ac), 690, pu), lerp(lerp(1.62, 1.0, ac), 1.14, pu)); sakla(b, 'kara', _kara, 1.2)
+    a, k1, d0, k2, k5, e = s0('D12'), kel('D12', 'Mustafa'), kel('D12', 'Düşmanla'), kel('D12', 'Sahte'), s1('D12')-.35, s1('D12'); b = Tuval(S); f = 1+.03*math.sin(t*9)+.02*math.sin(t*23); ac = sm(t, k1+.5, k1+2.5); pu = sm(t, k2-.5, k2+1.5); b.save(); kamera(b, lerp(lerp(1300, 960, ac), 845, pu), lerp(lerp(420, 540, ac), 680, pu), lerp(lerp(1.62, 1.0, ac), 1.14, pu)); sakla(b, 'kara', _kara, 1.2)
     kagit(b, 470, 520, 760, 900, -.035, rgb('efe2c4'), altin_=False); b.save(); b.tasi(470, 520); b.don(-.035); b.tasi(-470, -520); [yaziz(b, 170, 770-(90 if i == 0 else 0), 190+78*i, 23, 80+i, 1., rgb('5a4a3c'), .75) for i in range(5)]; yazi(b, 'Mustafa', 400, 740, 124, 1., renk_=rgb('5a3a2c')); b.hat(firca([(210, 786), (400, 800), (600, 776)], 7, uc=(.1, .1)), rgb('5a3a2c'), .8); b.restore()
     X = 1340; kagit(b, X, 560, 760, 900, .03, rgb('e6dcc8'), altin_=False); b.save(); b.tasi(X, 560); b.don(.03); b.tasi(-X, -560); x0 = X-300; uc = (x0+510, 230); w = ln(t, a-2.6, d0-.5)*5
     for i in range(5):

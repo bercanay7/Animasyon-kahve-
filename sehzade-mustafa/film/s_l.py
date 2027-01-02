@@ -220,7 +220,7 @@ def yuz11(t, S):
     b.restore(); return b, dict(isik=700, doy=.95)
 # ---- F09: aynı söz iki ağızda. Yüz yüze durur gibiler; arada karanlık var
 def ikiyuz(t, S):
-    a, c, d0, bk, sz, e = s0('F09')-.9, kel('F09', 'Babam'), kel('F09', 'dedi'), kel('F09', 'Bir kış'), kel('F09', 'Benim'), s1('F09'); b = Tuval(S); f, f2 = fl(t), fl(t+1.7); ac = sm(t, bk-.35, bk+1.0); w = sm(t, a+.7, c); ko = abs(math.sin(t*7.7))*(.5+.5*math.sin(t*11.3)); m1 = ko*(c-.05 < t < d0-.05); m2 = ko*(sz-.05 < t < e-.1); b.save(); kamera(b, lerp(1400, 960, ac), lerp(500, 540, ac), lerp(1.55+.08*ln(t, a, bk), 1.0, ac)); s_ = 1.36
+    a, c, d0, bk, sz, e = s0('F09')-.9, kel('F09', 'Babam'), kel('F09', 'dedi'), kel('F09', 'Bir kış'), kel('F09', 'Benim'), s1('F09'); b = Tuval(S); f, f2 = fl(t), fl(t+1.7); ac = sm(t, bk-.35, bk+1.0); w = sm(t, a+.7, c); ko = abs(math.sin(t*7.7))*(.5+.5*math.sin(t*11.3)); m1 = ko*(c-.05 < t < d0-.05); m2 = ko*(sz-.05 < t < e-.1); b.save(); kamera(b, lerp(1374, 960, ac), lerp(500, 540, ac), lerp(1.55+.08*ln(t, a, bk), 1.0, ac)); s_ = 1.36
     def yari(x0, x1, ad, ciz, X, Y, kim, xk, yn, yz, al):
         b.save(); b.kirp(dik(x0, -200, x1, H+200)); sakla(b, ad, ciz, 1.2); mumlu(b, X, Y, 1350*al); isikver(b, X, Y, 1300*al); mum(b, X, Y+215, 1.9, .9, t+(yn > 0)); kim(); isik_(b, X, Y, 380*al, rgb('ffc983'), .34); isikkes(); b.restore()
     def ogul(): kisi(b, 1480, 440+nef(t)*1.5, s_, -1, 'mus', dict(bak=(lerp(.4, .85, w), lerp(.8, -.05, w)), goz=goz_kirp(t, 4), agiz=.30*m1, gul=.22*w, huz=.25), egil=lerp(.5, -.1, w)+.2*m1*math.sin(t*2.7), golge=(56, 30, .5, 30))

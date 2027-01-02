@@ -40,7 +40,7 @@ def babaokur(t, S):
     sirtbaba(b, 430, 560+nef(t*.8)*2.2+26*ind, 1.95, t, .5+.5*sm(t, o-.3, o+.6)+1.1*ind, ind); b.yika(egri([(-200, -200), (300, -200), (240, 500), (330, 1300), (-200, 1300)]), rgb('1c1224'), .55, 90); b.restore(); z_ = lerp(1., 1.24, pu); return b, dict(isik=1560, doy=.10, yerel=(960+(nx-lerp(960, 1020, pu))*z_, 540+(ny+10-lerp(540, 520, pu)-70*ind)*z_, 520*z_, 300*z_, .95, 1))
 # ---- sessizlik: 1526'nın sofrası, aynı kadraj. İki yer boş. Kâğıt üçüncü kaşığın yanında
 def teksofra(t, S):
-    a = s1('H06')+2.2; e = s0('J03')-1.3; k = a+1.5; b = Tuval(S); u = sm(t, k, e+.3); z = lerp(3.0, 1.0, u); b.save(); kamera(b, lerp(1235, 960, u), lerp(950, 540, u), z); zemin(b, t, .03, .16)
+    a = s1('H06')+2.2; e = s0('J03')-1.3; k = a+1.5; b = Tuval(S); u = sm(t, k, e+.3); z = lerp(3.0, 1.0, u); b.save(); kamera(b, lerp(1235, 960, u), lerp(950, 540, u), z); zemin(b, t, .03, .16); b.boya(dik(-200, 1076, W+200, H+300), rgb('5a2420'))
     ic = sm(t, a+.3, a+1.3); sini(b, 960, 975, 800, 130); kase(b, 930, 915, 1.05); [(b.yika(firca([(x-90, y+6), (x, y+18), (x+80, y+20)], 22, uc=(.4, .2)), SEPYA, .5, 8), kasik(b, x, y, r, 1.05)) for x, y, r in ((520, 952, math.pi+.05), (1470, 958, .12))]
     b.yika(firca([(1060, 1002), (1180, 1030), (1290, 1030)], 34, uc=(.4, .2)), SEPYA, .5, 9); kasik(b, 1250, 1000, math.pi+.10, 1.1); hx = lerp(1180, 1340, ic)
     b.save(); b.tasi(hx, 946-26*(1-ic)); [q.skew(-.34, 0) for q in b.k]; b.olc(1., .50); katli(b, 0, 0, .05, .50, .92); b.restore()                       # kâğıt sininin üstüne yatar
