@@ -13,6 +13,10 @@ def mid(n):
     while q < len(n) and n[q] in '#b': v += 1 if n[q] == '#' else -1; q += 1
     return 12*(int(n[q:])+1)+v
 def hz(n): return 440*2**((mid(n)-69)/12)
+YK = {'mz': 1., 'ef': 1.}
+def mekan(mz=1., e=None):
+    """Sesin durduğu yer: 1'den küçük yakın ve kuru (sofra, kulak dibi), büyük geniş ve boş (ova, boş oda)."""
+    YK['mz'] = mz; YK['ef'] = mz if e is None else e
 def koy(x, t, g=1., p=0., y=.25, yol='mz'):
     """x tek kanal; p -1..1; y yankı payı."""
     i = int(round(t*SR)); x = np.asarray(x, np.float32)
@@ -20,6 +24,7 @@ def koy(x, t, g=1., p=0., y=.25, yol='mz'):
     n = min(len(x), len(IZ[yol])-i)
     if n <= 0: return
     a = (p+1)*np.pi/4; L, R = np.cos(a)*g*1.2, np.sin(a)*g*1.2; IZ[yol][i:i+n, 0] += x[:n]*L; IZ[yol][i:i+n, 1] += x[:n]*R
+    y *= YK[yol]
     if y: IZ[yol+'y'][i:i+n, 0] += x[:n]*L*y; IZ[yol+'y'][i:i+n, 1] += x[:n]*R*y
 GN = 1.
 def ef(x, t, g=1., p=0., y=.15): koy(x, t, g*GN, p, y, 'ef')

@@ -1,9 +1,18 @@
 """Söz + müzik + efekt. python miks.py SES_KLASORU/vo.wav film_ses.wav cikti.wav   -> −14 LUFS, tepe −1,2 dBTP
-Söz satır satır aynı düzeye gelir; yatak sözün altında en az PAY dB kalır (gerekirse yalnız o satırda iner). Sessizlik kaldırılmaz (loudnorm yok)."""
+Söz satır satır aynı düzeye gelir; yatak sözün altında en az PAY dB kalır (gerekirse yalnız o söz öbeğinde iner), sözün sustuğu yerde yavaşça yükselir. Boşlukta sözden BOSLUK dB aşağıda durur;
+yalnız DORUK'larda (filmin adı, el, ağaç, kucaklaşma, gidiş, kart) söz düzeyini geçer: her yer yüksekse hiçbir yer doruk değildir. Sessizlik kaldırılmaz (loudnorm yok)."""
 import sys, os, wave, re, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D+'/../film'); from saat import Z, SONU
-SR = 48000; HEDEF, TEPE, PAY, BOSLUK = -14., -1.2, 13., 2.
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D+'/../film'); from saat import Z, SONU, KEL, SOZ, s0, s1, kel
+SR = 48000; HEDEF, TEPE, PAY, BOSLUK = -14., -1.2, 12.5, -4.
+DORUK = [(s1('A11')+.2, s0('B01')-.6, 1.5), (s1('C03')+.1, s0('C04')-.2, 1.), (kel('G04', 'Çiçek')-.3, s0('G05')-.3, 2.), (s1('I03')+.3, s0('H06')-.5, -1.), (s1('J05')-.9, s0('J06')-.2, 2.), (s1('J06')-.1, s1('J06')+4.2, 1.5), (s1('K02')+.1, SONU, 1.)]; YAKIN = {('G04', 'Çiçek'): 9., ('J06', 'Mustafa'): 10., ('J05', 'onu'): 10., ('C03', 'Mustafa'): 10.}
+def obek(i):
+    """Satırın söz öbekleri: kelimeler arası .55 sn'den uzun susuşlarda bölünür."""
+    W = KEL.get(i) or [(0, *Z[i])]; P = [[W[0][0], W[0][1], W[0][2]]]
+    for p, a, b in W[1:]:
+        if a-P[-1][2] > .55: P.append([p, a, b])
+        else: P[-1][2] = max(P[-1][2], b)
+    return P
 def k_agirlik(x):                                                                          # BS.1770
     for b, a in (([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585]), ([1., -2., 1.], [1, -1.99004745483398, .99007225036621])): x = lfilter(b, a, x, axis=0)
     return x
@@ -22,22 +31,24 @@ def main(vo, fon, cik):
     K = np.convolve(K, np.ones(3)/3, 'same'); tt = (np.arange(n)+.5)/SR; v *= (10**(np.interp(tt, T, K-18.5-o)/20)).astype(np.float32)          # söz: −18,5 (tek kanal)
     e = guc(v); r_ = np.arange(-2, 3); e = L(np.convolve(e, np.ones(4)/4, 'same')); m = -18.5; ka = np.where((e > m-19) & (e < m-4), np.minimum((m-4-e)*.55, 5.), 0)             # cümle sonunda alçalan sözcük telefonda duyulsun: en çok 5 dB kalkar
     ka = np.convolve(ka, np.hanning(9)[1:-1]/np.hanning(9)[1:-1].sum(), 'same'); v *= (10**(np.interp(tt, T, ka)/20)).astype(np.float32)
-    pv = guc(np.stack([v, v], 1)*.7071); px = guc(X); G = np.zeros(len(px)); rap = []
-    for i, (a, b) in Z.items():
-        m = (T > a) & (T < b); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); d = min(0, s-PAY-y); G[(T > a-.15) & (T < b+.1)] = d; rap.append((s-y, i, d))
-    S_ = list(Z.items())
-    for (_, (a, b)), (_, (c, e_)) in zip(S_, S_[1:]):
-        if 0 < c-b < 2.4: m = (T >= b) & (T <= c); G[m] = np.interp(T[m], [b, c], [G[T < b][-1], G[T > c][0]])              # kısa arada yatak yerinde kalır
-    ust = np.median([L(pv[(T > a) & (T < b)].mean()) for a, b in Z.values()])+BOSLUK; kp = np.convolve(px, np.ones(8)/8, 'same'); G = np.minimum(G, np.minimum(0, ust-L(kp)-0))                              # boşlukta sözden en çok BOSLUK dB yüksek
+    pv = guc(np.stack([v, v], 1)*.7071); px = guc(X); G = np.full(len(px), 0.); rap = []; KP = np.convolve(px, np.ones(8)/8, 'same'); ust = np.median([L(pv[(T > a) & (T < b)].mean()) for a, b in Z.values()]); bo = np.full(len(px), BOSLUK)
+    for a, b, d in DORUK: bo[(T > a) & (T < b)] = d
+    bo = np.convolve(np.pad(bo, 10, 'edge'), np.hanning(23)[1:-1]/np.hanning(23)[1:-1].sum(), 'valid'); G = np.minimum(0, ust+bo-L(KP)); O_ = [(i, *q) for i in Z for q in obek(i)]
+    for i, p, a, b in O_:
+        m = (T > a-.05) & (T < b+.05); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); pay = next((v_ for (j, w), v_ in YAKIN.items() if j == i and SOZ[i].index(w) == p), PAY); d = min(0, s-pay-y); m = (T > a-.18) & (T < b+.22); G[m] = np.minimum(G[m], d); rap.append((s-y, f'{i}@{a:.0f}', d))
+    for (*_, b), (_, _, c, _) in zip(O_, O_[1:]):
+        if 0 < c-b < .95: m = (T >= b) & (T <= c); G[m] = np.minimum(G[m], np.interp(T[m], [b, c], [G[T < b][-1], G[T > c][0]]))              # kısa susuşta yatak yerinde kalır
+    for j in range(1, len(G)): G[j] = min(G[j], G[j-1]+.55)                                # söz bitince 11 dB/sn ile yükselir
+    for j in range(len(G)-2, -1, -1): G[j] = min(G[j], G[j+1]+1.5)                          # söz gelmeden çekilir
     ker = np.hanning(9)[1:-1]; G = np.convolve(np.pad(G, 3, 'edge'), ker/ker.sum(), 'valid'); X = X*(10**(np.interp(tt, T, G)/20)).astype(np.float32)[:, None]
     sb = butter(4, [300, 4000], 'bandpass', fs=SR, output='sos'); bg = lambda x: (sosfilt(sb, x, axis=0)**2).reshape(len(x), -1).mean(1)[:int(h*SR)*len(px)].reshape(-1, int(h*SR)).mean(1); vb, xb = (np.convolve(q, np.ones(5)/5, 'same') for q in (bg(v*np.float32(.7071)), bg(X)))   # sözcük sözcük: konuşma bandında üstünlük 10 dB'nin altına inerse yatak o hecede en çok 6 dB çekilir
     ik = np.where(vb > np.percentile(vb[vb > 1e-7], 75)*.05, np.clip(10-10*np.log10(np.maximum(vb, 1e-12)/np.maximum(xb, 1e-10)), 0, 6), 0); ik = np.max([np.roll(ik, j) for j in range(-2, 4)], 0); ke = np.hanning(21)[1:-1]; ik = np.convolve(ik, ke/ke.sum(), 'same'); X = X*(10**(-np.interp(tt, T, ik)/20)).astype(np.float32)[:, None]
     mix = X+v[:, None]*np.float32(.7071)
-    k = HEDEF-L(guc(mix).mean())+1
-    for _ in range(4):
+    gm = guc(mix, .4); gm = gm[L(gm) > -70]; gm = gm[L(gm) > L(gm.mean())-10]; k = HEDEF-L(gm.mean())+.25
+    for _ in range(3):
         y = np.concatenate([mix*np.float32(10**(k/20)), np.zeros((144, 2), np.float32)]); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'aresample=192000,alimiter=limit={10**((TEPE-.25)/20):.4f}:attack=3:release=70:level=false,aresample={SR},atrim=start_sample=144', '-c:a', 'pcm_s16le', cik], input=y.astype('<f4').tobytes(), check=True); I, P, RA = ebur(cik)
         if abs(I-HEDEF) < .1: break
         k += HEDEF-I
     print(f'{I:.1f} LUFS  tepe {P:.1f} dBTP  LRA {RA:.1f}  son kazanç {k:+.1f}'); rap.sort(); print('yatağın en yaklaştığı satırlar (söz−yatak, inen dB):', ' '.join(f'{i} {a:.0f}({d:.0f})' for a, i, d in rap[:16]))
-    print('söz düzeyinden sapan satırlar:', {i: round(x-o, 1) for i, x in R.items() if abs(x-o) > 3}); b = (T[None] > np.array([[a, b] for a, b in Z.values()])[:, :1]) & (T[None] < np.array([[a, b] for a, b in Z.values()])[:, 1:]); b = ~b.any(0); kp = L(np.convolve(guc(X), np.ones(8)/8, 'same')); i = np.argsort(-kp*b)[:0]; q = [(round(float(kp[j]-ust+BOSLUK), 1), round(float(T[j]), 1)) for j in range(4, len(T)-4) if b[j] and kp[j] == kp[j-4:j+5].max() and kp[j] > ust-BOSLUK-1]; print('boşlukta en yüksek anlar (sözün üstünde dB, sn):', sorted(q, reverse=True)[:14])
+    print('söz düzeyinden sapan satırlar:', {i: round(x-o, 1) for i, x in R.items() if abs(x-o) > 3}); print('ortalama iniş', round(float(np.mean([d for *_, d in rap])), 1), ' boşlukta yatak (sözün üstünde dB, ortanca)', round(float(np.median([L(guc(X[int(b*SR):int(c*SR)]).mean())-ust for (*_, b), (_, _, c, _) in zip(O_, O_[1:]) if c-b > 1.])), 1))
 if __name__ == '__main__': main(*sys.argv[1:4])
