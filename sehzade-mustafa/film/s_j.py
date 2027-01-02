@@ -95,13 +95,13 @@ def buyur(b, t, g, x, Y, k, yr, kol=None):
 YUR0 = s0('J06')-1.3
 def sonyuru(t, S):
     a, e = YUR0, s1('J06'); w1 = e+1.3; g = sm(t, kel('J06', 'o sabah')-.3, kel('J06', 'gitti')+.5); kz = sm(t, kel('J06', 'beyaz')-.2, e+.9); kl = e+2.4; gr = kl+3.4; du = gr+1.5; sen = kel('K01', 'sen')-.1; yum = sm(t, s0('K02')-3.3, s0('K02')-1.8); b = Tuval(S); b.boya(tum(), MUREKKEP); w = ln(t, a-.3, w1); w_ = w*(1.15-.15*w); k = lerp(1.34, 1., w_); Y = lerp(1136, 1036, w_); yr = 1-sm(t, w1-.3, w1+.1)+.5*sm(t, kl-.9, kl-.6)*(1-sm(t, kl+.1, kl+.5))+sm(t, gr-.1, gr+.2)*(1-sm(t, gr+1.5, gr+1.9)); ic = sm(t, gr, gr+1.4); cag = sm(t, sen, sen+1.5)*(1-yum)
-    ak = sm(t, s1('K01')+1.4, KART_AT-.9); z = lerp(1.0, 1.05, sm(t, a, kl))+.07*sm(t, du, s0('K02')); z_ = math.exp(lerp(0, math.log(1.90), ak))+.05*ln(t, KART_AT, SONU); wz = (1-1/z_)/(1-1/1.90); b.save(); kamera(b, lerp(960, 1282, wz), lerp(lerp(560, 600, sm(t, du, s1('K01')+2)), 936, wz), z*z_); ac = .62*sm(t, kl, kl+1.2)*(1-sm(t, du, du+.7))+.055*cag; q = t-du-.5; sl = .30*math.exp(-max(0., t-a)*.5)+.07+(.9*math.exp(-max(0, q)*.42) if q > 0 else .25*sm(t, kl, kl+.6))
+    ak = sm(t, s1('K01')+1.4, KART_AT-.9); z = lerp(1.0, 1.05, sm(t, a, kl))+.07*sm(t, du, s0('K02')); z_ = math.exp(lerp(0, math.log(1.90), ak))+.05*ln(t, KART_AT, SONU); wz = (1-1/z_)/(1-1/1.90); b.save(); kamera(b, lerp(960, 1282, wz), lerp(lerp(560, 600, sm(t, du, s1('K01')+2)), 936, wz), z*z_); ac = .62*sm(t, kl, kl+1.2)*(1-sm(t, du, du+.7))+.055*cag; q = t-du-.5; sl = .30*math.exp(-max(0., t-a)*.5)+.12+(1.3*math.exp(-max(0, q)*.34) if q > 0 else .30*sm(t, kl, kl+.6))
     if ac > .004:
         b.boya(dik(200, -60, 1720, 940), rgb('7a3a2c')); isik_(b, 1130, 430, 760, rgb('ffcf86'), .74); b.boya(dik(200, 860, 1720, 940), rgb('5a2422'))
         if t < du+.8: b.yika(birles([koy_(TAHT_(), 1120, 486, -.58, .58), koy_(yol_b(t, 0., 0., 'yasli', False), 1120, 486, -.565, .565)]), rgb('2a1018'), .92, 3.)
     hd = kel('J06', 'sabah')+.1; br = sm(t, hd-.02, hd+.55); kol = (lerp(176, 202, br), lerp(448, 622, br), 'tut' if br < .2 else 'dur', lerp(-.5, math.pi/2, br)) if br < 1 else None; x = lerp(960, 800, sm(t, kl-.9, kl+.5)); fig = lambda: buyur(b, t, g, x+120*ic, lerp(Y, 926, ic), k*lerp(1., .90, ic), yr, kol)
     onde = t <= gr+.35
-    if not onde and t < du+.9: fig(); b.yika(dik(660, -60, 1260, 940), MUREKKEP, .45*ic)
+    if not onde and t < du+.9: fig(); b.yika(dik(200, -60, 1720, 940), MUREKKEP, .45*ic)
     if kz < 1: prd(b, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), ac, t, sl)
     if kz > 0: prd(b, LAL, cintemani(LAL), ac, t, sl, kz)
     b.boya(dik(-900, 930, W+900, H+900), NAR); b.desen(dik(-900, 930, W+900, H+900), saz(rgb('d9a25a'), LACIVERT), 0, 940, 1.3); b.yika(dik(-900, 924, W+900, 966), MUREKKEP, .5, 10); b.kontur(dik(-62, -66, W+62, 932), 9, en=80)

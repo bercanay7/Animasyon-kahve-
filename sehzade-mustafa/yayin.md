@@ -1,6 +1,6 @@
 # Şehzade Mustafa: yayın paketi
 
-> Süre ve bölüm saatleri seslendirmeden sonra yazılır. "İzledikten sonra oku" ve "Yorumlarda sorulursa" filmin sonunu açık eder; önce filmi izle.
+> Süre: 16:21 · 1080p, 60 kare. "İzledikten sonra oku" ve "Yorumlarda sorulursa" filmin sonunu açık eder; önce filmi izle.
 
 ## Başlık
 - **Asıl:** Şehzade Mustafa Neden Gitti? (kapak A ile)
@@ -13,7 +13,17 @@
 Bu film onu taht kavgasıyla değil, çocukken kırdığı bir kaşıkla anlatıyor.
 
 Bölümler
-[seslendirmeden sonra]
+0:00 Gitme
+0:19 Üç kaşık
+1:38 Babasından uzakta
+3:34 Gel
+4:24 Beş yıl sonra
+5:24 Ovada bir gece
+6:37 Bir kış önce
+9:33 Sabaha kadar
+11:02 Altı Ekim
+13:14 O günden sonra
+15:09 Yeniden o sofra
 
 Kaynaklar
 Pietro Bragadin'in 1526 tarihli raporu (Albèri, Relazioni degli ambasciatori veneti, III/III)
@@ -65,3 +75,12 @@ Herkes gitme derken baban gel dese, sen gider miydin? Neden?
 - Asıl: `kapak/kapak_A.jpg`, yazısı "GİTME"
 - İkinci: `kapak/kapak_B.jpg`, yazısı "HERKES UYARDI"
 - Üçüncü: `kapak/kapak_C.jpg`, yazısı "KUL MUL BİLMEM"
+
+## Yükleme adımları
+1. Studio → Oluştur → Video yükle. Başlığı ve açıklamayı yapıştır; gizli bölüm en altta kalsın.
+2. Küçük resim: "Test ve karşılaştır" ile üç kapağı koy; test istemezsen kapak A.
+3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil**.
+4. Daha fazla göster: "Yapay zeka kullanımı": **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Video dili Türkçe, kategori Eğitim.
+5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → verdiğim dosya. Otomatik altyazı gelirse silme.
+6. Bitiş ekranı: 16:07 ile 16:21 arası. **Abone ol** ve **Video** ("İzleyiciye en uygun") yan yana, karenin üst yarısına; alt yarıdaki resim görünür kalsın.
+7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

@@ -25,7 +25,10 @@ def koy_(p, x, y, sx, sy=None, a=0.):
     m = skia.Matrix(); m.setRotate(math.degrees(a)); m.postScale(sx, sy or abs(sx)); m.postTranslate(x, y); q = skia.Path(p); q.transform(m); return q
 def golge_b(b, x, y, s, yon, t, uz=0., a=.74, kas=1., tur='hunkar', blur=6., kol=True, egil=0., c=KG, ek=()):
     b.save(); b.tasi(x, y); b.don(egil*.12*yon); b.olc(s*yon*(1+.006*math.sin(t*11)), s); b.yika(yol_b(t, uz, kas, tur, kol, ek), c, a, blur/s); b.restore()
+def kat_golge(b, a, L, blur=6., c=KG):
+    """Üst üste binen gölgeler tek lekede: L = [(yol, koyuluk)]. Kenarlar arasında ışık çizgisi kalmaz."""
+    b.C.saveLayer(None, skia.Paint(Alphaf=a, BlendMode=skia.BlendMode.kMultiply)); [b.C.drawPath(p, skia.Paint(AntiAlias=True, Color=renk(c, u), MaskFilter=bul(blur))) for p, u in L]; b.C.restore()
 def golge_k(b, x, y, s, yon, t, uz=0., a=.74, blur=6., c=KG):
     """Çocuk; uz: eli kaşığa uzanır."""
     b.save(); b.tasi(x, y); b.olc(s*yon*(1+.006*math.sin(t*11+1)), s); b.yika(yol_k(uz), c, a, blur/s); b.restore()
-__all__ = ['golge_b', 'golge_k', 'yol_b', 'yol_k', 'koy_', 'birles', 'KG']
+__all__ = ['golge_b', 'golge_k', 'yol_b', 'yol_k', 'koy_', 'birles', 'KG', 'kat_golge']

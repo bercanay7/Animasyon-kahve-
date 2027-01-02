@@ -48,7 +48,9 @@ def muhur_(b, x, y, s=1., a=0., yat=0.):
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); R = 45; ry = R*(1-.60*yat); cy = -14+18*yat; L = _L(b); hx, hy = 34*yat, cy-ry-9+12*yat; ip = firca([(hx, hy-4), (lerp(3, 74, yat), lerp(-84, cy-34, yat)), (lerp(0, 118, yat), lerp(-108, cy+6, yat))], 7, uc=(.9, .5), us=.1); b.hat(ip, LAL); b.kontur(ip, 2.2*L, en=24)
     b.kontur(daire(hx, hy, 9, 9*(1-.4*yat)), 7.5*L, en=20); b.altin(daire(hx, hy, 9, 9*(1-.4*yat)), 1., 5); kn = daire(0, cy+7*yat+3, R, ry); b.altin(kn); b.kontur(kn, 4.2, en=50); b.yika(kn, SEPYA, .35); p = daire(0, cy, R, ry); b.altin(p); b.kontur(p, 3.8, en=50); m = lambda P: [(u, cy+v*ry/R) for u, v in P]; b.tel(daire(0, cy, R*.80, ry*.80), SEPYA, 2.4*L, .9)
     [b.boya(daire(R*.90*math.cos(q), cy+ry*.90*math.sin(q), 1.9), SEPYA, .8) for q in np.linspace(0, 2*math.pi, 25)[:-1]]
-    for P in ([(-26, 16), (-20, -14), (-2, -24), (12, -10), (2, 8), (-14, 6)], [(-16, 20), (-4, -6), (16, -18), (27, -4), (14, 12)], [(-28, 20), (0, 24), (28, 17)], [(-8, -26), (-7, 18)], [(4, -27), (5, 18)]): b.boya(firca(m(P), 3.8*L, uc=(.6, .3), us=.1), rgb('4a3212'), .92)
+    b.save(); b.tasi(0, cy); b.olc(1, ry/R); yl_ = []                                       # kazınmış üç satır: altını siler, oyuk kalır
+    for k_, (x_, y_) in enumerate(((20, -15), (29, 3), (20, 21))): P, N = satir(-x_, x_, y_, 12, 811+k_); yl_ += [serit(ornek(q, 14), 3.4*(.6+.5*np.abs(np.sin(np.linspace(.4, 3.0, 14)+i_)))) for i_, q in enumerate(P)]+[daire(*q, 1.7) for q in N]
+    b.boya(topla(yl_), rgb('3a260c'), .95); b.restore()
     b.restore()
 def muhur(t, S):
     """Askerin gölgesi duvarda yükselir, kollar Paşa'yı gösterir; Paşa mühre bakar."""
@@ -92,15 +94,16 @@ def _masai(b): b.boya(tum(), rgb('4a3e3a')); b.desen(tum(), altigen(rgb('5a4c46'
 def gen(m, boy, font='EBGaramond_500Medium.ttf'): yazi(Tuval(.05), 'a', 0, 0, boy, a=0.); f = ortak._YF[(font, boy)]; return sum(f.getWidths(f.textToGlyphs(m)))
 def oglum(t, S):
     """Solda genç babanın mektubu, sağda yaşlı padişahın buyruğu. İkisinde de aynı söz; üst üste gelir."""
-    a = kel('I03', 'sonunda')-.2; o1, o2 = kel('I03', 'Merhum'), kel('I03', 'oğlum', 0); g, e = s1('I03')+.9, s0('H06')-.8; m3 = s1('I03')+1.9; b = Tuval(S); ay = sm(t, g-1.0, g+.2); bi = sm(t, m3+.4, m3+2.1); b.save(); kamera(b, 960, 540, lerp(1.0, 1.14, bi)+.035*ln(t, a, e+1)); sakla(b, 'masai', _masai, 1.25); X = lerp(960, 1400, ay)-58*bi; XL = lerp(-500, 520, ay)+58*bi; gel = sm(t, a-.2, a+1.); yy = lerp(1160, 0, gel); BY = 76; u = ln(t, a+.8, o1-.1); so = 1-sm(t, m3-.25, m3+.55)
+    a = kel('I03', 'sonunda')-.2; o1, o2 = kel('I03', 'Merhum'), kel('I03', 'oğlum', 0); g, e = s1('I03')+.9, s0('H06')-.8; m3 = s1('I03')+1.5; b = Tuval(S); ay = sm(t, g-1.0, g+.2); bi = sm(t, m3+.3, m3+1.9); w1_, w2_ = gen('Merhum ', 76)/2, gen('Gözümün nuru, ', 76)/2; b.save(); kamera(b, 960, lerp(540, 556, bi), lerp(1.0, 1.44, bi)+.035*ln(t, a, e+1)); sakla(b, 'masai', _masai, 1.25); X = lerp(lerp(960, 1400, ay), 960-w1_, bi); XL = lerp(lerp(-500, 520, ay), 960-w2_, bi); gel = sm(t, a-.2, a+1.); yy = lerp(1160, 0, gel); BY = 76; u = ln(t, a+.8, o1-.1); so = 1-sm(t, m3-.25, m3+.55)
     if ay > 0: kagit(b, XL, 540, 800, 940, -.02, rgb('f4e6c8'), altin_=True); [yaziz(b, XL-310, XL+310-(80 if i == 0 else 0), 200+90*i, 24, 310+i, 1., rgb('5a4a3c'), .6) for i in (0, 1, 2, 6, 7)]
-    kagit(b, X, 540+yy, 800, 940, .02, rgb('e9dcc0'), altin_=False); [yaziz(b, X-310, X+310-(80 if i == 0 else 0), 200+90*i+yy, 24, 320+i, min(1, max(0, u*5-j)), rgb('5a4a3c'), .6) for j, i in enumerate((0, 1, 2, 6, 7)) if u*5 > j]; w_ = gen('oğlum', BY)
+    kagit(b, X, 540+yy, 800, 940, lerp(.02, -.008, bi), rgb('e9dcc0'), altin_=False); [yaziz(b, X-310, X+310-(80 if i == 0 else 0), 200+90*i+yy, 24, 320+i, min(1, max(0, u*5-j)), rgb('5a4a3c'), .6) for j, i in enumerate((0, 1, 2, 6, 7)) if u*5 > j]; w_ = gen('oğlum', BY)
+    if bi > 0: isik_(b, 960, 545, 760, rgb('ffe7b0'), .50*bi); b.save(); b.kirp(dik(X-398, 74, XL+398, 1006)); b.kat(.55*sm(bi, .1, .6)); [yaziz(b, XL-310, XL+310-(80 if i == 0 else 0), 200+90*i, 24, 310+i, 1., rgb('5a4a3c'), .6) for i in (0, 1, 2, 6, 7)]; b.hat(firca([(XL+372, 96), (XL+374, 540), (XL+371, 984)], 3.4, uc=(1, 1), us=.1), rgb('b98a3a'), .7); b.hat(firca([(XL+397, 76), (XL+399, 540), (XL+396, 1004)], 3., uc=(1, 1), us=.1), SEPYA, .5); b.restore(); b.restore()      # alttaki yaprağın yazısı ışıkta üsttekinden geçer
     def satir(xo, on, v1, v2, son=None, vs=0., so2=1.):                                            # "on" + oğlum; oğlum ayrı çizilir ki yerinden kalkabilsin
-        wo = gen(on+' ', BY); x0 = xo-(wo+w_)/2; (yazi(b, on, x0, 560, BY, v1, so, orta=False, renk_=MUREKKEP) if v1 > 0 and so > .01 else None); (yazi(b, son, xo, 654, BY*.72, vs, so, renk_=MUREKKEP) if son and vs > 0 and so > .01 else None); xs, hh = lerp(x0+wo, 960-w_*.85, bi), lerp(560, 575, bi)
-        if v2 > 0 and so2 > .01: b.save(); b.tasi(xs, hh); b.olc(lerp(1., 1.7, bi)); yazi(b, 'oğlum', 0, 0, BY, v2, so2, orta=False, renk_=NAR); b.restore()
+        wo = gen(on+' ', BY); x0 = xo-(wo+w_)/2; (yazi(b, on, x0, 560, BY, v1, so, orta=False, renk_=MUREKKEP) if v1 > 0 and so > .01 else None); (yazi(b, son, xo, 654, BY*.72, vs, so, renk_=MUREKKEP) if son and vs > 0 and so > .01 else None); xs = x0+wo
+        if v2 > 0 and so2 > .01: yazi(b, 'oğlum', xs, 560, BY, v2, so2, orta=False, renk_=NAR)
+    if ay > .5: satir(XL, 'Gözümün nuru,', sm(ay, .5, .9), sm(ay, .5, .9), so2=1-sm(bi, .90, 1.))
     if t > o1: satir(X, 'Merhum', ln(t, o1, o1+.7), ln(t, o2-.05, o2+.6), None, 0.)
-    if ay > .5: satir(XL, 'Gözümün nuru,', sm(ay, .5, .9), sm(ay, .5, .9), so2=1-sm(bi, .40, .66))
-    isik_(b, 960, 545, 620, rgb('ffe7b0'), .35*bi); b.restore(); return b, dict(isik=960, doy=lerp(.48, .85, bi))
+    b.restore(); return b, dict(isik=960, doy=lerp(.48, .85, bi))
 # ---- I03: Bursa'da bir avlu. Kadın bir fidan diker; on yıl geçer, ağaç çiçek açar
 MV = [(rgb('c3cfd6'), rgb('ece2c8'), rgb('a9b48c')), (rgb('b4cdd2'), rgb('f2e6c0'), rgb('8f9f74')), (rgb('cdbfa9'), rgb('ecd8b4'), rgb('b99a66')), (rgb('bcc2c9'), rgb('e4e4df'), rgb('dedcd3'))]
 def _fidan():

@@ -132,3 +132,18 @@ Kullanıcı sordu: Zweig, Yalom, Goldsworthy ya da Dostoyevski bu hikâyeyi nas�
 - **Bekleyen atın sahnesinde müzik yok**, yalnız dünya; sonra o da susar.
 - Çalgılar ve efektler tek tek ölçülüp birbirine göre ayarlandı (`ses/bolum_a.py` başındaki katsayılar). Aynı anda çınlayan ve birbirine yarım ses sürten notalar hesapla bulunup ayıklandı.
 - **Karışım:** yatak sözün altında en az 12,5 dB kalıyor, söz susunca yavaşça yükseliyor ama sözü geçmiyor. Yalnız yedi yerde geçer (filmin adı, el, ağaç, iki kelime, kucaklaşma, gidiş, kart): her yer yüksekse hiçbir yer doruk değildir.
+
+## Dış gözden sonra: görüntü ve ses turu (2 Ocak)
+Kaba film iki kez dışarıdan izlendi, her iddia karede ya da sesin ölçümünde doğrulandı. Düzelenler:
+- **Perde artık kumaş.** Bir kez çizilip ince bir ağın üstünde dalgalanıyor; düşünce kendi ağırlığıyla salınıp duruluyor, ışık kıvrımlarda geziyor. Filmin en uzun bakılan nesnesi buydu.
+- **Kumaş, kâğıt, kılıç, nal ve kapı sesleri yeniden yapıldı.** Ölçüm, eski kumaş sesinin enerjisinin 900–4200 Hz'de olduğunu gösterdi (naylon gibi). Yenisi 240–980 Hz.
+- **Tanbur kısaldı.** Uzun çınlama ve sabit alt ton çan gibi duyuluyordu.
+- **Fısıltının kendi motifi var:** susturulmuş pes tel. Haber uçurulurken, mühürden söz edilirken duyulur; I05'te "Ama" kelimesinden önce kesilir.
+- **Ordunun akşamı (H01):** yemeğini bırakan binlerce kişi, ovaya yayılan tahta kaşık sesleri. Filmin kendi nesnesi.
+- **Müziksiz yerler ölü dijital sessizlik değil,** çok alçak bir oda havası.
+- **Kapanış ayrı bir kart olmaktan çıktı.** Film aynı perdenin önünde, akşam ışığında biter; söz bir kuryenin eliyle resme bağlanır. Üst yarı bitiş ekranına boş.
+- Ad kâğıtları altyazı bandının üstüne çıktı. Arkadan görünen kollar sarkıyor, belde durmuyor. Atlı, kalabalıktan büyük. Kesik bel yok.
+- İki mektubun sahnesinde iki yaprak ışığa tutulur gibi üst üste gelir; yazılar karışır, yalnız ortak kelime aynı yere düşer.
+- Taht gölgesi çizilen altın tahtın biçimini aldı; öncekinin topuzları ayı kulağı gibi okunuyordu.
+- Oka bağlı iplik al değil keten: al iplik küçük boyda kan gibi okunuyordu.
+

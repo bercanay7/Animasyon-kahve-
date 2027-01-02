@@ -137,7 +137,7 @@ def _sert(t, k, s=.42): u = ln(t, k, k+s); return u*u                           
 def kapi1(t, S):
     a, o = s0('B08')-.9, kel('B08', 'Olmaz'); h, d_ = s0('B15'), kel('B15', 'Oysa'); b = Tuval(S); ac = .70*(1-_sert(t, o-.05)); ac += .022*math.exp(-(t-o-.37)*9)*abs(math.sin((t-o-.37)*22)) if t > o+.37 else 0.; v = sm(t, h-.45, h+.55); w = sm(t, d_-.35, d_+.95); ti = math.exp(-max(0, t-o-.37)*7)*math.sin((t-o)*60)*(t > o+.37)
     b.save(); kamera(b, lerp(lerp(960, 1752, v), 960, w), lerp(lerp(560, 62, v), 250, w)+5*ti, lerp(lerp(lerp(1.0, 1.07, sm(t, a, o+1.)), 2.55, v), .64, w)); y = sm(t, a-.3, a+.9); u = sm(t, a+.5, a+1.2)*(1-sm(t, o+.5, o+1.4))
-    kapi(b, t, ac, ic=lambda q: sirt(q, 960, 543-10*ln(t, a, o), .040*(1-.12*ln(t, a, o)), c=LAL, yur=.8, faz=t*6), pen=sm(t, h-.3, h+.2)*(1-sm(t, d_-.3, d_+.3)), hur=sm(t, h-.1, h+.5), kit=sm(t, d_+.1, d_+.7), kisi_=lambda q: ulak_s(q, t, 960, lerp(690, 600, y), lerp(.47, .40, y), u, 0., sm(t, o+.6, o+1.4))); b.restore(); return b, dict(isik=960, doy=.95)
+    kapi(b, t, ac, ic=lambda q: sirt(q, 960, 543-10*ln(t, a, o), .040*(1-.12*ln(t, a, o)), c=LAL, yur=.8, faz=t*6), pen=sm(t, h-.3, h+.2)*(1-sm(t, d_-.3, d_+.3)), hur=sm(t, h-.1, h+.5)*(1-sm(t, d_-.3, d_+.3)), kit=sm(t, d_+.1, d_+.7), kisi_=lambda q: ulak_s(q, t, 960, lerp(690, 600, y), lerp(.47, .40, y), u, 0., sm(t, o+.6, o+1.4))); b.restore(); return b, dict(isik=960, doy=.95)
 def kapi2(t, S):
     a, e = kel('B09', 'yine')-.2, s0('B10')-.9; b = Tuval(S); z = sm(t, a-.5, e+.6); b.save(); kamera(b, lerp(930, 860, z), lerp(560, 480, z), lerp(1.06, .82, z)); kapi(b, t, 0., kis=1, golge=.34, ton=rgb('4a62c4'), kisi_=lambda q: ulak_s(q, t, 960, 600, .40, 0., 1., .5+.5*z)); b.restore(); return b, dict(isik=960, doy=.72)
 def kapi3(t, S):
