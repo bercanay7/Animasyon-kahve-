@@ -156,3 +156,12 @@ Filmi hiç bilmeyen iki göz 203 sessiz kareye baktı: biri görüntü yönetmen
 - **Mektubu okurken görülen gece, filmin ilk karesinin aynısı.** İzleyici başa döndüğünü görsün.
 - Açık havada figürün arkasına düşen yumuşak gölge kaldırıldı; gökyüzünü kirletiyordu.
 - Altın gök sakinleşti, yol iki kenarı mürekkepli toprak bir yol oldu ve atlının önünde kendini çiziyor.
+
+## Taramalar ve kör dinlemeler (2 Ocak)
+Kulak ve göz bir yerden sonra alışıyor; bundan sonrası ölçüyle ve kör karşılaştırmayla yürüdü.
+- **Dört tarama:** ardışık karede sıçrama, donma, tam boyda simge (224 kare, her plan), boyanmadan kalmış kenar. Son ikisi dış gözün kaçırdığını buldu: planın altına zemin yerine macenta serilip film yarım saniyede bir çizildi, macenta görünen yer boşluktur. Altı planın kenarı bununla kapandı.
+- **Sazların gövdesi değişti.** Telli sazlar artık nota başına iki üç telden, iki titreşim yönünden ve gövde tınısından kuruluyor; yay baskıya göre parlıyor. Kör karşılaştırmada yenisi 5/5 kazandı.
+- **Dokuzuncu geçiş kaybetti (0/6).** Zemindeki tıslama kaldırılınca altından uzun yapma bir salon yankısı ve sert tezene çıktı. Kural işledi: yeni kazanmadı, eski kaldı.
+- **Onuncu geçiş kazandı (6/6).** Kısa ve yakın oda, yumuşak tel, kıpırtısız ılık hava. Çalan kişi yakında, yaylı topluluğu arkasında.
+- **On birinci geçiş parça parça sınandı.** Kaybeden dört yer geri alındı, kazanan dört yer kaldı: oyun havasının üç dönüşü üç ayrı hızda, serçe yankısız, bekleyen atın rüzgârı orta sesli, ağzı kapalı mırıltı burun tınılı.
+- Kapı kapanınca çıkan **güvercinler** ahırdaki **ot yığını** gibi sonradan girdi: biri altı saniye kıpırtısız kalan duvarı canlandırdı, öteki havada duran bir nalı örttü.

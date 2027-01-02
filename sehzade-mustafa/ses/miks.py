@@ -39,7 +39,8 @@ def main(vo, fon, cik):
         m = (T > a-.05) & (T < b+.05); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); pay = next((v_ for (j, w), v_ in YAKIN.items() if j == i and SOZ[i].index(w) == p), PAYLAR.get(i, PAY)); d = min(0, s-pay-y); m = (T > a-.18) & (T < b+.22); G[m] = np.minimum(G[m], d); rap.append((s-y, f'{i}@{a:.0f}', d))
     for (*_, b), (_, _, c, _) in zip(O_, O_[1:]):
         if 0 < c-b < .95: m = (T >= b) & (T <= c); G[m] = np.minimum(G[m], np.interp(T[m], [b, c], [G[T < b][-1], G[T > c][0]]))              # kısa susuşta yatak yerinde kalır
-    for j in range(1, len(G)): G[j] = min(G[j], G[j-1]+.55)                                # söz bitince 11 dB/sn ile yükselir
+    hz_ = np.full(len(G), .55); [hz_.__setitem__((T > a) & (T < b), .9) for a, b, _ in DORUK]
+    for j in range(1, len(G)): G[j] = min(G[j], G[j-1]+hz_[j])                             # söz bitince 11 dB/sn ile yükselir; doruklarda daha çabuk açılır
     for j in range(len(G)-2, -1, -1): G[j] = min(G[j], G[j+1]+1.5)                          # söz gelmeden çekilir
     ker = np.hanning(9)[1:-1]; G = np.convolve(np.pad(G, 3, 'edge'), ker/ker.sum(), 'valid'); X = X*(10**(np.interp(tt, T, G)/20)).astype(np.float32)[:, None]
     sb = butter(4, [300, 4000], 'bandpass', fs=SR, output='sos'); bg = lambda x: (sosfilt(sb, x, axis=0)**2).reshape(len(x), -1).mean(1)[:int(h*SR)*len(px)].reshape(-1, int(h*SR)).mean(1); vb, xb = (np.convolve(q, np.ones(5)/5, 'same') for q in (bg(v*np.float32(.7071)), bg(X)))   # sözcük sözcük: konuşma bandında üstünlük 10 dB'nin altına inerse yatak o hecede en çok 6 dB çekilir

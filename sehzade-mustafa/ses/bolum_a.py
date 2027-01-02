@@ -49,6 +49,7 @@ def hizlan(t, s, n, g=.03, p=0., us=.6, kal='dt'):
     """Küçük davul, gitgide sıklaşır ve büyür."""
     for i in range(n): kudum(t+s*(i/n)**us, g*(.3+.7*i/n), kal[i % len(kal)], p)
 def ninni(E, t, q, g=.06, p=-.1, **k): _s.ninni(E, t, q, g*.87, p, **k)
+def mirilti(E, t, q, g=.06, p=-.1, **k): _s.mirilti(E, t, q, g*.87, p, **k)
 def ogul(E, t, q, g=.065, p=.20, **k): ney(E, t, q, g*.82, p, **{'parlak': .52, **k})
 def ogulp(E, t, q, g=.070, p=.20, **k): ney(E, t, q, g*.92, p, **{'parlak': .50, 'okt': -1, **k})      # içinden
 def baba(E, t, q, g=.060, p=-.20, **k): kemence(E, t, q, g*1.3, p, **{'okt': -1, **k})
