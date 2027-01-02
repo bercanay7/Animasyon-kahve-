@@ -26,6 +26,9 @@ def sessiz(x, a, b):
 def giris(x, a, b):
     """Kaydın başındaki tıkırtıyı atlar: 60 ms süren ilk sesin başı."""
     n = 240; E = [np.sqrt((x[i:i+n]**2).mean()) > .0025 for i in range(int(a*SR), int((b+.6)*SR), n)]; return next((a+i*n/SR for i in range(len(E)-12) if all(E[i:i+12])), a)
+def duyulan(y, u):
+    """Sözcüğün gerçekten duyulduğu an. Hizalayıcı "çocuk"un son k'sini sonraki sözcüğe yazmıştı; araya konan nefes k'yi sözcüğünden koparıyordu."""
+    n = 240; E = [np.sqrt((y[i:i+n]**2).mean()) > .012 for i in range(int(u*SR), min(len(y)-n, int((u+.9)*SR)), n)]; return next((u+i*n/SR for i in range(len(E)-6) if all(E[i:i+6])), u)
 def parcalar():
     P = {}
     for k in BOL:
@@ -68,7 +71,7 @@ if __name__ == '__main__':
             p = SOZ[q].index(s, p)
             for g, x in G:
                 if g != p: continue
-                k = sessiz(y, onc-.02, u); YER.append((t-a+top+bas, parca(y, bas, k))); bas = k; e = t-a+top+onc; top += x[0]
+                k = sessiz(y, onc-.02, max(u, duyulan(y, u)-.03)); YER.append((t-a+top+bas, parca(y, bas, k))); bas = k; e = t-a+top+onc; top += x[0]
                 if len(x) > 1: _araya(P, x[1], e+x[0], Z, KEL, YER); top += Z[x[1]][1]-Z[x[1]][0]+x[2]
             KEL[q].append([p, round(t-a+u+top, 3), round(t-a+v+top, 3)]); p += len(s); onc = v
         YER.append((t-a+top+bas, parca(y, bas, None))); Z[q] = [round(t, 3), round(t+b-a+top, 3)]; t += b-a+top
