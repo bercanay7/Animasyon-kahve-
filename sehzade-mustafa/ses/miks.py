@@ -6,6 +6,7 @@ from scipy.signal import lfilter, butter, sosfilt
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D+'/../film'); from saat import Z, SONU, KEL, SOZ, s0, s1, kel
 SR = 48000; HEDEF, TEPE, PAY, BOSLUK = -14., -1.2, 12.5, -4.
 DORUK = [(s1('A11')+.2, s0('B01')-.6, 1.5), (s1('C03')+.1, s0('C04')-.2, 1.), (kel('G04', 'Çiçek')-.3, s0('G05')-.3, 2.), (s1('I03')+.3, s0('H06')-.5, -1.), (s1('J05')-.9, s0('J06')-.2, 2.), (s1('J06')-.1, s1('J06')+4.2, 1.5), (s1('K02')+.1, SONU, 1.)]; YAKIN = {('G04', 'Çiçek'): 9., ('J06', 'Mustafa'): 10., ('J05', 'onu'): 10., ('C03', 'Mustafa'): 10.}
+PAYLAR = {'G01': 10., 'G04': 9., 'D02': 10.5, 'D09': 10.5, 'F06': 10.5, 'F08': 10.5, 'E01': 11., 'D13': 15., 'D23': 15., 'G06': 14., 'G07': 14., 'G08': 14.}                  # her yer aynı uzaklıkta durunca müzik tekdüze duyuluyordu: yürüyüşte ve taht korkusunda yaklaşır, müftünün sorusunda ve çadırlarda çekilir
 def obek(i):
     """Satırın söz öbekleri: kelimeler arası .55 sn'den uzun susuşlarda bölünür."""
     W = KEL.get(i) or [(0, *Z[i])]; P = [[W[0][0], W[0][1], W[0][2]]]
@@ -35,14 +36,14 @@ def main(vo, fon, cik):
     for a, b, d in DORUK: bo[(T > a) & (T < b)] = d
     bo = np.convolve(np.pad(bo, 10, 'edge'), np.hanning(23)[1:-1]/np.hanning(23)[1:-1].sum(), 'valid'); G = np.minimum(0, ust+bo-L(KP)); O_ = [(i, *q) for i in Z for q in obek(i)]
     for i, p, a, b in O_:
-        m = (T > a-.05) & (T < b+.05); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); pay = next((v_ for (j, w), v_ in YAKIN.items() if j == i and SOZ[i].index(w) == p), PAY); d = min(0, s-pay-y); m = (T > a-.18) & (T < b+.22); G[m] = np.minimum(G[m], d); rap.append((s-y, f'{i}@{a:.0f}', d))
+        m = (T > a-.05) & (T < b+.05); q = pv[m]; s = L(q[q > q.max()*.03].mean()); y = L(px[m].mean()); pay = next((v_ for (j, w), v_ in YAKIN.items() if j == i and SOZ[i].index(w) == p), PAYLAR.get(i, PAY)); d = min(0, s-pay-y); m = (T > a-.18) & (T < b+.22); G[m] = np.minimum(G[m], d); rap.append((s-y, f'{i}@{a:.0f}', d))
     for (*_, b), (_, _, c, _) in zip(O_, O_[1:]):
         if 0 < c-b < .95: m = (T >= b) & (T <= c); G[m] = np.minimum(G[m], np.interp(T[m], [b, c], [G[T < b][-1], G[T > c][0]]))              # kısa susuşta yatak yerinde kalır
     for j in range(1, len(G)): G[j] = min(G[j], G[j-1]+.55)                                # söz bitince 11 dB/sn ile yükselir
     for j in range(len(G)-2, -1, -1): G[j] = min(G[j], G[j+1]+1.5)                          # söz gelmeden çekilir
     ker = np.hanning(9)[1:-1]; G = np.convolve(np.pad(G, 3, 'edge'), ker/ker.sum(), 'valid'); X = X*(10**(np.interp(tt, T, G)/20)).astype(np.float32)[:, None]
     sb = butter(4, [300, 4000], 'bandpass', fs=SR, output='sos'); bg = lambda x: (sosfilt(sb, x, axis=0)**2).reshape(len(x), -1).mean(1)[:int(h*SR)*len(px)].reshape(-1, int(h*SR)).mean(1); vb, xb = (np.convolve(q, np.ones(5)/5, 'same') for q in (bg(v*np.float32(.7071)), bg(X)))   # sözcük sözcük: konuşma bandında üstünlük 10 dB'nin altına inerse yatak o hecede en çok 6 dB çekilir
-    ik = np.where(vb > np.percentile(vb[vb > 1e-7], 75)*.05, np.clip(10-10*np.log10(np.maximum(vb, 1e-12)/np.maximum(xb, 1e-10)), 0, 6), 0); ik = np.max([np.roll(ik, j) for j in range(-2, 4)], 0); ke = np.hanning(21)[1:-1]; ik = np.convolve(ik, ke/ke.sum(), 'same'); X = X*(10**(-np.interp(tt, T, ik)/20)).astype(np.float32)[:, None]
+    hd = np.full(len(vb), 10.); [hd.__setitem__((T[:len(hd)] > Z[i][0]-.1) & (T[:len(hd)] < Z[i][1]+.1), 10.+.6*(v_-PAY)) for i, v_ in PAYLAR.items()]; ik = np.where(vb > np.percentile(vb[vb > 1e-7], 75)*.05, np.clip(hd-10*np.log10(np.maximum(vb, 1e-12)/np.maximum(xb, 1e-10)), 0, 6), 0); ik = np.max([np.roll(ik, j) for j in range(-2, 4)], 0); ke = np.hanning(21)[1:-1]; ik = np.convolve(ik, ke/ke.sum(), 'same'); X = X*(10**(-np.interp(tt, T, ik)/20)).astype(np.float32)[:, None]
     mix = X+v[:, None]*np.float32(.7071)
     gm = guc(mix, .4); gm = gm[L(gm) > -70]; gm = gm[L(gm) > L(gm.mean())-10]; k = HEDEF-L(gm.mean())+.25
     for _ in range(3):

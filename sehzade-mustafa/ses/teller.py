@@ -57,7 +57,7 @@ def _yav(r, m, hz_, k=1.):
     n = max(4, int(m/SR*hz_)+4); a = np.convolve(r.normal(0, 1, n+2), (.25, .5, .25), 'valid'); return np.interp(np.arange(m), np.linspace(0, m, n), a)*k
 def yay(f, a, tohum=0, govde='baba', parlak=1., his=1., bas=()):
     """f: her örnekte perde (Hz), a: her örnekte yayın gücü (0-1), bas: yayın tele yeniden bindiği anlar (sn). Titretme ve kayma f'nin içindedir."""
-    r = np.random.default_rng(tohum); m = len(f); u = np.arange(m)/SR; f = f*2**((_yav(r, m, 24, 2.6)+_yav(r, m, 5, 3.0))/1200); a = a*(1+_yav(r, m, 9, .045)); ph = np.cumsum(f)/SR; q = float(np.median(f)); x = np.zeros(m); K = int(min(44, 7000/q)); pr_ = .55+.45*np.clip(a, 0, 1)
+    r = np.random.default_rng(tohum); m = len(f); u = np.arange(m)/SR; f = f*2**((_yav(r, m, 24, 2.6)+_yav(r, m, 5, 3.0))/1200); a = a*(1+_yav(r, m, 9, .045)); ph = np.cumsum(f)/SR; q = float(np.median(f)); x = np.zeros(m); K = int(min(44, 7000/q)); pr_ = .42+.58*np.clip(a, 0, 1)
     for k in range(1, K+1): x += np.sin(2*np.pi*(ph*k % 1.)+.35*np.sin(k*1.7))*pr_**(k*.30)/k**.92
     w = (ph % 1.); n = r.normal(0, 1, m); hs = _b(n, 900, 6500)*(.35+1.1*np.exp(-((w-.12)/.10)**2)); sc = np.zeros(m)
     for t in bas: i = int(t*SR); L = min(m-i, int(.16*SR)); sc[i:i+L] += np.exp(-np.arange(L)/(.030*SR))*(1-np.exp(-np.arange(L)/(.004*SR))) if L > 0 else 0

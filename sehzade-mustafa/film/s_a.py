@@ -23,7 +23,7 @@ def kasiklar(t, S):
     b = Tuval(S); a1, a2, a3 = s0('A01'), s0('A02'), s0('A03'); m3 = a3+1.9; yk = sm(t, a3-.8, m3); pz = 1-sm(t, PS+.35, kel('A01', 'Yirmi')+.5); z = lerp(1.0, 1.05, sm(t, a1, a2))+.20*yk; z = z*(3.3/z)**pz; b.save(); kamera(b, lerp(lerp(960, 1225, yk), 960, pz), lerp(lerp(540, 700, yk), 200, pz), z)
     sakla(b, 'yakin', _yakin, 1.3); kx0, kx1 = 660, 1260; kp = dik(kx0-70, -100, kx1+70, 470); b.boya(kp, LAL); b.desen(kp, nokta(None, 30), 0, 0, 1.6); b.kontur(kp, 6, en=60); ic = dik(kx0, -100, kx1, 452); b.boya(ic, rgb('2c2622')); b.save(); b.kirp(ic); perde(b, kx0-20, kx1+20, -140, 430, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), 1.7*perde_sal(t), 0, 7, t, w=5); kz = 1-sm(t, PS+.05, PS+1.5)
     if kz > 0: b.kat(kz); perde(b, kx0-20, kx1+20, -140, 430, LAL, cintemani(LAL), 1.7*perde_sal(t), 0, 7, t, w=5); b.restore()         # kancanın kırmızı perdesi aynı kıvrımlarla yeşile döner
-    b.restore(); b.kontur(ic, 6, en=60); tahtaat(b, 1338, 513, .50, a=1.72)
+    b.restore(); b.kontur(ic, 6, en=60); tahtaat(b, 1352, 502, .64, a=1.38)
     sini(b, 960, 880, 1120, 330); kafes_isik(b, 300, 560, 1300, 520, .8, .22, 5); uk = sm(t, SOF_K-.80, SOF_K); gk = sm(t, SOF_K+.10, SOF_K+.70)*ln(t, SOF_K+.10, SOF_K+.75)
     if uk > 0: kase(b, 960, 690+760*(1-uk), 1.25); (buhar(b, 960, 640, t, .7*sm(t, SOF_K, SOF_K+1.2), 220) if t > SOF_K else None)
     if 0 < uk and gk < 1: [el_koy(b, 960+y_*(132+46*min(1, gk*5)), 668+10*min(1, gk*5), uk*(1-gk), HARDAL, lale(NAR, ZUMRUT, HARDAL), KUM, KISI['kapici']['ten'], None, a=-.92, yon=-y_) for y_ in (-1, 1)]   # kâseyi koyan iki el
@@ -56,7 +56,7 @@ def sofra(t, S, ver=0., z=1., cx=960, cy=540, **k):
     yiyen(0., 400, 410+nef(t), .92, 1, kb, {**dict(bak=(.7, .15), gul=.2, goz=goz_kirp(t, 2)), **k.get('by', {})}, (46, 26, .42, 24), k.get('be', 0.))
     if ia > 0: b.kat(ia) if ia < 1 else None; yiyen(2.2, 1540, 425+nef(t, 1), .88, -1, k.get('kim', 'ibr'), {**dict(bak=(.5, .25), gul=.5, goz=goz_kirp(t, 5)), **k.get('iy', {})}, (-46, 26, .42, 24)); b.restore() if ia < 1 else None
     if k.get('ca', 1): kisi(b, 985, 588+nef(t, 2), .76, k.get('cyon', -1), 'musc', {**dict(bak=(.2, .6), gul=-.15, goz=goz_kirp(t, 9)), **k.get('cyz', {})}, sag=dict(b=(60, 500), a=.3), golge=(-40, 20, .42, 20), alt='bagdas', egil=k.get('ce', 0.))
-    (kol_(b, 400, 410+nef(t), .92, 1, kb, v_) if ver > 0 else None); tahtaat(b, 1250, 802, .58, a=1.78) if k.get('oy', 1) else None
+    (kol_(b, 400, 410+nef(t), .92, 1, kb, v_) if ver > 0 else None); tahtaat(b, 1238, 791, .68, a=1.38) if k.get('oy', 1) else None
     sini(b, 960, 975, 800, 130); kase(b, 930, 915, 1.05); buhar(b, 930, 870, t, .8); (b.yika(firca([(1060, 1002), (1180, 1030), (1290, 1030)], 34, uc=(.4, .2)), SEPYA, .5, 9), kasik(b, 1250, 1000, math.pi+.10, 1.1)) if not k.get('bos') and ver <= 0 else None
     for x_, al_ in k.get('kal', ()): b.yika(daire(x_, 1000, 120, 18), SEPYA, .5*al_, 9); b.kat(al_); kasik(b, x_-60, 992, .06, 1.1); b.restore()
     b.restore(); return b
