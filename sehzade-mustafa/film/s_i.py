@@ -21,7 +21,7 @@ def ipler(b, x, y):
         [b.hat(firca([(X-7+4.6*j, Y+14), (X-12+7.6*j+2*sn, Y+62)], 4.6, uc=(.9, .4), us=.2), (HARDAL, rgb('a8742c'))[j % 2]) for j in range(4)]
 def kese6(t, S):
     """Bir el ağzını açar, içinden katlı kâğıdı alır, örtünün üstüne bırakır. Kâğıt kendiliğinden aralanır."""
-    a = s0('I06'); k = kel('I06', 'bir kâğıt'); o = kel('I06', 'Okun'); e = s1('I06'); b = Tuval(S); gel = sm(t, a-.9, a+.1); al = sm(t, a+.5, k-.05); cek = sm(t, k-.05, o-.35); bir = sm(t, o-.3, o+.1); gi = sm(t, o+.15, o+1.1); ara = .92*sm(t, o+.35, e+.5); b.save(); kamera(b, lerp(870, 1010, sm(t, k-.6, e+.4)), 545, lerp(1.10, 1.26, sm(t, a-2.4, e+1.2))); sakla(b, 'ortuk', _ortuk, 1.25)
+    a = s0('I06'); k = kel('I06', 'bir kâğıt'); o = kel('I06', 'Okun'); e = s1('I06'); b = Tuval(S); gel = sm(t, a-.9, a+.1); al = sm(t, a+.5, k-.05); cek = sm(t, k-.05, o-.35); bir = sm(t, o-.3, o+.1); gi = sm(t, o+.15, o+1.1); ara = .92*sm(t, o+.35, e+.5); b.save(); kamera(b, lerp(870, 1010, sm(t, k-.6, e+.4)), 545, lerp(1.10, 1.26, sm(t, a-3.8, e+1.2))); sakla(b, 'ortuk', _ortuk, 1.25)
     KX, KY = 690, 380; kese_(b, KX, KY, 1.75, lerp(.12, 1., al)*(1-.35*gi), 0., 0.); ipler(b, KX, KY+46)
     px, py = lerp(KX+6, 1230, cek), lerp(KY+110, 560, cek)-130*math.sin(cek*math.pi); g = .62+.38*cek; ic = 1-sm(cek, .06, .30)
     if t > a+.3:

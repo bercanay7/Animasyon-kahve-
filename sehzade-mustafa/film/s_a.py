@@ -132,8 +132,8 @@ def yenikasik(t, S):
     b.restore(); return b, dict(isik=800)
 # ---- A10: rapor
 def _masa(b): b.boya(tum(), rgb('6a4630')); d = dik(-100, -100, W+100, H+100); [kivrim(b, [(-100, 70+120*i+20*math.sin(i*2.)), (700, 90+120*i), (1400, 60+120*i), (W+100, 84+120*i)], 5, MUREKKEP, .35, uc=(.6, .6)) for i in range(10)]; b.yika(daire(960, 1180, 1500, 420), SEPYA, .5, 120)
-def latin(b, x0, x1, y, h, tohum, u=1., c=MUREKKEP):
-    """Soldan sağa akan batı el yazısı izi; okunmaz. Kemer, göbek, yukarı ve aşağı ilmek karışık."""
+def _latin(x0, x1, y, h, tohum, u=1.):
+    """Soldan sağa akan batı el yazısı izi; okunmaz. Kemer, göbek, yukarı ve aşağı ilmek karışık. Kelimelerin yolu ve kalemin ucu."""
     r = rg(tohum, 22); x = x0; L = []; uc = (x0, y); X = lerp(x0, x1, u)
     while x < X:
         n = int(r.integers(2, 7)); Q = [(x, y-h*.1)]
@@ -145,9 +145,11 @@ def latin(b, x0, x1, y, h, tohum, u=1., c=MUREKKEP):
             else: Q += [(x+w*.55, y-h*.5), (x+w*.52, y+h*.5), (x+w*.22, y+h*.86), (x+w*.14, y+h*.45), (x+w, y-h*.16)]
             x += w
         Q = [q for q in Q if q[0] <= X]
-        if len(Q) > 2: L.append(firca(Q, h*.17, uc=(.6, .4), n=max(8, 8*len(Q)), us=.2)); uc = Q[-1]
+        if len(Q) > 2: L.append(Q); uc = Q[-1]
         x += h*.62
-    (b.hat(topla(L), c, .9) if L else None); return uc
+    return L, uc
+def latin(b, x0, x1, y, h, tohum, u=1., c=MUREKKEP):
+    L, uc = _latin(x0, x1, y, h, tohum, u); (b.hat(topla([firca(Q, h*.17, uc=(.6, .4), n=max(8, 8*len(Q)), us=.2) for Q in L]), c, .9) if L else None); return uc
 RX, RY, RW, KT = 900, 84, 1180, 118                                                       # elçinin sayfası: orta, katlı üst kenar, en, kat payı
 def rkat(b, kat, gizli=0., L=1.):
     """Sayfanın üst kenarı. kat 1: içe katlı; 0: açık, altından saklı satır çıkar. Film sonunda açılır."""
@@ -166,9 +168,7 @@ def rapor(t, S):
     k = (a, 'sofra_kucuk', S)
     if k not in SAK: q = sofra(a-1.7, S, cyz=dict(bak=(.5, -.5), gul=.4), ye=1., bos=1); SAK[k] = [i.withDefaultMipmaps() for i in q.resim()[:1]]+[q.yu[1].makeImageSnapshot().withDefaultMipmaps()]
     x0, y0 = lerp(0, RX-RSZ*W/2, u), lerp(0, RSY, u); b.save(); b.tasi(x0, y0); b.olc(z); b.kirp(dik(0, 0, W, H)); b.koy(SAK[k], 0, 0, S); b.restore(); b.kontur(dik(x0, y0, x0+W*z, y0+H*z), 5*u+.1, SEPYA, en=80)
-    yaz_ = ln(t, a+.2, kel('A10', 'yazmış', 1)); uc = (420, RMY)
-    for i in range(4): v = max(0, min(1, yaz_*4-i)); uc = latin(b, 430, 1370-60*(i == 3), RMY+78*i, 30, 31+i, v) if v > 0 else uc
-    w2 = ln(t, kel('A10', 'Babası'), e-.1); uc = latin(b, 560, 1240, RMY+78*4+46, 40, 77, w2, rgb('7c1a1c')) if w2 > 0 else uc
+    ys = (kel('A10', 'yazmış', 1)-a-.2)/4; uc = yaz_el(b, t, [(a+.2+ys*i, a+.2+ys*(i+1), 430, 1370-60*(i == 3), RMY+78*i, 30, 31+i) for i in range(4)]+[(kel('A10', 'Babası'), e-.1, 560, 1240, RMY+78*4+46, 40, 77, dict(c=rgb('7c1a1c')))], .24, 34, latin, lambda *q: _latin(*q)[1])
     if u > .5: g = sm(u, .5, 1); b.save(); b.tasi(0, 700*(1-g)); el_yazan(b, uc[0]+4, uc[1]+2+4*math.sin(t*17), 1.5, rgb('6a2236'), karanfil(rgb('84364a'), rgb('84364a')), rgb('e9e0cf'), KISI['cih']['ten']); b.restore()
     return b, dict(isik=900)
 # ---- A11-A12: boş taht ve çocuk

@@ -134,7 +134,7 @@ def ucyol(t, S):
     b.restore(); b.restore(); return b, dict(isik=960, doy=.85)
 # ---- B13: karanlıkta eski sofra; Paşa silinir, kaşığı kalır
 def eskisofra(t, S):
-    a, e = s0('B13'), s1('B13'); k = kel('B13', 'öldürttü'); al = 1-sm(t, k-.5, k+.9); b = Tuval(S); gr = sm(t, a-.5, a+1.2); u = sm(t, kel('B13', 'İlk')-.3, kel('B13', 'Nedenini')+.8); sofra(.0+t*.5, S, b=b, ye=1-sm(t, a+1.6, a+2.6), ia=al, bos=1, kal=[(1370, 1.)] if al < 1 else (), z=lerp(1.02, 1.30, u), cx=lerp(960, 1170, u), cy=lerp(540, 640, u), cyz=dict(bak=(-.5, .1), gul=.1), cyon=1 if 0 else -1, by=dict(bak=(.7, 0), gul=.3*(1-sm(t, kel('B13', 'padişah'), k))))
+    a, e = s0('B13'), s1('B13'); k = kel('B13', 'öldürttü'); al = 1-sm(t, k-.5, k+.9); b = Tuval(S); gr = sm(t, a-.5, a+1.2); u = sm(t, kel('B13', 'İlk')-.3, kel('B13', 'Nedenini')+.8); sofra(.0+t*.5, S, b=b, ye=1-sm(t, a+1.6, a+2.6), ia=al, bos=1, kal=[(1370, 1.)] if al < 1 else (), z=lerp(1.02, 1.30, u)+.06*ln(t, a-1.1, e+2.1), cx=lerp(960, 1170, u), cy=lerp(540, 640, u), cyz=dict(bak=(-.5, .1), gul=.1), cyon=1 if 0 else -1, by=dict(bak=(.7, 0), gul=.3*(1-sm(t, kel('B13', 'padişah'), k))))
     if 0 < al < 1: cx = 1540; b.yika(daire(1540, 660, 330*(1-al)+80, 420), MUREKKEP, .55*math.sin(al*math.pi), 46)
     b.yika(dik(-200, -200, W+200, H+200), rgb('1c1620'), lerp(1., .46, gr)); isik_(b, lerp(900, 1380, u), lerp(900, 960, u), lerp(900, 420, u), rgb('ffd89a'), .30*gr); return b, dict(isik=900, doy=.55)
 k_ = kel

@@ -52,10 +52,8 @@ def gelisik(t, S):
     if p > .4: b.save(); b.kirp(daire(gx, gy, r*1.02)); _lif(b); b.restore()
     al = .55*sm(p, .5, 1.)*(1-so); (b.yika(dik(gx-16, gy+120, gx+16, 1030), rgb('5a3018'), .30*al, 12), b.boya(egri([(gx-26, gy+120), (gx-16, gy+56), (gx+5*math.sin(t*3.1), gy-70-16*math.sin(t*11), 's'), (gx+18, gy+58), (gx+26, gy+120), (gx, gy+142)]), rgb('fff6dc'), .55*al, 14)) if al > 0 else None
     if so > 0:                                                                             # arkadaki kâğıt: ters yazı ve yazan elin gölgesi
-        u = ln(t, v-1.3, v+1.7)*3.; b.save(); b.tasi(960, 0); b.olc(-1, 1); b.tasi(-960, 0); uc = (1480, 300); gl = rgb('4a2418')
-        for i in range(3):
-            w = min(1., max(0., u-i)); yy = 290+236*i-40*(i == 1)
-            if w > 0: uc = yaziz(b, 470, 1450-(110 if i == 0 else 0), yy, 40, 180+i, w, gl, .62*so)
+        b.save(); b.tasi(960, 0); b.olc(-1, 1); b.tasi(-960, 0); gl = rgb('4a2418')
+        uc = yaz_el(b, t, [(v-1.3+i, v-.3+i, 470, 1450-(110 if i == 0 else 0), 290+236*i-40*(i == 1), 40, 180+i) for i in range(3)], .26, 40, c=gl, a=.62*so)
         b.save(); b.kat(.62*so); b.tasi(10, 8); el_yazan(b, uc[0], uc[1]+3*math.sin(t*17), 1.75, rgb('2a130e'), None, rgb('2a130e'), rgb('2a130e')); b.restore(); b.restore(); b.restore()
     b.restore(); b.kontur(kg, 5, rgb('1c1420'), en=120); mr = rgb('20141a'); [yaziz(b, 430, 1490-(150 if i == 0 else 0), 232+96*i, 27, 88+i, 1., mr, .95) for i in range(2)]; yazi(b, 'gel', 960, 660, 340, 1., renk_=mr, ara=6); [yaziz(b, 430+(240 if i else 0), 1490, 826+96*i, 27, 92+i, 1., mr, .95) for i in range(2)]; b.restore()
     for x, yn in ((338, 1), (1584, -1)):                                                   # arkadan bakarken tek kolu görünür; öbür el ancak kâğıda yaklaşınca yandan girer
@@ -165,10 +163,7 @@ def sual(t, S):
             R = 30+330*ck; q.save(); (q.kirp(daire(738, 420, R*.8, R)) if ck < 1 else None); _ev(q); ge(None); q.restore()
             if kh > 0: q.save(); q.kirp(egri([(560, 740, 's'), (560, lerp(730, 508, kh)+6*math.sin(t*1.7)), (700, lerp(724, 500, kh)), (800, lerp(734, 512, kh)), (900, lerp(728, 506, kh)), (900, 740, 's')])); ge((rgb('9a7450'), None, rgb('b89a6c'), None, rgb('5a3c28'))); q.restore()
     b.save(); b.tasi(900, 590); b.don(-.012); b.tasi(-900, -590); minyat(b, 322, 130, 800, 650, ciz); b.restore()
-    st = [(a-.5, a+1.6, 870, 1300), (a+1.5, a+3.4, 870, 1420), (a+3.5, ad+.1, 1120, 1420), (kel('D13', 'vermemiş')-.1, s1('D13')+.5, 870, 1040), (q0+1., cz+1.3, 870, 1420)]; uc = (1300, 250)
-    for i, (p, q, x0, x1) in enumerate(st):
-        v = ln(t, p, q); yy = 238+96*(i if i < 3 else 2 if i == 3 else 3)
-        if v > 0: uc = yaziz(b, x0, x1, yy, 27, 160+i, v)
+    st = [(a-.5, a+1.6, 870, 1300), (a+1.5, a+3.4, 870, 1420), (a+3.5, ad+.1, 1120, 1420), (kel('D13', 'vermemiş')-.1, s1('D13')+.5, 870, 1040), (q0+1., cz+1.3, 870, 1420)]; uc = yaz_el(b, t, [(p, q, x0, x1, 238+96*(i if i < 3 else 2 if i == 3 else 3), 27, 160+i) for i, (p, q, x0, x1) in enumerate(st)], .30)
     sa = sm(t, ad+.05, ad+.8)*(1-sm(t, kel('D13', 'vermemiş')-.1, s1('D13')+.4)); (yazi(b, 'Mustafa', 984, 446, 74, 1., .92*sa, renk_=rgb('b98a62')) if sa > 0 else None)
     soz(b, 'ölüm', 1140, 830, 190, ln(t, ol-.75, ol+.25), rgb('1c1218')) if t > ol-.75 else None
     d_ = sm(t, cz+.4, cz+1.4); hv = sm(t, ad+.05, ad+.5)*(1-sm(t, kel('D13', 'vermemiş')-.3, kel('D13', 'vermemiş')))
@@ -180,10 +175,8 @@ def sual(t, S):
 def agit(t, S):
     a, o, k, e = s0('D22'), kel('D22', 'On yıl'), kel('D22', 'ona'), s1('D22'); b = Tuval(S); z = sm(t, a-.6, o+.6); b.save(); kamera(b, lerp(600, 930, sm(t, k-1., k+.9)), lerp(400, 540, sm(t, k-1., k+.9)), lerp(1.78, 1.08, sm(t, k-1., k+.9))+.06*ln(t, a, e+1)); sakla(b, 'kirmizi', _kirmizi, 1.1); kagit(b, 900, 590, 1240, 1180, -.012, altin_=True)
     def ciz(q): _bahcem(q); q.yika(daire(700, 622, 130, 18), SEPYA, .5, 8); kisi(q, 650, 376+nef(t)*.5, .40, -1, 'baba', dict(bak=(.45, .95), gul=-.45, huz=.9, goz=.6*goz_kirp(t, 2)), egil=.9, sag=dict(b=(150, 486), a=.1, p='ver'), sol=dict(b=(190, 470), a=-.1, p='ver'), alt='bagdas')
-    b.save(); b.tasi(900, 590); b.don(-.012); b.tasi(-900, -590); minyat(b, 322, 130, 800, 650, ciz); b.restore(); uc = (1420, 250); ke = k+1.4; L_ = [(k-1.1, k-.45, 1170, 1420, 250), (k-.4, k+.15, 870, 1110, 250), (k+.25, k+.8, 1170, 1420, 372), (k+.85, ke, 900, 1110, 372)]
-    for i, (p, q, x0, x1, yy) in enumerate(L_):
-        v = ln(t, p, q)*(1. if i < 3 else .62)
-        if v > 0: uc = yaziz(b, x0, x1, yy, 27, 210+i, v)
+    b.save(); b.tasi(900, 590); b.don(-.012); b.tasi(-900, -590); minyat(b, 322, 130, 800, 650, ciz); b.restore(); ke = k+1.4; L_ = [(k-1.1, k-.45, 1170, 1420, 250), (k-.4, k+.15, 870, 1110, 250), (k+.25, k+.8, 1170, 1420, 372), (k+.85, ke, 900, 1110, 372)]
+    uc = yaz_el(b, t, [(*q, 27, 210+i, dict(o=1. if i < 3 else .62)) for i, q in enumerate(L_)], .17, 20)
     d_ = sm(t, ke+.3, ke+1.5); el_yazan(b, uc[0]+20*d_, uc[1]+34*d_+3*math.sin(t*17)*(d_ <= 0), 1.62, LAL, DB_(), rgb('d8c49a'), KISI['baba']['ten']); b.restore(); return b, dict(isik=700, doy=.16)
 # ---- D18: gel. Aynı eli iki ışık yalar; yazdığı kelime değişmez. Sonra aynı kâğıt oğlunun elinde
 def gelyaz(t, S):

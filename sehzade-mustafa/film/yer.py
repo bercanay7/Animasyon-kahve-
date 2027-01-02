@@ -96,6 +96,21 @@ def kalem(b, x, y, a=-.9, s=1.):
 def el_yazan(b, x, y, s=1.5, c=LAL, D=None, ic=rgb('d8c49a'), ten=None, a=-2.62, kol=None):
     """Yazan sağ el: kalemin ucu (x,y); kol sağ alttan gelir. Kalem parmakların arasından geçip elin sırtına yatar."""
     T = ten or KISI['baba']['ten']; ca, sa = math.cos(a), math.sin(a); ux, uy = 118*ca+40*sa, 118*sa-40*ca; b.save(); b.tasi(x, y); b.olc(s); b.tasi(-ux, -uy); wx, wy = -8*ca, -8*sa; yen(b, kol[0] if kol else (1150, 830), kol[1] if kol else (470, 345), (wx, wy), 186 if kol else 330, 88, c, D, .95, tohum=5, kol_agzi=ic); el(b, 0, 0, a, 1.05, 'kalem', -1, T, elde=lambda q: kalem(q, 112, 38, -2.32, .78)); b.restore()
+def ucu(x0, x1, y, h, tohum, u):
+    """yaziz satırı u oranında yazıldığında kalemin ucu."""
+    P, _ = satir(x0, x1, y, h, tohum); k = min(u, 1.)*len(P); i = math.ceil(k)-1
+    if i < 0: return float(x1), float(y)
+    Q = ornek(P[i], 14); return tuple(Q[max(2, int(round(14*(k-i))))-1])
+def el_yeri(t, L, d=.28, kalk=30, uc=ucu):
+    """Sırayla yazılan satırlarda her satırın yazılan oranı ve kalemin ucu. L: (başlar, biter, x0, x1, y, h, tohum[, dict(o=oran, c=renk)]).
+    Satır değişirken kalem kalkar ve öbür satırın başına süzülür (tek karede atlamaz); mürekkep kalem inince başlar."""
+    n = len(L); o = [(q[7] if len(q) > 7 else {}).get('o', 1.) for q in L]; A = [q[0]+(.6*d if i else 0.) for i, q in enumerate(L)]; B = [min(q[1], A[i+1]-d) if i < n-1 else q[1] for i, q in enumerate(L)]; u = [ln(t, a, z)*k for a, z, k in zip(A, B, o)]
+    i = max([j for j in range(n) if t >= A[j]-d] or [0]); x, y = uc(*L[i][2:7], u[i])
+    if i and t < A[i]: g = sm(t, A[i]-d, A[i]); x0, y0 = uc(*L[i-1][2:7], o[i-1]); x, y = x0+(x-x0)*g, y0+(y-y0)*g-kalk*math.sin(math.pi*g)
+    return u, (x, y)
+def yaz_el(b, t, L, d=.28, kalk=30, ciz=yaziz, uc=ucu, **kw):
+    """Satırları sırayla yazar, yazan elin yerini döndürür."""
+    u, p = el_yeri(t, L, d, kalk, uc); [ciz(b, *q[2:7], v, **{**kw, **({'c': q[7]['c']} if len(q) > 7 and 'c' in q[7] else {})}) for q, v in zip(L, u) if v > 0]; return p
 def mum(b, x, y, s=1., boy=1., t=0., yan=1., eg=0.):
     b.save(); b.tasi(x, y); b.olc(s); L = _L(b); h = 150*boy; ay = egri([(-26, 8, 's'), (-34, 22, 's'), (34, 22, 's'), (26, 8, 's')]); b.altin(ay); b.kontur(ay, 3.2*L); p = daire(0, 0, 66, 15); b.altin(p); b.save(); b.kirp(p); b.yika(daire(0, 7, 66, 13), SEPYA, .45, 4); b.restore(); b.kontur(p, 3.6*L, en=44); b.tel(daire(0, -3, 51, 9.5), rgb('5a3c1c'), 2.2*L); ho = egri([(-22, -4, 's'), (-19, -24, 's'), (19, -24, 's'), (22, -4, 's'), (0, 1)]); b.altin(ho); b.kontur(ho, 3.*L, en=30); q = egri([(-15, -16, 's'), (-15, -16-h, 's'), (0, -20-h), (15, -16-h, 's'), (15, -16, 's')]); b.boya(q, rgb('f3e2bd')); b.yika(dik(-16, -20-h, -6, -14), SEPYA, .35, 3); b.kontur(q, 3.6*L); b.hat(firca([(0, -18-h), (2, -32-h)], 4, uc=(1, 1), us=.1))
     if yan: f = 1+.08*math.sin(t*11)+.05*math.sin(t*17+1); e = 5*math.sin(t*3.1)+eg; b.boya(egri([(-11, -38-h), (-5+e*.3, -62-h), (e, -62-h-38*f, 's'), (8+e*.3, -60-h), (11, -38-h), (0, -26-h)]), rgb('f08a2c'), yan); b.boya(egri([(-6, -38-h), (e*.4, -60-h-12*f, 's'), (6, -38-h), (0, -29-h)]), rgb('ffe9a8'), yan)

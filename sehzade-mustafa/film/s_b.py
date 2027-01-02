@@ -56,9 +56,7 @@ def mektup(t, S):
         _bahcem(q); q.yika(daire(700, 622, 130, 18), SEPYA, .5, 8); kisi(q, 694, 372+nef(t)*.4, .40, -1, 'baba', dict(bak=(lerp(.3, .6, ko), .35), gul=lerp(.15, .8, ko), goz=goz_kirp(t, 2)), egil=.35*ko, sag=dict(b=(lerp(70, 250, ko), lerp(500, 350, ko)), a=-.15, p='uzat'), sol=dict(b=(lerp(120, 300, ko), lerp(480, 320, ko)), a=-.35, p='ver'), alt='bagdas')
         yr = 1. if 0 < u < 1 else 0.; kisi(q, kx, 352-7*abs(math.sin(t*9))*yr, .335, 1, 'musc', dict(bak=(.9, -.1), gul=.3+.5*ko, goz=goz_kirp(t, 5)), sag=dict(b=(lerp(100, 300, ko), lerp(500, 300, ko)), a=-.3, p='ver'), sol=dict(b=(lerp(130, 320, ko), lerp(480, 270, ko)), a=-.5, p='ver'), alt='ayak', yur=yr, faz=t*9)
     b.save(); b.tasi(900, 590); b.don(-.012); b.tasi(-900, -590); minyat(b, 322, 130, 800, 650, ciz); b.restore()
-    for i, (p, q, x0, x1) in enumerate(st):
-        v = ln(t, p, q)
-        if v > 0: uc = yaziz(b, x0, x1, 238+104*i, 27, 60+i, v)
+    uc = yaz_el(b, t, [(p, q, x0, x1, 238+104*i, 27, 60+i) for i, (p, q, x0, x1) in enumerate(st)], .32)
     d = 1-sm(t, e+.1, e+.9); el_yazan(b, uc[0]+lerp(320, 0, d), uc[1]+lerp(240, 0, d)+3*math.sin(t*17)*(d > .9), 1.62, LAL, DB_(), rgb('d8c49a'), KISI['baba']['ten']); b.restore(); return b, dict(isik=lerp(500, 1000, sm(t, a, e)))
 def DB_(): return GIY['baba'][1]()
 # ---- B05-B07: gece, yazan genç
@@ -78,7 +76,8 @@ def yazar(b, t, x, y, s, k, u, yz, sat=4, tohum=80, dur=0., gl=(-54, 20, .5, 26)
     kisi(b, x, y+nef(t)*1.2, s, 1, k, yz, sol=dict(b=(300, 392), a=.05, p='dur'), alt='bagdas', egil=.5, golge=gl); isikta(b, lambda: _yazar2(b, t, x, y, s, k, u, sat, dur))
 def _yazar2(b, t, x, y, s, k, u, sat, dur):
     rx, ry = x+250*s, y+560*s*.80; rahle(b, rx, ry, 620*s); p = egri([(rx-210*s, ry+4, 's'), (rx+60*s, ry-26*s), (rx+230*s, ry-4*s, 's'), (rx+210*s, ry+26*s, 's'), (rx-200*s, ry+28*s, 's')]); b.boya(p, KUM); b.kontur(p, 4); i = min(sat-1, int(u*sat)); v = u*sat-i
-    ux, uy = rx+(150-240*v)*s, ry+(-8+7*i)*s; [b.hat(firca([(rx+150*s, ry+(-8+7*j)*s), (rx+20*s, ry+(-13+7*j)*s), (rx+(150-240*(1 if j < i else v))*s, ry+(-8+7*j)*s)], 3.4*s, uc=(.6, .6)), MUREKKEP, .85) for j in range(i+1)]
+    w = sm(v, 0, .17) if i else 1.; v = ln(v, .17, 1.) if i else v; ux, uy = rx+lerp(-90, 150-240*v, w)*s, ry+(-8+7*(i-1+w)-15*math.sin(math.pi*w))*s   # satır başına kalkıp döner
+    [b.hat(firca([(rx+150*s, ry+(-8+7*j)*s), (rx+20*s, ry+(-13+7*j)*s), (rx+(150-240*(1 if j < i else v))*s, ry+(-8+7*j)*s)], 3.4*s, uc=(.6, .6)), MUREKKEP, .85) for j in range(i+1)]
     kx, ky = (ux-x)/s, (uy-y)/s; b.save(); b.tasi(x, y); b.olc(s); bx, by = kx-96, ky-28-60*dur; B, a_ = yen(b, (-134, 218), (-150, 410), (bx, by), 128, 66, *GIY[k][:2], .95, tohum=7, kol_agzi=mk()[2] if k[:3] == 'mus' else KUM); el(b, bx+6, by+2, .28-.3*dur, 1.02, 'kalem', 1, KISI[k]['ten'], elde=lambda q: kalem(q, 112, 44, -2.3, .62)); b.restore()
 def gece(t, S):
     a, e = s0('B05'), s1('B05'); b = Tuval(S); X, Y = 1236, 588; f = 1+.04*math.sin(t*9.)+.03*math.sin(t*23); b.save(); kamera(b, 900, 560, lerp(1.0, 1.08, sm(t, a-1, e+1))); sakla(b, 'gece', _gece, 1.1); mumlu(b, X, Y, 1550*f, a=.88); duvar(b, 330+4*math.sin(t*5), 210, 1.42*(1+.008*math.sin(t*9)), 1, .5, 18); isikver(b, X, Y, 1550*f, g=.72)

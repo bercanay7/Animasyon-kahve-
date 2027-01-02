@@ -29,8 +29,8 @@ def yahyaz(t, S):
     a = s0('H02')-.9; b = Tuval(S); b.save(); kamera(b, 900, 540, 1.0+.05*sm(t, a, a+3)); sakla(b, 'kamp', _kamp, 1.15); yazar(b, t, 640, 330, 1.05, 'yahya', .2+.3*sm(t, a, a+3), dict(bak=(.5, .9), huz=1., gul=-.6, goz=.8*goz_kirp(t, 4)), gl=None); b.restore(); adi(b, 'Yahya', 1400, 250, t, kel('H02', 'Yahya')-.1, 2.6, boy=82, a=.02); return b, dict(isik=500, doy=.07)
 def meded(t, S):
     """İkinci satırın bir yanı çöker: harfler yerinden kayar, ıslak mürekkep aşağı süzülür. Kâğıt yırtılmaz."""
-    a, c, e = kel('H02', 'Meded')-.5, kel('H02', 'Bu cihanın'), s1('H02'); yk_ = kel('H02', 'yıkıldı'); b = Tuval(S); b.save(); kamera(b, 960, 540, 1.0+.06*sm(t, a, e+2)); sakla(b, 'rahley', _rahley, 1.1); u1, u2 = ln(t, a+.4, c-.1), ln(t, c, yk_+.5); dd = sm(t, yk_+.15, e+1.5); kx = 1000
-    kagit(b, 960, 545, 1240, 860, 0, rgb('e9dfc9'), altin_=False); uc = None; b.save(); b.kirp(dik(345, 120, 1575, 970)); sag = dik(kx, -200, 2000, 1300); sol = dik(-200, -200, kx, 1300)
+    a, c, e = kel('H02', 'Meded')-.5, kel('H02', 'Bu cihanın'), s1('H02'); yk_ = kel('H02', 'yıkıldı'); b = Tuval(S); b.save(); kamera(b, 960, 540, 1.0+.06*sm(t, a, e+2)); sakla(b, 'rahley', _rahley, 1.1); (u1, u2), uc = el_yeri(t, [(a+.4, c-.1, 430, 1490, 360, 50, 221), (c, yk_+.5, 430, 1490, 550, 50, 222)], .26, 40); dd = sm(t, yk_+.15, e+1.5); kx = 1000
+    kagit(b, 960, 545, 1240, 860, 0, rgb('e9dfc9'), altin_=False); b.save(); b.kirp(dik(345, 120, 1575, 970)); sag = dik(kx, -200, 2000, 1300); sol = dik(-200, -200, kx, 1300)
     b.save(); b.kirp(sag); [yaziz(b, 430, 1490, 360+190*i, 50, 221+i, u) for i, u in ((0, u1), (1, u2)) if u > 0]; b.restore()
     N = 26                                                                                 # sol yarı: her harf kendi ağırlığıyla iner
     for k in range(N):
@@ -39,7 +39,7 @@ def meded(t, S):
     for i in range(8):                                                                     # süzülen mürekkep
         g = ln(t, yk_+.5+.14*i, yk_+3.3+.14*i); x = 450+62*i+12*math.sin(i*3.); w = (kx-x)/(kx-345); y0 = 562+150*w**1.7*dd; h = (70+130*abs(math.sin(i*2.1)))*sm(g)
         if g > 0: b.hat(firca([(x, y0), (x+3*math.sin(i), y0+h*.5), (x, y0+h)], 6+3*math.sin(i*1.7), uc=(1, .55)), MUREKKEP, .9); b.hat(daire(x, y0+h, 5+1.6*math.sin(i)), MUREKKEP, .9)
-    b.restore(); g = 1-sm(t, yk_+.3, yk_+1.3); v = u2 if u2 > 0 else u1; uc = (lerp(430, 1490, v), 550 if u2 > 0 else 360)
+    b.restore(); g = 1-sm(t, yk_+.3, yk_+1.3)
     if g > 0 and t > a: b.save(); b.tasi(0, 700*(1-g)); el_yazan(b, uc[0]-2, uc[1]+4*math.sin(t*17), 1.5, GIY['yahya'][0], None, KUM, KISI['yahya']['ten'], kol=((900, 700), (400, 320))); b.restore()
     b.restore(); return b, dict(isik=300, doy=.06)
 # ---- I05: dışarıda askerin gölgesi Paşa'yı gösterir; Paşa mührü sahibinin avucuna koyar. Renk yalnız o yende
