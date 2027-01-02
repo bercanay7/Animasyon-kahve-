@@ -4,19 +4,20 @@ from golge import golge_b, yol_b, koy_, kat_golge
 from kapi import *
 def tepeler(b, x1=3400, y0=-500, y1=1400, altin_=False):
     """Yazın ülkesi: üst üste binen dağlar."""
-    d = dik(-400, y0, x1+400, y1); (b.altin(d, .85) if altin_ else b.boya(d, GOK1, ton=(0, 0, 0, 620, GOK2)))
+    d = dik(-400, y0, x1+400, y1); b.boya(d, *((rgb('dcae58'),) if altin_ else (GOK1,)), ton=(0, 0, 0, 620, rgb('f3dca2') if altin_ else GOK2)); (b.altin(d, .30) if altin_ else None)
     dag(b, 21, 470, 150, rgb('a9b9cc'), rgb('e9e6da'), y1, 2.2, x0=-400, x1=x1+400); dag(b, 22, 560, 170, LILA, rgb('ead9dc'), y1, 2.4, x0=-400, x1=x1+400); dag(b, 23, 660, 150, rgb('e0b48a'), rgb('f2dfb8'), y1, 2.2, 26, x0=-400, x1=x1+400)
 # ---- B01: yol
 YOL = [(396, 622), (452, 668), (600, 700), (566, 752), (720, 800), (980, 790), (1180, 846), (1420, 912), (1720, 900), (2050, 940), (2500, 930)]
 YQ = ornek(YOL, 500)
 def yer_(u): i = max(0, min(498, u*499)); j = int(i); p = YQ[j]*(1-i+j)+YQ[j+1]*(i-j); return p[0], p[1], lerp(.055, .50, sm(p[1], 600, 925)**1.1)
 def _ova(b):
-    tepeler(b, 2600, -100, 1180, True); dag(b, 31, 760, 70, rgb('a9bb84'), rgb('dfe0ae'), 1400, 1.2, 50, x0=-400, x1=3000); dag(b, 32, 980, 40, CAGLA, rgb('c9cf8c'), 1400, .8, 60, x0=-400, x1=3000)
-    [servi(b, x, y, h) for x, y, h in ((150, 690, 170), (214, 712, 130), (760, 720, 120), (1560, 800, 190), (1650, 822, 150), (2260, 830, 200))]; saray(b, 320, 626, .74, pencere=rgb('ffe7b0')); [bulut_(b, *q) for q in ((640, 170, 1.1), (1500, 120, .9), (2150, 220, 1.2))]
+    tepeler(b, 2600, -100, 1180, True); tp = egri([(-300, 1200, 's'), (-300, 660), (-120, 634), (120, 628), (420, 632), (640, 640), (760, 672), (850, 736), (900, 840), (920, 1200, 's')]); b.boya(tp, rgb('c9b98a'), ton=(0, 620, 0, 860, rgb('e6dcb0'))); b.yika(dik(20, 622, 630, 650), SEPYA, .35, 8); [kivrim(b, P, 3.2, SEPYA, .45) for P in ([(-60, 660), (-40, 720), (-80, 790)], [(700, 664), (724, 720), (700, 770)], [(800, 712), (806, 760), (840, 800)])]; b.kontur(tp, 4.6, en=110)
+    dag(b, 31, 760, 70, rgb('a9bb84'), rgb('dfe0ae'), 1400, 1.2, 50, x0=-400, x1=3000); dag(b, 32, 980, 40, CAGLA, rgb('c9cf8c'), 1400, .8, 60, x0=-400, x1=3000)
+    [servi(b, x, y, h) for x, y, h in ((-34, 660, 210), (30, 674, 150), (706, 668, 170), (764, 690, 120), (1560, 800, 190), (1650, 822, 150), (2260, 830, 200))]; saray(b, 320, 626, .74, pencere=rgb('ffe7b0')); [bulut_(b, *q) for q in ((640, 170, 1.1), (1500, 120, .9), (2150, 220, 1.2))]
 def arkadas(b, x, y, s, yon, t, faz, **q): atli(b, x, y, s, yon, faz, 'anne', DORU, YAGIZ, t=t, ortu=MOR, **q)
 def yol(t, S):
     a, e = s0('B01'), s1('B01'); b = Tuval(S); u = ln(t, a-.6, e+2.2); c = sm(t, a+1.5, e+1.5); x, y, s = yer_(u**.85); b.save(); kamera(b, lerp(960, max(960, x-60), c), lerp(540, 590, c), lerp(1.0, 1.22, c)); levha(b, 'ova', _ova, 2760, 1280, -80, -100, 1.15)
-    cz = ln(t, a-1., e+.2); b.hat(firca(YOL, 15, uc=(.25, .5), n=140, us=.5, t=max(.02, cz), bas=(.35, .5, .8, 1., 1.)), MUREKKEP, .88)
+    cz = max(.03, ln(t, a-1., e+.2)); n_ = max(6, int(round(160*cz))); U_ = np.linspace(0, cz, n_); R_ = [yer_(float(q)) for q in U_]; G_ = [max(5., 150*q[2]**1.15)*(1-.8*sm(float(u_), cz-.05, cz)) for q, u_ in zip(R_, U_)]; yb = serit([q[:2] for q in R_], G_); b.boya(yb, rgb('f0e0b6')); b.kontur(yb, 4.2, en=90)          # yol kendini çizer: iki kenarı mürekkep, içi toprak
     xa, ya, sa = yer_(max(0, u**.85-.05)); arkadas(b, xa, ya-4, sa, 1, t, t*7.5+1, yuz=dict(bak=(-.8, 0))); atli(b, x, y, s, 1, t*7.5, 'musg', YAGIZ, MUREKKEP, t=t, yuz=dict(bak=(.4, 0)))
     b.restore(); return b, dict(isik=900)
 # ---- B02: yolda; arkaya bakan anne
@@ -72,9 +73,9 @@ def _gece(b, raf=True):
         for j in range(9): w = float(r.uniform(22, 40)); hh = float(r.uniform(84, 124)); p = dik(x, y-hh, x+w, y); b.boya(p, [LAL, ZUMRUT, LACIVERT, HARDAL, MOR, SOMON][int(r.integers(0, 6))]); b.kontur(p, 3.6, en=30); b.altin(dik(x+4, y-hh+14, x+w-4, y-hh+19)); x += w+(4 if r.random() < .8 else 26)
 def rahle(b, x, y, w=560, c=rgb('8a5a36')):
     p = egri([(x-w/2, y, 's'), (x+w/2, y, 's'), (x+w/2-16, y+34, 's'), (x-w/2+16, y+34, 's')]); b.yika(daire(x, y+190, w*.55, 26), SEPYA, .6, 16); [(b.boya(q, kar(c, SEPYA, .3)), b.kontur(q, 5)) for q in (egri([(x+i*(w/2-60)-26, y+30, 's'), (x+i*(w/2-60)+26, y+30, 's'), (x+i*(w/2-40)+20, y+190, 's'), (x+i*(w/2-40)-20, y+190, 's')]) for i in (-1, 1))]; b.boya(p, c); b.kontur(p, 5, en=60)
-def yazar(b, t, x, y, s, k, u, yz, sat=4, tohum=80, dur=0.):
+def yazar(b, t, x, y, s, k, u, yz, sat=4, tohum=80, dur=0., gl=(-54, 20, .5, 26)):
     """Bağdaş kurmuş, rahlede yazan kişi. u: yazının ilerlemesi."""
-    kisi(b, x, y+nef(t)*1.2, s, 1, k, yz, sol=dict(b=(300, 392), a=.05, p='dur'), alt='bagdas', egil=.5, golge=(-54, 20, .5, 26)); isikta(b, lambda: _yazar2(b, t, x, y, s, k, u, sat, dur))
+    kisi(b, x, y+nef(t)*1.2, s, 1, k, yz, sol=dict(b=(300, 392), a=.05, p='dur'), alt='bagdas', egil=.5, golge=gl); isikta(b, lambda: _yazar2(b, t, x, y, s, k, u, sat, dur))
 def _yazar2(b, t, x, y, s, k, u, sat, dur):
     rx, ry = x+250*s, y+560*s*.80; rahle(b, rx, ry, 620*s); p = egri([(rx-210*s, ry+4, 's'), (rx+60*s, ry-26*s), (rx+230*s, ry-4*s, 's'), (rx+210*s, ry+26*s, 's'), (rx-200*s, ry+28*s, 's')]); b.boya(p, KUM); b.kontur(p, 4); i = min(sat-1, int(u*sat)); v = u*sat-i
     ux, uy = rx+(150-240*v)*s, ry+(-8+7*i)*s; [b.hat(firca([(rx+150*s, ry+(-8+7*j)*s), (rx+20*s, ry+(-13+7*j)*s), (rx+(150-240*(1 if j < i else v))*s, ry+(-8+7*j)*s)], 3.4*s, uc=(.6, .6)), MUREKKEP, .85) for j in range(i+1)]
@@ -202,7 +203,7 @@ def _avlu(b): b.boya(tum(), rgb('e6d3a4')); tepeler(b, 2100, -100, 1200); dag(b,
 def atver(t, S):
     a, e = s0('B11'), s1('B11'); k = kel('B11', 'gönderdi')-.55; a = kel('B11', 'babasına'); b = Tuval(S); u = max(0., t-k-.75); b.save(); kamera(b, 960, 540, 1.0+.04*sm(t, a-1, k)); sakla(b, 'avlu', _avlu, 1.05); x = 1160+560*u*u+120*u; kos = sm(u, .1, .8); ok = sm(t, a-.9, a-.1)*(1-sm(t, k+.45, k+.95))
     at(b, x, 1030, 1.95, 1, 9.5*u*(.5+.5*kos), KULRENGI, rgb('5a524a'), sm(u, 0, .3), kos, t=t, ortu=ZUMRUT, ortud=karanfil(SAFRAN, rgb('9cc08a')), kulak=.3*math.sin(t*1.9), goz=goz_kirp(t, 7), bas=.05*math.sin(t*1.3), kuyruk=.4*kos)
-    kisi(b, 560, 470+nef(t), 1.18, 1, 'mus', dict(bak=(.85, lerp(-.1, .1, ok)), gul=lerp(.15, .55, ok)*(1-.6*sm(u, .6, 1.6)), goz=goz_kirp(t, 4)), sag=dict(b=(lerp(120, 330, ok), lerp(500, 330+14*math.sin(t*2.4), ok)), a=lerp(.1, -.25, ok), p='uzat'), golge=(40, 30, .4, 26)); b.restore(); return b, dict(isik=900)
+    kisi(b, 560, 470+nef(t), 1.18, 1, 'mus', dict(bak=(.85, lerp(-.1, .1, ok)), gul=lerp(.15, .55, ok)*(1-.6*sm(u, .6, 1.6)), goz=goz_kirp(t, 4)), sag=dict(b=(lerp(120, 330, ok), lerp(500, 330+14*math.sin(t*2.4), ok)), a=lerp(.1, -.25, ok), p='uzat')); b.restore(); return b, dict(isik=900)
 # ---- B12: dağları aşan atlar; kapıda kalan
 AT_Y = [(300, 872), (560, 800), (760, 640), (980, 520), (1160, 560), (1340, 470), (1560, 360), (1760, 330), (2000, 260)]
 def _asilan(b):

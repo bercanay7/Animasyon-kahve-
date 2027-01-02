@@ -43,6 +43,9 @@ def yen(b, O, D_, B, w0, w1, c, D=None, ol=1., n=5, tohum=1, kol_agzi=None, aci=
     return Q[-1], math.atan2(*(Q[-1]-Q[-4])[::-1])
 def dirsek(O, B, l1, l2, yon=1):
     dx, dy = B[0]-O[0], B[1]-O[1]; L = min(l1+l2-1, max(abs(l1-l2)+1, math.hypot(dx, dy))); a = math.acos(max(-1, min(1, (l1*l1+L*L-l2*l2)/(2*l1*L)))); t = math.atan2(dy, dx)+a*yon; return (O[0]+l1*math.cos(t), O[1]+l1*math.sin(t))
+def dirsek_alt(O, B, l1=190, l2=185):
+    """İki çözümden aşağıda kalan dirsek: kalkan kol kanat gibi yukarı kırılmaz."""
+    return max((dirsek(O, B, l1, l2, i) for i in (1, -1)), key=lambda p: p[1])
 def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., alt='yok', gs=None, bk=(0., 0.), nefes=0., giy=None, faz=0., yur=0., golge=None, kusak=True, ara=None):
     """Bir kişi. ara(b): gövde biriminde, iki kolun arasında çizilen nesne (elde tutulan). (x,y) baş merkezi. alt: 'yok' belden yukarı · 'bagdas' · 'ayak' ayakta. gs: gövdenin başa oranı (çocukta küçük).
     sag (yakın kol), sol (uzak kol): dict(b=(bilek), a=açı, p=poz, e=elde çizici, y=ayna, d=dirsek)."""
@@ -85,7 +88,7 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
 def kol_(b, x, y, s, yon, k, v, uzak=True, giy=None, gs=None):
     """kisi ile aynı yerde duran birinin tek kolu: araya başka biri girdiğinde kol onun önünden geçsin diye sonradan çizilir."""
     c, D, ic, _, _ = giy or GIY[k]; D = D() if callable(D) else D; K_ = KISI[k]; coc = K_.get('cocuk', 0); gs = gs or (.70 if coc else .92 if K_.get('kadin') else 1.); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.tasi(0, 128-26*coc); b.olc(gs); b.tasi(0, -150); O = (108, 240) if uzak else (-130, 252); v = dict(v); B = v['b']
-    D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 112, 66, c, D, .95, tohum=11, kol_agzi=ic); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), K_['ten'], K_['golge'], elde=v.get('e')); b.restore()
+    D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 112 if uzak else 116, 66, c, D, .95, tohum=11 if uzak else 7, kol_agzi=ic); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), K_['ten'], K_['golge'], elde=v.get('e')); b.restore()
 def sirt(b, x, y, s=1., c=None, sarik_=AK, tepe=None, alt='ayak', faz=0., yur=0., kol=None, D=None, ten=None, w=1., egil=0., bas_yok=False, kol2=None):
     """Arkadan: sarık, sırt, kaftan. kol: (bilek x, y, poz, açı) sağ kol uzanıyorsa; kol2 sol kol. c verilmezse Mustafa'nın o günkü kaftanı."""
     tepe = tepe or (AK if c is not None or beyaz() else NAR); kus_ = None if c is not None or beyaz() else LAL; c, D = (c, D) if c is not None else mk()[:2]

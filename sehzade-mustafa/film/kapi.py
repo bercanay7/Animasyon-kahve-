@@ -93,7 +93,7 @@ def kapi(b, t, ac, kis=0, ic=None, renk_i=rgb('ffe2a0'), golge=.50, ton=rgb('465
     w_ = dik(1628, -66, 1872, 134); b.boya(w_, rgb('40364e')); (b.boya(w_, rgb('ffd98e'), pen) if pen else None); b.save(); b.kirp(w_)
     if hur > 0:                                                                            # kafesin ardında bir kadının gölgesi
         b.save(); b.tasi(1752+3*math.sin(t*.9), 66); b.olc(.62); p = egri([(-26, -128), (-34, -160), (-6, -196), (18, -192), (36, -158), (40, -134), (50, -116, 's'), (38, -102), (34, -84), (18, -66), (40, -40), (96, -10), (120, 120), (-130, 120), (-104, -10), (-52, -44), (-44, -90)]); b.hat(p, rgb('1c1218'), .96*hur); b.restore()
-    [b.hat(firca(q, 5, uc=(1, 1), us=.1), rgb('5a3a24')) for i in range(-8, 11) for q in ([(1620+28*i, -74), (1620+28*i+216, 142)], [(1880-28*i, -74), (1880-28*i-216, 142)])]; b.restore(); b.kontur(w_, 5, en=50)
+    kf = kar(rgb('b07c48'), rgb('5a3a24'), min(1., 1.4*pen)); [b.hat(firca(q, 6, uc=(1, 1), us=.1), kf) for i in range(-8, 11) for q in ([(1620+28*i, -74), (1620+28*i+216, 142)], [(1880-28*i, -74), (1880-28*i-216, 142)])]; [(b.boya(q, kar(rgb('8d5f38'), rgb('6a452b'), pen)), b.kontur(q, 3.4, en=40)) for q in (dik(1704, -66, 1716, 134), dik(1784, -66, 1796, 134))]; b.restore(); b.kontur(w_, 5, en=50)          # üç gözlü kafes
     karart(b, golge, ton, [(960, 620, 300+900*ac, .96*min(1, ac*1.5)), (1750, 30, 420, .8*pen), (960, -350, 760, .9*kit)])
     if ac > .005: w = 300*ac; isik_(b, 960, 560, 380+560*ac, renk_i, .22*min(1, ac*1.6)); _ekran(b, egri([(960-w, 926, 's'), (960+w, 926, 's'), (960+w*2.1+60*ac, 1300, 's'), (960-w*2.1-60*ac, 1300, 's')]), renk_i, .62, 920, 1290)
     if pen: isik_(b, 1750, 210, 330, renk_i, .22*pen)

@@ -33,7 +33,7 @@ def at(b, x, y, s=1., yon=1, faz=0., col=DORU, yele=YAGIZ, yur=1., kos=0., bas=0
         p, tn, Q = A; b.boya(p, c)
         if seki is not None: b.boya(serit(Q[15:22], np.full(7, 17.)), seki)
         b.boya(tn, MUREKKEP if not ak else rgb('b9ab92')); (b.kontur(p, 4.2*L, en=40), b.kontur(tn, 3*L)) if kon else None
-    F = (0, math.pi, math.pi*.5, math.pi*1.5) if kos < .5 else (0, .5, 2.6, 3.1); AY = (lambda kx, ky, i, on: ayaky(kx, ky, i, on)) if yer is not None else (lambda kx, ky, i, on: ayak(kx, ky, faz+F[i], on)); boyaayak(AY(-106, -170, 1, 0), uz_); boyaayak(AY(100, -166, 3, 1), uz_)
+    F = (0, math.pi, math.pi*.5, math.pi*1.5) if kos < .5 else (0, .5, 2.6, 3.1); AY = (lambda kx, ky, i, on: ayaky(kx, ky, i, on)) if yer is not None else (lambda kx, ky, i, on: ayak(kx, ky, faz+F[i], on)); dur_ = 24*(1-min(1., yur))*(yer is None and kos < .1); boyaayak(AY(-106+dur_, -170, 1, 0), uz_); boyaayak(AY(100-dur_*1.2, -166, 3, 1), uz_)          # dururken öbür iki ayak da görünsün
     kf = kuyruk+.10*math.sin(t*2.1+faz); r = rg(31, tohum); T0 = (-152, -232)
     for i in range(7): v = i/6; U = (-198-90*kf-70*kos+34*v, -66-70*kos+14*math.sin(i*2.1)); M = (-196-30*kf-44*kos+26*v, -176-26*kos); b.hat(firca([T0, M, U], 24, uc=(.5, .05), bas=(.5, 1., .8, .05)), yele if i % 2 else kar(yele, K, .4))
     ex, ey = 212-60*boyun-58*geri, -396+130*boyun-16*geri; bn = boyun; G = egri([(-158, -176), (-166, -226), (-126, -258), (-50, -246), (30, -250), (92, -272), (142, -250), (164, -206), (148, -160), (96, -138), (0, -130), (-96, -142)]); B_ = egri([(64, -258), (108, -312+30*bn), (150-20*bn, -372+70*bn), (ex-24, ey-8), (ex+6, ey+4), (ex+22, ey+46), (206-20*bn, -300+60*bn), (184, -240), (156, -178), (96, -170)])

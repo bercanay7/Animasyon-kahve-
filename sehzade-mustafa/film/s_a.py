@@ -190,7 +190,7 @@ def gozhiza(t, S):
     x = anah(t, [(a, .1), (kel('A11', 'babasının')-.1, .95), (q-.25, .2), (q+.75, .78), (e+.1, .42)]); H_ = (lerp(lerp(232, 392, x), 90, git), lerp(lerp(402, 352, x), 300, git)+5*math.sin(t*1.7))
     if git < 1:
         b.kat(1-git) if git > 0 else None; kisi(b, 1700, -380+nef(t, 1), 2.25, -1, 'ibr', dict(bak=(.5, .2)), sag=dict(b=(60, 480), a=.3), alt='bagdas', golge=(-40, 26, .42, 24))
-        kisi(b, 250, -420+nef(t), 2.35, 1, 'baba', dict(bak=(.5, .2)), sag=dict(b=(40, 500), a=.35), sol=dict(b=H_, a=-.10+.07*math.sin(t*1.1), p='kalem', on=1, e=lambda w: tutulan(w, math.pi+.10, .95)), alt='bagdas', golge=(46, 26, .42, 24)); b.restore() if git > 0 else None
+        kisi(b, 250, -420+nef(t), 2.35, 1, 'baba', dict(bak=(.5, .2)), sag=dict(b=(-84, 512), a=.35), sol=dict(b=H_, a=-.10+.07*math.sin(t*1.1), p='kalem', on=1, e=lambda w: tutulan(w, math.pi+.10, .95)), alt='bagdas', golge=(46, 26, .42, 24)); b.restore() if git > 0 else None
     sini(b, 1000, 925, 1150, 96); kase(b, 1130, 850, 1.95); buhar(b, 1130, 770, t, .7, 240); b.yika(firca([(1420, 942), (1540, 966), (1700, 964)], 40, uc=(.4, .2)), SEPYA, .5, 9); kasik(b, 1660, 930, math.pi+.05, 1.55)
     if git > 0: b.yika(dik(-200, -200, W+200, H+200), MUREKKEP, .50*git); b.yika(daire(960, 120, 1300, 420), MUREKKEP, .35*git, 120)
     dx = lerp(-10, 16, x); b.save(); b.tasi(620+dx*.4, 800+nef(t)*1.5); b.olc(1.38); b.save(); b.tasi(0, 118); b.olc(.66); b.tasi(0, -160); sirt(b, 0, 0, 1., AK, alt='yok', bas_yok=True); b.restore(); sirt_bas(b, lerp(-.5, .9, x)*(1-git)-.2*git); b.restore(); b.restore()

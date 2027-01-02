@@ -3,6 +3,7 @@ from ortak import *
 from s_b import levha, yazar, rahle, golge_c, KISI, GIY
 from s_a import sofra, ok_, yatay, tutulan, el_koy
 from golge import *
+from kisi import dirsek_alt
 KISI['selim'] = dict(KISI['musg'], sac=rgb('7a4a28'), en=12, kk=1.1, burun=-2, cu=4, serpus='kavuk', renk=ZUMRUT, sakal='kisa', ten=rgb('f2cfae')); GIY['selim'] = (HARDAL, lambda: karanfil(NAR, ZUMRUT), KUM, None, NAR)
 KISI['bay'] = dict(KISI['mus'], en=-9, burun=5, cu=1, kk=1.2, serpus='kavuk', renk=LAL, sac=rgb('3a2618')); GIY['bay'] = (GOK, lambda: lale(LACIVERT, AK, GOK), KUM, None, LACIVERT)
 # ---- F01: kardeşler sırayla; son yer boş
@@ -14,8 +15,8 @@ def kardes(t, S):
     for j in (1, 0):
         q = (t-a)/d-j; g0, g1 = (-.55, .12) if j == 0 else (-.34, .14); gel = sm(q, g0, g1); op = sm(q, .12, .36)*(1-sm(q, .52, .72)); git = sm(q, .60, 1.22); yr = sal(q, g0, g1)+sal(q, .60, 1.22); el_ = sm(q, .02, .16)*(1-sm(q, .55, .66)); fz = t*8.5+j
         x = lerp(lerp((420, 130)[j], (806, 818)[j], gel), (1690, 1905)[j], git); y = lerp(lerp((470, 448)[j], (500, 534)[j], op), (452, 440)[j], git)-9*abs(math.sin(fz))*yr; s_ = lerp((1.2, 1.14)[j], 1.08, git); dn = sm(x, 1235, 1425); yn = math.cos(math.pi*dn); yn = math.copysign(max(.55, abs(yn)), yn)
-        w = ((hx-52-x)/s_, (hy+44-y)/s_+22); kisi(b, x, y, s_*abs(1.), yn, ['bay', 'selim'][j], dict(bak=(lerp((.6, .8)[j], .85, dn), lerp((.55, -.1)[j]+.35*op, .05, git)), goz=lerp(1, (.10, .06)[j], op)*goz_kirp(t, j), gul=(.1, .5)[j]*(1-.6*pu)), egil=lerp((.2, -.1)[j], (1.45, 2.0)[j], op)+.10*math.sin(fz)*yr, golge=(-30, 26, .42, 24), alt='ayak', sag=dict(b=(lerp(96, w[0], el_), lerp(500, w[1], el_)), a=lerp(.1, -.42, el_), p='ver' if el_ > .4 else 'dur'))
-    bo = sm(t, k3-.25, e+.5); kisi(b, BX, BY+nef(t, 1), 1.28, -1, 'babay', dict(bak=(lerp(.5, .9, bo), lerp(.7, -.02, bo)), goz=goz_kirp(t, 2), gul=-.05, huz=.25*bo), egil=.3-.2*bo, sol=dict(b=f(hx-14*bo, hy+9*math.sin(t*2.1)*bo), a=-.02, p='uzat'), sag=dict(b=(90, 500), a=.1), golge=(36, 26, .42, 24), alt='ayak')
+        w = ((hx-52-x)/s_, (hy+44-y)/s_+22); kisi(b, x, y, s_*abs(1.), yn, ['bay', 'selim'][j], dict(bak=(lerp((.6, .8)[j], .85, dn), lerp((.55, -.1)[j]+.35*op, .05, git)), goz=lerp(1, (.10, .06)[j], op)*goz_kirp(t, j), gul=(.1, .5)[j]*(1-.6*pu)), egil=lerp((.2, -.1)[j], (1.45, 2.0)[j], op)+.10*math.sin(fz)*yr, alt='ayak', sag=dict(b=(lerp(96, w[0], el_), lerp(500, w[1], el_)), a=lerp(.1, -.42, el_), p='ver' if el_ > .4 else 'dur'))
+    bo = sm(t, k3-.25, e+.5); kisi(b, BX, BY+nef(t, 1), 1.28, -1, 'babay', dict(bak=(lerp(.5, .9, bo), lerp(.7, -.02, bo)), goz=goz_kirp(t, 2), gul=-.05, huz=.25*bo), egil=.3-.2*bo, sol=dict(b=f(hx-14*bo, hy+9*math.sin(t*2.1)*bo), a=-.02, p='uzat'), sag=dict(b=(90, 500), a=.1), alt='ayak')
     [adi(b, m_, (850, 820)[j], (112, 190)[j], t, a+d*j+(.30, .22)[j], 1.15, boy=78) for j, m_ in enumerate(('Bayezid', 'Selim'))]; b.restore(); return b, dict(isik=900, doy=.62)
 # ---- F02: alacakaranlıkta iki ışık
 def _ova2(b):
@@ -90,7 +91,7 @@ def hayal2(b, t, v, k):
     b.restore()
 def hayal3(b, t, v, g):
     """Çocukken uzatılan kaşık, babasının elinde, ışığın içinde. g: dokununca dağılır."""
-    BX_, BY_ = 1262, 452; isik_(b, BX_, BY_, 560*v*(1+.35*g), rgb('ffe7a8'), .95*v*(1-g)); b.kat(v*(1-g)); X = BX_+221+lerp(190, 0, v)+70*g; yatay(b, X, BY_+6*math.sin(t*1.6)-26*g, 1.75, -1, LAL, cintemani(LAL), rgb('d8c49a'), KISI['baba']['ten'], 'kalem', lambda q: tutulan(q, math.pi+.05, 1.05), a=.10); b.restore()
+    BX_, BY_ = 1306, 596; isik_(b, BX_, BY_, 560*v*(1+.35*g), rgb('ffe7a8'), .95*v*(1-g)); b.kat(v*(1-g)); X = BX_+221+lerp(190, 0, v)+70*g; yatay(b, X, BY_+6*math.sin(t*1.6)-26*g, 1.75, -1, LAL, cintemani(LAL), rgb('d8c49a'), KISI['baba']['ten'], 'kalem', lambda q: tutulan(q, math.pi+.05, 1.05), a=.10); b.restore()
     if g > 0: r = rg(77); [b.boya(daire(BX_+float(x)*(1+1.2*g), BY_+float(y)*(1+1.1*g)-120*g*float(z), 2.5+3*float(z)), rgb('c98a2c'), .85*(1-g)*min(1, g*5)) for x, y, z in zip(r.normal(0, 110, 60), r.normal(0, 42, 60), r.uniform(0, 1, 60))]
 def siler(b, al, yn, v, hx, ciz):
     """Silinen hayal: kolun geçtiği yer bulanır, ileride kalan durur."""
@@ -109,8 +110,9 @@ def ucyol(t, S):
     if v1 > 0: b.kat(min(1, v1*1.3)); siler(b, so1, -1, w1, lerp(840, -160, q1), lambda: hayal1(b, t, v1, kel('F05', 'Ama'))); b.restore()
     if v2 > 0: b.kat(min(1, v2*1.3)); siler(b, so2, 1, w2, lerp(1080, 2080, q2), lambda: hayal2(b, t, v2, sm(t, kel('F06', 'Yavuz')-.2, kel('F06', 'Yavuz')+1.2))); b.restore()
     b.yika(egri([(620, 1300), (650, 900), (790, 720), (960, 640), (1140, 720), (1280, 900), (1300, 1300)]), rgb('8a6a44'), .26, 34)
-    k1, k2 = sm(t, c1-.5, c1+.1)*(1-sm(t, c1+1.2, c1+1.8)), sm(t, c2-.5, c2+.1)*(1-sm(t, c2+1.3, c2+2.1)); yn = 1 if k2 > 0 or t > c2-.5 else -1; kk, q = (k2, q2) if yn > 0 else (k1, q1); kol = (lerp(202, lerp(236, 430, q), kk), lerp(622, lerp(150, 90, q)-50*math.sin(q*math.pi), kk), 'dur', lerp(1.5, lerp(-.95, -.30, q), kk)) if kk > 0 else None
-    if t > r0: u3 = sm(t, r0, r1)*(1-sm(t, r1+.55, r1+2.0)); yn = 1; kol = (lerp(202, 178, u3), lerp(622, -92, u3), 'ver' if u3 > .3 else 'dur', lerp(1.5, -.95, u3)); kk = .5; q = 1
+    k1, k2 = sm(t, c1-.5, c1+.1)*(1-sm(t, c1+1.2, c1+1.8)), sm(t, c2-.5, c2+.1)*(1-sm(t, c2+1.3, c2+2.1)); yn = 1 if k2 > 0 or t > c2-.5 else -1; kk, q = (k2, q2) if yn > 0 else (k1, q1); kol = (lerp(202, lerp(236, 430, q), kk), lerp(622, lerp(150, 90, q)-50*math.sin(q*math.pi), kk), 'dur', lerp(1.5, lerp(-.95, -.30, q), kk)) if kk > 0 else None; kb = kk
+    if t > r0: u3 = sm(t, r0, r1)*(1-sm(t, r1+.55, r1+2.0)); yn = 1; kol = (lerp(202, 172, u3), lerp(622, -18, u3), 'ver' if u3 > .3 else 'dur', lerp(1.5, -.72, u3)); kk = .5; q = 1; kb = u3
+    if kol: x_ = kol[0]+110*math.sin(math.pi*kb); D_ = dirsek_alt((139, 262), (x_, kol[1])); kol = (x_, *kol[1:4], (lerp(169, D_[0], kb), lerp(438, D_[1], kb)))
     b.save(); b.tasi(960, 742); b.olc(1.16*yn, 1.16); sirt(b, 0, nef(t)*1.5, 1., kol=kol, alt='yok'); cr = max(0., min(1., q*1.2))*kk
     if kol and cr > 0: b.yika(daire(kol[0]+74*math.cos(kol[3]), kol[1]+74*math.sin(kol[3]), 40, 32), MUREKKEP, .8*cr, 7)
     b.restore(); b.restore(); return b, dict(isik=960, doy=.85)

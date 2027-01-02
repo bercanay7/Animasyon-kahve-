@@ -84,10 +84,10 @@ def altinlar(t, S):
 def clamp_(x): return max(200, min(1700, x))
 # ---- D03: öpülecek el bir an geri çekilir, sonra yerine döner
 def elcek(t, S):
-    a = kel('D03', 'Elini'); q = a+.15; r = s1('D03')+.1; e = s0('D04'); b = Tuval(S); ge = sm(t, q-.25, q+.45)*(1-sm(t, r-.1, r+.55)); op = lerp(.34, .80, sm(t, a-.6, q-.2)); op = lerp(op, .36, ge)+.16*sm(t, r+.35, r+1.05)
+    a = kel('D03', 'Elini'); q = a+.15; r = s1('D03')+.1; e = s0('D04'); b = Tuval(S); ge = sm(t, q-.25, q+.45)*(1-sm(t, r-.1, r+.55)); op = lerp(.34, .80, sm(t, a-.6, q-.2)); op = lerp(op, .68, ge)+.06*sm(t, r+.35, r+1.05)           # el bir an gerilir, yerinde kalır: söz 'çekmedi' diyor
     b.save(); kamera(b, 980, 560, 1.0+.09*sm(t, a-1, e+.4)); b.save(); b.tasi(-380, -240); b.olc(1.45); sakla(b, 'avlu2', _avlu2, 1.5); b.restore(); karart(b, .34, rgb('2c3140'), [(900, 600, 1050, .9)])
     asker_(b, lerp(430, 640, op), lerp(360, 470, op)+nef(t), 2.02, 1, rgb('5d6b7a'), 44, bak=(.75, lerp(.9, .15, ge)), yuz=dict(goz=lerp(lerp(.85, .10, sm(op, .5, .9)), 1., ge)*goz_kirp(t, 3), gul=.12, huz=.25*ge), egil=lerp(.3, 1.65, op), golge=(-40, 30, .45, 30))
-    hx, hy = lerp(lerp(430, 640, op)-26, 1082, ge), lerp(lerp(360, 470, op)+314, 584, ge)+3*math.sin(t*1.5)*ge+nef(t)*(1-ge); yatay_(b, hx, hy, 2.1, -1, *mk(), KISI['mus']['ten'], 'uzat' if ge < .5 else 'dur', a=lerp(.06, .30, ge)); kar_yag(b, t, 46, 7, 70, 9.); b.restore(); return b, dict(isik=900, doy=.40)
+    hx, hy = lerp(430, 640, op)+4+46*ge, lerp(360, 470, op)+264-10*ge+nef(t); yatay_(b, hx, hy, 2.1, -1, *mk(), KISI['mus']['ten'], 'uzat', a=lerp(.10, .17, ge)); kar_yag(b, t, 46, 7, 70, 9.); b.restore(); return b, dict(isik=900, doy=.40)
 def yatay_(*a, **k):
     from s_a import yatay
     yatay(*a, **k)
