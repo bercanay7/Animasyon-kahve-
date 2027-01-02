@@ -27,14 +27,14 @@ def bulut_(b, x, y, s=1., c=AK, a=1., cc=None):
     b.save(); b.tasi(x, y); b.olc(s); b.kat(a); p = egri([(-120, 10), (-96, -22), (-60, -18), (-44, -52), (4, -58), (26, -30), (62, -40), (92, -14), (150, -8), (250, 6), (150, 16), (80, 22), (10, 26), (-60, 24)]); b.boya(p, c); b.kontur(p, 3.4*_L(b), cc or GOK); [kivrim(b, q, 3., cc or GOK) for q in ([(-80, 8), (-62, -8), (-44, 4), (-56, 14)], [(-20, -6), (0, -34), (20, -14), (4, 2)], [(50, 4), (70, -18), (88, -2), (74, 8)])]; b.restore(); b.restore()
 def yagmur_(b, x, y): pass
 # ---- çadır ve ordugâh
-def cadir(b, x, y, s=1., c=LAL, D=None, ac=0., isik=0., tepe=True, kon=1., sal=0., ic=None, buyuk=False):
-    """Otağ ya da çadır; (x,y) taban ortası. ac: kapı eteği açık 0-1; isik: içeride ışık."""
+def cadir(b, x, y, s=1., c=LAL, D=None, ac=0., isik=0., tepe=True, kon=1., sal=0., ic=None, buyuk=False, yum=0.):
+    """Otağ ya da çadır; (x,y) taban ortası. ac: kapı eteği açık 0-1; isik: içeride ışık. yum: etek kıpırdarken yarıktan açıklığa kayarak geçer."""
     b.save(); b.tasi(x, y); b.olc(s); L = _L(b)*kon; b.yika(daire(20, 6, 190, 22), SEPYA, .45, 12); K = kar(c, MUREKKEP, .55) if sum(c) < 735 else rgb('cbbfa8')
     if buyuk: [b.hat(firca([(0, -250), (i*300, 16)], 3.*L, uc=(.6, .6)), SEPYA, .8) for i in (-1, -.8, .8, 1)]
     go = egri([(-150, -120, 's'), (-156, -20), (-160, 6, 's'), (0, 16), (160, 6, 's'), (156, -20), (150, -120, 's')]); b.boya(go, c); (b.desen(go, D, 0, 0, .7) if D else None); b.save(); b.kirp(go)
     if isik: b.boya(go, rgb('ffe2a0'), isik*.75, 0, ('r', 0, -50, 170, rgb('fff3cf')))
     for i in range(9): u = i/8; xx = -150+300*u; b.yika(egri([(xx-3, -130), (xx+16, -130), (xx+18+sal*6, 20), (xx-2+sal*6, 20)]), K, .5, 5); kivrim(b, [(xx, -126), (xx+4*(u-.5)+sal*3, -50), (xx+14*(u-.5)+sal*6, 14)], 2.8*kon, a=.55)
-    b.restore(); ka = egri([(-34, 12, 's'), (-38*ac-4, -40), (-10, -112, 's'), (38*ac+4, -40), (34, 12, 's')]) if ac < .05 else egri([(-26-22*ac, 14, 's'), (-22-12*ac, -50), (0, -112, 's'), (22+12*ac, -50), (26+22*ac, 14, 's')]); b.boya(ka, ic or (kar(c, MUREKKEP, .82) if sum(c) < 735 else SEPYA)); (b.boya(ka, rgb('ffe2a0'), isik, 3) if isik else None); b.kontur(ka, 3.6*L); b.kontur(go, 4.6*L, en=60)
+    b.restore(); w_ = sm(ac, 0, yum) if yum else float(ac >= .05); m_ = lambda u, v: u+(v-u)*w_; ka = egri([(-m_(34, 26+22*ac), m_(12, 14), 's'), (-m_(38*ac+4, 22+12*ac), m_(-40, -50)), (m_(-10, 0), -112, 's'), (m_(38*ac+4, 22+12*ac), m_(-40, -50)), (m_(34, 26+22*ac), m_(12, 14), 's')]) if w_ < 1 else egri([(-26-22*ac, 14, 's'), (-22-12*ac, -50), (0, -112, 's'), (22+12*ac, -50), (26+22*ac, 14, 's')]); b.boya(ka, ic or (kar(c, MUREKKEP, .82) if sum(c) < 735 else SEPYA)); (b.boya(ka, rgb('ffe2a0'), isik, 3) if isik else None); b.kontur(ka, 3.6*L); b.kontur(go, 4.6*L, en=60)
     ca = egri([(-168, -112, 's'), (-96, -176), (-40, -236), (0, -286, 's'), (40, -236), (96, -176), (168, -112, 's'), (84, -98), (0, -94), (-84, -98)]); b.boya(ca, c); (b.desen(ca, D, 0, -100, .7) if D else None); b.save(); b.kirp(ca)
     if isik: b.boya(ca, rgb('ffe2a0'), isik*.5, 0, ('r', 0, -120, 150, rgb('fff3cf')))
     b.yika(egri([(-180, -100), (-60, -190), (0, -290), (-20, -180), (-50, -90)]), K, .55, 10); [kivrim(b, [(0, -280), (i*26, -190), (i*52, -98)], 2.8*kon, a=.55) for i in (-2.4, -1.2, 0, 1.2, 2.4)]; b.restore(); b.kontur(ca, 4.6*L, en=60)

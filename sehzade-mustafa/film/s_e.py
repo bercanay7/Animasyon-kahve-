@@ -96,7 +96,7 @@ def taslar(t, S, son=None):
     sakla(b, 'avluk', _avluk, 1.35); kisi(b, 296, 512+nef(t)*.4, .27, 1, 'annei', dict(bak=(.9, .1)), alt='ayak'); kisi(b, 380, 612+nef(t, 1)*.3, .19, 1, 'torun', dict(bak=(.9, -.1)), alt='ayak'); tas_(b, 640, 1006, 1.25)
     uz = sm(t, d-.9, d-.1)*(1-sm(t, d+.55, d+1.3)); dus = sm(t, d+.4, d+1.2); ir = sm(t, d-.02, d+.14)*(1-sm(t, d+.3, d+.8))
     kisi(b, 712-9*ir, 333+nef(t)*.9, .45, 1, 'mus', dict(bak=(.85, lerp(lerp(.45, .2, uz), .72, dus)), cat=.35*dus, kas=.8*ir, gul=.05-.2*dus, goz=goz_kirp(t, 4)), egil=.35*uz-.25*ir, sag=dict(b=(lerp(70, 262, uz), lerp(540, 392, uz)), a=.1, p='uzat'), alt='ayak')
-    sv = math.exp(-max(0., r-.45)*1.1)*(r > 0); at_ = sm(t, d-.02, d+.16); sal_ = math.sin(max(0., r)*8.4)*sv; kok = (sm(t, d-1.0, d-.25)*(1-sm(t, d-.06, d+.12))) if yk else 0.; yur_ = abs(math.sin((Y[0][1]-x)/s/176.*2*math.pi)); bas_a = lerp(.05+.05*yur_+.12*kok, -.62+.16*sal_, at_)*(1-.55*sm(r, 1.5, 2.8)); by_ = lerp(.10*yur_+1.05*kok, -.02, at_); gb = .75*at_*(1-.5*sm(r, 1.2, 2.4))
+    sv = math.exp(-max(0., r-.45)*1.1)*sm(r, 0, .2); at_ = sm(t, d-.02, d+.16); sal_ = math.sin(max(0., r)*8.4)*sv; kok = (sm(t, d-1.0, d-.25)*(1-sm(t, d-.06, d+.12))) if yk else 0.; yur_ = abs(math.sin((Y[0][1]-x)/s/176.*2*math.pi)); bas_a = lerp(.05+.05*yur_+.12*kok, -.62+.16*sal_, at_)*(1-.55*sm(r, 1.5, 2.8)); by_ = lerp(.10*yur_+1.05*kok, -.02, at_); gb = .75*at_*(1-.5*sm(r, 1.2, 2.4))
     # dizgin halkası (çenede)
     hx0, hy0 = x-s*(208-60*by_-58*gb), 1012-s*(392-130*by_+16*gb)+s*20*v; bx, by = hx0-.92*s*(86*math.cos(bas_a)-112*math.sin(bas_a)), hy0+.92*s*(86*math.sin(bas_a)+112*math.cos(bas_a))
     # seyis atın öbür yanında: yürürken başın yanında, at durunca kolundan çekilir, topuklarını dayayıp geri asılır

@@ -27,7 +27,7 @@ NOTC = rgb('8a1a1a')
 def notk(b, x, y, w=900, h=560, a=0., u=1., g=1., delik=True, ac=1., yz=1.):
     """Okun ucundaki kâğıt. u: satırlar; g: 'gitme' belirir; ac: dikey açılma (rulo). Filmin başında, ok gecesinde ve babanın elinde aynı kâğıt."""
     b.save(); b.tasi(x, y); b.don(a); L = _L(b); hh = h*ac; p = egri([(-w/2, -h/2, 's'), (-w*.2, -h/2-5), (w*.25, -h/2+3), (w/2, -h/2, 's'), (w/2+5, -h/2+hh*.5), (w/2-2, -h/2+hh, 's'), (w*.1, -h/2+hh+4), (-w/2+2, -h/2+hh, 's'), (-w/2-5, -h/2+hh*.5)])
-    b.save(); b.tasi(16, 22); b.yika(p, SEPYA, .6, 16); b.restore(); b.boya(p, rgb('f6e9cc'), ton=(-w/2, -h/2, w/2, h/2, rgb('ead7ae'))); b.save(); b.kirp(p); b.yika(dik(-w/2, -h/2+hh-46, w/2, -h/2+hh+20), SEPYA, .30*(ac < .98), 16)
+    b.save(); b.tasi(16, 22); b.yika(p, SEPYA, .6, 16); b.restore(); b.boya(p, rgb('f6e9cc'), ton=(-w/2, -h/2, w/2, h/2, rgb('ead7ae'))); b.save(); b.kirp(p); b.yika(dik(-w/2, -h/2+hh-46, w/2, -h/2+hh+20), SEPYA, .30*(1-sm(ac, .80, .99)), 16)
     R = [(-.12, 0), (.72, .0), (3.34, .0), (4.16, .12)]; st = h/5.6
     for i, (j, k) in enumerate(R): v = min(1., max(0., u*4-i)); (yaziz(b, -w*.40+w*k, w*.40-(w*.12 if i == 0 else 0), -h/2+st*(j+.92), h*.045, 141+i, v, MUREKKEP, .85*yz) if v > 0 else None)
     b.restore(); b.kontur(p, 4.6*L, SEPYA, en=90)

@@ -77,9 +77,12 @@ def altinlar(t, S):
         u = (t-k)/D-i
         if -.15 < u < 1.15 or (i == n-1 and u >= 1):
             ge = sm(u, -.15, .12); gi = sm(u, .88, 1.15) if i < n-1 else 0; x, y = 900-1200*(1-ge)-1300*gi, 690+6*math.sin(t*1.7+i); b.save(); b.tasi(x, y); b.olc(2.5); yen(b, (-460, 210), (-290, 120), (-104, 10), 176, 84, ck[i], None, .95, tohum=4+i, kol_agzi=KUM); el(b, -112, 4, -.02, 1.1, 'ver', 1, kar(KISI['asker']['ten'], rgb('b5805a'), .35*i)); b.restore()
-            in_ = sm(u, .10, .34); ka = sm(u, .50, .66); up = sm(u, .84, 1.06) if i < n-1 else 0; X, Y = lerp(2500, 812, in_)+760*up, lerp(40, 548, in_)-46*sm(u, .34, .46)*(1-ka)+14*ka-460*up; al = u > .36
-            if al: q = daire(x-128, y-30, 40, 20); b.yika(daire(x-126, y-20, 44, 16), SEPYA, .5, 6); b.altin(q); b.kontur(q, 4); b.altin(daire(x-128, y-30, 27, 12), 1., 3); isik_(b, x-128, y-30, 190, a=.55*(1-ka))
-            b.save(); b.tasi(X, Y); b.olc(-2.4, 2.4); b.don(lerp(.34, .10, ka)); yen(b, (-520, -210), (-300, -110), (-100, -6), 176, 86, *mk()[:2], .95, tohum=9, kol_agzi=mk()[2]); el(b, -106, -8, .10, 1.1, 'kalem' if not al else 'dur', 1, KISI['mus']['ten'], elde=(lambda q: (q.altin(daire(112, 22, 17)), q.kontur(daire(112, 22, 17), 2.6))) if not al else None); b.restore()
+            in_ = sm(u, .10, .34); ka = sm(u, .50, .66); up = sm(u, .84, 1.12) if i < n-1 else 0; X, Y = lerp(2500, 812, in_)+1380*up, lerp(40, 548, in_)-46*sm(u, .36, .48)*(1-ka)+14*ka-460*up; al = u > .36; ds = ln(u, .36, .36+.10/D)**2; tb = k+(i+.36)*D     # ds: altın parmaktan avuca düşer; tb: parmaklar açılır
+            if al: cx, cy, rx, ry = lerp(X-9.4, x-128, ds), lerp(Y+75.6, y-30, ds), lerp(45, 40, ds), lerp(45, 20, ds); q = daire(cx, cy, rx, ry); b.yika(daire(x-126, y-20, 44, 16), SEPYA, .5*ds, 6); b.altin(q); b.kontur(q, lerp(6.8, 4, ds)); b.altin(daire(cx, cy, rx*.675, ry*.6), ds, 3); isik_(b, x-128, y-30, 190, a=.55*(1-ka)*ds)
+            b.save(); b.tasi(X, Y); b.olc(-2.4, 2.4); b.don(lerp(.34, .10, ka)); yen(b, (-520, -210), (-300, -110), (-100, -6), 176, 86, *mk()[:2], .95, tohum=9, kol_agzi=mk()[2])
+            for pz_, ga_ in (('kalem', 1-ln(t, tb+.03, tb+.08)), ('dur', ln(t, tb, tb+.045))):
+                if ga_ > 0: b.kat(ga_) if ga_ < 1 else None; el(b, -106, -8, .10, 1.1, pz_, 1, KISI['mus']['ten'], elde=(lambda q: (q.altin(daire(112, 22, 17)), q.kontur(daire(112, 22, 17), 2.6))) if not al else None); b.restore() if ga_ < 1 else None
+            b.restore()
     return b, dict(isik=1000, doy=.56)
 def clamp_(x): return max(200, min(1700, x))
 # ---- D03: öpülecek el bir an geri çekilir, sonra yerine döner
@@ -170,9 +173,9 @@ def sahte(t, S):
     kagit(b, 470, 520, 760, 900, -.035, rgb('efe2c4'), altin_=False); b.save(); b.tasi(470, 520); b.don(-.035); b.tasi(-470, -520); [yaziz(b, 170, 770-(90 if i == 0 else 0), 190+78*i, 23, 80+i, 1., rgb('5a4a3c'), .75) for i in range(5)]; yazi(b, 'Mustafa', 400, 740, 124, 1., renk_=rgb('5a3a2c')); b.hat(firca([(210, 786), (400, 800), (600, 776)], 7, uc=(.1, .1)), rgb('5a3a2c'), .8); b.restore()
     X = 1340; kagit(b, X, 560, 760, 900, .03, rgb('e6dcc8'), altin_=False); b.save(); b.tasi(X, 560); b.don(.03); b.tasi(-X, -560); x0 = X-300; T = (d0-.5-a+2.6)/5; uc = yaz_el(b, t, [(a-2.6+T*i, a-2.6+T*(i+1), x0, x0+600-(90 if i == 0 else 0), 230+78*i, 23, 180+i) for i in range(5)], .26, a=.9); uc = X+(uc[0]-X)-.03*(uc[1]-560), uc[1]+.03*(uc[0]-X)   # kâğıt .03 dönük
     im = ln(t, d0-.05, kel('D12', 'anlaşıyormuş')); yazi(b, 'Mustafa', X-70, 780, 124, im, renk_=rgb('17131a')) if im > 0 else None; al = ln(t, k2-.35, k2+.1); b.hat(firca([(X-260, 826), (X-70, 840), (X-260+390*al, 816)], 7, uc=(.1, .1)), MUREKKEP, .9) if al > 0 else None; b.restore()
-    c = rgb('3a3644'); gi = sm(t, k5+.1, e+.5); ix, iy = uc; gc = sm(t, d0-.5, d0-.05); ix, iy = lerp(ix, X-310+470*im, gc), lerp(iy, 748+22*math.sin(im*24)*(0 < im < 1), gc)
+    c = rgb('3a3644'); gi = sm(t, k5+.1, e+.5); ix, iy = uc; gc = sm(t, d0-.5, d0-.05); ix, iy = lerp(ix, X-310+470*im, gc), lerp(iy, 748+22*math.sin(im*24)*(1-sm(im, .9, 1.)), gc)
     ga = sm(t, k2-.65, k2-.33); ix, iy = lerp(ix, X-260+390*al, ga), lerp(iy, 816, ga)-34*math.sin(math.pi*ga)      # addan altındaki çizgiye kalkıp geçer
-    ix, iy = ix+520*gi, iy+420*gi; el_yazan(b, ix, iy+2*math.sin(t*17)*(im < 1), 1.45, c, None, kar(c, rgb('8a7f74'), .35), rgb('c9a284'), a=-2.62) if gi < 1 else None
+    ix, iy = ix+520*gi, iy+420*gi; el_yazan(b, ix, iy+2*math.sin(t*17)*(1-sm(im, .9, 1.)), 1.45, c, None, kar(c, rgb('8a7f74'), .35), rgb('c9a284'), a=-2.62) if gi < 1 else None
     karart(b, .50, rgb('1c1824'), [(lerp(lerp(1300, 960, ac), 860, pu), lerp(560, 690, pu), lerp(900, 1000, ac)*f*(1-.25*gi), .95)]); b.restore(); return b, dict(isik=1000, doy=.5)
 k_ = kel
 PLAN = [('kis', KS, kis, dict(sure=1.5, x=960, y=100, c=rgb('dfe3e4'), guc=.2)), ('damla', s0('D07')-.7, damla, None), ('kusyol', k_('D07', 'Asker')-.3, kusyol, dict(sure=.9, x=760, y=640)), ('hasa', s0('D08')-.9, hasa, None), ('akin', s0('D02')-.9, akin, None), ('elleri', s0('D03')-.9, elleri, None), ('elcek', k_('D03', 'Elini')-.35, elcek, None), ('altinlar', s0('D04')-.6, altinlar, None), ('babamdan', s0('D06')-1.0, babamdan, None),

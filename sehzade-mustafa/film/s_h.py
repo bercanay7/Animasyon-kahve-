@@ -61,11 +61,16 @@ def muhur(t, S):
 def muhury(t, S):
     """Yakın: Paşa'nın parmakları mührü bırakır, babanın avucu kapanır. Renk yalnız o yende."""
     a, vm, ba, e = kel('I05', 'Ama')-.12, kel('I05', 'vermemişti'), kel('I05', 'Babası'), s1('I05'); b = Tuval(S); z = lerp(1.0, 1.16, sm(t, a, e+1.6)); HX, HY = 760, 700; b.save(); kamera(b, lerp(960, 1010, sm(t, a, e+1.6)), lerp(540, 590, sm(t, a, e+1.6)), z); b.boya(tum(), rgb('2b2530')); b.save(); b.tasi(-700, -560); b.olc(2.1); sakla(b, 'otagi', _otagi, 1.3); b.restore(); b.yika(tum(), rgb('17131c'), .72); isik_(b, 900, 520, 900, rgb('fff0cf'), .30)
-    al = sm(t, a-.75, a+.45); br = vm+.28; dus = ln(t, br, br+.22)**2; ge = sm(t, br+.12, br+1.0); gel = sm(t, a-.95, a+.62); kp = sm(t, ba-.02, ba+.16); nf = 5*math.sin(t*1.3); hx, hy = lerp(2300, HX, al), HY+nf+150*sm(t, ba+.22, e+1.4)+16*math.exp(-max(0, t-br-.22)*7)*math.sin(max(0, t-br-.22)*22)*(t > br+.22); sx, sy = hx+196, hy-40
-    if t > br and kp < 1: muhur_(b, lerp(HX+196, sx, dus), lerp(HY-170, sy-30, dus), 2.3, yat=.52*dus)
-    yatay(b, hx+60*sm(t, ba+.25, e+1.4), hy, 3.7, -1, NAR, cintemani(NAR), rgb('8a7a5c'), KISI['babay']['ten'], 'ver', a=.02, tohum=9) if kp < 1 else None
+    al = sm(t, a-.75, a+.45); br = vm+.28; dus = ln(t, br, br+.22)**2; ge = sm(t, br+.12, br+1.0); gel = sm(t, a-.95, a+.62); kp = sm(t, ba-.02, ba+.10); kq = 1-sm(t, ba+.06, ba+.20); nf = 5*math.sin(t*1.3); hx, hy = lerp(2300, HX, al), HY+nf+150*sm(t, ba+.22, e+1.4)+16*math.exp(-max(0, t-br-.22)*7)*math.sin(max(0, t-br-.22)*22)*(t > br+.22); sx, sy = hx+196, hy-40
+    if t < br+1.05:                                                                        # Paşa'nın eli mührü avucun üstüne getirir, bırakır; mühür elindeyken durduğu yerden düşer
+        px, py = lerp(-500, 990, gel)-1400*ge, lerp(38, 350, gel)-230*ge+10*math.sin(min(t, br)*1.9)
+        for pz_, ga_ in (('kalem', 1-ln(t, br+.03, br+.08)), ('dur', ln(t, br, br+.045))):
+            if ga_ > 0: b.kat(ga_) if ga_ < 1 else None; yatay(b, px, py, 3.0, 1, rgb('3f5a4a'), karanfil(rgb('b9c0a0'), rgb('6f8a72')), rgb('b7ac8c'), KISI['rus']['ten'], pz_, e=(lambda q: muhur_(q, 92, 17+66*.83, .83, 0)) if t < br else None, a=.10, tohum=5); b.restore() if ga_ < 1 else None
+    if kq > 0:
+        b.kat(kq) if kq < 1 else None
+        if t >= br: muhur_(b, lerp(990-34.2, sx, dus), lerp(350+10*math.sin(br*1.9)+178.65, sy-30, dus), lerp(2.6145, 2.3, dus), .10*(1-dus), yat=.52*dus)
+        yatay(b, hx+60*sm(t, ba+.25, e+1.4), hy, 3.7, -1, NAR, cintemani(NAR), rgb('8a7a5c'), KISI['babay']['ten'], 'ver', a=.02, tohum=9); b.restore() if kq < 1 else None
     if kp > 0: b.kat(kp) if kp < 1 else None; yatay(b, hx+60*sm(t, ba+.25, e+1.4), hy, 3.7, -1, NAR, cintemani(NAR), rgb('8a7a5c'), KISI['babay']['ten'], 'tut', a=.02+.16*sm(t, ba+.22, e+1.4), tohum=9); b.restore() if kp < 1 else None
-    if t < br+1.05: px, py = lerp(-500, 858, gel)-1300*ge, lerp(120, 432, gel)-230*ge+10*math.sin(t*1.9); yatay(b, px, py, 3.0, 1, rgb('3f5a4a'), karanfil(rgb('b9c0a0'), rgb('6f8a72')), rgb('b7ac8c'), KISI['rus']['ten'], 'kalem' if t < br else 'dur', e=(lambda q: muhur_(q, 92, 17+66*.83, .83, 0)) if t < br else None, a=.10, tohum=5)
     b.restore(); karart(b, .36, rgb('120e16'), [(900, 620, 1000, .95)]); cx_, cy_ = lerp(960, 1010, sm(t, a, e+1.6)), lerp(540, 590, sm(t, a, e+1.6)); return b, dict(isik=1000, doy=.10, yerel=(960+(hx+760-cx_)*z, 540+(hy+190-cy_)*z, 900*z, 520*z, .95, 1))
 # ---- I01: aynı eşik, aynı yol. Uzakta bir nokta belirir; gelen o değildir
 def yoldan(t, S):
