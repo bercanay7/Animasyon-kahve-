@@ -5,12 +5,17 @@ from yer import _p_
 from saat import *
 SAK = {}
 def lerp(a, b, u): return a+(b-a)*u
+def donuk_saat(f, an=0.):
+    """Saklanan resimde kişilerin soluğu sabit bir ana bağlanır. Yoksa resim ilk çizildiği ana göre değişir; film parça parça çizildiği için parça sınırında başlar yerinden oynuyordu."""
+    z = SAAT[0]; SAAT[0] = an
+    try: return f()
+    finally: SAAT[0] = z
 def sakla(b, ad, ciz, pay=1.):
     """Durağan parçayı bir kez çizer (pay: yakın plan için fazladan çözünürlük), sonra resim olarak koyar."""
     k = (ad, b.S, pay)
     if k not in SAK:
         if len(SAK) > 7: SAK.pop(next(iter(SAK)))
-        S = b.S*pay; y = Tuval(S, W+160, H+160, saydam=True); y.alt = True; y.tasi(80, 80); ciz(y); SAK[k] = [i.withDefaultMipmaps() for i in y.resim()]
+        S = b.S*pay; y = Tuval(S, W+160, H+160, saydam=True); y.alt = True; y.tasi(80, 80); donuk_saat(lambda: ciz(y)); SAK[k] = [i.withDefaultMipmaps() for i in y.resim()]
     b.save(); b.tasi(-80, -80); b.koy(SAK[k], 0, 0, b.S*pay); b.restore()
 LV = {}
 def levha(b, ad, ciz, w, h, x=0., y=0., pay=1.):
@@ -18,7 +23,7 @@ def levha(b, ad, ciz, w, h, x=0., y=0., pay=1.):
     k = (ad, b.S, pay)
     if k not in LV:
         if len(LV) > 3: LV.pop(next(iter(LV)))
-        S = b.S*pay; q = Tuval(S, w, h, saydam=True); q.alt = True; q.tasi(-x, -y); ciz(q); LV[k] = [i.withDefaultMipmaps() for i in q.resim()]
+        S = b.S*pay; q = Tuval(S, w, h, saydam=True); q.alt = True; q.tasi(-x, -y); donuk_saat(lambda: ciz(q)); LV[k] = [i.withDefaultMipmaps() for i in q.resim()]
     b.save(); b.tasi(x, y); b.koy(LV[k], 0, 0, b.S*pay); b.restore()
 def kamera(b, cx, cy, z, x=960., y=540., a=0.): b.tasi(x, y); b.don(a) if a else None; b.olc(z); b.tasi(-cx, -cy)
 def goz_kirp(t, tohum=1, ara=3.7):

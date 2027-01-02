@@ -130,7 +130,7 @@ def yenikasik(t, S):
     for u, q in zip((al, dl, ye*(1-don_)), P[1:]): bx, by = lerp(bx, q[0], u), lerp(by, q[1], u)
     cig = .5+.5*math.sin(t*11); yz = dict(bak=(lerp(.5, .85, v), lerp(.55, -.75, sm(t, a+.5, a+1.2))*(1-al)+.45*al*(1-don_)-.5*don_), cat=.35*(1-al), gul=lerp(-.25, .45, al), kas=.3*al, goz=lerp(1.05, .8, ye*(1-don_))*goz_kirp(t, 9), agiz=.42*ye*(1-don_)+.10*don_*cig); ae = lerp(lerp(lerp(.3, -.1, al), .55, dl), -.75, ye*(1-don_)); ek = lerp(math.pi+.2, math.pi-.25, dl); ek = lerp(ek, 1.70, ye*(1-don_))
     kx, ky = lerp(-420, 658, v), 714-12*math.sin(t*1.3)*(1-al); ks = lambda q: kasik(q, 127, 13, -.085, 1.25/1.575); sk = lerp(1.175, .92, dl)   # sapı çocuğa dönük uzatır; el değiştirirken kaşık yerinde kalır
-    kisi(b, 1240, 430+nef(t)*1.5, 1.62, -1, 'musc', yz, sag=dict(b=(bx, by), a=ae, p='kalem' if al > .4 else 'dur', e=(lambda q: tutulan(q, ek, sk)) if ver else None), alt='ayak', golge=(-60, 34, .42, 32)); sini(b, 860, 1130, 1150, 190); kase(b, 800, 985, 1.5); buhar(b, 800, 930, t, .8, 230)
+    kisi(b, 1240, 430+nef(t)*1.5, 1.62, -1, 'musc', yz, sag=dict(b=(bx, by), a=ae, p=pz('dur', 'kalem', al, .4), e=(lambda q: tutulan(q, ek, sk)) if ver else None), alt='ayak', golge=(-60, 34, .42, 32)); sini(b, 860, 1130, 1150, 190); kase(b, 800, 985, 1.5); buhar(b, 800, 930, t, .8, 230)
     g = sm(t, c_+.45, c_+1.1)
     if g < 1: b.save(); b.tasi(kx-760*g, ky+60*g); b.olc(1.5); yen(b, (-520, 210), (-330, 150), (-92, 2), 150, 76, LAL, DB(), .95, tohum=8, kol_agzi=rgb('d8c49a')); el(b, -100, 0, -.02, 1.05, 'kalem', 1, KISI['baba']['ten'], elde=None if ver else ks); b.restore()
     b.restore(); return b, dict(isik=800)
@@ -162,7 +162,7 @@ def rkat(b, kat, gizli=0., L=1.):
     p = egri([(x0, RY, 's'), (RX, RY-3), (x1, RY, 's'), (x1+10*(1-abs(c)), y2, 's'), (RX, y2+(5 if c > 0 else -5)), (x0-10*(1-abs(c)), y2, 's')]); b.boya(p, kar(rgb('efe2c6'), rgb('d8c49a') if c > 0 else rgb('fff2cf'), .75*max(0, c)+.25*(1-abs(c)))); b.save(); b.kirp(p)
     if c > .1: [b.yika(firca([(x0+110+190*q, RY+46*c), (x0+220+190*q, RY+42*c+5*math.sin(q*2.)), (x0+270+190*q, RY+48*c)], 15, uc=(.5, .3)), rgb('8a7a62'), .30, 5) for q in range(5)]           # arkadan seçilen mürekkep
     b.yika(dik(x0, RY-10*(c < 0), x1, RY+12), SEPYA, .35, 6); b.restore(); b.kontur(p, 4.4*L, SEPYA, en=100)
-    if c < -.9 and gizli > 0: return latin(b, x0+96, x1-170, RY-KT*.40, 34, 61, gizli, MUREKKEP)
+    if c < -.02 and gizli > 0: b.save(); b.tasi(0, RY); b.olc(1, -c); latin(b, x0+96, x1-170, -KT*.40, 34, 61, gizli, MUREKKEP); b.restore()                 # satır kâğıtla birlikte doğrulur
 def rsayfa(b): kagit(b, RX, RY+740, RW, 1480, 0., rgb('efe2c6'), altin_=False)
 RSY, RSZ, RMY = 226, .315, 640                                                            # küçük sofra resmi: üstü, ölçeği; ilk yazı satırı
 def rapor(t, S):
@@ -170,7 +170,7 @@ def rapor(t, S):
     a, e = s0('A10'), s1('A10'); u = sm(t, a-1.7, a+.4); z = lerp(1, RSZ, u); b = Tuval(S); sakla(b, 'masa', _masa)
     if u > .02: b.kat(u); rsayfa(b); rkat(b, 1.); b.restore()
     k = (a, 'sofra_kucuk', S)
-    if k not in SAK: q = sofra(a-1.7, S, cyz=dict(bak=(.5, -.5), gul=.4), ye=1., bos=1); SAK[k] = [i.withDefaultMipmaps() for i in q.resim()[:1]]+[q.yu[1].makeImageSnapshot().withDefaultMipmaps()]
+    if k not in SAK: q = donuk_saat(lambda: sofra(a-1.7, S, cyz=dict(bak=(.5, -.5), gul=.4), ye=1., bos=1), a-1.7); SAK[k] = [i.withDefaultMipmaps() for i in q.resim()[:1]]+[q.yu[1].makeImageSnapshot().withDefaultMipmaps()]
     x0, y0 = lerp(0, RX-RSZ*W/2, u), lerp(0, RSY, u); b.save(); b.tasi(x0, y0); b.olc(z); b.kirp(dik(0, 0, W, H)); b.koy(SAK[k], 0, 0, S); b.restore(); b.kontur(dik(x0, y0, x0+W*z, y0+H*z), 5*u+.1, SEPYA, en=80)
     ys = (kel('A10', 'yazmış', 1)-a-.2)/4; uc = yaz_el(b, t, [(a+.2+ys*i, a+.2+ys*(i+1), 430, 1370-60*(i == 3), RMY+78*i, 30, 31+i) for i in range(4)]+[(kel('A10', 'Babası'), e-.1, 560, 1240, RMY+78*4+46, 40, 77, dict(c=rgb('7c1a1c')))], .24, 34, latin, lambda *q: _latin(*q)[1])
     if u > .5: g = sm(u, .5, 1); b.save(); b.tasi(0, 700*(1-g)); el_yazan(b, uc[0]+4, uc[1]+2+4*math.sin(t*17), 1.5, rgb('6a2236'), karanfil(rgb('84364a'), rgb('84364a')), rgb('e9e0cf'), KISI['cih']['ten']); b.restore()

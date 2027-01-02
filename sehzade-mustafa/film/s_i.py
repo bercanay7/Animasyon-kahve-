@@ -45,7 +45,7 @@ def teksofra(t, S):
     b.yika(firca([(1060, 1002), (1180, 1030), (1290, 1030)], 34, uc=(.4, .2)), SEPYA, .5, 9); kasik(b, 1250, 1000, math.pi+.10, 1.1); hx = lerp(1180, 1340, ic)
     b.save(); b.tasi(hx, 946-26*(1-ic)); [q.skew(-.34, 0) for q in b.k]; b.olc(1., .50); katli(b, 0, 0, .05, .50, .92); b.restore()                       # kâğıt sininin üstüne yatar
     gi = sm(t, a+1.0, a+2.0)
-    if gi < 1: b.save(); b.tasi(hx+20-330*gi, 950-26*(1-ic)+60*gi); b.olc(.66); yen(b, (-620, 170), (-360, 110), (-96, 2), 168, 82, NAR, KOLR(), .95, tohum=6, kol_agzi=rgb('8a7a5c')); el(b, -104, 0, -.04, 1.05, 'uzat', 1, KISI['babay']['ten']); b.restore()
+    if gi < 1: b.save(); b.tasi(hx+20-640*gi, 950-26*(1-ic)+120*gi); b.olc(.66); yen(b, (-620, 170), (-360, 110), (-96, 2), 168, 82, NAR, KOLR(), .95, tohum=6, kol_agzi=rgb('8a7a5c')); el(b, -104, 0, -.04, 1.05, 'uzat', 1, KISI['babay']['ten']); b.restore()
     sirtbaba(b, 560, 560+nef(t*.8)*1.2, .98, t, 1.0, .6); b.restore(); karart(b, .30, rgb('231c2a'), [(lerp(960, 1060, u), 560, 1100, .9)]); fx, fy = 960+(1340-lerp(1235, 960, u))*z, 540+(938-lerp(950, 540, u))*z; return b, dict(isik=700, doy=.08, yerel=(fx, fy+10*z, 120*z, 56*z, .95, 1))
 # ---- I10: omzuna attığı kol, yerinde kimse yok
 def bosyer(t, S):

@@ -2,7 +2,7 @@
 from yuz import *
 from yuz import _isikyeri
 from kumas import *
-from el import el, el_yine, POZ, MANSET
+from el import el, el_yine, pz, POZ, MANSET
 GIY = {   # dış kaftan, desen, içlik, içlik deseni, kuşak
  'baba': (LAL, lambda: cintemani(LAL), rgb('d8c49a'), lambda: nokta(HARDAL), ZUMRUT), 'babay': (NAR, lambda: cintemani(NAR), rgb('8a7a5c'), lambda: nokta(KUM), MUREKKEP),
  'ibr': (LACIVERT, lambda: bulut(), SOMON, lambda: nokta(NAR), SAFRAN), 'rus': (ZUMRUT, lambda: karanfil(KUM, rgb('6f9a7f')), HARDAL, lambda: nokta(NAR), LACIVERT),
@@ -104,8 +104,10 @@ def sirt(b, x, y, s=1., c=None, sarik_=AK, tepe=None, alt='ayak', faz=0., yur=0.
         for fx, q_ in ((-60, f), (60, -f)): q = egri([(fx-38, 1060+q_*.4), (fx+38, 1060+q_*.4), (fx+44, 1126+q_*.5), (fx, 1142+q_*.5), (fx-44, 1126+q_*.5)]); b.boya(q, rgb('e9dfcc') if ak else kar(NAR, SEPYA, .4)); b.kontur(q, 4*L)
         q = egri([(-190, 440), (190, 440), (222, 700), (262+sw[0], 1000), (268+sw[1], 1090), (130+sw[2], 1110), (0+sw[3], 1098), (-130+sw[4], 1110), (-268+sw[5], 1090), (-262+sw[0], 1000), (-222, 700)]); kumas(b, q, c, D, .95, kay=(0, 470)); [kivrim(b, P, 3.6, c=gk if ak else None) for P in ([(0, 500), (4, 800), (0+sw[3], 1096)], [(-110, 500), (-130, 800), (-150+sw[4], 1092)], [(110, 500), (134, 800), (150+sw[2], 1092)], [(-60, 620), (-64, 840), (-76+sw[4], 1080)], [(60, 620), (70, 840), (80+sw[2], 1080)], [(-176, 560), (-204, 800), (-226+sw[5], 1080)], [(176, 560), (204, 800), (226+sw[1], 1080)])]
     g = egri([(-50, 112), (-112, 160), (-184, 208), (-214, 320), (-214, 440), (-194, 530), (0, 545), (194, 530), (214, 440), (214, 320), (184, 208), (112, 160), (50, 112)])
-    def yk(si, B=None, poz='dur', a=None, d_=None):
-        O = (139*si, 262); sw_ = yur*math.sin(faz)*si; sar_ = B is None; B = B or ((202+8*abs(sw_))*si, 622-46*max(0, sw_)+4*max(0, -sw_)); d_ = d_ or ((O[0]+(30+10*max(0, sw_))*si, 438) if sar_ else dirsek(O, B, 190, 185, 1 if si < 0 else -1)); yen(b, O, d_, B, 112, 74, c, D, tohum=3+si, kol_agzi=c, gv=g); a_ = math.pi/2 if a is None else a; el(b, B[0]-9*math.cos(a_), B[1]-9*math.sin(a_), a_, 1., poz, -si, T)
+    def yk(si, B=None, poz='dur', a=None, d_=None, ag=1.):                                  # ag < 1: verilen duruşla sarkan kol arasında
+        O = (139*si, 262); sw_ = yur*math.sin(faz)*si; BR, dR = ((202+8*abs(sw_))*si, 622-46*max(0, sw_)+4*max(0, -sw_)), (O[0]+(30+10*max(0, sw_))*si, 438); d_ = dR if B is None else d_ or dirsek(O, B, 190, 185, 1 if si < 0 else -1); B = B or BR; m_ = lambda p, q: tuple(p[i]+(q[i]-p[i])*ag for i in (0, 1))
+        if ag < 1: B, d_, a = m_(BR, B), m_(dR, d_), math.pi/2+((math.pi/2 if a is None else a)-math.pi/2)*ag
+        yen(b, O, d_, B, 112, 74, c, D, tohum=3+si, kol_agzi=c, gv=g); a_ = math.pi/2 if a is None else a; el(b, B[0]-9*math.cos(a_), B[1]-9*math.sin(a_), a_, 1., poz, -si, T)
     if kol: yk(1, kol[:2], *kol[2:])
     else: yk(1, None, 'dur')
     yk(-1, kol2[:2], *kol2[2:]) if kol2 else yk(-1, None, 'dur'); kumas(b, g, c, D, .95, kay=(0, 150)); [kivrim(b, P, 3.4, c=gk if ak else None) for P in ([(0, 190), (4, 330), (0, 500)], [(-96, 210), (-80, 330), (-70, 470)], [(96, 210), (80, 330), (70, 470)], [(-160, 260), (-136, 360), (-140, 450)], [(160, 260), (136, 360), (140, 450)])]

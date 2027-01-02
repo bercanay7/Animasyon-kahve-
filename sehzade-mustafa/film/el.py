@@ -40,7 +40,16 @@ def el_yine(b):
     q = SON_EL[0]
     if not q or q[0] is not b: return
     b.save(); [k_.setMatrix(q[1]) for k_ in b.k]; _el(b, *q[3]); b.restore(); (q[2]['ust']() if q[2] and q[2]['b'] is b else None)
+def pz(eski, yeni, v, esik, g=.06):
+    """Elin biçimi tek karede değişmesin: v, esik'i geçerken yeni biçim eskisinin üstünde belirir, sonra eskisi silinir; arada el saydamlaşmaz."""
+    return (eski, yeni, ln(v, esik-g, esik+g))
 def _el(b, x, y, a, s, poz, ayna, ten, golge, w, elde):
+    if isinstance(poz, tuple):
+        p1, p2, u = poz
+        if 0 < u < 1:
+            for p_, g_ in ((p1, 1-ln(u, .5, 1.)), (p2, ln(u, 0., .6))): b.kat(g_) if g_ < 1 else None; _el(b, x, y, a, s, p_, ayna, ten, golge, w, elde); b.restore() if g_ < 1 else None
+            return
+        poz = p1 if u <= 0 else p2
     P = POZ[poz]; g = golge or kar(ten, SEPYA, .45); b.save(); b.tasi(x, y); b.don(a); b.olc(s, s*ayna); z = b.olcek()*b.S; L = min(2., max(.55, (1.0/max(.05, z))**.6)); INC = kar(MUREKKEP, g, .35)
     def parca(p, gol=True):
         b.boya(p, ten); b.save(); b.kirp(p); q = skia.Path(p); q.offset(0, 9 if ayna > 0 else -9); d = skia.Op(p, skia.Op(q, p, skia.kIntersect_PathOp) or skia.Path(), skia.kDifference_PathOp)

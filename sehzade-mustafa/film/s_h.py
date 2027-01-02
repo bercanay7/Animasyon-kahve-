@@ -132,25 +132,30 @@ def avlu(t, S):
     ak_ = yk_ = 0.
     ms = lambda j: (j % 4) if j < N else (j-N) % 4; b.save(); kamera(b, lerp(900, 1000, yas)+150*yk_, lerp(600, 530, yas)+40*yk_, lerp(1.14, 1.0, yas)+.30*yk_); sakla(b, 'avlu%d' % ms(i), lambda q_: _avlut(q_, ms(i)), 1.16); gc = sm(f, .70, 1.) if i < N else sm(f, .15, .95) if yz > 0 and i < N+M-1 else 0.
     if gc > 0: b.kat(gc); sakla(b, 'avlu%d' % ms(i+1), lambda q_: _avlut(q_, ms(i+1)), 1.16); b.restore()
-    m = ms(i) if gc < .5 else ms(i+1); G = lerp(.24, 1., (yas**.8)); ol = lerp(.46, 1.40, yas**.9)*lerp(1., 1.62, yz**.7); b.save(); b.tasi(930, 958); b.olc(ol); UC = []; r = rg(173)
-    for p0, mm, p1, w, d, t0 in FID:
-        v = ln(G, t0*1.1, t0*1.1+.22)
+    YP = [(rgb('a3ad86'), rgb('c3c89c'), .9), (rgb('7f8f68'), rgb('98a67c'), .95), (rgb('b9835a'), rgb('cfa070'), .9), (None, None, 0)]; p0_, p1_ = YP[ms(i)], YP[ms(i+1)] if gc > 0 else YP[ms(i)]; yr_ = [kar(p0_[o] or p1_[o], p1_[o] or p0_[o], gc) if p0_[o] or p1_[o] else None for o in (0, 1)]; ya_ = lerp(p0_[2], p1_[2], gc)          # yaprağın rengi mevsimle birlikte döner
+    m = ms(i) if gc < .5 else ms(i+1); G = lerp(.24, 1., (yas**.8)); ol = lerp(.46, 1.40, yas**.9)*lerp(1., 1.62, yz**.7); b.save(); b.tasi(930, 958); b.olc(ol); UC = []; r, r1 = rg(173), rg(174); OF = [[(float(o.normal(0, 24)), float(o.normal(0, 20)), float(o.uniform(11, 21))) for _ in range(3)] for o in [r if f_[4] >= 2 else r1 for f_ in FID]]; jd = -1; w0_ = np.linspace(1, .66, 12)
+    for (p0, mm, p1, w, d, t0), of in zip(FID, OF):
+        v = ln(G, t0*1.1, t0*1.1+.22); jd += d >= 2
         if v <= 0: continue
-        sw = 2.6*d*math.sin(t*1.3+d); Q = ornek([(p0[0]+sw*.7, p0[1]), (mm[0]+sw*.85, mm[1]), (p1[0]+sw, p1[1])], 12); n = max(2, int(12*v)); b.hat(serit(Q[:n], np.linspace(w, w*.66, 12)[:n]*lerp(.5, 1., yas)), rgb('4a3a30')); (UC.append((*Q[n-1], t0, d)) if d >= 2 or yas < .3 else None)
-    for j, (x, y, t0, d) in enumerate(UC):
-        for z in range(3):
-            dx, dy, s = float(r.normal(0, 24)), float(r.normal(0, 20)), float(r.uniform(11, 21)); c1, c2, al = [(rgb('a3ad86'), rgb('c3c89c'), .9), (rgb('7f8f68'), rgb('98a67c'), .95), (rgb('b9835a'), rgb('cfa070'), .9), (None, None, 0)][m]
+        sw = 2.6*d*math.sin(t*1.3+d); Q = ornek([(p0[0]+sw*.7, p0[1]), (mm[0]+sw*.85, mm[1]), (p1[0]+sw, p1[1])], 12); L_ = max(.3, min(11., 12*v-1)); n = min(10, int(L_)); f_ = max(.02, L_-n); u_ = Q[n]+(Q[n+1]-Q[n])*f_; b.hat(serit(np.vstack([Q[:n+1], u_]), np.append(w0_[:n+1], w0_[n])*w*lerp(.5, 1., yas)), rgb('4a3a30')); bu = sm(v, 0, .35)*(1. if d >= 2 else 1-sm(yas, .18, .34)); (UC.append((*u_, jd, of, bu)) if bu > .02 else None)      # dal adım adım değil, sürekli uzar; yaprak ucunda açılır
+    for x, y, j, of, bu in UC:
+        for z, (dx, dy, s) in enumerate(of):
+            c1, c2, al = *yr_, ya_
             if yz > 0 and i < N: pass
-            if son > .5 and yz <= 0 or (yz > 0 and m == 0): g = 1. if yz > 0 else yay_(ln(cz, .5*(j % 11)/11, .5*(j % 11)/11+.35), 1.1); ([b.boya(daire(x+dx+s*.6*math.cos(o*1.257+j), y+dy+s*.6*math.sin(o*1.257+j), s*.55*g), [rgb('e9a9a4'), rgb('f0c0b8'), rgb('dd8f8e')][(j+z) % 3]) for o in range(5)], b.boya(daire(x+dx, y+dy, s*.24*g), rgb('a84a48'))) if g > .03 else None
-            elif c1: b.boya(daire(x+dx, y+dy, s*lerp(.6, 1., yas), s*.7), c1 if (j+z) % 2 else c2, al*(1-sm(t, E2-.7, E2-.1) if yz <= 0 else 1.))
+            if t >= E2 and yz <= 0 or (yz > 0 and m == 0): g = 1. if yz > 0 else yay_(ln(cz, .5*(j % 11)/11, .5*(j % 11)/11+.35), 1.1); ([b.boya(daire(x+dx+s*.6*math.cos(o*1.257+j), y+dy+s*.6*math.sin(o*1.257+j), s*.55*g), [rgb('e9a9a4'), rgb('f0c0b8'), rgb('dd8f8e')][(j+z) % 3]) for o in range(5)], b.boya(daire(x+dx, y+dy, s*.24*g), rgb('a84a48'))) if g > .03 else None
+            elif c1: b.boya(daire(x+dx*bu, y+dy*bu, s*bu*lerp(.6, 1., yas), s*bu*.7), c1 if (j+z) % 2 else c2, al*(1-sm(t, E2-.7, E2-.1) if yz <= 0 else 1.))
     b.restore()
-    if m == 3 or (i < N and ms(i) == 3): al = (1-gc) if ms(i) == 3 else gc; r2 = rg(9); [b.boya(daire((x+30*math.sin(t+x)) % 1960-20, (z+110*t) % 1120-20, float(w)), rgb('f4f2ea'), al) for x, z, w in zip(r2.uniform(0, 1960, 90), r2.uniform(0, 1120, 90), r2.uniform(2.5, 6, 90))]
+    if ms(i) == 3 or (gc > 0 and ms(i+1) == 3): al = (1-gc) if ms(i) == 3 else gc; r2 = rg(9); [b.boya(daire((x+30*math.sin(t+x)) % 1960-20, (z+110*t) % 1120-20, float(w)), rgb('f4f2ea'), al) for x, z, w in zip(r2.uniform(0, 1960, 90), r2.uniform(0, 1120, 90), r2.uniform(2.5, 6, 90))]
     if son > 0: r3 = rg(12); [(b.save(), b.tasi((float(x)+120*((t-E2)*.3+float(p))+40*math.sin(t*1.2+x)) % 1900, 260+(float(y)+90*(t-E2)) % 760), b.don(t*1.5+x), b.boya(egri([(-9, 0), (0, -6), (10, 0), (0, 6)]), rgb('e9a9a4'), sm(t, E2+1., E2+2.4)*(1-sm(yz, 0, .1))), b.restore()) for x, y, p in zip(r3.uniform(300, 1500, 34), r3.uniform(0, 760, 34), r3.random(34))]
     va = 1.
     if va > 0:
-        b.kat(va); ot = sm(t, dk-.5, dk+.7); ks = 'annei' if yas < .45 else 'anney'; sc = lerp(.66, .56, yas); ey = sal(t, a-.5, dk-.2)
+        b.kat(va); ot = sm(t, dk-.5, dk+.7); ks = ('annei', 1.) if yas < .52 else ('anney', 1.), ('anney', sm(yas, .38, .52) if yas < .52 else 0.); sc = lerp(.66, .56, yas); ey = sal(t, a-.5, dk-.2)
         if ot < .64: b.kat(1-sm(ot, .34, .64)); kisi(b, 700, 600+nef(t)*.5, .70, 1, 'annei', dict(bak=(.6, .9), huz=.8, gul=-.3, goz=.75*goz_kirp(t, 3)), egil=1.3+.5*ey, alt='bagdas', sag=dict(b=(250, 420+20*ey), a=.5, p='uzat'), sol=dict(b=(270, 440+20*ey), a=.5, p='uzat')); b.restore()
-        if ot > .36: b.kat(sm(ot, .36, .70)); kisi(b, 500, lerp(498, 556, yas)+nef(t)*.5, sc, 1, ks, dict(bak=(.9, lerp(.3, -.25, yas)), huz=.7, gul=lerp(-.3, .05, yas), goz=lerp(.95, .7, yas)*goz_kirp(t, 3, 4.4)), egil=lerp(.3, 1.6, yas), alt='bagdas', sag=dict(b=(70, 470), a=.2, p='dur')); b.restore()
+        if ot > .36:
+            b.kat(sm(ot, .36, .70))
+            for kk_, ga_ in ks:
+                if ga_ > 0: b.kat(ga_) if ga_ < 1 else None; kisi(b, 500, lerp(498, 556, yas)+nef(t)*.5, sc, 1, kk_, dict(bak=(.9, lerp(.3, -.25, yas)), huz=.7, gul=lerp(-.3, .05, yas), goz=lerp(.95, .7, yas)*goz_kirp(t, 3, 4.4)), egil=lerp(.3, 1.6, yas), alt='bagdas', sag=dict(b=(70, 470), a=.2, p='dur')); b.restore() if ga_ < 1 else None
+            b.restore()
         b.restore()
     if ak_ > 0: b.yika(tum(), rgb('3a3a66'), .55*ak_); isik_(b, 420, 560, 700, rgb('ffc98a'), .16*ak_)
     b.restore(); return b, dict(isik=900, doy=lerp(.16, .60, max(son, sm(yz, 0, .05))))
