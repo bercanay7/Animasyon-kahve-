@@ -9,16 +9,23 @@ def birles(P):
 def _kasikg(x, y, a, s=1.):
     """Gölge kaşık: sapın ucu (x,y), kepçe a yönünde ileride."""
     ca, sa = math.cos(a), math.sin(a); R = lambda u, v: (x+s*(u*ca-v*sa), y+s*(u*sa+v*ca)); return [firca([R(-30, 0), R(90, 0), R(190, 0)], 17*s, uc=(.9, .9), us=.1), egri([R(236+58*math.cos(w*.3927), 38*math.sin(w*.3927)) for w in range(16)])]
-def golge_b(b, x, y, s, yon, t, uz=0., a=.74, kas=1., tur='hunkar', blur=6., kol=True, egil=0., c=KG):
-    """tur: 'hunkar' baba · 'yasli' sakalı uzun baba · 'kavuk' Paşa · 'ak' oğul. uz: kolu uzanır; kas: elinde kaşık."""
+def yol_b(t, uz=0., kas=1., tur='hunkar', kol=True, ek=()):
+    """tur: 'hunkar' baba · 'yasli' sakalı uzun baba · 'kavuk' Paşa · 'ak' oğul · 'yavuz' bıyıklı dede. uz: kolu uzanır; kas: elinde kaşık; ek: lekeye eklenen yollar."""
     sr = [(-74, -96), (-136, -112), (-166, -160), (-158, -222), (-108, -270), (-42, -288), (-36, -346), (4, -358), (42, -346), (48, -286), (112, -262), (154, -212), (156, -156), (124, -112), (80, -96)] if tur != 'kavuk' else [(-74, -96), (-142, -112), (-176, -160), (-170, -224), (-122, -276), (-54, -300), (-22, -304), (-14, -330), (22, -330), (30, -304), (70, -298), (132, -270), (170, -216), (168, -156), (130, -110), (80, -96)]
     yz = [(80, -60), (88, -30), (104, 6), (84, 18), (86, 44), (72, 66), (64, 104), (30, 140)] if tur != 'yasli' else [(80, -60), (88, -30), (104, 4), (84, 18), (88, 44), (84, 110), (50, 200), (14, 190)]
     P = [egri(sr+yz+[(54, 176), (150, 210), (208, 320), (226, 560), (230, 780), (-250, 780), (-234, 600), (-210, 320), (-150, 212), (-58, 176), (-66, 100), (-92, 40), (-84, -60)])]
     if tur in ('hunkar', 'yasli'): P.append(firca([(96, -226), (132, -330), (104, -424)], 32, bas=(.3, 1., .06)))
+    if tur == 'yavuz': P.append(firca([(66, 34), (118, 50), (168, 16)], 24, uc=(.9, .05)))
     if kol: B = (lerp(214, 470, uz), lerp(590, 330, uz)); P += [firca([(70, 320), (lerp(170, 280, uz), lerp(500, 440, uz)), B], 104, uc=(.95, .55), us=.2), daire(B[0]+30, B[1]-8, 46, 30)]; P += _kasikg(B[0]+44, B[1]-20, -.10) if kas > .5 else []
-    b.save(); b.tasi(x, y); b.don(egil*.12*yon); b.olc(s*yon*(1+.006*math.sin(t*11)), s); b.yika(birles(P), c, a, blur/s); b.restore()
+    return birles(P+list(ek))
+def yol_k(uz=0.):
+    E = (lerp(140, 300, uz), lerp(420, 190, uz)); return birles([egri(COC), firca([(50, 210), (lerp(110, 190, uz), lerp(330, 270, uz)), E], 64, uc=(.9, .6), us=.2), daire(E[0]+16, E[1]-8, 32, 24)])
+def koy_(p, x, y, sx, sy=None, a=0.):
+    """Yolu yerine taşır: birleşecek gölgeler için."""
+    m = skia.Matrix(); m.setRotate(math.degrees(a)); m.postScale(sx, sy or abs(sx)); m.postTranslate(x, y); q = skia.Path(p); q.transform(m); return q
+def golge_b(b, x, y, s, yon, t, uz=0., a=.74, kas=1., tur='hunkar', blur=6., kol=True, egil=0., c=KG, ek=()):
+    b.save(); b.tasi(x, y); b.don(egil*.12*yon); b.olc(s*yon*(1+.006*math.sin(t*11)), s); b.yika(yol_b(t, uz, kas, tur, kol, ek), c, a, blur/s); b.restore()
 def golge_k(b, x, y, s, yon, t, uz=0., a=.74, blur=6., c=KG):
     """Çocuk; uz: eli kaşığa uzanır."""
-    E = (lerp(140, 300, uz), lerp(420, 190, uz)); P = [egri(COC), firca([(50, 210), (lerp(110, 190, uz), lerp(330, 270, uz)), E], 64, uc=(.9, .6), us=.2), daire(E[0]+16, E[1]-8, 32, 24)]
-    b.save(); b.tasi(x, y); b.olc(s*yon*(1+.006*math.sin(t*11+1)), s); b.yika(birles(P), c, a, blur/s); b.restore()
-__all__ = ['golge_b', 'golge_k', 'birles', 'KG']
+    b.save(); b.tasi(x, y); b.olc(s*yon*(1+.006*math.sin(t*11+1)), s); b.yika(yol_k(uz), c, a, blur/s); b.restore()
+__all__ = ['golge_b', 'golge_k', 'yol_b', 'yol_k', 'koy_', 'birles', 'KG']
