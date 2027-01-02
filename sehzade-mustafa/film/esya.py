@@ -3,7 +3,7 @@ from ortak import *
 AHSAP = rgb('cf9a5c')
 def tahtaat(b, x, y, s=1., a=0., yon=1, eski=0., kosum=0., golge=True, dizgin=True):
     """Oyuncak at; (x,y) gövde ortası, ayak tabanı y+96. a: yan yatışı. eski: boyası dökülmüş. kosum: üstünden taşan taşlı at takımı."""
-    b.save(); b.tasi(x, y); b.olc(s*yon, s); b.don(a); L = _L(b); c = kar(AHSAP, rgb('a98a66'), eski); K = kar(c, SEPYA, .55); eg = kar(LAL, rgb('a8705c'), eski*.75)
+    b.save(); b.tasi(x, y); b.olc(s*yon, s); (b.olc(1, 1-.40*sm(abs(a), 1.0, 1.7)) if abs(a) > 1 else None); b.don(a); L = _L(b); c = kar(AHSAP, rgb('a98a66'), eski); K = kar(c, SEPYA, .55); eg = kar(LAL, rgb('a8705c'), eski*.75)
     if golge: b.save(); b.don(-a); b.yika(daire(6, 96 if abs(a) < .5 else 74, 118, 15), SEPYA, .5, 9); b.restore()
     def bac(x0, x1, w0, w1, k): p = egri([(x0-w0, 28, 's'), (x0+w0, 28, 's'), (x1+w1, 92), (x1+w1*.6, 98, 's'), (x1-w1, 98, 's'), (x1-w1-1, 90)]); b.boya(p, kar(c, K, k)); b.kontur(p, 4.4*L, en=40)
     bac(-44, -40, 14, 9, .5); bac(42, 60, 13, 9, .5)

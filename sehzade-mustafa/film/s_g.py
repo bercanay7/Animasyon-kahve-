@@ -103,12 +103,18 @@ def agac(t, S):
 # ---- G05: atla veda, dizgin el değiştirir
 def _gokveda(b): b.boya(tum(), rgb('c9b9a8'), ton=(0, 0, 0, 760, rgb('efdcb8'))); ordugah(b, 175, 560, 760, 26, .5, 1.2, [rgb('b98a5a'), rgb('a07058'), rgb('c8b48c'), rgb('8f9aa6')], 0.)
 def veda(t, S):
-    a, e = s0('G05'), s0('G06')-1.0; k = kel('G05', 'dizgini'); b = Tuval(S); gi = sm(t, k+.9, k+2.3); b.save(); kamera(b, 980, 510, lerp(1.0, 1.12, sm(t, a-.6, e))); sakla(b, 'gokveda', _gokveda, 1.15); alin_(b, t, a, e, gi=gi); d = sm(t, k-.2, k+.5); g2 = 1-sm(t, k+1.0, k+1.8)
-    if d*g2 > 0:                                                                           # dizgin onun yumruğundan seyisin avucuna geçer
-        q = d*g2; xs, ys = 1010, 806; v = sm(t, k+.45, k+.9); sy = (420*(1-q) if t > k+.9 else 420*(1-d)); ms = 420*(1-d)+420*sm(t, k+.95, k+1.6); b.save(); b.tasi(xs+130, ys+40+sy); b.olc(-1.7, 1.7); yen(b, (-420, 200), (-250, 120), (-96, 6), 160, 84, rgb('7a8a5c'), nokta(KUM), .95, tohum=4, kol_agzi=KUM); (el(b, -104, 2, -.05, 1.05, 'ver', 1, KISI['asker']['ten']) if v < .8 else None); b.restore()
-        E_ = (lerp(xs-112, xs+214, v), lerp(ys+14+ms, ys+34+sy, v)); b.hat(firca([(1500, 660), (lerp(1270, 1380, v), lerp(872, 850, v)+.5*max(ms*(1-v), sy)), E_], 12, uc=(.8, .8)), NAR); b.hat(firca([E_, (E_[0]-24, E_[1]+70), (E_[0]-14, E_[1]+150)], 11, uc=(.8, .5)), NAR)
-        if v >= .8: b.save(); b.tasi(xs+130, ys+40+sy); b.olc(-1.7, 1.7); el(b, -104, 2, -.05, 1.05, 'tut', 1, KISI['asker']['ten']); b.restore()
-        b.save(); b.tasi(xs-24, ys+ms); b.olc(1.7); yen(b, (-420, 260), (-250, 130), (-96, 6), 160, 84, *mk()[:2], .95, tohum=7, kol_agzi=mk()[2]); el(b, -104, 2, -.1, 1.05, 'tut' if v < .3 else 'dur', 1, KISI['mus']['ten']); b.restore()
+    a, e = s0('G05'), s0('G06')-1.0; k = kel('G05', 'dizgini'); b = Tuval(S); gi = sm(t, k+.9, k+2.3); b.save(); kamera(b, 980, 510, lerp(1.0, 1.12, sm(t, a-.6, e))); sakla(b, 'gokveda', _gokveda, 1.15); alin_(b, t, a, e, kol=False, gi=gi)
+    # dizgin baştan beri elinde; seyisin avucuna geçer, kendi eli boş kalır, ata gider
+    n = 5*math.sin(t*1.5); d = sm(t, k-.35, k+.4); v = sm(t, k+.45, k+.9); w = d*(1-sm(t, k+.95, k+2.0)); g2 = 1-sm(t, k+1.0, k+1.8); xs, ys = 1010, 806; sy = 420*(1-d*g2) if t > k+.9 else 420*(1-d)
+    ax, ay = lerp(lerp(900, 1080, gi), 986, w), lerp(lerp(900, 742, gi)+n*.6, ys, w); th = lerp(.1, .60, gi); R_ = (lerp(1500, 1128, gi)-3.05*(39.4*math.cos(th)-100.5*math.sin(th)), lerp(330, 262, gi)+n*.5+3.05*(39.4*math.sin(th)+100.5*math.cos(th)))
+    se = d*g2 > 0; E_ = (lerp(ax-88, xs+214, v), lerp(ay+14, ys+34+sy, v)) if se or t < k else (R_[0]-70, 1260)
+    def seyis_(f):
+        b.save(); b.tasi(xs+130, ys+40+sy); b.olc(-1.7, 1.7); f(); b.restore()
+    if se: seyis_(lambda: (yen(b, (-420, 200), (-250, 120), (-96, 6), 160, 84, rgb('7a8a5c'), nokta(KUM), .95, tohum=4, kol_agzi=KUM), el(b, -104, 2, -.05, 1.05, 'ver', 1, KISI['asker']['ten']) if v < .8 else None))
+    b.hat(firca([R_, ((R_[0]+E_[0])/2-20, max(R_[1], min(E_[1], 980))+lerp(70, 34, v)*(se or t < k)), E_], 12, uc=(.8, .8)), NAR)
+    if se or t < k: b.hat(firca([E_, (E_[0]-24, E_[1]+70), (E_[0]-14, E_[1]+150)], 11, uc=(.8, .5)), NAR)
+    if se and v >= .8: seyis_(lambda: el(b, -104, 2, -.05, 1.05, 'tut', 1, KISI['asker']['ten']))
+    b.save(); b.tasi(ax, ay); b.olc(1.62); yen(b, (-420, lerp(190, 250, w)), (-250, lerp(190, 140, w)), (-96, 10), 155, 84, *mk()[:2], .95, tohum=7, kol_agzi=mk()[2]); el(b, -104, 8, lerp(-.45, -.1, w), 1.05, 'tut' if v < .3 else 'uzat', 1, KISI['mus']['ten']); b.restore()
     b.restore(); return b, dict(isik=980, doy=.92)
 # ---- G06-G09: çadır çadır
 PRG = [(rgb('b98a4a'), lambda: karanfil(rgb('8a4a2a'), rgb('7f7a48')), .10), (rgb('3f6a5c'), lambda: karanfil(rgb('a9904a'), rgb('6f9478')), .30), (rgb('3a3f6a'), lambda: bulut(rgb('8a7a4a')), .48)]
