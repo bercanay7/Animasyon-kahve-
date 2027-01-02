@@ -47,3 +47,9 @@
 - **Gölge, eni daraltılarak döndürülmez.** Sıfıra inen en, kartondan kesilmiş gibi duruyor. İki yönün ortak gövdesi kalır, yalnız ayırt eden yer (burun, bıyık) taraf değiştirir.
 - **Hayvanın yakın planında göz çizilir, lekelenmez.** Uzaktan yeten siyah bir leke yakında kutuya dönüyor: badem biçim, altta sıcak yansıma, tek küçük ışık. Oynayan boynun kıvrım çizgileri ve yelesi gövdeye kırpılır, yoksa baş kalkınca havada kalıyorlar.
 - **Bir hareketin büyüklüğü bir karede değişmesin.** Perdenin sallanışı `if` ile başlatılınca kapandığı an bütün kıvrımlar sıçradı; geçiş her zaman yumuşak bir eğriyle yapılır.
+- **Küçük kare sayfası kusuru saklar.** Aynı sahneye 320 pikselde bakınca her şey yerinde, 960 pikselde omuz başlığı, havada yele, ağzın içinde sakal teli görünüyor. Uzun çizimden önce her sahneye bir kez büyük boyda bakılır; yirmi dakikalık iş, iki saatlik yeniden çizimi önlüyor.
+- **Yaldızın önüne gelen koyu vuruş boyayla örtülür.** Altın ayrı katman olduğu için kalem izi onu kapatmaz, içinden parlar; siyah bir tüy altın göğün önünde kaybolur.
+- **Kesilen gövdenin sonu kadrajda görünmez.** Arka sıradaki figür de ayağa kadar çizilir ya da önünde bir şey durur.
+- **Aynı kadrajda plan değişiyorsa eksilen figür önce dağılır.** Yoksa kesmede sihirle kaybolmuş gibi duruyor; sınırlar `film/kesme_bak.py` ile ölçülür.
+- **Sıçrama taramasında eşik bir bloğa iner, adaylar çift kare olarak sayfalanır** (`araclar/denetim/sicrama_sayfa.py`). Dört yüz aday beş dakikada eleniyor; gölge, toz, satır gibi küçük şeyler yalnız böyle bulundu.
+- **Çizim sürerken kod değişirse işçi süreçler eski kodu iki dilim daha taşır.** Bitince `film/tutarli.py` her dilimden iki kareyi yeniden çizip karşılaştırır; eski kalan dilim yeniden çizilir.
