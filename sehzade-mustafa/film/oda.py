@@ -1,6 +1,22 @@
 """Saray odası: çini duvar, perde, pencere, sofra."""
 from kisi import *
+_PD = {}
 def perde(b, x0, x1, y0, y1, c=ZUMRUT, D=None, sal=0., ac=0., n=9, t=0., w=4.2, tohum=3, alt=None):
+    """Kumaş perde: bir kez çizilir, sonra ince bir ağın üstünde gerçekten dalgalanır; ışık kıvrımların üstünde gezinir. sal: sallanma, ac: 0 kapalı, 1 yana toplanmış (sola)."""
+    W_, H_, P_ = x1-x0, y1-y0, 40; z = math.ceil(b.olcek()*b.S*1.04*2)/2 if b.olcek()*b.S > .5 else math.ceil(b.olcek()*b.S*1.04*10)/10; z = min(z, 2.5); k = (round(W_), round(H_), tuple(c), id(D), n, w, tohum, z)
+    if k not in _PD:
+        while len(_PD) >= 7: _PD.pop(next(i for i in _PD if i != 'ag'))
+        q = Tuval(z, W_+2*P_, H_+2*P_, saydam=True); q.tasi(P_, P_); _perde(q, 0, W_, 0, H_, c, D, 0., 0., n, 0., w, tohum); _PD[k] = [i.withDefaultMipmaps() for i in q.resim()]
+    else: _PD[k] = _PD.pop(k)
+    M, N = 36, 16; u = np.linspace(-P_/W_, 1+P_/W_, M+1)[None, :].repeat(N+1, 0); v = np.linspace(-P_/H_, 1+P_/H_, N+1)[:, None].repeat(M+1, 1); vv = np.clip(v, 0, 1.1); f1, f2 = t*2.1+(1-u)*3.2-vv*1.5, t*3.3+(1-u)*5-vv*2.3; pr_ = vv**1.35
+    d = sal*(16*np.sin(f1)+9*np.sin(f2))*pr_; en = 1-.72*ac; X = x0+u*W_*en+d; Y = y0+v*H_-vv**3*(40*ac*np.sin(np.pi*np.clip(u, 0, 1))+np.abs(d)*.25); g = np.clip(1-min(.30, .42*sal)*(.5+.5*np.sin(f1*1.0+u*7+1.1))*(.35+.65*pr_), 0, 1); g = (g*255).astype(int).ravel()
+    pz = [skia.Point(float(a_), float(b_)) for a_, b_ in zip(X.ravel(), Y.ravel())]; tx = [skia.Point(float(a_), float(b_)) for a_, b_ in zip(((u*W_+P_)*z).ravel(), ((v*H_+P_)*z).ravel())]; rk = [skia.ColorSetRGB(i, i, i) for i in map(int, g)]; m = M+1
+    if ('ag', M, N) not in _PD.get('ag', {}): _PD.setdefault('ag', {})[('ag', M, N)] = [q for j in range(N) for i in range(M) for q in (j*m+i, j*m+i+1, (j+1)*m+i, j*m+i+1, (j+1)*m+i+1, (j+1)*m+i)]
+    V = skia.Vertices(skia.Vertices.VertexMode.kTriangles_VertexMode, pz, tx, rk, _PD['ag'][('ag', M, N)])
+    for C_, im in zip(b.k, _PD[k]):
+        if im is not None: C_.drawVertices(V, skia.Paint(Shader=im.makeShader(skia.TileMode.kDecal, skia.TileMode.kDecal, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))), skia.BlendMode.kModulate)
+    if D is not None: b.alt = True
+def _perde(b, x0, x1, y0, y1, c=ZUMRUT, D=None, sal=0., ac=0., n=9, t=0., w=4.2, tohum=3, alt=None):
     """Kumaş perde; sal: sallanma, ac: 0 kapalı, 1 yana toplanmış (sola)."""
     W_ = (x1-x0)*(1-.72*ac); r = rg(tohum, 1); L = [(x0, y0), (x0+W_, y0)]; E_ = []; m = 2*n
     for i in range(m+1): u = 1-i/m; f = math.sin(u*n*math.pi*2+.6)*(7+8*ac); s_ = sal*(16*math.sin(t*2.1+u*3.2)+9*math.sin(t*3.3+u*5)); E_.append((x0+W_*u+s_*1.0, y1+f*.5-abs(s_)*.25-(40*ac*math.sin(u*math.pi) if ac else 0)))

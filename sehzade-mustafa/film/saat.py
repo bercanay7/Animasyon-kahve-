@@ -28,3 +28,5 @@ SOF_K = kel('A01', 'sofrada')+.35; SOF_U = (kel('A01', 'önce')+.40, (kel('A01',
 # G12'den sonra: perde iner, sonra dışarıda bekleyen at. bq(x): bekleyişin içindeki an (x eski saniye, bekleyiş kısaltılınca birlikte daralır)
 BK = s1('G12')+12.3; BQ = .594; RZ0, RZ1 = BK+14.6, BK+18.4                                    # rüzgârın kesildiği ve döndüğü an
 def bq(x): return BK+BQ*x
+# Kapanış: kuryenin eli oyuncak atı doğrultur ('yaz'dan hemen sonra), yanına yeni mektubu bırakır ('geçmişten bir soru')
+KART_AT = kel('K02', 'yaz', True)+.16; KART_KAGIT = kel('K02', 'geçmişten')+.45

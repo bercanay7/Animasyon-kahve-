@@ -33,7 +33,7 @@ def notk(b, x, y, w=900, h=560, a=0., u=1., g=1., delik=True, ac=1., yz=1.):
     b.restore(); b.kontur(p, 4.6*L, SEPYA, en=90)
     if delik: q = egri([(w*.36, -h*.41), (w*.385, -h*.45), (w*.41, -h*.40), (w*.395, -h*.345), (w*.37, -h*.36)]); b.boya(q, rgb('3a2a22')); b.kontur(q, 3*L, en=20)
     if 0 < g < 1: b.save(); b.kirp(p); yaziz(b, -w*.30, w*.30, -h/2+st*3.0, h*.075, 777, min(1., g*5+.01), NOTC, .92*(1-sm(g, .3, .85)), h*.022); b.restore(); g = sm(g, .4, 1.)
-    if g > 0: by = h*.335; b.save(); b.kirp(p); b.yika(daire(0, -h/2+st*3.0, w*.27, h*.10), NOTC, .16*g, 26); yazi(b, 'gitme', 0, -h/2+st*3.26, by, g, 1., renk_=NOTC, ara=by*.02); b.restore()
+    if g > 0: by = h*.335; b.save(); b.kirp(p); b.yika(daire(0, -h/2+st*3.0, w*.27, h*.10), SEPYA, .12*g, 26); yazi(b, 'gitme', 0, -h/2+st*3.26, by, g, 1., renk_=NOTC, ara=by*.02); b.restore()
     b.restore()
 def kese_(b, x, y, s=1., ag=0., ic=0., sal_=0., c=rgb('7a4a3a')):
     """Kuşağa asılı kese; (x,y) ağzının ortası. ag: ağzı açık; ic: içinden görünen kâğıt."""

@@ -136,7 +136,7 @@ def ulak2(t, S):
 def _sert(t, k, s=.42): u = ln(t, k, k+s); return u*u                                           # kanat hızlanarak çarpar
 def kapi1(t, S):
     a, o = s0('B08')-.9, kel('B08', 'Olmaz'); h, d_ = s0('B15'), kel('B15', 'Oysa'); b = Tuval(S); ac = .70*(1-_sert(t, o-.05)); ac += .022*math.exp(-(t-o-.37)*9)*abs(math.sin((t-o-.37)*22)) if t > o+.37 else 0.; v = sm(t, h-.45, h+.55); w = sm(t, d_-.35, d_+.95); ti = math.exp(-max(0, t-o-.37)*7)*math.sin((t-o)*60)*(t > o+.37)
-    b.save(); kamera(b, lerp(lerp(960, 1690, v), 960, w), lerp(lerp(560, 120, v), 250, w)+5*ti, lerp(lerp(lerp(1.0, 1.07, sm(t, a, o+1.)), 1.62, v), .64, w)); y = sm(t, a-.3, a+.9); u = sm(t, a+.5, a+1.2)*(1-sm(t, o+.5, o+1.4))
+    b.save(); kamera(b, lerp(lerp(960, 1752, v), 960, w), lerp(lerp(560, 62, v), 250, w)+5*ti, lerp(lerp(lerp(1.0, 1.07, sm(t, a, o+1.)), 2.55, v), .64, w)); y = sm(t, a-.3, a+.9); u = sm(t, a+.5, a+1.2)*(1-sm(t, o+.5, o+1.4))
     kapi(b, t, ac, ic=lambda q: sirt(q, 960, 543-10*ln(t, a, o), .040*(1-.12*ln(t, a, o)), c=LAL, yur=.8, faz=t*6), pen=sm(t, h-.3, h+.2)*(1-sm(t, d_-.3, d_+.3)), hur=sm(t, h-.1, h+.5), kit=sm(t, d_+.1, d_+.7), kisi_=lambda q: ulak_s(q, t, 960, lerp(690, 600, y), lerp(.47, .40, y), u, 0., sm(t, o+.6, o+1.4))); b.restore(); return b, dict(isik=960, doy=.95)
 def kapi2(t, S):
     a, e = kel('B09', 'yine')-.2, s0('B10')-.9; b = Tuval(S); z = sm(t, a-.5, e+.6); b.save(); kamera(b, lerp(930, 860, z), lerp(560, 480, z), lerp(1.06, .82, z)); kapi(b, t, 0., kis=1, golge=.34, ton=rgb('4a62c4'), kisi_=lambda q: ulak_s(q, t, 960, 600, .40, 0., 1., .5+.5*z)); b.restore(); return b, dict(isik=960, doy=.72)
@@ -215,5 +215,5 @@ for _ad, _q in (('e_koca', dict(sac=rgb('e3ded2'), tel=rgb('a39b8e'), sakal='uzu
 for _ad, _c, _k in (('e_koca', rgb('7c4a44'), LACIVERT), ('e_toy', rgb('6b7a52'), HARDAL), ('e_iri', rgb('5d6b7a'), NAR), ('e_ince', rgb('8f7a58'), ZUMRUT), ('e_kir', rgb('6a5470'), HARDAL)): GIY[_ad] = (_c, None, KUM, None, _k)
 k_ = kel
 PLAN = [('yol', s0('B01')-1.4, yol, dict(sure=1.7, x=960, y=900)), ('yolda', s0('B02')-.8, yolda, None), ('pencere', k_('B02', 'Babasının')-.25, pencere, None), ('mektup', s0('B03')-1.1, mektup, dict(sure=1.5, x=1160, y=580)), ('gece', s0('B05')-1.0, gece, dict(sure=1.2, x=960, y=800)), ('gecey', s0('B07')-.6, gecey, None),
- ('ulak1', s1('B14')+.45, ulak1, dict(sure=.9, x=1400, y=700)), ('kapi1', s0('B08')-.9, kapi1, dict(sure=.7, erit=True)), ('ulak2', s0('B09')-.9, ulak2, dict(sure=1.1, x=960, y=700)), ('kapi2', k_('B09', 'yine')-.25, kapi2, dict(sure=.6, erit=True)),
+ ('ulak1', s1('B14')+.45, ulak1, dict(sure=.9, x=1890, y=430)), ('kapi1', s0('B08')-.9, kapi1, dict(sure=.7, erit=True)), ('ulak2', s0('B09')-.9, ulak2, dict(sure=1.1, x=1480, y=400)), ('kapi2', k_('B09', 'yine')-.25, kapi2, dict(sure=.6, erit=True)),
  ('golge', s0('B10')-.9, golge, dict(sure=1.1, x=1700, y=500)), ('kalemk', s0('B16')-.7, kalemk, None), ('atver', k_('B11', 'babasına')-.20, atver, dict(sure=1.15, x=1150, y=620, c=rgb('5a5462'))), ('atlar', s0('B12')-.7, atlar, None), ('kapi3', s1('B12')+.75, kapi3, dict(sure=.9, erit=True))]

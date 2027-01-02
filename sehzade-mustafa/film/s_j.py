@@ -95,11 +95,11 @@ def buyur(b, t, g, x, Y, k, yr, kol=None):
 YUR0 = s0('J06')-1.3
 def sonyuru(t, S):
     a, e = YUR0, s1('J06'); w1 = e+1.3; g = sm(t, kel('J06', 'o sabah')-.3, kel('J06', 'gitti')+.5); kz = sm(t, kel('J06', 'beyaz')-.2, e+.9); kl = e+2.4; gr = kl+3.4; du = gr+1.5; sen = kel('K01', 'sen')-.1; yum = sm(t, s0('K02')-3.3, s0('K02')-1.8); b = Tuval(S); b.boya(tum(), MUREKKEP); w = ln(t, a-.3, w1); w_ = w*(1.15-.15*w); k = lerp(1.34, 1., w_); Y = lerp(1136, 1036, w_); yr = 1-sm(t, w1-.3, w1+.1)+.5*sm(t, kl-.9, kl-.6)*(1-sm(t, kl+.1, kl+.5))+sm(t, gr-.1, gr+.2)*(1-sm(t, gr+1.5, gr+1.9)); ic = sm(t, gr, gr+1.4); cag = sm(t, sen, sen+1.5)*(1-yum)
-    b.save(); kamera(b, 960, lerp(560, 600, sm(t, du, s1('K01')+2)), lerp(1.0, 1.05, sm(t, a, kl))+.07*sm(t, du, s0('K02'))); ac = .62*sm(t, kl, kl+1.2)*(1-sm(t, du, du+.7))+.055*cag; q = t-du-.5; sl = .30*math.exp(-max(0., t-a)*.5)+.07+(.9*math.exp(-max(0, q)*.42) if q > 0 else .25*sm(t, kl, kl+.6))
+    ak = sm(t, s1('K01')+1.4, KART_AT-.9); z = lerp(1.0, 1.05, sm(t, a, kl))+.07*sm(t, du, s0('K02')); z_ = math.exp(lerp(0, math.log(1.90), ak))+.05*ln(t, KART_AT, SONU); wz = (1-1/z_)/(1-1/1.90); b.save(); kamera(b, lerp(960, 1282, wz), lerp(lerp(560, 600, sm(t, du, s1('K01')+2)), 936, wz), z*z_); ac = .62*sm(t, kl, kl+1.2)*(1-sm(t, du, du+.7))+.055*cag; q = t-du-.5; sl = .30*math.exp(-max(0., t-a)*.5)+.07+(.9*math.exp(-max(0, q)*.42) if q > 0 else .25*sm(t, kl, kl+.6))
     if ac > .004:
         b.boya(dik(200, -60, 1720, 940), rgb('7a3a2c')); isik_(b, 1130, 430, 760, rgb('ffcf86'), .74); b.boya(dik(200, 860, 1720, 940), rgb('5a2422'))
         if t < du+.8: b.yika(birles([koy_(TAHT_(), 1120, 486, -.58, .58), koy_(yol_b(t, 0., 0., 'yasli', False), 1120, 486, -.565, .565)]), rgb('2a1018'), .92, 3.)
-    hd = kel('J06', 'sabah')+.1; br = sm(t, hd-.02, hd+.55); kol = (lerp(176, 196, br), lerp(448, 606, br), 'tut' if br < .2 else 'dur', lerp(-.5, math.pi/2, br)) if br < 1 else None; x = lerp(960, 800, sm(t, kl-.9, kl+.5)); fig = lambda: buyur(b, t, g, x+120*ic, lerp(Y, 926, ic), k*lerp(1., .90, ic), yr, kol)
+    hd = kel('J06', 'sabah')+.1; br = sm(t, hd-.02, hd+.55); kol = (lerp(176, 202, br), lerp(448, 622, br), 'tut' if br < .2 else 'dur', lerp(-.5, math.pi/2, br)) if br < 1 else None; x = lerp(960, 800, sm(t, kl-.9, kl+.5)); fig = lambda: buyur(b, t, g, x+120*ic, lerp(Y, 926, ic), k*lerp(1., .90, ic), yr, kol)
     onde = t <= gr+.35
     if not onde and t < du+.9: fig(); b.yika(dik(660, -60, 1260, 940), MUREKKEP, .45*ic)
     if kz < 1: prd(b, ZUMRUT, karanfil(SAFRAN, rgb('9cc08a')), ac, t, sl)
@@ -110,14 +110,32 @@ def sonyuru(t, S):
     if v <= 0: tx, ty = x+(150*.66+34)*.54*k, Y-250*k; fig() if onde else None; tahtaat(b, tx, ty, .52*k, a=.12+.06*math.sin(t*6.2), golge=False)
     else:
         tx0, ty0 = lerp(960, 960, 0)+(150*.66+34)*.54*lerp(1.34, 1., ln(hd, a-.3, w1)), lerp(1136, 1036, ln(hd, a-.3, w1))-250*lerp(1.34, 1., ln(hd, a-.3, w1)); tx, ty = lerp(tx0, 1330, v), lerp(ty0, 1000, v*v)-16*abs(math.sin(min(math.pi, max(0., t-hd-.42)*13)))*math.exp(-max(0., t-hd-.42)*5); al_ = lambda: tahtaat(b, tx, ty, .54, a=lerp(.12, 1.72, v), golge=v >= 1)
-        (fig() if onde else None); al_()
-    b.restore(); karart(b, .26*kz, rgb('2a1420'), [(960, 620, 1150, .95)]); b.yika(tum(), rgb('120c16'), .97*yum) if yum > 0 else None; return b, dict(isik=960, doy=1.)
-# ---- K02: film bitti; ayrı bir kart. Mektup bu kez izleyiciden gelir
-def _kart(b):
-    b.boya(tum(), rgb('23263d')); d = dik(-100, -100, W+100, H+100); b.desen(d, bulut(rgb('3b4163')), 0, 0, 2.2, a=.8); b.yika(d, MUREKKEP, .25); [b.kontur(dik(34+u, 34+u, W-34-u, H-34-u, 20), 3+3*(u == 0), renk=rgb('c9a04e'), en=90) if 0 else b.altin(skia.Op(dik(30+u, 30+u, W-30-u, H-30-u, 22), dik(38+u+(2 if u == 0 else -4), 38+u+(2 if u == 0 else -4), W-38-u-(2 if u == 0 else -4), H-38-u-(2 if u == 0 else -4), 18), skia.kDifference_PathOp), .8, 4) for u in (0, 22)]
-def sonkart(t, S):
-    a = s0('K02')-1.5; b = Tuval(S); b.save(); kamera(b, 960, 540, 1.0+.02*ln(t, a, SONU)); sakla(b, 'kart', _kart, 1.05); isik_(b, 960, 900, 700+10*math.sin(t*1.1), rgb('ffd99a'), .26)
-    for x, y, r in ((690, 930, .10), (905, 972, -.05), (1120, 928, .06)): b.yika(firca([(x-60, y+14), (x+150, y+24)], 20, uc=(.5, .3)), rgb('0c0c16'), .6, 7); kasik(b, x, y, r, 1.05)
-    v = sm(t, a+.9, s0('K02')+2.2); P = [(-120, 300), (240, 470), (560, 400), (900, 560), (1240, 620), (1440, 860)]; yum = 1-sm(t, s0('K02')+2.6, s0('K02')+5.); p, u = kivil(P, max(.02, v), t*.6, 9, kal=5.5, n=170); b.hat(p, rgb('d8b262'), .75*yum); zarf(b, u[0], u[1]+10*math.sin(math.pi*v), lerp(.5, .06, sm(v, .6, 1.))+.05*math.sin(t*2.)*(1-v), 1.35); b.restore(); return b, dict(isik=960, doy=1.)
+        (fig() if onde else None); (al_() if t < KART_AT-3.2 else kapanis(b, t, tx, ty, ak))
+    b.restore(); karart(b, .26*kz*(1-ak), rgb('2a1420'), [(960, 620, 1150, .95)]); return b, dict(isik=960, doy=1.)
+# ---- K02: aynı yerde akşam olur. Kuryenin eli düşmüş oyuncak atı doğrultur, yanına yeni bir mektup bırakır; feneri orada kalır
+def atg():
+    """Oyuncak atın gölgesi: tahtaat'ın dış biçimi, tek parça."""
+    if 'atg' not in SAK:
+        bc = lambda x0, x1, w0, w1: egri([(x0-w0, 28, 's'), (x0+w0, 28, 's'), (x1+w1, 92), (x1+w1*.6, 98, 's'), (x1-w1, 98, 's'), (x1-w1-1, 90)])
+        SAK['atg'] = birles([egri([(-92, 2), (-96, -24), (-78, -44), (-40, -44), (6, -40), (30, -58), (44, -96), (56, -122), (58, -140, 's'), (72, -126), (98, -112), (122, -84), (126, -66), (112, -56), (90, -64), (78, -58), (74, -28), (70, 6), (52, 30), (0, 34), (-60, 32)]), firca([(-86, -24), (-112, -6), (-120, 34), (-112, 62)], 26, uc=(.5, .1), bas=(.5, 1., .9, .2)), firca([(58, -128), (34, -92), (16, -46)], 26, uc=(.5, .3)), egri([(-48, -40), (-44, -62), (-26, -50), (-8, -48), (8, -62), (14, -38)])]+[bc(*q) for q in ((-44, -40, 14, 9), (42, 60, 13, 9), (-66, -76, 15, 10), (52, 42, 14, 10))])
+    return SAK['atg']
+KURYE = rgb('8a5f3c')                       # filmdeki ulağın rengi: mektupları hep o taşıdı
+def _sondur(b, p, a, blur):
+    """Gölge düşen yerde altın da söner."""
+    if a > 0: b.A.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.ColorSetRGB(*(int(255*(1-a)),)*3), BlendMode=skia.BlendMode.kModulate, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur)))
+def kapanis(b, t, tx, ty, ak):
+    """Oyuncak at (tx,ty)'de yatıyor. Kol sağdan, fenerin geldiği yandan uzanır."""
+    k, m = KART_AT, KART_KAGIT; s = .54; fe = sm(t, k-2.3, k-.8); ti = 1+.03*math.sin(t*9.1)+.02*math.sin(t*14.3+1); kal = sm(t, k-1.02, k-.06); dus = max(0., t-k); a = lerp(1.72, 0, kal)+.07*math.exp(-dus*6)*math.sin(dus*21)*(t > k); x, y = lerp(tx, tx-16, kal), ty-4*kal-34*math.sin(math.pi*kal)
+    b.yika(dik(-900, 934, W+900, H+900), rgb('3a1018'), .55*ak)
+    g = koy_(atg(), x-196, 930-96*1.02*lerp(.35, 1., kal)+30*(1-kal), 1.02, 1.02, a); b.yika(g, rgb('150c1a'), .70*fe, 5.+1.2*ti); _sondur(b, g, .72*fe, 5.)                                       # perdedeki gölge: küçük at doğrulunca koca bir at olur
+    b.yika(egri([(x-30, y+50), (x+40, y+54), (x-150, y-14), (x-250, y-18)]), rgb('150c1a'), .5*fe, 9)
+    tahtaat(b, x, y, s, a=a, golge=kal < .05 or kal > .95)
+    q = sm(t, m-.95, m-.02); bir = sm(t, m+.10, m+.95); ca, sa = math.cos(a), math.sin(a)
+    if t >= m-1.0: lx, ly = lerp(1960, 1478, q), lerp(1000, 1046, q)-26*math.sin(math.pi*q); zarf(b, lx, ly, -.05+.14*(1-q), .66)
+    ten = KISI['baba']['ten']; kolu = lambda X, Y, p, a_: yatay(b, X, Y, .72, -1, KURYE, nokta(rgb('a97a50'), 24), rgb('d8c49a'), ten, p, a=a_, tohum=4)
+    gi, ck = sm(t, k-1.85, k-1.10), sm(t, k+.14, k+.92)
+    if 0 < gi and ck < 1: gx, gy = x+s*(-6*ca+46*sa), y+s*(-6*sa-46*ca); kolu(gx-34*ca*.4-30*abs(sa)+720*(1-gi)+760*ck, gy+12+60*(1-gi)-46*ck, 'tut', lerp(.02, .50, kal)-.3*ck)
+    if t >= m-1.0 and bir < 1: kolu(lx-26+700*bir, ly+8-40*bir, 'kalem' if bir < .04 else 'dur', .16-.1*bir)
+    if ak > 0: mumlu(b, 1436, 984, 560*ti, rgb('100c22'), .96*ak, .16, .46, rgb('ffdca6'), rgb('a05a48')); isik_(b, 1420, 1006, 300*ti, rgb('ffcf86'), .26*fe)
 k_ = kel
-PLAN = [('satirb', s0('J03')-1.3, satirb, dict(sure=1.2, erit=1)), ('girdi', s0('J04')-1.9, girdi, dict(sure=1.4, x=900, y=235)), ('kalkti', s0('J05')-.5, kalkti, None), ('sonyuru', YUR0, sonyuru, dict(sure=1.2, erit=1)), ('sonkart', s0('K02')-1.7, sonkart, dict(sure=1.3, erit=1, x=960, y=540))]
+PLAN = [('satirb', s0('J03')-1.3, satirb, dict(sure=1.2, erit=1)), ('girdi', s0('J04')-1.9, girdi, dict(sure=1.4, x=900, y=235)), ('kalkti', s0('J05')-.5, kalkti, None), ('sonyuru', YUR0, sonyuru, dict(sure=1.2, erit=1))]

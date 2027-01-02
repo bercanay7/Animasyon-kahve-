@@ -60,9 +60,9 @@ def altinlar(t, S):
     """Önce yemek: kazan, kâseler, buhar. Sonra avuca bırakılan tek altın; el üstüne kapanır."""
     a, e = s0('D04'), s1('D04'); k = kel('D04', 'birer')-.25; b = Tuval(S)
     if t < k:
-        b.save(); kamera(b, 940, 560, 1.0+.05*sm(t, a-1, k)); sakla(b, 'avlu2', _avlu2, 1.2); [minik(b, 40+170*i, 890+12*(i % 2), 3.0, rgb('39424e'), 0, False, .5) for i in range(12)]; kazan(b, 800, 1010, 1.05, t); buhar(b, 800, 690, t, .9, 330, 5, c=rgb('eef0ee'))
-        kisi(b, 1290, 390+nef(t, 1), 1.16, -1, 'mus', dict(bak=(.75, .5), goz=goz_kirp(t, 2), gul=.25), egil=.35, sag=dict(b=(lerp(150, 205, sm(t, a-.2, a+.8)), lerp(470, 410, sm(t, a-.2, a+.8))), a=-.2, p='ver', e=lambda q: kase(q, 128, -6, .62)), golge=(36, 26, .42, 24))
-        for j, (x, y, s_, c, th) in enumerate(((180, 470, 1.02, rgb('5d6b7a'), 41), (455, 410, .96, rgb('7c5a44'), 42))): g = .5+.5*math.sin(t*1.9+j*2.2); asker_(b, x, y+nef(t, j), s_, 1, c, th, bak=(.4, lerp(.9, .3, g)), yuz=dict(huz=.1, gul=.25, goz=lerp(.55, 1, g)*goz_kirp(t, j+5)), egil=.5+.3*(1-g), sag=dict(b=(160, lerp(330, 372, g)), a=-.25, p='ver', e=lambda q: kase(q, 122, -6, .62)), golge=(-30, 26, .42, 24))
+        b.save(); kamera(b, 940, 560, 1.0+.05*sm(t, a-1, k)); sakla(b, 'avlu2', _avlu2, 1.2); [minik(b, 40+170*i, 890+12*(i % 2), 3.0, rgb('39424e'), 0, False, .5) for i in range(12)]; kazan(b, 800, 1128, 1.10, t); buhar(b, 800, 790, t, .9, 360, 5, c=rgb('eef0ee'))
+        kisi(b, 1290, 390+nef(t, 1), 1.16, -1, 'mus', dict(bak=(.75, .5), goz=goz_kirp(t, 2), gul=.25), egil=.35, sag=dict(b=(lerp(150, 205, sm(t, a-.2, a+.8)), lerp(470, 410, sm(t, a-.2, a+.8))), a=-.2, p='ver', e=lambda q: kase(q, 128, -6, .62)), alt='ayak', golge=(36, 26, .42, 24))
+        for j, (x, y, s_, c, th) in enumerate(((180, 470, 1.02, rgb('5d6b7a'), 41), (455, 410, .96, rgb('7c5a44'), 42))): g = .5+.5*math.sin(t*1.9+j*2.2); asker_(b, x, y+nef(t, j), s_, 1, c, th, bak=(.4, lerp(.9, .3, g)), yuz=dict(huz=.1, gul=.25, goz=lerp(.55, 1, g)*goz_kirp(t, j+5)), egil=.5+.3*(1-g), sag=dict(b=(160, lerp(330, 372, g)), a=-.25, p='ver', e=lambda q: kase(q, 122, -6, .62)), alt='ayak', golge=(-30, 26, .42, 24))
         b.restore(); return b, dict(isik=800, doy=.5)
     b.save(); kamera(b, 820, 520, 1.5); sakla(b, 'avlu2', _avlu2, 1.5); b.restore(); karart(b, .30, rgb('2c3140'), [(900, 600, 1100, .9)]); n = 2; D = (e+.9-k)/n; ck = [rgb('5d6b7a'), rgb('7c5a44')]
     for i in range(n):                                                                     # iki asker, aynı hareket: bırakır, avucunu kapatır

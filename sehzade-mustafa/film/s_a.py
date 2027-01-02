@@ -44,7 +44,7 @@ def kasiklar(t, S):
     p1 = m1+.25; u = sm(t, kel('A02', 'sadrazamı')-.2, m1+.05)*(1-sm(t, p1+.1, p1+.8))
     if u > 0: yatay(b, lerp(2350, 1330, u), lerp(700, 566, u), 1.5, -1, LACIVERT, bulut(), SOMON, KISI['ibr']['ten'], 'kalem', (lambda q: kasik(q, 128, 14, -.06, sp)) if t >= p1 else None)
     if t > al[0]-.6 and t < al[1]+1.1: yatay(b, x, y, 1.5, 1, LAL, DB(), rgb('d8c49a'), KISI['baba']['ten'], 'kalem', e_)
-    b.restore(); adi(b, 'Süleyman', 340, 985, t, kel('A02', 'Kanuni')+.1, 2.3, boy=76); adi(b, 'İbrahim Paşa', 1560, 905, t, kel('A02', 'İbrahim')-.1, 2.1, boy=76, a=.02); adi(b, 'Mustafa', 1330, 985, t, kel('A03', 'Mustafa')+.15, 2.2, boy=76); return b, dict(isik=lerp(500, 1300, sm(t, PS, a3)))
+    b.restore(); adi(b, 'Süleyman', 330, 250, t, kel('A02', 'Kanuni')+.1, 2.3, boy=76); adi(b, 'İbrahim Paşa', 1600, 250, t, kel('A02', 'İbrahim')-.1, 2.1, boy=76, a=.02); adi(b, 'Mustafa', 1590, 560, t, kel('A03', 'Mustafa')+.15, 2.2, boy=76); return b, dict(isik=lerp(500, 1300, sm(t, PS, a3)))
 # ---- sofra: geniş
 def sofra(t, S, ver=0., z=1., cx=960, cy=540, **k):
     """ver: babanın uzattığı kaşık. ye: yemek yiyenler. ia: Paşa'nın varlığı (F10'da silinir)."""
@@ -62,7 +62,7 @@ def sofra(t, S, ver=0., z=1., cx=960, cy=540, **k):
     b.restore(); return b
 def sofra1(t, S):
     """A03-A05: yemeyen çocuk; babası fark eder."""
-    a = kel('A03', 'Çocuk'); f = kel('A05', 'fark'); g = sm(t, a-1.2, f); d = sm(t, f-.3, f+.3); b = sofra(t, S, ye=sm(t, a-3, a-2)*(1-sm(t, f, f+.6)), z=lerp(1.0, 1.10, g), cx=lerp(960, 940, g), cy=lerp(540, 560, g), by=dict(bak=(lerp(.95, .6, d), .1), kas=.5*d, gul=.2), cyz=dict(bak=(.1, .8), cat=.25, gul=-.35), ce=.5, be=.4*d); c0 = s0('A03')+2.55; [adi(b, m_, x_, y_, t, c0+.14*i_, 2.3, boy=62, a=a_) for i_, (m_, x_, y_, a_) in enumerate((('Süleyman', 340, 905, -.03), ('Mustafa', 1010, 812, .01), ('İbrahim Paşa', 1580, 905, .03)))]; return b, dict(isik=700)
+    a = kel('A03', 'Çocuk'); f = kel('A05', 'fark'); g = sm(t, a-1.2, f); d = sm(t, f-.3, f+.3); b = sofra(t, S, ye=sm(t, a-3, a-2)*(1-sm(t, f, f+.6)), z=lerp(1.0, 1.10, g), cx=lerp(960, 940, g), cy=lerp(540, 560, g), by=dict(bak=(lerp(.95, .6, d), .1), kas=.5*d, gul=.2), cyz=dict(bak=(.1, .8), cat=.25, gul=-.35), ce=.5, be=.4*d); c0 = s0('A03')+2.55; [adi(b, m_, x_, y_, t, c0+.14*i_, 2.3, boy=62, a=a_) for i_, (m_, x_, y_, a_) in enumerate((('Süleyman', 340, 782, -.03), ('Mustafa', 1010, 796, .01), ('İbrahim Paşa', 1580, 782, .03)))]; return b, dict(isik=700)
 def alk(t, S):
     """Babanın eli üçüncü kaşığı sofradan alır."""
     a = kel('A05', 'kaşığı'); b = Tuval(S); b.save(); kamera(b, 1270, 690, 1.32+.03*sm(t, a-1, a+1)); sakla(b, 'yakin', _yakin, 1.3); sini(b, 960, 880, 1120, 330); kase(b, 960, 690, 1.25); buhar(b, 960, 640, t, .7, 220); kafes_isik(b, 300, 560, 1300, 520, .8, .22, 5); x, y, r = KAS[2]; u = sm(t, a-.75, a+.12); w = sm(t, a+.24, a+.95); K_ = (x+176*math.cos(r), y+176*math.sin(r))
@@ -92,7 +92,7 @@ def kirma(t, S):
         if t < k: c.save(); c.tasi(18, Y+1); kasik(c, -72, 0, 0., 1.02); c.restore()
         elif bir:
             for (px, py), an, gx, i in ((L1, aL, -42, 1), (R1, aR, 130, 2)): c.save(); c.tasi(px+(46 if i == 1 else -30), py-9); c.don(an); kasik(c, -gx-(12 if i == 1 else 0), 0, 0., 1.02, kirik=i); c.restore()     # yarım, yumrukla döner
-    kisi(b, 960, 360+nef(t)*1.5, 1.72, 1, 'musc', dict(bak=(lerp(.15, .55, yu), lerp(lerp(.75, .55, q), -.35, yu)), cat=.4+1.8*kr*(1-.85*yu), gul=-1.2-1.4*kr, kas=-.3-.7*kr*(1-.2*yu), goz=(.95-.34*kr*(1-.7*yu))*goz_kirp(t, 9), huz=1.0*(1-kr)+2.3*yu), egil=.9*kr*(1-q)-.5*ge+1.1*fi*(1-yu), sol=dict(b=tuple(R1+(0, 0)), a=math.pi-.05+.30*q+.2*ge-1.1*fi, p='tut', y=-1, on=1, d=(232, lerp(430, 380, fi))), sag=dict(b=tuple(L1), a=-.05-.30*q-.2*ge+1.1*fi, p='tut', d=(-226, lerp(430, 380, fi))), ara=kaslar, alt='ayak', golge=(50, 34, .4, 30))
+    kisi(b, 960, 360+nef(t)*1.5, 1.72, 1, 'musc', dict(bak=(lerp(.15, .55, yu), lerp(lerp(.75, .55, q), -.35, yu)), cat=.3+1.35*kr*(1-.85*yu), gul=-.95-1.0*kr, kas=-.25-.5*kr*(1-.2*yu), goz=(.95-.34*kr*(1-.7*yu))*goz_kirp(t, 9), huz=1.0*(1-kr)+2.3*yu), egil=.9*kr*(1-q)-.5*ge+1.1*fi*(1-yu), sol=dict(b=tuple(R1+(0, 0)), a=math.pi-.05+.30*q+.2*ge-1.1*fi, p='tut', y=-1, on=1, d=(232, lerp(430, 380, fi))), sag=dict(b=tuple(L1), a=-.05-.30*q-.2*ge+1.1*fi, p='tut', d=(-226, lerp(430, 380, fi))), ara=kaslar, alt='ayak', golge=(50, 34, .4, 30))
     if not bir:
         w = t-at_-.10; f = lambda p: (960+p[0]*1.72*.7, 360+(102+(p[1]-150)*.7)*1.72); (x1, y1), (x2, y2) = f((-200, 440)), f((240, 440)); kasik(b, x1-900*w, y1+1500*w+900*w*w, .6-9*w, 1.23, kirik=1); kasik(b, x2+700*w, y2+1500*w+900*w*w, -.6+8*w, 1.23, kirik=2)
     if t >= k:                                                                             # kopuş: sıçrayan kıymık
@@ -169,7 +169,7 @@ def rapor(t, S):
     yaz_ = ln(t, a+.2, kel('A10', 'yazmış', 1)); uc = (420, RMY)
     for i in range(4): v = max(0, min(1, yaz_*4-i)); uc = latin(b, 430, 1370-60*(i == 3), RMY+78*i, 30, 31+i, v) if v > 0 else uc
     w2 = ln(t, kel('A10', 'Babası'), e-.1); uc = latin(b, 560, 1240, RMY+78*4+46, 40, 77, w2, rgb('7c1a1c')) if w2 > 0 else uc
-    if u > .5: g = sm(u, .5, 1); b.save(); b.tasi(0, 700*(1-g)); el_yazan(b, uc[0]+4, uc[1]+2+4*math.sin(t*17), 1.5, rgb('3a3844'), None, rgb('e9e0cf'), KISI['cih']['ten']); b.restore()
+    if u > .5: g = sm(u, .5, 1); b.save(); b.tasi(0, 700*(1-g)); el_yazan(b, uc[0]+4, uc[1]+2+4*math.sin(t*17), 1.5, rgb('6a2236'), karanfil(rgb('84364a'), rgb('84364a')), rgb('e9e0cf'), KISI['cih']['ten']); b.restore()
     return b, dict(isik=900)
 # ---- A11-A12: boş taht ve çocuk
 def taht_(b):
