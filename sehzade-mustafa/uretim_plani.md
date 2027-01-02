@@ -186,3 +186,10 @@ Film izlenip beğenildikten sonra, göze değil ölçüye dayanan bir tarama yap
 - **Kırk beş küçük kusur çıktı,** hepsi düzeltildi: biçimi bir karede değişen eller artık birbirine eriyor, elden ele geçen kaşık ve mühür yerinden oynamıyor, yürüyen duvarlar ve gölgeler yumuşak açılıp kapanıyor, ağaç ve yazı adım adım değil sürekli büyüyor, uzaktaki atlı kesintisiz ilerliyor.
 - **Kök neden:** durağan resimlerin içindeki kişiler, resmin ilk çizildiği andaki soluklarıyla saklanıyordu; film parça parça çizilince parçaların sınırında başlar oynuyordu. Artık her kare yalnız kendi zamanına bağlı (`film/durum_bak.py`, 121 planın hepsinde fark sıfır).
 - Düzeltmelerden sonra filmin tamamı baştan çizildi; seçme parça yamanmadı.
+
+## Baştan sona izleme ve son düzeltmeler (2 Ocak)
+Bitmiş film, hiçbir bilgi verilmeden görüntüsü ve sesiyle Neon'a izletildi. Öyküyü, kaşığın anlamını ve filmin sonunda açılan satırı doğru anladı; en güçlü yerler olarak son yürüyüşü ve çadırın önündeki bekleyişi yazdı. Bulguları karede ve seste tek tek doğrulandı.
+- **Beş resim düzeltmesi:** babanın sözünden sonra Mustafa'nın gözü boşluğa değil babasının eline iner; mektubu okuyan babanın yanındaki şamdan maden gibi durur; silinen sözcük mürekkep gibi dağılır; son perdeye kamera yavaşça yaklaşır; filmin son resmindeki oyuncak altyazı bandının üstünde kalır.
+- **Atın gözü ve başı:** yakın planda göz siyah bir kutu gibiydi. Badem biçimli, altı sıcak yansımalı bir göz oldu; eğilen ve geri çekilen boynun çizgileri ve yelesi gövdeye yapışık.
+- **Ses, iki tur, yer yer kör dinletme:** halıya düşen kaşıkta eski ses iki sırada da kazandı, sonra dört hâl denendi ve tahta tıkı kalkmış olan en yüksek puanı aldı. Kâselerde sürtünmeyi kaldırdım, dinleyen eskisini seçti, geri geldi. Atların durduğu anda yay titremesinin kesilmesi, ordugâhın uğultusunun boş eyer geçerken susması ve kaçan kuşun ince kanadı kazandı.
+- **Bilerek yapılmayan:** dış göz, perde indikten sonra içeriden bir ses istedi. Çadırın içinde ne olduğu ne gösteriliyor ne duyuruluyor; tersine, oradan geliyor sanılabilecek her ses (kuyruk, at soluğu, pes kanat) çıkarıldı.

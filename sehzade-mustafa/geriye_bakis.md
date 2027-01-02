@@ -32,6 +32,10 @@
 - **Sessiz sahne kendi düzeyinde dinletilir.** Çiftleri aynı gürlüğe getirince yirmi saniyelik bekleyişin yeli on iki desibel büyüdü ve fırtına sanıldı. Kısık sahne, önündeki sözle birlikte ve filmdeki düzeyinde sorulur.
 - **Yel kesilmez, diner.** Bir saniyede biten yel kurgu hatası gibi; resimdeki yelle birlikte üç saniyede sönünce duruş anlaşılıyor.
 - **Kapanan perdenin ardından kumaş sesi verilmez.** Perde düştükten sonraki hafif salınım, dinleyene içeride boğuşma gibi geldi; çıkarıldı.
+- **Dinletme sorusu cevabı içermesin.** "Ses içeriden mi geliyor, dışarıdan mı" diye sorunca dinleyen boğuşma duydu; "sırayla ne duyuyorsun, duymadığını yazma, aynıysa aynı de" diye sorunca aynı yerde yalnız yel ve kuş duydu. Tarafsız soruda beş çiftin ikisine "aynı" diyebildi, gerçekten farklı olan ikisini iki sırada da %75–95 eminlikle seçti.
+- **Karar çıkmayan küçük ses için dört hâl bir arada sorulur.** Halıya düşen kaşık iki dinlemede eski–yeni diye çözülmedi; dört hâl aynı resimde, iki sırada puanlatılınca biri 8, öbürleri 4 ve 5 aldı. Beş dakikalık iş.
+- **Küçük kuşun kanadı incedir.** 170–600 Hz'lik çırpış kapalı bir çadırın önünde boğuk bir boğuşma sanılıyor; 850 Hz'in altı boş, kuru ve hızlı bir pır doğru duyuluyor.
+- **Susan kalabalık, hiç ses koymamaktan güçlü.** Boş eyer geçerken uğultu kesilince sessizlik bir olay oluyor.
 - **Yumuşak adım en zor ses.** Sert tabanlı kayıtların hiçbiri halı olmadı; sonunda deri tabanlı yavaş bir yürüyüş 1500 Hz'de kısılarak oturdu, çocuğunkine halı sürtmesi için biraz kar adımı karıştı.
 
 ## Çekim
@@ -41,4 +45,5 @@
 - **Kare yalnız zamana bağlı olmalı.** Saklanan durağan resimlerdeki kişiler, resim ilk ne zaman çizildiyse o anki soluklarıyla kalıyordu; film parça parça çizilince iki parçanın sınırında bütün başlar oynadı. `film/durum_bak.py` bunu yarım dakikada yakalıyor.
 - **Çiçekle örtülen biçim oyuncak hayvana döner.** Bir figür başka şeye dönüşecekse arada kendi biçimini bırakmalı: önce dağılır, sonra bulut, sonra yeni şey.
 - **Gölge, eni daraltılarak döndürülmez.** Sıfıra inen en, kartondan kesilmiş gibi duruyor. İki yönün ortak gövdesi kalır, yalnız ayırt eden yer (burun, bıyık) taraf değiştirir.
+- **Hayvanın yakın planında göz çizilir, lekelenmez.** Uzaktan yeten siyah bir leke yakında kutuya dönüyor: badem biçim, altta sıcak yansıma, tek küçük ışık. Oynayan boynun kıvrım çizgileri ve yelesi gövdeye kırpılır, yoksa baş kalkınca havada kalıyorlar.
 - **Bir hareketin büyüklüğü bir karede değişmesin.** Perdenin sallanışı `if` ile başlatılınca kapandığı an bütün kıvrımlar sıçradı; geçiş her zaman yumuşak bir eğriyle yapılır.
