@@ -8,14 +8,14 @@ def _soz(i):
     return o
 D = A.SONU; Z = dict(Z=list(A.Z), W={i: _soz(i) for i in A.Z}, SOZ=A.SOZ)
 BAGLI = set('ki da de için gibi kadar var yok eder etti edip ederdi oldu olur olmuş mi mı mu mü mıydı miydi muydu bile ile diye dedi ise ne işte'.split()); ACIK = set('yirmi beş altı yedi sekiz elli kırk dokuz yüz bin bir ya en daha o bu şu her hiç çok iki üç dört on ne ilk tek ve ama kendi bütün eski sana seni beni son yeni küçük genç güzel keskin'.split())
-SAYI = [('Bin beş yüz yirmi altıda', '1526\'da'), ('bin beş yüz yirmi altıda', '1526\'da'), ('Bin beş yüz kırk sekizde', '1548\'de'), ('Bin beş yüz elli iki', '1552'), ('Bin beş yüz elli üç', '1553')]
+SAYI = [('bin beş yüz elli üçte', '1553\'te'), ('Bin beş yüz yirmi altıda', '1526\'da'), ('bin beş yüz yirmi altıda', '1526\'da'), ('Bin beş yüz kırk sekizde', '1548\'de'), ('Bin beş yüz elli iki', '1552'), ('Bin beş yüz elli üç', '1553')]
 def rakam(x):
     for a, b in SAYI: x = x.replace(a, b)
     return x
 def ikiye(x):
     if len(x) <= 42: return x
     t = lambda w: w.strip('.,?!…“”:"').lower()
-    def bedel(k): l, r = x[:k].split()[-1], x[k+1:].split()[0]; return abs(k-len(x)/2)+(14 if t(r) in BAGLI else 0)+(12 if t(l) in ACIK else 0)-(30 if l[-1] in ':.?!' else 12 if l[-1] == ',' else 0)+(6 if l[-1].isalpha() and re.search('(n[ıiuü]n|[ıiuü]n)$', l) else 0)+(200 if max(k, len(x)-k-1) > 42 else 0)+(12 if min(k, len(x)-k-1) < 20 else 0)
+    def bedel(k): l, r = x[:k].split()[-1], x[k+1:].split()[0]; return abs(k-len(x)/2)+(14 if t(r) in BAGLI else 0)+(12 if t(l) in ACIK else 0)-(30 if l[-1] in ':.?!' else 12 if l[-1] == ',' and min(k, len(x)-k-1) > 12 else 0)+(6 if l[-1].isalpha() and re.search('(n[ıiuü]n|[ıiuü]n)$', l) else 0)+(200 if max(k, len(x)-k-1) > 42 else 0)+(12 if min(k, len(x)-k-1) < 20 else 0)+(16 if min(k, len(x)-k-1) < 13 and l[-1] not in ':.?!' else 0)
     k = min((q.start() for q in re.finditer(' ', x)), key=bedel); return x[:k]+'\n'+x[k+1:]
 def parcala(m):
     """önce cümleler; 82 harften uzun cümle ortasına en yakın virgülden ya da söz arasından bölünür; çok kısa cümle komşusuna katılır"""
