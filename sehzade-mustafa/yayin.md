@@ -20,7 +20,8 @@ Pietro Bragadin'in 1526 tarihli raporu (Albèri, Relazioni degli ambasciatori ve
 1553 seferinde orduyla Halep'te kışlayan adsız Venediklinin raporu; Navagero ve Trevisano'nun raporları (Albèri, III/I)
 Taşlıcalı Yahya, Şehzade Mustafa Mersiyesi, 1553
 Zahit Atçıl, "Why Did Süleyman the Magnificent Execute His Son Şehzade Mustafa in 1553?", Osmanlı Araştırmaları 48
-Mahidevran'ın Bursa yılları: Eğri 2016 · Öğüt mektubu: Mete 2014 · Sefer günleri: Kılıç 2020
+Busbecq, Türk Mektupları · Funda Demirtaş, bilimname XVIII, 2010
+Mahidevran'ın Bursa yılları: Eğri 2016 · Mektuplar: Mete 2014 · Sefer günleri: Kılıç 2020
 Sözler kısaltıldı, bugünün Türkçesine çevrildi.
 
 Görüntüler ve ses
@@ -30,11 +31,14 @@ Bütün resimler bu film için kodla çizildi: mürekkep, suluboya ve altın. Os
 .
 .
 İZLEDİKTEN SONRA OKU (filmin sonunu açık eder)
-Elçi o odada değildi; anlatılanı yazdı. Kaşık hikâyesi onun raporundan.
+Elçi o odada değildi; anlatılanı yazdı. Kaşık hikâyesi onun raporundan; babanın ayağa kalktığı da aynı raporda, kaşıklardan önceki cümle.
 Babanın öğüt mektubunu yalnız sonradan yapılmış bir kopyadan biliyoruz.
-Çadırın içinde ne olduğunu gören kimse yazmadı. Film bu yüzden perdenin dışında kalıyor.
-Kâğıdın sonradan Mustafa'nın kesesinden çıktığını ve babasının onu okuduğunu iki Venedik raporu yazıyor. O anda yüzünün nasıl olduğunu kimse yazmadı; film bu yüzden sırtını gösteriyor.
-"Belki" ve "bence" ile söylenenler bizim yorumumuz. Tahta at, beş kaşıkla gösterilen kardeşler, sahte mektubu yazan el, üç yol sahnesi, oğlu Mehmed'in uğurlamada durması, çadırın önünde bekleyen at ve serçe, tek kişilik sofra, annenin boş kesesi, diktiği fidan, yüzyıllar boyunca büyüyen ağaç ve son kucaklaşma canlandırmadır. Elçi yalnız babanın ayağa kalktığını yazmış.
+"Hâşâ, benim Mustafa'm böyle bir şey yapmaz" sözünü bir kuşak sonra yazan tarihçi Âlî aktarır.
+Müftüye sorulan soruyu yalnız Avusturya elçisi Busbecq anlatır; Osmanlı kaynakları ondan söz etmez.
+"Gel" mektubunu padişahın kendi eliyle mi yazdığını bilmiyoruz.
+Çadırın içinde ne olduğunu anlatanların hiçbiri içeride değildi. Film bu yüzden perdenin dışında kalıyor.
+Kâğıdın sonradan Mustafa'nın kesesinden çıktığını ve babasının onu okuduğunu elçi raporları yazıyor. O anda yüzünün nasıl olduğunu kimse yazmadı; film bu yüzden sırtını gösteriyor.
+"Belki" ile söylenenler bizim yorumumuz. Canlandırma olanlar: babasının eline bakan çocuk, saray kapısı ve ulaklar, mektupların kenarındaki küçük resimler, kırılan kalem, duvardaki gölgeler ve gölge oyunu, tüccar masalının resmi, iki kâğıdın aynı gece yan yana okunması, babanın çadırındaki ışık, üç yol, uyuyan Mehmed ve tahta atı, kenara konan kaftan, çadırın önünde bekleyen at ve serçe, geri verilen mühür, çevrilen defter, tek kişilik sofra, dikilen fidan ve büyüyen ağaç, kaftanın renkleri, son kucaklaşma ve son yürüyüş.
 ```
 
 ## Sabit yorum
@@ -43,7 +47,9 @@ Herkes gitme derken baban gel dese, sen gider miydin? Neden?
 ```
 
 ## Yorumlarda sorulursa
-- **Mektup sahte miydi?** O günlerde sahte diyenler vardı, kimin yazdığı bilinmiyor. Rüstem ya da Hürrem için kesin belge yok.
+- **İran'a giden mektup sahte miydi?** Osmanlı tarihçileri Rüstem Paşa'nın mühür kazıttığını yazar; tarihçiler bunu tartışıyor. Film "sahte olduğu çok söylendi" diyor.
+- **Müftü gerçekten ölüm mü dedi?** Bunu yalnız Avusturya elçisi yazmış. Film de sözü ona bırakıyor.
+- **Oku kim attı?** Bilinmiyor. Kâğıtta ad yok.
 - **Kanuni pişman oldu mu?** Bunu söyleyen bir sözü kalmadı. On yıl sonraki buyrukta "merhum oğlum" yazıyor; gerisi yorum.
 - **Hürrem suçlu mu?** Film hüküm vermiyor, kaynaklar da kesin konuşmuyor.
 - **Dizideki gibi mi oldu?** Dizi kurgu. Filmdeki sözler o yılların raporlarından ve şiirinden.

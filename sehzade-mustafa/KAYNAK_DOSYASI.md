@@ -19,7 +19,9 @@ Her cümlenin yanında gücü var: **[B]** belge ya da olaya yakın tanık · **
 | **Mete 2014** | babanın Mustafa'ya "vesâyâ-nâme"si | dergipark 33743 |
 | **Eğri 2016** | Mahidevran'ın Bursa yılları, belgeler | dergipark 274250 |
 | **Kılıç 2020** | 1548 ve 1553 seferlerinin gün gün yürüyüşü | dergipark 1317129 |
-| **Süleymannâme 477b** | 1548 buluşmasının resmi; kitap 1558'de bitti (TSM H.1517) | Wikimedia Commons, kamu malı |
+| **Albèri III/I, İbrahim Paşa'nın gönderilişi** | torun Mehmed'in Bursa'daki sonu (`relaz.txt` 10508–10530) | aynı cilt, kamu malı |
+| **Schefer, *Le Voyage de Monsieur d'Aramon*, giriş xxxv** | 1548: padişah Sivas ovasında konakladı, "büyük oğlu Mustafa huzuruna geldi" | archive.org, kamu malı |
+| **Süleymannâme 477b** | 1548 buluşmasının resmi olduğu **doğrulanamadı**; filmde geçmez | Wikimedia Commons |
 
 TDV ve Belleten bu ortamdan açılmıyor; onlardan yalnız yukarıdaki makalelerin aktardığı kadarı var.
 
@@ -47,7 +49,8 @@ TDV ve Belleten bu ortamdan açılmıyor; onlardan yalnız yukarıdaki makaleler
 **1541, Amasya.** Manisa'dan daha uzağa. Yerine üvey kardeşi Mehmed geldi. [S]
 
 **25 Mayıs 1548, Sivas yakını.** Ordu doğuya geçerken Amasya'dan geldi, babasının **elini öptü**, bir süre yanında kaldı (Kılıç 2020, Celalzade ve Peçevi'den). [S] → **"Babasını bir daha hiç görmedi" denmez.**
-- Babası bu buluşmayı kendi tarihine resimletti; kitap oğlunun ölümünden beş yıl sonra, 1558'de bitti. [B]
+- Babası onu Amasya'dan **çağırdı**, Mustafa birkaç gün yanında yol aldı (arama özetinden okundu, 2 Ocak 2027: [Şehzade Mustafa, İngilizce Vikipedi](https://en.wikipedia.org/wiki/%C5%9Eehzade_Mustafa_(son_of_Suleiman_the_Magnificent)); dayanağı Şahin 2023 ve Peirce 1993, asıllarına ulaşılamadı). [S] Celalzade ve Peçevi'den aktaran Kılıç 2020 yalnız "yanına gelip elini öpmüş, bir süre seferine katılmıştır" der; Schefer de aynısını yazar.
+- Süleymannâme'deki bir sayfanın bu buluşma olduğu doğrulanamadı; filmde söylenmez.
 
 **Amasya yılları.** Uğrayan her yeniçeri armağanla ayrılır; yönetiminden İstanbul'a hiç yakınma gelmez; babasına sık sık güzel atlar yollar (Navagero 1553). [B] "Yoksula önce o selam verirdi" (Yahya). [B] Annesi onu her gün zehirden sakınır. [B]
 - Hocası Sürûrî'den *Acâibü'l-mahlûkât*'ı (yaratılmışların harikaları) Türkçeye çevirmesini istedi; iş o ölünce yarım kaldı. [S]
@@ -103,3 +106,48 @@ TDV ve Belleten bu ortamdan açılmıyor; onlardan yalnız yukarıdaki makaleler
 - **Bursa çarşısı ve kira (I02, I03).** Eğri 2016: 23 Temmuz 1562 tarihli buyrukta kasap ve bakkallar parasıyla gelen adamlarına başkalarını öne geçiriyor; 20 Ağustos 1563'te "Merhum oğlum Sultan Mustafa" sözüyle kira borcu. [B]
 - **Cihangir'in ölümü (I10).** 27 Kasım 1553, Halep. 6 Ekim'den 27 Kasım'a elli iki gün. Nedeni "dediler" ile verilir. [S/A]
 - **Türbe ve ağaç (I04).** Annenin oğlunun yanına gömülmesi belgeli; fidan, yüzyıllar ve avlunun görünüşü bizim. Türbe aslında II. Selim zamanında yapıldı; filmde avlu tek bir resimdir.
+
+## On dördüncü metin: cümle cümle dayanak (2 Ocak 2027, seslendirmeden önceki son denetim)
+Kaynak satırları `kaynak/` klasöründeki metinlerden yeniden okundu. "Yorum" olanlar metinde "belki" ya da soru ile durur.
+
+| Satır | Dayanak | Güç |
+|---|---|---|
+| A20, A21, F03 | Anonim 1553: çadır duvarları gerilir gerilmez "dal campo", yani ordugâhtan bir ok atıldı; içindeki kâğıt babasının huzuruna çıkmamasını, onu öldürteceğini yazıyordu. Keseye koyması, kâğıdın keseden çıkmasından | B |
+| A22, E03, E04 | Anonim 1553: yakınları ve annesi gitme dedi; "her şeyde babama itaat etmek isterim". Zehir: Navagero 1553 | B |
+| A23, G02 | Anonim 1553: üstte beyaz ve gümüş, altta al atlas | B |
+| A01–A10, J03–J05 | Bragadin 1526 (yukarıda sırasıyla). "Ayağa kalktı" raporda ilk cümledir; film onu sona saklar ve sakladığını söyler (J03) | B |
+| A11 | Çocuğun babasının eline bakması bizim okumamız | yorum |
+| B01, B15 | Mete 2014 (Şentürk 2009, 29–30): sancaktaki şehzadenin başkente gelmemesi âdettendi; Hürrem'den bilinmesi sonradan | S |
+| B02 | Bragadin 1526 ve genel bilgi; Mahidevran oğluyla Manisa'ya gitti | B/S |
+| B03 | Mete 2014: "Nûr-dîde … oğlum Mustafa", "ümiddir ki … mülâkât müyesser … ola". Kopyadan bilinir, "yazmış derler" | A |
+| B05 | Mete 2014: Manisa'dan babasına yazdı; özlüyor, izin olmadığı için yazmakla yetiniyor | S |
+| B07, B08, B13 | Demirtaş 2010: Irakeyn seferinden dönen babasına yazdı (Ocak 1536), görüşmek ve özür dilemek istedi, kabul edilmedi. İbrahim Paşa aynı yılın martında | S |
+| B14 | Yorum ("belki"). Demirtaş özrü İbrahim Paşa'ya yakınlığına bağlar, o da kesin değil | yorum |
+| B09, B10 | Demirtaş 2010: Amasya'dan da başvurdu; son isteği 1551'de geri çevrildi | S |
+| B11, B12 | Navagero 1553: babasına sık sık güzel atlar yollar | B |
+| C01–C05 | Yukarıda, 25 Mayıs 1548 | S |
+| E01 | Anonim 1553: Amasya'ya ayrılan yolda çavuşlar yolladı, babasının mektubunu aldı | B |
+| E05, E07 | Anonim 1553: iki at da binek taşına yanaşmadı; indi, yerden bindi | B |
+| E08 | Mehmed 1548'de yaşıyordu: şair Fazlî, Mustafa'ya o yıl yazdığı duanâmede "Sultan Muhammed'in ömrünün fidanı" için dua eder (Yalçınkaya 2022, dergipark 2844301). Uğurlaması canlandırma | S |
+| F01 | Kılıç 2020: Selim ve Bayezid yolda karşılayıp el öptü | S |
+| F02 | Demirtaş 2010: otağını babasınınkinin yakınına kurdurdu; Anonim 1553: iki mil | B |
+| F12 | Anonim 1553: Rüstem'in, kendisini babasına karşı kusurlu düşürme oyunu sandı | B |
+| F14–F15, D20, D21 | Mektup ve kâğıt belgeli; gece ikisini yan yana tutması, bir daha okuması canlandırma ("belki") | yorum |
+| D07, D08 | Demirtaş 2010 ve Atçıl 2016, Âlî'den: Rüstem haber yolladı; "Hâşâ ki Mustafa Hânım bu makûle küstahlığı irtikâb ide". Sonradan yazılmış, "şu olmuş" denir | S |
+| D02–D04 | Anonim 1553, Demirtaş, Atçıl | B/S |
+| D06 | Ayas Paşa'ya mektup (Atçıl 2016) | S |
+| D09, F06 | Hastalık: Demirtaş, Zavotçu. Yavuz Selim'in babasını indirmesi: 1512 | S |
+| D12 | Demirtaş 2010, 209; Atçıl 2016, 81: Rüstem'in mühür kazıttığı ve İran'a mektup yazdırdığı anlatısı (Topkapı Arşivi E. 5103) | S |
+| D13, D23 | **Yalnız Busbecq.** Atçıl (91, dn. 78): başka hiçbir kaynak doğrulamaz. Demirtaş (216): Osmanlı kaynakları hiç söz etmez. Metin "Avusturya elçisinin yazdığına göre" der, açıklamada ayrıca yazılır | A |
+| D22 | Şehzade Mehmed 6 Kasım 1543'te çiçekten öldü; babasının ağıtı (dergipark 2666768) | S |
+| F04, F10, F11, F09 | Anonim 1553: at üstünde, açık ovada görüş; kapalı çadırlara adamları giremezdi. "Beni var edenin benden bu kadar nefret edip öldürteceğine inanmam"; "canımı alırsa, onu bana veren almış olur" | B |
+| F05, F06, F08, F16 | "Belki" ile. Busbecq de gitmemenin suçu kabul sayılacağını yazar | yorum |
+| G01, G05–G09, G11–G16 | Anonim 1553. Yayla bekleyen baba, söylenen sözler ve sonrası filmde yoktur; yalnız "içerideydi, oturuyordu" denir | B |
+| G04, H02 | Yahya'nın mersiyesi | B |
+| H01 | Busbecq: o gün oruç tutuldu; Demirtaş: yeniçeriler yemek yemedi | B/S |
+| I05 | Anonim 1553, Demirtaş: asker Rüstem'i suçladı, mühür alındı. Emrin padişahtan olduğu bütün kaynaklarda | B |
+| I10 | 6 Ekim – 27 Kasım: elli iki gün. Nedeni "dediler" | S/A |
+| I02 | Albèri III/I: İbrahim Paşa padişahın buyruğuyla gitti; çocuk Bursa'da babaannesinin yanındaydı | B |
+| I03 | Eğri 2016, 20 Ağustos 1563 buyruğu: "Merhum oğlum Sultan Mustafa" | B |
+| H06 | Mustafa için yazılan yirmi mersiyenin dökümünde babası yok (dergipark 2666768); "bulamadım" kendi aramamızın sonucudur | S |
+| I06, I07 | Anonim 1553: kâğıt kesesinden çıktı, padişah okudu. Yüzünü kimse yazmadı | B |

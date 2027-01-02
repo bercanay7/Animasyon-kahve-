@@ -88,3 +88,29 @@
 - **2014 bölümü çizildi, sonra çıktı.** Ölümden sonraki en yoğun yerde gözü Mustafa'dan alıp dışarı çeviriyordu, kapanışa bir durak daha ekliyordu. Yerine annesinin diktiği ağaç yüzyılları geçiyor; kapalı türbe kapısının tahtaları elçinin masası oluyor.
 - Yapay duran sözler ("Mürekkebin rengi", "Dostları" listesi) ve yanlış duyulabilecekler ("kürkler") çıktı.
 
+
+## Dokuzuncudan on dördüncü sürüme (2 Ocak): film baştan kuruldu
+Kullanıcı sordu: Zweig, Yalom, Goldsworthy ya da Dostoyevski bu hikâyeyi nasıl anlatırdı? "Hem epik hem yerden yere vurucu, kısa bir film gibi." (Yalnız üslup; filmde yazar adı yok.) Kaba8 ondan önceki metindi: doğru ama özet gibi, olaylar sırayla geçiyordu. Metni ilk kez okuyan gözler de orta bölümde kopuyordu.
+
+- **Omurga tek gece.** Kâğıt gelir gelmez (F03) geceye girilir, filmin yarısı orada geçer. Önce Mustafa'nın çadırı, sonra babasınınki, sonra yine Mustafa'nınki. Baba artık "neden yaptı" diye açıklanmıyor; o gece onun da uyumadığını görüyoruz.
+- **İki baba, iki oğul.** Aynı söz ikisinin ağzında: "Benim Mustafa'm yapmaz" ile "Babam bana bunu yapmaz". İkisi de başkasına söylemiş (F19). Filmin acısı bu cümlede.
+- **Çocuğun cevabı geri döner.** "Ben kul mul bilmem" diyen çocuk, babasının müftüye sorduğu soruda bir köledir (D24). Soruyu yalnız Busbecq anlatır; metin elçinin adını verir.
+- **"Gel" ve "Gitme".** Metin iki kelimeye kadar soyuldu. Babanın bütün sözleri: Ye Mustafa, Yakında kavuşuruz, Olmaz, Olmaz, Gel, Gel.
+- **Öldürülme:** anlatıcı anlatmayacağını açıkça söyler (G10), sonra iki kısa cümle. Emri babanın verdiği saklanmaz (I05).
+- **Sonrası sıkıştı:** ordu, şair, mühür, Cihangir, anne, torun, ağaç, aranan ağıt, kâğıdı okuyan baba, boş sofra. Her biri tek sahne.
+- **Son:** üç kaşıklı sofraya bir dakika önceden girilir. "Oturuyordu" ile "ayağa kalkmış" arasındaki bağı söz kurmaz, perdenin aralığındaki oturan gölge kurar.
+
+### Görüntüde
+- **Giysi:** Mustafa her gün turkuaz kaftan, kırmızı kuşak. Beyazı yalnız iki yerde giyer: 1526'da çocukken ve son sabah. Böylece "beyaz giydi" cümlesi görülür.
+- **Işık:** gece sahneleri tek muma bağlı; gölgeler duvarda konuşur. Yavuz Selim, İbrahim Paşa ve çocuk Mustafa duvarda gölge olarak gelir.
+- **Kapı:** izin retleri aynı kadrajdaki saray kapısına bağlandı, dört kez geri gelir.
+- **Kenar resimleri:** mektupların kenarında küçük minyatürler oynar; olmayan kavuşma orada yaşanır.
+- **Çizikten kelimeye:** okunmaz yazı, okundukça Türkçeleşir. Telefon izleyicisi kâğıtta ne yazdığını görür.
+- **Kırılan kalem (B16):** öfkesini kimse yazmadı, film de söylemez; kalem kaşık gibi kırılır, leke at olur.
+
+### Seste
+- Herkesin bir sazı var: ney Mustafa'nın soluğu, pes yaylı babası, mırıltı annesi, ince yaylı İbrahim Paşa, kanun çocukluk, ud gece, tanbur anlatan.
+- **Ney Mustafa çadıra girince susar** ve sonda çocuk içeri girene kadar hiç duyulmaz. Babanın ezgisi film boyunca yarıda kalır, son notasını yalnız "gitti" kelimesinde bulur.
+- İki çadırın gecesinde (F19) aynı ezginin notalarını bölüşürler; oğlunun mumu sönünce onun notaları eksilir, ezgi delik deşik sürer.
+- İbrahim Paşa'nın cümlesi her geçişinde yarıda kesilir. "Oturuyordu"nun tek pes teli son planda bir kez daha duyulur.
+- Çadır bölümünde hiçbir vuruş yok; önceki sürümdeki nal, kuş ve rüzgâr girişleri dış göze yüksek gelmişti, yumuşatıldı.
