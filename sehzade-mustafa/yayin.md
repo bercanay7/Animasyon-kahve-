@@ -35,7 +35,7 @@ Mahidevran'ın Bursa yılları: Eğri 2016 · Mektuplar: Mete 2014 · Sefer gün
 Sözler kısaltıldı, bugünün Türkçesine çevrildi.
 
 Görüntüler ve ses
-Bütün resimler bu film için kodla çizildi: mürekkep, suluboya ve altın. Osmanlı minyatürüne selam verir, belirli bir eserin kopyası değildir; hiçbir diziden ya da oyuncudan yararlanılmadı. Müzik özgün, kodla yazıldı. Anlatım yapay zekâ sesi (ElevenLabs).
+Bütün resimler bu film için kodla çizildi: mürekkep, suluboya ve altın. Osmanlı minyatürüne selam verir, belirli bir eserin kopyası değildir; hiçbir diziden ya da oyuncudan yararlanılmadı. Müzik özgün, kodla yazıldı. Kuşlar, atlar, adımlar, perde ve kâğıt gerçek kayıt: USC Cinema ses arşivi, archive.org (CC0). Anlatım yapay zekâ sesi (ElevenLabs).
 
 .
 .

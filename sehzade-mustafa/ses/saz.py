@@ -521,4 +521,107 @@ def sayfa_s(t, s=.42, g=.02, p=0.):
     """Defter yaprağı: parmak kenarı bulur, yaprak havalanır, öbür yana yatar. Her yaprak başka."""
     a = rg.uniform(.55, 1.25); m = int(.07*SR); u = np.linspace(0, 1, m); ef(alcak(bant(gur(m), 700, 2100, 1), 2100)*np.sin(np.pi*u)**2, t-.05, g*.40*a, p+.1, .2)
     s = s*rg.uniform(.85, 1.25); m = int(s*SR); u = np.linspace(0, 1, m); n = int(s*15)+4; k = _yum(np.interp(u, np.linspace(0, 1, n), rg.uniform(.25, 1, n)), 700)[:m]; f = rg.uniform(.85, 1.2); ef(alcak(bant(gur(m), 300*f, 1300*f, 1), 1400*f)*k*np.sin(np.pi*u**.85)**1.5*1.15, t, g, p, .24); m = int(.16*SR); u = np.arange(m)/SR; ef(alcak(bant(gur(m), 190, 620, 1), 700)*(1-np.exp(-u/.008))*np.exp(-u*34), t+s*.86, g*.75*a, p-.12, .24)
+# ---- on üçüncü geçiş: nesneler gerçek kayıttan. Hesapla üretilen perde, kaşık, soluk, adım, kâğıt, böcek tek başına dinletilince tanınmadı (etiketiyle bile 10 üzerinden 0–3); gerçek kayıt 8–10 aldı.
+# Kesitleri kayit.py hazırlar; çağrılar, saniyeler ve düzeyler değişmedi. Hesapla kalanlar aynı sınavda öne geçenler: kılıç, ok, halıya düşen tahta.
+import kayit as _ky, calgi as _cg
+_GEZ = {}
+def _sira(ad, n, t):
+    """Kesitler sırayla gelir, aynısı arka arkaya çalmaz; her bölüm kendi başından sayar."""
+    if _GEZ.get('_') is not _cg.IZ['ef']: _GEZ.clear(); _GEZ['_'] = _cg.IZ['ef']
+    _GEZ[ad] = (_GEZ[ad]+1 if ad in _GEZ else int(t*10)) % n; return _GEZ[ad]
+def _orn(ad, t, g, p=0., y=.2, hiz=1., i=None, s=None, pes=None, tiz=7000, zarf_=None):
+    """Gerçek kayıttan bir kesit; vuruşu tam t'ye düşer. hiz: çalma hızı (yavaş: daha büyük, daha ağır); s: en çok bu kadar sürer; pes, tiz: alttan ve üstten süzgeç (uzaklık, yumuşaklık)."""
+    K = _ky.al(ad); x, v = K[_sira(ad, len(K), t) if i is None else i % len(K)]
+    if hiz != 1.: n = int(len(x)/hiz); x = np.interp(np.arange(n)*hiz, np.arange(len(x)), x); v = int(v/hiz)
+    if s and len(x) > s*SR: n = int(s*SR); k = int(.35*n); x = x[:n].copy(); x[-k:] *= np.cos(np.linspace(0, np.pi/2, k))**2
+    if pes: x = yuksek(x, pes)
+    if tiz: x = alcak(x, tiz)
+    ef(x, t-v/SR, g, p, y)
+def _doku(ad, t, s, g, p=0., y=.15, hiz=1., pes=None, tiz=6000, k=.75, us=.8):
+    """Kaydın başka bir yerinden s saniyelik bir hareket: dört adaydan en dolusu seçilir, kendi düzeyine getirilir, yumuşakça girip çıkar."""
+    K = _ky.al(ad); x = K[_sira(ad, len(K), t)][0]; r = np.random.default_rng(int(t*1000)); n = min(len(x), int(s*hiz*SR)); B = r.integers(0, len(x)-n+1, 4); b_ = max(B, key=lambda q: float((x[q:q+n]**2).sum())); x = x[b_:b_+n]
+    if hiz != 1.: m = int(n/hiz); x = np.interp(np.arange(m)*hiz, np.arange(n), x)
+    x = alcak(yuksek(x, pes) if pes else x, tiz); u = np.linspace(0, 1, len(x)); x = x*np.sin(np.pi*u**k)**us; ef(x*.1/_ky.duzey(x), t, g, p, y)
+def _serit(ad, t, s, g, p=0., y=.1, atak=1., birak=1.2, i=0, bas=0., pes=None, tiz=None):
+    """Süren ses (böcekler, uğultu, yel): uzun kayıttan bir pencere."""
+    x = _ky.al(ad)[i][0]; n = int(s*SR); b_ = int(bas*SR) % max(1, len(x)-n); x = x[b_:b_+n]; x = yuksek(x, pes) if pes else x; x = alcak(x, tiz) if tiz else x; ef(x*zarf(len(x), min(atak, s/3), min(birak, s/3)), t, g, p, y)
+DNK = dict(perde=1.25, at=1.37, kumas=1.18, kagit=2., sayfa=1.19, kasik=1.75, kir=1.55, kapi=4.7, kar=.76, nal=.72, dort=.48, kanat=.41, saka=4.35, kus=4., kumru=6.8, kalem=.37, gece=.68, mir=.49, surgu=1.03, kase=3.2, gicir=3.3)        # eski sesle aynı g'de aynı duyulsun
+def perde_(t, s=1.2, g=.03, p=0., otur=1.):
+    """Çadırın ağır perdesi: kalın bez tek hamlede kayar. otur 0: altı süzülür, hiçbir yerinde vuruş duyulmaz."""
+    _orn('perde', t-.03, g*DNK['perde']*(1. if otur else 1.1), p, .24, hiz=float(np.clip(1.3/s, .84, 1.22)), pes=None if otur else 240, tiz=6500 if g > .012 else 3200)
+def at_nefes(t, g=.12, p=0., boy=1., s=None, kes=0, i=None):
+    """At burnundan solur. boy: büyük at daha pes ve ağır. i: 0 uzun ve sert, 1–4 kısa, 5 dudakları titreten yumuşak soluk."""
+    L = [('soluk', 0), ('soluk2', 0), ('soluk2', 1), ('soluk2', 2), ('soluk2', 3), ('soluk3', 0)]; ad, j = L[_sira('soluk', 6, t) if i is None else i]; _orn(ad, t, g*DNK['at'], p, .32, hiz=boy**-.5, i=j, tiz=5200)
+def kumas(t, s=.8, g=.05, p=0.):
+    """Kumaş: giyilip çıkarılan kalın bir kaftan; her hareket kaydın başka bir yerinden."""
+    _doku('kumas', t-.04, max(.30, s*1.12), g*DNK['kumas'], p, .14)
+def kagit_s(t, s=.7, g=.06, p=0.):
+    """Kâğıt: katları açılan kalın bir mektup."""
+    _doku('kagit', t-.02, max(.20, s*1.12), g*DNK['kagit'], p, .16, tiz=6500, us=.6)
+def sayfa_s(t, s=.42, g=.02, p=0.):
+    """Defter yaprağı döner: kısa bir savruluş, sonra yerine yatış."""
+    _orn('kagit', t-.10, g*DNK['sayfa'], p, .22, hiz=rg.uniform(.86, 1.12), i=2+_sira('sayfa', 2, t), tiz=5000)
+def kasik_s(t, g=.16, p=0., tiz=1.):
+    """Tahta kaşık sofraya konur: önce ucu değer, sonra sapı yatar."""
+    _orn('kasik', t, g*DNK['kasik'], p, .30, hiz=tiz**.6)
+def kir_s(t, g=.4, p=0.):
+    """Tahta kaşık kırılır; kısık olanlar ondan önceki küçük çatırtılar. Kamış kalem aynı sesin incesi."""
+    if g < .03: _orn('catir', t, g*DNK['kir'], p, .25)
+    elif g < .08: _orn('kirik2', t, g*DNK['kir'], p, .28, hiz=1.22, i=0)
+    else: _orn('kirik', t, g*DNK['kir'], p, .34)
+def kapi_y(t, g=.1, p=0.):
+    """Sarayın ağır tahta kapısı çarpılır; yankısı kaydın kendisinde."""
+    _orn('kapi', t+.02, g*DNK['kapi'], p, .55, hiz=.92, tiz=5000)
+def surgu(t, g=.03, p=0.):
+    """Tahta sürgü kayar, yuvasına oturur."""
+    _orn('surgu', t, g*DNK['surgu'], p, .45, i=0, hiz=.92, tiz=5500)
+def kase_s(t, g=.12, p=0.):
+    """Dolu kâse sofraya konur: tok, çınlamaz."""
+    _orn('kase', t, g*DNK['kase'], p, .30, i=0)
+def adim_kar(t, g=.2, p=0., y=.12):
+    """Karda, kuru toprakta adım; sırayla on üç ayrı adım."""
+    _orn('kar', t, g*DNK['kar']*rg.uniform(.82, 1.1), p, y, hiz=rg.uniform(.93, 1.08), tiz=5500)
+def nal_kar(t, g=.2, p=0., y=.15):
+    """Toprak yolda nal; sırayla on iki ayrı basış."""
+    _orn('nal', t, g*DNK['nal']*rg.uniform(.68, 1.05), p, y, hiz=rg.uniform(.92, 1.06), tiz=4800)
+_TUR = (.40, .84, 1.21, 1.58, 1.95, 2.33, 2.71, 3.09, 3.49, 3.90, 4.28, 4.64, 5.03, 5.42, 5.86, 6.30)                                                     # dörtnal kaydındaki turların başı
+def dortnal(t, s, g=.05, p0=-.4, p1=.4, d=.44, e=None):
+    """Dörtnala at: her tur kayıttan gerçek bir üçlü vuruş; turlar ulağın mızrabıyla aynı anda başlar."""
+    x = alcak(_ky.al('dortnal')[0][0], 5000); q = t; n = int(.43*SR); w = zarf(n, .03, .09); j = int(t*3) % len(_TUR)
+    while q < t+s-.1: v = (q-t)/s; k = e(v) if e else np.sin(np.pi*np.clip(v*.94+.03, 0, 1))**.6; b_ = int((_TUR[j]-.035)*SR); ef(x[b_:b_+n]*w, q-.035, g*DNK['dort']*k*rg.uniform(.9, 1.08), p0+(p1-p0)*v, .15); q += d+rg.uniform(-.006, .006); j = (j+1) % len(_TUR)
+def kanat_s(t, s=.6, g=.05, p=0., hz_=15, y=.5):
+    """Küçük bir kuş havalanır; uzun süren, ağır çırpan büyük kuştur."""
+    if hz_ < 9: _orn('kanat', t, g*.72*DNK['kanat'], p, y, hiz=.70, i=1, tiz=3200)
+    else: _orn('kanat', t, g*DNK['kanat'], p, y, i=(4, 5)[int(t) % 2] if s < .55 else 2+_sira('kanat', 2, t), hiz=rg.uniform(.94, 1.06), tiz=5500)
+def saka(t, g=.02, p=0., tohum=1):
+    """Bahçede ötücü kuş, ağacın arkasında: her seferinde başka bir cümle."""
+    _orn('kus', t, g*DNK['saka'], p, .36, hiz=.94+.02*(tohum % 5), i=tohum*5, tiz=6500)
+def kus(t, g=.05, p=0., n=3):
+    """Eyere konan kuş, birkaç adım ötede: iki kısa ses. Açık havada yankısı yok."""
+    _orn('cik', t, g*DNK['kus'], p, .07, tiz=8000)
+def kumru(t, g=.03, p=0.):
+    """Pencerede kumru."""
+    _orn('kumru', t, g*DNK['kumru'], p, .32, tiz=4000)
+def cirpi(t, s, g=.012):
+    """Uzakta böcekler, kat kat; iki yanda iki ayrı yerden."""
+    for i, p in enumerate((-.65, .65)): _serit('gece', t, s, g*DNK['gece'], p, .05, atak=1.6, birak=1.8, i=i, bas=(t*3.7) % 9)
+def mir(t, s, g=.05, p=0., f0=118, tohum=1, fis_=False):
+    """Uzaktan gelen kalabalık uğultusu: söz seçilmez."""
+    _serit('ugultu', t, s, g*DNK['mir'], p, .3, atak=.45, birak=.7, bas=tohum*2.9, pes=170, tiz=2600)
+def gicir(t, s=.8, g=.1, p=0., f=230, y=.4):
+    """Eyer derisi gıcırdar; uzun süren, iki ayrı gıcırtıdır."""
+    _orn('deri', t, g*(.6 if s > 1 else 1.)*DNK['gicir'], p, y*.6, hiz=.92 if s > 1 else 1.05, i=0, s=max(.42, min(s*1.2, .9)))
+    if s > 1: _orn('deri', t+s*.58, g*.42*DNK['gicir'], p, y*.6, hiz=.84, i=0)
+def yaz_s(t0, t1, x0, x1, h=27, tohum=1, g=.010, p=.2, v=1., bati=False):
+    """Yazan elin sesi, karedeki satırın kendisinden: her aşağı çekişte kayıttan gerçek bir kalem çizgisi; kelime arasında kalem kalkar, susar. v: satırın ne kadarı yazılıyor."""
+    B = (_bati if bati else _satir)(x0, x1, h, tohum); top = sum(w for w, _ in B)*v; T = t1-t0; r = np.random.default_rng(tohum*7+3); K = _ky.al('kalem'); kalkik = True; el_ = 1.; q = 0.; son_ = -1.; j = int(r.integers(0, 9))
+    for w, P in B:
+        if q >= top: break
+        a_, b_ = q/top*T, min(1., (q+w)/top)*T; q += w
+        if P is None: kalkik = True; continue
+        D = np.diff(P, axis=0); L = np.hypot(*D.T)+1e-6; c = np.concatenate([[0], np.cumsum(L)])/L.sum(); el_ = .7*el_+.3*r.uniform(.5, 1.45)
+        for i in range(len(D)):
+            z0 = a_+(b_-a_)*c[i]; guc_ = .16+.84*max(0., D[i, 1]/L[i])**.8
+            if z0-son_ < .115 or (guc_ < .3 and not kalkik): continue                                                                                    # çok sık düşen çekişler tek çekiş sayılır
+            x = K[j % 9][0]; j += int(r.integers(1, 4)); hz_ = r.uniform(.90, 1.16); n = int(min(len(x)/hz_, r.uniform(.075, .165)*SR)); x = alcak(np.interp(np.arange(n)*hz_, np.arange(len(x)), x), 6200)*zarf(n, .006, .035); ef(x, t0+z0, g*DNK['kalem']*guc_*el_*(1.15 if kalkik else 1.), p, .16); kalkik = False; son_ = z0
 __all__ = [n for n in globals() if not n.startswith('__')]
