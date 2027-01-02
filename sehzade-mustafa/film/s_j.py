@@ -1,7 +1,7 @@
 """J: Katlı kenardaki satır; filmin başından bir dakika önce. K: perdenin önü boş kalır."""
 from ortak import *
 from s_a import zemin, PRC, latin, ok_, yatay, perde_sal, _masa, KISI, GIY, DB
-from s_g import perdeg, PRG, DAL
+from s_g import perdeg, PRG, DAL, bahar
 from kisi import dirsek
 # ---- J03: tek kişilik sofra üç kişilik resme döner; resim elçinin sayfasındadır. Sayfanın katlı üst kenarı açılır
 from s_b import levha, kivil, zarf
@@ -42,7 +42,7 @@ def cicekli(b, x, y, k, t=0., sal=1.):
         if d >= 2: C_.append((960+p1[0]+sw, 800+p1[1]))
     for i, (x_, y_) in enumerate(C_):
         for j in range(3 if i % 2 else 2):
-            dx, dy, s_ = float(r.normal(0, 26)), float(r.normal(0, 22)), float(r.uniform(16, 28)); [b.boya(daire(x_+dx+s_*.62*math.cos(q*1.257+i), y_+dy+s_*.62*math.sin(q*1.257+i), s_*.56), rgb('fffaf2') if (i+j) % 4 else rgb('f8dcd4')) for q in range(5)]; b.boya(daire(x_+dx, y_+dy, s_*.26), rgb('d98a7a')); b.tel(daire(x_+dx, y_+dy, s_*.95), rgb('a8766e'), 1.6, .7)
+            dx, dy, s_ = float(r.normal(0, 26)), float(r.normal(0, 22)), float(r.uniform(16, 28)); bahar(b, x_+dx, y_+dy, s_*1.13, i, rgb('fffaf2') if (i+j) % 4 else rgb('f8dcd4'))
     b.restore()
 def _karsi(b):
     """Odanın karşı duvarı: bahçeye açılan pencere, nişte karanfiller."""
