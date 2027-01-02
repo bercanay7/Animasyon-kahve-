@@ -5,9 +5,8 @@ import sys, os, subprocess, urllib.request, urllib.parse, numpy as np
 SR = 48000; A = 'https://archive.org/download/'; YER = os.environ.get('KAYIT') or os.path.expanduser('~/.cache/zaman-kuryesi/sehzade-mustafa')
 R = 'Red_Library_'; F = R+'Foley_Props_'; H = R+'Animals_Horses_'
 KES = {  # ad: (arşiv, dosya, alttan kesim Hz, [(baş, son[, vuruşun anı])])
- 'perde': (F+'3', 'R24-18-Tent or Tarp Whoosh', 60, [(4.33, 5.85), (8.20, 9.62), (12.72, 13.98)]),
+ 'perde': (F+'3', 'R24-18-Tent or Tarp Whoosh', 150, [(4.30, 5.95, 4.33)]),
  'soluk': (H+'1', 'R13-04-Horse Snort', 90, [(.62, 1.80)]),
- 'soluk2': ('GOLD_TAPE_38_Horses', 'G38-16-Four Horse Snorts', 90, [(4.27, 4.82), (1.95, 2.46), (8.47, 8.98), (6.12, 6.72)]),
  'soluk3': (H+'1', 'R13-33-Horse Breath and Snort', 90, [(20.05, 21.05)]),
  'kasik': (F+'1', 'R16-12-Wooden Spoon and Bowl', 110, [(10.26, 10.62, 10.285), (17.02, 17.48, 17.05), (21.52, 22.0, 21.55), (3.0, 3.30, 3.02), (19.0, 19.42, 19.06), (20.31, 20.72, 20.35), (6.0, 6.27, 6.02), (21.0, 21.34, 21.02)]),
  'kirik': (F+'4', 'R27-08-Snap and Break Large Stick or Limb', 90, [(3.18, 3.72, 3.26)]),
@@ -15,11 +14,12 @@ KES = {  # ad: (arşiv, dosya, alttan kesim Hz, [(baş, son[, vuruşun anı])])
  'catir': (F+'4', 'R27-09-Sticks or Bones Break', 200, [(1.73, 1.90, 1.755), (4.0, 4.16, 4.03), (2.70, 2.90, 2.745)]),
  'kapi': ('GOLD_TAPE_31_Doors', 'G31-05-Wooden Door Slam', 45, [(3.05, 4.15), (5.90, 6.95)]),
  'kar': (R+'Footsteps_2', 'R10-45-Footsteps in Snow or Outdoor Terrain', 90, [(8.88, 9.30), (9.60, 10.12), (10.36, 10.86), (7.35, 7.80), (8.10, 8.55), (6.60, 7.05), (3.78, 4.18), (2.26, 2.66), (12.48, 12.86), (23.20, 23.58), (28.55, 28.92), (29.04, 29.42), (26.28, 26.70)]),
- 'kalem': (F+'1', 'R09-64-Pen or Tape Scratches', 500, [(.95, 1.12), (1.27, 1.47), (1.53, 1.70), (1.81, 1.89), (1.89, 2.02), (2.04, 2.16), (2.32, 2.46), (2.56, 2.70), (3.29, 3.45)]),
- 'kanat': ('SSE_Library_BIRDS', 'MISC/BIRDMisc-WINGS_Birds lightly flying and chirping_CS_USC', 120, [(28.55, 29.62), (8.02, 9.25), (12.28, 12.98), (13.62, 14.30), (15.88, 16.58), (10.30, 10.82)]),
- 'kagit': (F+'2', 'R19-10-Sheet of Paper Movement and Crumple', 180, [(12.27, 14.50), (3.15, 4.75), (6.05, 6.50), (9.98, 10.50)]),
+ 'kalem': (F+'1', 'R09-64-Pen or Tape Scratches', 500, [(.93, 2.82), (3.26, 3.47)]),
+ 'kanat': ('SSE_Library_BIRDS', 'MISC/BIRDMisc-WINGS_Birds lightly flying and chirping_CS_USC', 120, [(28.55, 29.62), (8.02, 9.25)]),
+ 'kagit': (F+'2', 'R19-10-Sheet of Paper Movement and Crumple', 180, [(12.27, 14.50), (3.15, 4.75)]),
+ 'sayfa': (F+'2', 'R19-10-Sheet of Paper Movement and Crumple', 180, [(3.15, 4.02)]),
  'kagit2': (F+'2', 'R17-42-Paper Rattling', 180, [(2.15, 3.70)]),
- 'kumas': (F+'2', 'R18-05-Put On and Take Off Coat', 110, [(14.15, 16.65), (16.2, 18.1), (20.75, 22.4)]),
+ 'kumas': (F+'2', 'R18-05-Put On and Take Off Coat', 70, [(14.20, 16.65)]),
  'kus': (R+'Animals_Birds', 'R01-24-Birds Chirping Outside', 1500, [(2.0, 3.45), (3.65, 4.55), (4.75, 5.60), (5.55, 6.60), (6.25, 7.20), (8.85, 9.35), (9.45, 10.30), (12.85, 13.35), (13.85, 15.35), (17.60, 18.85), (18.80, 20.50), (20.45, 21.70)]),
  'cik': (R+'Animals_Birds', 'R01-24-Birds Chirping Outside', 1500, [(10.38, 11.30), (11.35, 12.45)]),
  'kumru': (R+'Animals_Birds', 'R01-28-Pigeon Coos', 150, [(.72, 3.0), (5.90, 8.05), (8.58, 10.45)]),
@@ -29,7 +29,13 @@ KES = {  # ad: (arşiv, dosya, alttan kesim Hz, [(baş, son[, vuruşun anı])])
  'kase': (F+'2', 'R19-11-Set Cup Down on Table', 70, [(5.50, 6.25, 5.60), (7.27, 7.72, 7.33)]),
  'deri': (F+'1', 'R10-12-Heavy Leather and Wood Foley', 150, [(11.18, 11.92)]),
  'ugultu': ('GOLD_TAPE_28_29_30_Crowds', 'G28-05-Low Murmuring Crowd', 120, [(6.0, 28.0)]),
- 'nal': (H+'1', 'R13-16-Soft Hoof Sounds', 70, [(15.18, 15.48), (15.52, 15.82), (15.96, 16.24), (16.30, 16.60), (16.68, 16.98), (17.16, 17.44), (17.42, 17.72), (17.80, 18.06), (18.18, 18.40), (18.56, 18.86), (18.96, 19.24), (19.34, 19.62)])}
+ 'yuru': (H+'1', 'R13-16-Soft Hoof Sounds', 70, [(15.05, 19.85)]),
+ 'esele': (H+'1', 'R13-06-Horse Pawing', 70, [(3.45, 4.75, 3.64), (11.70, 12.70, 11.76)]),
+ 'hali': (R+'Footsteps_4', 'R19-07-Footsteps on wood with Leather', 45, [(q-.005, q+.415, q) for q in (5.42, 6.36, 7.38, 13.35, 14.55, 15.63, 16.70)]),
+ 'kilim': (R+'Footsteps_4', 'R30-17-Slow Hard Footsteps in Small Room', 45, [(q-.005, q+.415, q) for q in (12.65, 13.68, 14.72, 15.75, 8.62)]),
+ 'bez': (F+'5', 'R27-32-Heavy Cloth Fluttering or Torch', 70, [(9.60, 11.00)]),
+ 'cek': (F+'3', 'R22-37-Wooden Drawer Slide and Close', 70, [(11.20, 12.45, 11.24)]),
+ 'muhur': (F+'2', 'R19-11-Set Cup Down on Table', 70, [(3.85, 4.35, 3.955)])}
 def oku(ham, ars, dosya):
     """Kaydı indirir (bir kez) ve tek kanal okur."""
     h = os.path.join(ham, dosya.split('/')[-1].replace(' ', '_')+'.flac')
