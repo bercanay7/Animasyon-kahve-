@@ -1,4 +1,4 @@
-"""Söz + müzik + efekt. python miks.py SES_KLASORU/vo.wav film_ses.wav cikti.wav   -> −14 LUFS, tepe −1,2 dBTP
+"""Söz + müzik + efekt. python miks.py SES_KLASORU/vo.wav film_ses.wav cikti.wav [zemin.wav]   -> −14 LUFS, tepe −1,2 dBTP. Zemin (oda havası) sözden etkilenmez, hep aynı düzeyde durur.
 Söz satır satır aynı düzeye gelir; yatak sözün altında en az PAY dB kalır (gerekirse yalnız o söz öbeğinde iner), sözün sustuğu yerde yavaşça yükselir. Boşlukta sözden BOSLUK dB aşağıda durur;
 yalnız DORUK'larda (filmin adı, el, ağaç, kucaklaşma, gidiş, kart) söz düzeyini geçer: her yer yüksekse hiçbir yer doruk değildir. Sessizlik kaldırılmaz (loudnorm yok)."""
 import sys, os, wave, re, subprocess, numpy as np
@@ -22,7 +22,7 @@ def guc(x, h=.05):
 L = lambda p: -.691+10*np.log10(np.maximum(p, 1e-12))
 def ebur(f):
     s = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; s = s[s.rindex('Summary'):]; g = lambda a: float(re.search(a+r':\s+(-?[\d.]+)', s)[1]); return g('I'), g('Peak'), g('LRA')
-def main(vo, fon, cik):
+def main(vo, fon, cik, zemin=None):
     w = wave.open(vo); v = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32)/32768; X = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', fon, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, 2); n = min(len(X), int(SONU*SR)); v = np.pad(v, (0, max(0, n-len(v))))[:n]; X = X[:n]
     v = sosfilt(butter(2, 70/(SR/2), 'high', output='sos'), v).astype(np.float32); h = .05; pv = guc(v); T = (np.arange(len(pv))+.5)*h
     R = {}
@@ -46,6 +46,7 @@ def main(vo, fon, cik):
     sb = butter(4, [300, 4000], 'bandpass', fs=SR, output='sos'); bg = lambda x: (sosfilt(sb, x, axis=0)**2).reshape(len(x), -1).mean(1)[:int(h*SR)*len(px)].reshape(-1, int(h*SR)).mean(1); vb, xb = (np.convolve(q, np.ones(5)/5, 'same') for q in (bg(v*np.float32(.7071)), bg(X)))   # sözcük sözcük: konuşma bandında üstünlük 10 dB'nin altına inerse yatak o hecede en çok 6 dB çekilir
     hd = np.full(len(vb), 10.); [hd.__setitem__((T[:len(hd)] > Z[i][0]-.1) & (T[:len(hd)] < Z[i][1]+.1), 10.+.6*(v_-PAY)) for i, v_ in PAYLAR.items()]; ik = np.where(vb > np.percentile(vb[vb > 1e-7], 75)*.05, np.clip(hd-10*np.log10(np.maximum(vb, 1e-12)/np.maximum(xb, 1e-10)), 0, 6), 0); ik = np.max([np.roll(ik, j) for j in range(-2, 4)], 0); ke = np.hanning(21)[1:-1]; ik = np.convolve(ik, ke/ke.sum(), 'same'); X = X*(10**(-np.interp(tt, T, ik)/20)).astype(np.float32)[:, None]
     mix = X+v[:, None]*np.float32(.7071)
+    if zemin: z = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', zemin, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, 2)[:n]; mix[:len(z)] += z
     gm = guc(mix, .4); gm = gm[L(gm) > -70]; gm = gm[L(gm) > L(gm.mean())-10]; k = HEDEF-L(gm.mean())+.25
     for _ in range(3):
         y = np.concatenate([mix*np.float32(10**(k/20)), np.zeros((144, 2), np.float32)]); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'aresample=192000,alimiter=limit={10**((TEPE-.25)/20):.4f}:attack=3:release=70:level=false,aresample={SR},atrim=start_sample=144', '-c:a', 'pcm_s16le', cik], input=y.astype('<f4').tobytes(), check=True); I, P, RA = ebur(cik)
@@ -53,4 +54,4 @@ def main(vo, fon, cik):
         k += HEDEF-I
     print(f'{I:.1f} LUFS  tepe {P:.1f} dBTP  LRA {RA:.1f}  son kazanç {k:+.1f}'); rap.sort(); print('yatağın en yaklaştığı satırlar (söz−yatak, inen dB):', ' '.join(f'{i} {a:.0f}({d:.0f})' for a, i, d in rap[:16]))
     print('söz düzeyinden sapan satırlar:', {i: round(x-o, 1) for i, x in R.items() if abs(x-o) > 3}); print('ortalama iniş', round(float(np.mean([d for *_, d in rap])), 1), ' boşlukta yatak (sözün üstünde dB, ortanca)', round(float(np.median([L(guc(X[int(b*SR):int(c*SR)]).mean())-ust for (*_, b), (_, _, c, _) in zip(O_, O_[1:]) if c-b > 1.])), 1))
-if __name__ == '__main__': main(*sys.argv[1:4])
+if __name__ == '__main__': main(*sys.argv[1:5])

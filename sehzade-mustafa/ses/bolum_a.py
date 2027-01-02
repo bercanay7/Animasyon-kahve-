@@ -25,7 +25,7 @@ def uultu(t, s, g=.01, tohum=3, p=.6, yukari=1.): _s.uultu(t, s, g*1.35, tohum, 
 def mir(t, s, g=.01, *k, **w): _s.mir(t, s, g*2.2, *k, **w)
 def ari_s(t, s, g=.005, *k, **w): _s.ari_s(t, s, g*1.9, *k, **w)
 def cirpi(t, s, g=.005): _s.cirpi(t, s, g*3.)
-def oda(t, s, g=.008): _s.oda(t, s, g*1.1)
+def oda(t, s, g=.008): _s.oda(t, s, g*.55)
 def adim_kar(t, g=.02, p=0., y=.12): _s.adim_kar(t, g*1.3, p, y)
 def atyuru(t, s, g=.04, *k, **w): _s.atyuru(t, s, g*2.4, *k, **w)
 def dortnal(t, s, g=.05, *k, **w): _s.dortnal(t, s, g*1.9, *k, **w)
@@ -74,7 +74,7 @@ def a():
     kanca(); a1, a2, a3, a5, a6, a7, a8, a9, a10, a11 = (s0(i) for i in ('A01', 'A02', 'A03', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11')); k = kel; R = rast(KASIK); kok(0); mekan(.75)
     # sabah, üç kaşık: her kaşık bir ses. Altında hiçbir şey yok; oda yakın ve kuru
     oda(PS, a6-PS-.5, .007); [saka(x, g, p, n) for x, g, p, n in ((PS+.6, .012, .6, 3), (PS+3.1, .009, -.5, 11), (a2-1.2, .008, .6, 23))]; kase_s(SOF_K, .13); kumas(SOF_K-.5, .6, .013, .1); kan(R, PS+.45, .60, .060, 0, 4, p=-.25, yum=.25)
-    for i in range(3): T = SOF_U[i]; kasik_k(T, .075, -.3+.3*i, i); tanbur(U3[i], T+.12, .24, -.2+.2*i, 1.9 if i == 1 else 4.5)
+    for i in range(3): T = SOF_U[i]; kasik_s(T, .15, -.3+.3*i, 1+.06*i); tanbur(U3[i], T+.12, .24, -.2+.2*i, 1.9 if i == 1 else 4.5)
     # sofra akar: doku, üstünde ezgi. Ezgi son notasına varmadan durur; 'çocuk yemiyordu'da kimse çalmaz
     b1, u_, ck = k('A02', 'ilk kaşığı'), k('A02', 'uzattı'), k('A03', 'Çocuk'); q = .56; T0 = a2-.15; n = int((k('A03', 'duruyordu')+.2-T0)/q*2)/2
     sofra_(T0, q, n, .047, e=lambda v: 1-.55*max(0, (v-.72)/.28)); ezg(R, T0, q, .125, 0, 12, p=-.15); [kudum(T0+i*q, (.026, .010, .018, .010)[i % 4], 'dttt'[i % 4], .15) for i in range(12)]
@@ -83,7 +83,7 @@ def a():
     # babanın eli: sevgisinin ezgisi ilk kez, basın ilk üç basamağı
     ka = k('A05', 'kaşığı'); kasik_s(ka+.10, .08, 0, 1.05); kumas(ka+.3, .7, .015, .1); baba(rast(CEVAP[:5]), ka-.1, .66, .070, 0, son=.7); yatak(CEV[:3], ka-.1, .66, .009, son=1.); tanbur(702, k('A05', 'Ye')+.1, .13, 0, 4.5)
     # kırılış: önce her şey susar
-    mekan(.70); kr = k('A06', 'Kırdı')+.18; at = max(kr+.42, k('A06', 'attı')+.05); ha = k('A06', 'attı')+.95; kumas(a6-.3, .5, .013); [kir_s(kr-d, w_) for d, w_ in ((.50, .010), (.24, .022))]; kir_s(kr, .092); kumas(at-.1, .3, .012); [dus_s(ha+d, .095*g, p) for d, g, p in ((0, 1, -.3), (.16, .6, .3))]
+    mekan(.70); kr = k('A06', 'Kırdı')+.18; at = max(kr+.42, k('A06', 'attı')+.05); ha = k('A06', 'attı')+.95; kumas(a6-.3, .5, .013); [kir_s(kr-d, w_) for d, w_ in ((.50, .010), (.24, .022))]; kir_s(kr, .105); kumas(at-.1, .3, .012); [hali_s(ha+d, .085*g, p) for d, g, p in ((0, 1, -.3), (.16, .7, .3))]
     # paşa alttan alır: ince yay, tatlı ud. Çocuk karşılık verir: kanun ve küçük davul
     mekan(.75); oda(a7-1, a10-a7, .007); kb7 = k('A07', 'Ben babanın'); ibr(rast(IBR), a7-.1, uyq(IBR, a7, kb7+.6, 0, 99, .55, .78), .046); [ud(c, t, .12, .25, 3.) for c, t in ((0, a7), (-294, k('A07', 'Baban')), (0, kb7+.05), (-498, k('A07', 'senin')))]
     kb = k('A08', 'Ben kul'); bd = k('A08', 'bir de'); kan(rast(KUL), kb-.05, .52, .078, p=-.25, yum=.25); [kudum(kb+i*.52, (.038, .018, .028, .018)[i % 4], 'dttt'[i % 4], -.1) for i in range(int((bd-kb-.2)/.52))]; kan(R, bd-.05, .46, .056, 4, 9, p=-.25, yum=.4); tanbur(386, s1('A08')+.25, .15, -.1, 5)

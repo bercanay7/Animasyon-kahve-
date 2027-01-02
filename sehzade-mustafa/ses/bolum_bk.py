@@ -2,7 +2,7 @@
 Ezgiler anlatıcının sustuğu yerlerde öne çıkar; o konuşurken doku çalar. Soru sorulunca müzik çekilir.
 Aydınlık perde (rast) babaya yakınken, uşşak uzakken, saba ölümden sonra. Bekleyen atın sahnesinde müzik yoktur; çadırın içinden ses gibi duyulabilecek hiçbir vuruş yoktur."""
 from bolum_a import *
-from saz import _el
+from saz import _el; import saz as _s
 import calgi
 def acil(t, s=1., g=.015):
     """Büyük kapı açılır: sürgünün iki tıkırtısı, sonra ağır kanadın pes yürüyüşü."""
@@ -63,14 +63,13 @@ def c():
     x = s0('C05'); z = k('C05', 'Sonra'); be = k('C05', 'beklemeye'); q = .29; mekan(1.15); [atyuru(x-.9, z-x+.7, .022, p, p, 4*q) for p in (-.25, .25)]; yolcu(x-.9, z-x+.6, q, .060, ((0, 702, 1200, 702), (-702, 498, 906, 498))); baba(rast([(498, 1), (702, 1.6)]), x+.3, .60, .046); ogul(rast([(996, 1), (702, 1.6)]), x+.3, .60, .050)
     kok(DO_); mekan(1.5); atyuru(z, 6.2, .028, .2, .9, 1.16, e=lambda v: (1-v)**.9); yel(z-.2, 7, .028, 12); ogulp([(498, 1), (294, 1), (150, 1.5), (0, 2.6)], k('C05', 'Mustafa')-.1, .74, .066, 0, son=.9); ud(0, be+.25, .15, 0, 4., okt=-2)
 KAMBUR = [(0, .5), (386, .5), (702, 1), (906, .5), (702, .5), (386, .5), (204, 1.8)]           # Cihangir'in ezgisi: tepesi olan bir yay. Beli bükük sazla, çengle çalınır; kendi kamburuna güler, son sesi havada bırakır
-def babap(E, t, q, g=.058, p=-.15, **k): baba(E, t, q, g, p, **{'okt': -2, **k})             # babanın sevgi ezgisi, bir sekizli aşağıdan: yorgun
 def d():
     """Bir kış önce: babasının korkusu. Her gelenin tek bir sesi var ve çoğu yerde altı boştur: Rüstem'in susturulmuş teli, İbrahim'i hatırlatan ince yay, çıplak bir yürüyüş davulu, yalnız kalem, Cihangir'in çengi, kış yeli.
     Babanın sevgi ezgisi (CEVAP) her gelişinde bir iki nota eksilir: D21'de beş, hastayken dört, D11'de üç; D13'te yalnız kalem kalır, sonra yalnız 'Gel'. Bütünü ancak J05'te geri gelir.
     (İlk deneme her sahneye parlak bir saz koymuştu: zilli def, zurna, tiz yay, akan çeng. Parça parça dinlenince güzeldi, anlatıcının altında sözü boğdu; kör dinlemede eskisi kazandı. Burada çoğu susuyor.)"""
     k = kel; kok(0); mekan(1.4); x = s0('D07'); K = x-3.4; ha = k('D07', 'haber'); u = k('D07', 'Asker')
     # kış yolu, karda adımlar; Rüstem'in kalemi, avuçla susturulmuş tel. Damla düşünce hepsi kesilir; yalnız bir kanat uzaklaşır
-    yel(K-.8, s0('D08')-K+.6, .034, 15, .2); [adim_kar(K-.2+.24*i, .008*min(1, .4+i/6)*min(1, (20-i)/9), rg.uniform(-.8, .8)) for i in range(20)]; satirlar([(x-1.2+.9*i, x-.3+.9*i, 300, 1340) for i in range(3)], 26, 130, .020)
+    yel(K-.8, s0('D08')-K+.6, .022, 15, .0); [adim_kar(K-.2+.24*i, .008*min(1, .4+i/6)*min(1, (20-i)/9), rg.uniform(-.8, .8)) for i in range(20)]; satirlar([(x-1.2+.9*i, x-.3+.9*i, 300, 1340) for i in range(2)], 26, 130, .026)
     sinsi_(K-.1, ha-.12, .31, .128, .15, 0, lambda v: .40+.60*min(1, v*1.5)); [kudum(K-.1+.31*(8*i+j), .050*min(1, .5+.25*i)*w, k_, -.1) for i in range(5) for j, w, k_ in ((0, 1, 'd'), (3, .45, 't'), (6, .62, 'd')) if K-.1+.31*(8*i+j) < ha-.2]; ud(-204, x-.05, .15, -.1, okt=-1); ud(-498, k('D07', 'Paşa')+.1, .14, .1, okt=-1)
     damla(ha-.05, .050); titrer(-1200, ha+.1, u-ha+.3, .016, 0, .9, .8, 7.); ud(0, ha+.05, .16, 0, 4., okt=-2); kanat_s(u-.3, 1.7, .007, -.2, 6); ogulp([(498, 1), (294, 2)], u+.1, .62, .040, .6)
     # 'Hâşâ': babasının ilk sözü aydınlıktır. 'Benim Mustafa'm böyle bir şey yapmaz': ezgi basını bulur
@@ -78,39 +77,38 @@ def d():
     # iki mum: ince yaylı paşanın cümlesine bir daha başlar, altında hiçbir şey yok; parmaklar fitili sıkar
     mekan(1.5); x = s0('D14'); sv = k('D14', 'severdi')+.12; mum_c(x-.8, sv-x+.8, .008); ibr([(150, 1), (294, 1), (150, 1.4)], x-.1, (sv+.06-x)/3.3, .052, .3, son=.05); sondur(sv+.02, .045, .2)
     # söylenti: üç ağız, bir tel. Sonra asker Mustafa'ya koşar: kış yeli, karda yüzlerce adım, tok bir davul; sofranın ezgisini tek bir tanbur çalar, altında uygu yok
-    kok(DO_); mekan(1.1); x = s0('D02'); as_ = k('D02', 'Askerin'); w = s0('D03'); [mir(x+1.2+.9*i, 1.3, .010, p, 120+8*i, 50+i, True) for i, p in enumerate((-.6, .5, -.1))]; [ud((0, 0, -204, 0)[i], x+.1+1.1*i, .12, -.1, 1.6, okt=-2) for i in range(4)]; yel(as_-1.2, w-as_+2.4, .030, 14, .1); uultu(as_-.6, w-as_+1.2, .011, 9); [adim_kar(as_-.5+.22*i, .020*min(1, .35+i/10), rg.uniform(-.8, .6)) for i in range(int((w-as_+.3)/.22))]
+    kok(DO_); mekan(1.1); x = s0('D02'); as_ = k('D02', 'Askerin'); w = s0('D03'); [mir(x+1.2+.9*i, 1.3, .010, p, 120+8*i, 50+i, True) for i, p in enumerate((-.6, .5, -.1))]; [ud((0, 0, -204, 0)[i], x+.1+1.1*i, .12, -.1, 1.6, okt=-2) for i in range(4)]; yel(as_-1.2, w-as_+2.4, .014, 14, -.1); [adim_kar(as_-.5+.22*i, .020*min(1, .35+i/10), rg.uniform(-.8, .6)) for i in range(int((w-as_+.3)/.22))]
     q = .46; n = int((w-as_)/q); [davul(as_-.1+2*q*i, .046*min(1, .6+.15*i), (-.1, .1)[i % 2]) for i in range((n+1)//2)]; vur_(as_-.1, n, q, .030, 'dtdt', son=2); ezg(R_, as_-.1, q, .13, 0, 12, p=-.15, okt=-1)
     mekan(1.); ek = k('D03', 'eli'); ogul(OPUS[:3]+[(386, 2.)], ek-.25, .62, .074, .1, son=.8); yatak([((-1698, -814, 0, 386), 2), ((-1902, -702, 0, 498), 2), ((-2014, -498, 0, 386), 2)], ek-.25, .62, .011, son=.9, atak=.5); el_ = k('D03', 'Elini'); kok(0); mekan(1.5); baba([(0, 1.5), (150, 2.4)], el_+.1, .70, .046, -.5, son=.9)
     # yemek, altın: sofranın dokusu bir de askere. Altın ses çıkarmaz, avuca konur
-    kok(DO_); mekan(.85); z = s0('D04'); q = k('D04', 'birer'); mum_c(z-.5, 3, .008); sofra_(z-.15, .50, 8, .060, 'DG', p=.15, e=lambda v: 1-.5*v**2); [kudum(z-.15+.5*i, (.030, .014, .022, .014)[i % 4], 'dttt'[i % 4]) for i in range(8)]; [kasik_k(z+d_, .012, p, j) for j, (d_, p) in enumerate(((.25, -.4), (1.0, .3)))]; D4 = (s1('D04')+.9-q+.25)/2; [hali_s(q-.25+D4*(i+.60), .018, .1) for i in range(2)]; ogulp([(498, 1), (702, 2)], s1('D04')+.1, .6, .044, .3)
+    kok(DO_); mekan(.85); z = s0('D04'); q = k('D04', 'birer'); mum_c(z-.5, 3, .008); sofra_(z-.15, .50, 8, .060, 'DG', p=.15, e=lambda v: 1-.5*v**2); [kudum(z-.15+.5*i, (.030, .014, .022, .014)[i % 4], 'dttt'[i % 4]) for i in range(8)]; [kasik_s(z+d_, .016, p, 1.15) for d_, p in ((.25, -.4), (1.0, .3))]; D4 = (s1('D04')+.9-q+.25)/2; [hali_s(q-.25+D4*(i+.60), .018, .1) for i in range(2)]; ogulp([(498, 1), (702, 2)], s1('D04')+.1, .6, .044, .3)
     # tahtı istiyor muydu: soru çıplak, yalnız onun kalemi. Cevabı kendi soluğuyla; 'babamdan' deyince babasının tek sesi
     mekan(1.1); x = s0('D06'); mk_, y, bm = k('D06', 'bir mektubunda'), k('D06', 'Taht,'), k('D06', 'babamdan'); satirlar([(x-.4, mk_, 560, 1450), (mk_+.1, y-.1, 420, 1450), (y+.1, s1('D06')+.1, 420, 1450)], 26, 110, .026); kok(0); ogulp(rast([(702, 1.2), (498, .8), (386, 2.6)]), y-.05, .72, .066, son=.9); baba([(0, 3)], bm, .7, .036, -.4, son=.9)
-    # hasta baba: kendi sevgi ezgisinin dört notası, bir sekizli aşağıdan. Duvarda gölge oyunu: dede tahttan iner, davullar sıklaşır, teller aşağı koşar; boşalan yere oğlu gelir
-    mekan(1.5); x = s0('D09'); yv, ak, ti, e = k('D09', 'Yavuz'), k('D09', 'askerle'), k('D09', 'tahttan'), s1('D09'); yel(x-.6, 5., .022, 16); babap(CEVAP[:3]+[(792, 1.9)], x+.2, .62, .066, son=.9); [nefes_s(k('D09', 'hasta')+d_, .016, -.1, .42) for d_ in (.02, .50)]; ud(-204, k('D09', 'başına')+.1, .14, 0, okt=-1)
+    # hasta baba: kendi sevgi ezgisinin dört notası, yavaş ve kısık. Duvarda gölge oyunu: dede tahttan iner, davullar sıklaşır, teller aşağı koşar; boşalan yere oğlu gelir
+    mekan(1.5); x = s0('D09'); yv, ak, ti, e = k('D09', 'Yavuz'), k('D09', 'askerle'), k('D09', 'tahttan'), s1('D09'); yel(x-.6, 5., .022, 16); baba(CEVAP[:3]+[(792, 1.9)], x+.2, .64, .050, son=.9); [nefes_s(k('D09', 'hasta')+d_, .016, -.1, .42) for d_ in (.02, .50)]; ud(-204, k('D09', 'başına')+.1, .14, 0, okt=-1)
     davul(k('D09', 'Babası')+.1, .045, -.2); davul(yv+.05, .060, 0); titrer(-1200, yv, ti-yv+.1, .026, 0, 1.2, .15, 9.); uygu((-2400, -1200, -498, 294), yv-.1, ti-yv+.2, .013, 1.4, .2); hizlan(ak-.1, ti-ak, 11, .060, .2, .72); sinsi_(k('D09', 'Babası')-.1, ti-.15, .31, .105, .1, 0, lambda v: .35+.65*v); davul(ti+.02, .070, 0); [(ud(c, ti+.08+.11*i, .17-.008*i, .1-.12*i, 2.4 if c == 0 else .5), tanbur(c, ti+.08+.11*i, .12-.006*i, .1-.12*i, 2.4 if c == 0 else .5)) for i, c in enumerate((996, 792, 702, 498, 294, 150, 0))]; [hali_s(e+d_, g_, p_) for d_, g_, p_ in ((-.10, .030, .3), (.14, .024, -.2), (.47, .040, -.1))]
     ogulp([(498, 1.2), (702, 1.2), (996, 3.)], e+.75, .64, .050, .4, son=1.); uygu(KARA, e+1.2, 1.8, .011, 1.2, 1.2)                          # oğlunun gidiş ezgisi, karanlık bir uyguda: korku
     # kambur oğul: çeng, yakın ve kısık; kamburunu çıkarıp inen bir ezgi, şakasında bir daha, yarım. Altında hiçbir şey yok
     mekan(.9); x = s0('D16'); en, bd, bn, i_, m, hp = (k('D16', q_) for q_ in ('En küçük', 'Benden', 'Bana', 'Babası içini', 'Mustafa', 'hepinizin')); mum_c(x-.6, s1('D16')-x+.6, .008); cengk(KAMBUR, en+.35, .56, .056, p=.28); cengk([(0, .5), (386, .5), (702, 1), (906, .5), (702, .5), (386, 1.5)], bd+.05, .50, .052, p=.28)
     # baba içini çeker; oğlunun gidiş ezgisi bu kez babanın yayında, korkuyla sayılır
     mekan(1.3); baba([(498, .7), (294, 1.5), (150, 1.2)], i_+.05, .56, .062, -.2, son=.7); baba([(498, 1.3), (702, 1.3), (996, 3)], m+.1, (s1('D16')-m)/5., .054, -.1, son=.8); uygu(KARA, hp-.2, 2.2, .012, .8, 1.3); kumas(hp-.2, .9, .010, .1)
-    # dört kaşık, kış: yel girer, uygu çekilir. Biri kalkar, notası çınlar; ötekiler sırayla yüzüstü kapanır, hiç notaları yok
-    mekan(.9); x = s0('D17'); t1, t2 = k('D17', 'tahta'), k('D17', 'ötekiler'); yel(x-.5, s0('D11')-x+.4, .026, 19, .25); kasik_k(t1+.05, .026, .2, 0); tanbur(702, t1+.15, .15, .2, 5); [hali_s(t2+.42*j+.34, .046, (-.5, 0, .5)[j]) for j in range(3)]
+    # dört kaşık: uygu çekilir. Biri kalkar, notası çınlar; ötekiler sırayla yüzüstü kapanır, hiç notaları yok; ardından sessizlik
+    mekan(.9); x = s0('D17'); t1, t2 = k('D17', 'tahta'), k('D17', 'ötekiler'); kasik_s(t1+.05, .045, .2, 1.1); tanbur(702, t1+.15, .15, .2, 5); [hali_s(t2+.42*j+.34, .046, (-.5, 0, .5)[j]) for j in range(3)]
     # gözler kapanır, o baba oluruz. Bir kulakta Mustafa'nın soluğu, öbüründe korku, içinde Cihangir'in çengi; 'İkisi de oğlun': ortada babanın sevgi ezgisi, üç nota
-    x = s0('D11'); gz = k('D11', 'yerine')+.05; k1, k2, ik = k('D11', 'Bir yanın'), k('D11', 'öbür yanın'), k('D11', 'İkisi'); mekan(.45); oda(gz+.14, s1('D11')-gz+.3, .008); ogul(rast([(498, 1), (702, 1), (996, 2.2)]), k1, .54, .060, .80, son=.5); titrer(-1200, k2, ik-k2+.2, .022, -.80, .4, .5, 8., .3); cengk([(0, .5), (386, .5), (702, 1), (386, .5), (204, 1.5)], k2+.30, .54, .050, p=-.75); mekan(1.); babap(CEVAP[:2]+[(996, 2.4)], ik-.05, .62, .060, -.05, son=.9)
+    x = s0('D11'); gz = k('D11', 'yerine')+.05; k1, k2, ik = k('D11', 'Bir yanın'), k('D11', 'öbür yanın'), k('D11', 'İkisi'); mekan(.45); oda(gz+.14, s1('D11')-gz+.3, .008); ogul(rast([(498, 1), (702, 1), (996, 2.2)]), k1, .54, .060, .80, son=.5); titrer(-1200, k2, ik-k2+.2, .022, -.80, .4, .5, 8., .3); cengk([(0, .5), (386, .5), (702, 1), (386, .5), (204, 1.5)], k2+.30, .54, .050, p=-.75); mekan(1.); baba(CEVAP[:2]+[(996, 2.4)], ik-.05, .62, .052, -.05, son=.9)
     # sahte mektup: ölçüyü kalem tutar; her satırın başında tek bir pes vuruş. Önce oğlunun kendi soluğu; imza atılırken bir başka kamış aynı ezgiyi taklit eder, son sesi yanlıştır
-    mekan(1.); x = s0('D12'); mu, d0, im, k2, e2 = k('D12', 'Mustafa'), k('D12', 'Düşmanla'), k('D12', 'anlaşıyormuş'), k('D12', 'Sahte'), s1('D12'); T = (d0-.5-(x-2.6))/5; satirlar([(x-2.6+T*i, x-2.6+T*(i+1), 1040, 1640-(90 if i == 0 else 0)) for i in range(5)][1:], 23, 181, .034, .3); [kudum(x-2.6+T*i, .030, 'd', .2) for i in range(1, 5)]; ud(0, x-.3, .14, 0, okt=-2); kagit_s(x-.75, .6, .007, .3); ogulp([(498, 1), (702, 1), (996, 2.)], mu-.1, .52, .046, .35, son=.6)
+    mekan(1.); x = s0('D12'); mu, d0, im, k2, e2 = k('D12', 'Mustafa'), k('D12', 'Düşmanla'), k('D12', 'anlaşıyormuş'), k('D12', 'Sahte'), s1('D12'); T = (d0-.5-(x-2.6))/5; satirlar([(x-2.6+T*i, x-2.6+T*(i+1), 1040, 1640) for i in (1, 2)], 23, 182, .030, .3); [kudum(x-2.6+T*i, .026, 'd', .2) for i in range(1, 5)]; ud(0, x-.3, .14, 0, okt=-2); kagit_s(x-.75, .6, .007, .3); ogulp([(498, 1), (702, 1), (996, 2.)], mu-.1, .52, .046, .35, son=.6)
     yaz_s(d0-.05, im+.5, 1030, 1500, 44, 7, .040, .3); ney([(498, 1), (702, 1), (1096, 2.3)], d0+.02, .46, .026, -.45, okt=-1, nefes=1.8, parlak=.6, son=.10); ud(-102, k2+.02, .15, .1, 2.6, okt=-1); yaz_s(k2-.35, k2+.12, 1080, 1470, 60, 3, .042, .3)
 def l2():
-    """Gecenin babası: müftüye sorulan soru, eski ağıt, yazılan kelime. Masal boyunca yalnız kalem ve üç pes tel: 'Ölüm' boşluğa düşer."""
-    k = kel; kok(0); mekan(1.1); x = s0('D13'); ad, vm, e = k('D13', 'Ama oğlunun'), k('D13', 'vermemiş'), s1('D13'); mum_c(x-.8, s1('D18')-x+1, .006); satirlar([(x-.5, x+1.6, 870, 1300), (x+1.5, x+3.4, 870, 1420), (x+3.5, ad+.1, 1120, 1420), (vm-.1, e+.5, 870, 1040)], 27, 160, .026, .1); ud(0, x-.1, .15, 0, 6., okt=-2)
-    mekan(1.3); cn, cz, cv, ol = (k('D23', w) for w in ('canına', 'cezası', 'Cevap', 'Ölüm')); oda(e, cv-e, .007); [tanbur(c, t_, g_, 0, 6., sert=.25, okt=-1) for c, t_, g_ in ((498, k('D23', 'tüccar')-.05, .13), (294, k('D23', 'köle de'), .12), (150, cn+.05, .12))]
-    satirlar([(s0('D23')+1., cz+1.3, 870, 1420)], 27, 164, .022, .1); yaz_s(ol-.75, ol-.10, 1010, 1300, 62, 6, .032, .1)
+    """Gecenin babası: müftüye sorulan soru, eski ağıt, yazılan kelime. Masal boyunca yalnız üç pes tel: 'Ölüm' boşluğa düşer."""
+    k = kel; kok(0); mekan(1.1); x = s0('D13'); ad, vm, e = k('D13', 'Ama oğlunun'), k('D13', 'vermemiş'), s1('D13'); mum_c(x-.8, s1('D18')-x+1, .006); satirlar([(x-.5, x+1.6, 870, 1300)], 27, 160, .030, .1); ud(0, x-.1, .15, 0, 6., okt=-2)
+    mekan(1.3); cn, cz, cv, ol = (k('D23', w) for w in ('canına', 'cezası', 'Cevap', 'Ölüm')); oda(e, cv-e, .007); [tanbur(c, t_, g_, 0, 2.6, sert=.25, okt=-1) for c, t_, g_ in ((498, k('D23', 'tüccar')-.05, .13), (294, k('D23', 'köle de'), .12), (150, cn+.05, .12))]
     # 'Ben kul mul bilmem': sofradaki ezgi, ağır. 'Babasının sorusunda': babası aynı cümleyi aşağıdan bitirir
     mekan(1.1); x = s0('D24'); kan(rast(KUL), x+.1, .50, .078, p=-.2); bb = k('D24', 'babasının'); baba([(498, 1), (294, 1), (150, 1), (0, 2.4)], bb, .66, .056, -.1, son=.9)
     # eski ağıt: saba ilk kez burada, ölen öbür oğlu için; altında iki pes yay
     mekan(1.5); x = s0('D22'); a1 = k('D22', 'ona ağıt'); ke = a1+1.4; baba(SABA[:7], x-.9, .80, .070, -.1, son=.9); yatak([((-1200, -498, 0), 4), ((-1200, -906, 0), 3), ((-1200, -498, 0), 3)], x-.9, .80, .009, son=1.4); satirlar([(a1-1.1, a1-.45, 1170, 1420), (a1-.4, a1+.15, 870, 1110), (a1+.25, a1+.8, 1170, 1420), (a1+.85, ke, 900, 1110, .62)], 27, 210, .030, .15); kan([(400, 1.5), (294, .5), (150, 3)], k('D22', 'ağıt'), .6, .052, p=.2)
     # aynı iki nota iki kez: altında aydınlık, sonra karanlık. Üçüncüsü yazılır; hiçbir saz yorum yapmaz
-    mekan(1.1); x = s0('D18'); kl, oz, ol, g2 = k('D18', 'kelimeyi'), k('D18', 'Özleyen'), k('D18', 'öldürecek'), k('D18', 'Gel'); satirlar([(x-.6, oz-.4, 870, 1420)], 25, 91, .026, .15); ud(0, x+.1, .13, 0, okt=-2); ud(498, kl+.1, .11, .1); gel_(oz, .50, .062, OZLEM, .013, 1.3, -.4, .3); gel_(ol, .50, .062, KARA, .015, 1.8, .4, .5); yaz_s(g2-.75, g2+.35, 1010, 1300, 62, 5, .046, .1); tanbur(702, g2+.08, .19, 0, 5); tanbur(996, g2+.58, .15, 0, 6)
+    mekan(1.1); x = s0('D18'); kl, oz, ol, g2 = k('D18', 'kelimeyi'), k('D18', 'Özleyen'), k('D18', 'öldürecek'), k('D18', 'Gel'); satirlar([(x-.6, x+1.5, 870, 1420)], 25, 91, .028, .15); ud(0, x+.1, .13, 0, okt=-2); ud(498, kl+.1, .11, .1); gel_(oz, .50, .062, OZLEM, .013, 1.3, -.4, .3); gel_(ol, .50, .062, KARA, .015, 1.8, .4, .5); yaz_s(g2-.75, g2+.35, 1010, 1300, 62, 5, .046, .1); tanbur(702, g2+.08, .19, 0, 5); tanbur(996, g2+.58, .15, 0, 6)
 def e():
     k = kel; R = rast(KASIK); kok(DO_); mekan(1.3); x = s0('E01'); g = k('E01', 'Gel'); a0, T5 = x-2.8, (g-.9)-(x-2.8)
     # kapalı kapının önünden beş yıl geçer: her yıla bir tel, biraz daha pes; baharda kuş, yazın böcek, güzün yel
@@ -218,7 +216,7 @@ def h():
     # mühür geri gelir, avuca düşer, avuç kapanır. 'Babası': çağrının yalnız ilk notası
     mekan(1.5, 1.); x = s0('I05'); su, am, v, ba = k('I05', 'suçladı'), k('I05', 'Ama'), k('I05', 'vermemişti')+.28, k('I05', 'Babası'); uultu(x-1.0, am-x+.6, .016, 72, .7); vur_(x-.8, int((am-x+.5)/.5), .5, .034, 'dtdt', 0, son=1); sinsi_(x-.1, am-.1, .31, .105, .2, 0); muhur_s(v, .040); hali_s(v+.02, .030); kumas(ba-.05, .4, .012); baba([(702, 3.2)], ba+.05, .8, .060, 0, son=1.3)
     # kambur oğlunun çengi bir kez daha, yalnız; ezgi 'öldü'den önce durur, son sesi hiç gelmez
-    mekan(1.7, 1.); x = s0('I10'); c = k('I10', 'Cihangir'); d_ = k('I10', 'öldü'); mum_c(x-.8, 8, .006); cengk([(0, .5), (294, .5), (702, 1), (792, .5), (702, .5), (294, .5)], c-.20, (d_-.15-c+.20)/3.6, .066, p=.25); kumas(d_-.1, 1.1, .008, .2); baba([(150, 1), (-204, 2.6)], s1('I10')+.2, .7, .044, -.2, son=1.1)
+    mekan(1.7, 1.); x = s0('I10'); c = k('I10', 'Cihangir'); d_ = k('I10', 'öldü'); mum_c(x-.8, 8, .006); [ceng(c_, c-.05+.62*i, .060-.006*i, .2, 3.4) for i, c_ in enumerate((0, 294, 702)) if c-.05+.62*i < d_-.2]; kumas(d_-.1, 1.1, .008, .2); baba([(150, 1), (-204, 2.6)], s1('I10')+.2, .7, .044, -.2, son=1.1)
 AGAC = [((-2400, -498, 0, 294), 3), ((-1902, -702, 0, 498), 1), ((-2106, -498, 0, 294), 3), ((-1404, -702, -204, 498), 1), ((-1608, -906, 0, 294), 3), ((-1404, -702, -204, 498), 1), ((-2400, -498, 0, 386), 3.4)]          # ağaç büyürken: kararmış uygular; yalnız sonuncusu, çiçek açtığında, aydınlık
 def pes_(A, t0, q, t):
     """Yürüyen yaylıların t anındaki pes sesi."""
@@ -264,11 +262,12 @@ def k_son():
     """Kapalı perdenin önünde soru; üç kaşığın üç sesi, cevapsız. Sonra aynı yerde akşam olur: söz bitene kadar tek bir uygu. En sonda babasıyla oğlu sofranın ezgisini bir kez, yan yana söyler ve eve varır."""
     kok(0); mekan(1.2, 1.); x, e1, y, E = s0('K01'), s1('K01'), s0('K02'), s1('K02'); R = rast(KASIK); sn = kel('K01', 'sen'); oda(x-.6, y-x, .008); perde_(x+.6, 1.5, .006, 0, 0); perde_(sn-.1, 1.2, .007, 0, 0); uc_ses(e1+1.3, .66, .10, s=5., sert=.2); u3 = e1+1.3+2*.66; yatak([((-814, 386), y-.9-u3), ((-1200, -498, 0, 386), E-y+1.3)], u3+.1, 1., .010, son=1.3, atak=1.9, e=lambda v: .45+.55*min(1., v*2.2)); hali_s(KART_AT, .045, -.1); hali_s(KART_AT+.12, .020, -.1); kagit_s(KART_KAGIT-.35, .6, .007, .2); hali_s(KART_KAGIT, .022, .2)
     t1 = E+.10; q = (SONU-2.5-t1)/13; yatak(KAS, t1, q, .013, son=1.5, atak=1.6); baba(R, t1, q, .052, -.25, son=1.4); ogul(R, t1, q, .060, .25, son=1.4); [ud(c, t1+q*v, .070, -.1, 2.4) for c, v in ((0, 0), (-702, 3), (0, 4), (-498, 7), (0, 9), (0, 13))]
+TABAN = .0050                                                                              # karışımda yaklaşık −48 LUFS. .011 iken (−41) kör dinleyici her sahnede yel duyuyordu
 def taban():
-    """Filmin altındaki oda tonu: hiçbir yer kopuk ses gibi ölü kalmasın. Perde indikten sonraki sessizlikte, yelin kesildiği anda ve çocuğun boş yerinde oda da soluğunu tutar: yarıya iner, ama hiç kesilmez (kesilince yayın koptu sanılıyordu)."""
+    """Filmin altındaki oda tonu; karışıma sözden bağımsız, sabit girer (birles.py, miks.py): hiçbir yer kopuk ses gibi ölü kalmasın. Perde indikten sonraki sessizlikte, yelin kesildiği anda ve çocuğun boş yerinde oda da soluğunu tutar: yarıya iner, ama hiç kesilmez (kesilince yayın koptu sanılıyordu)."""
     t = 0.; yok = [(s1('G12')+5.2, BK-1.2), (RZ0+.5, RZ1-.3), (kel('I02', 'öldürdüler')+.6, s0('I03')-5.2)]
-    while t < SONU-1: d_ = min(24., SONU-t); (oda(t, d_+.8, .010) if not any(a_ < t+d_ and t < b_ for a_, b_ in yok) else [oda(u, v-u, .010) for u, v in dis(t, t+d_+.8, yok) if v-u > 1.7]); t += d_
-    [oda(u-.5, v-u+1., .0055) for u, v in yok]
+    while t < SONU-1: d_ = min(24., SONU-t); (_s.oda(t, d_+.8, TABAN) if not any(a_ < t+d_ and t < b_ for a_, b_ in yok) else [_s.oda(u, v-u, TABAN) for u, v in dis(t, t+d_+.8, yok) if v-u > 1.7]); t += d_
+    [_s.oda(u-.5, v-u+1., TABAN*.62) for u, v in yok]
 def dis(a_, b_, yok):
     L = [(a_, b_)]
     for u, v in yok: L = [q for x, y in L for q in ((x, min(y, u)), (max(x, v), y)) if q[1] > q[0]]
