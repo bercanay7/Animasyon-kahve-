@@ -1,0 +1,9 @@
+Ekteki video bir ses karşılaştırmasıdır; görüntüde yalnız çift numarası ve harf yazar. Videoyu görüntüsü ve SESİYLE aç, baştan sona dinle. Sekiz çift var; her çiftte aynı film anının iki ses hâli (A, sonra B) art arda çalar. Konuşma yoktur; bunlar anlatılan bir tarih hikâyesinin altındaki müzik ve ortam sesleridir. Hangisinin eski, hangisinin yeni olduğunu bilmiyorsun ve tahmin etme.
+
+Her çift için sırayla yaz:
+- Ne duyuyorsun? Hangi ses kaynakları var (hangi saz, insan sesi mi, hayvan mı, hava mı)? Tahmin et, emin değilsen söyle.
+- A mı B mi daha gerçek, daha insan elinden ya da gerçek dünyadan çıkmış gibi? Neden? Saniye ver.
+- A mı B mi daha duygulu ve daha güzel? Eminlik yüzdesi.
+- Seçtiğinde hâlâ kusurlu, yapay ya da rahatsız eden ne var? Saniye ver.
+
+Sonda: sekiz çiftin kararını tek satırda özetle (1:A, 2:B gibi) ve bütün videoda en yapay duyulan üç anı saniyesiyle yaz. Övgü gerekmez, kısa yaz.

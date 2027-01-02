@@ -43,7 +43,7 @@ Bütün resimler bu film için kodla çizildi: mürekkep, suluboya ve altın. Os
 İZLEDİKTEN SONRA OKU (filmin sonunu açık eder)
 Elçi o odada değildi; anlatılanı yazdı. Kaşık hikâyesi onun raporundan; babanın ayağa kalktığı da aynı raporda, kaşıklardan önceki cümle.
 Babanın öğüt mektubunu yalnız sonradan yapılmış bir kopyadan biliyoruz.
-"Hâşâ, benim Mustafa'm böyle bir şey yapmaz" sözünü bir kuşak sonra yazan tarihçi Âlî aktarır.
+Babanın hâşâ, benim Mustafa'm böyle bir şey yapmaz dediğini, bir kuşak sonra yazan tarihçi Âlî aktarır.
 Müftüye sorulan soruyu yalnız Avusturya elçisi Busbecq anlatır; Osmanlı kaynakları ondan söz etmez.
 "Gel" mektubunu padişahın kendi eliyle mi yazdığını bilmiyoruz.
 Çadırın içinde ne olduğunu anlatanların hiçbiri içeride değildi. Film bu yüzden perdenin dışında kalıyor.
