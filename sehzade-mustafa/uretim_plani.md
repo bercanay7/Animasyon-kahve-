@@ -180,3 +180,9 @@ Yeni görüntü eskisiyle yavaşlatılıp kör karşılaştırıldı; beş deği
 - **Çiçek açan atlı:** çiçekler atın biçimini örtünce oyuncak koyuna benziyordu. Artık her yerinde birden açıp kendi bulutunu kuruyor, bulut kalkarken altından gövde büyüyor. Çiçek de beş yapraklı oldu.
 - **Dönen gölge:** eni sıfırdan geçince karton çubuğa dönüyordu. Sağa ve sola bakan biçimlerin ortak gövdesi yerinde duruyor, yalnız yüz öbür yana geçiyor.
 - **Kapanan perde:** kapandığı karede sallanış bir anda büyüyor, kenarda ince bir boşluk kalıyordu. İkisi de gitti; filmin sonundaki perdede de aynı sıçrama vardı.
+
+## Tek karelik sıçramalar ve son çizim (2 Ocak)
+Film izlenip beğenildikten sonra, göze değil ölçüye dayanan bir tarama yapıldı: her kare bir öncekine ve bir sonrakine oranla küçük parçalar halinde karşılaştırıldı.
+- **Kırk beş küçük kusur çıktı,** hepsi düzeltildi: biçimi bir karede değişen eller artık birbirine eriyor, elden ele geçen kaşık ve mühür yerinden oynamıyor, yürüyen duvarlar ve gölgeler yumuşak açılıp kapanıyor, ağaç ve yazı adım adım değil sürekli büyüyor, uzaktaki atlı kesintisiz ilerliyor.
+- **Kök neden:** durağan resimlerin içindeki kişiler, resmin ilk çizildiği andaki soluklarıyla saklanıyordu; film parça parça çizilince parçaların sınırında başlar oynuyordu. Artık her kare yalnız kendi zamanına bağlı (`film/durum_bak.py`, 121 planın hepsinde fark sıfır).
+- Düzeltmelerden sonra filmin tamamı baştan çizildi; seçme parça yamanmadı.
