@@ -26,14 +26,20 @@ def kumas(b, p, c, D=None, ol=1., w=4.4, golge=.45, kay=(0., 0.), aci=0., kon=Tr
     ak = sum(c) > 735; b.boya(p, c); (b.desen(p, D, *kay, ol, aci) if D else None); r = p.getBounds(); b.save(); b.kirp(p); g = rgb('cbbfa8') if ak else kar(c, MUREKKEP, .55); a = golge*(.55 if ak else 1.); W_ = r.width(); H_ = r.height()
     x0 = r.left() if yan < 0 else r.right(); s_ = -yan; b.yika(egri([(x0-20*s_, r.top()-20), (x0+W_*.16*s_, r.top()-10), (x0+W_*.10*s_, r.top()+H_*.5), (x0+W_*.22*s_, r.bottom()+20), (x0-20*s_, r.bottom()+20)]), g, a, max(6, W_*.06)); b.restore(); b.kontur(p, w*_L(b), MUREKKEP, uc=.55, en=44) if kon else None
 def kivrim(b, P, w=3.2, c=None, a=.75, **k): b.hat(firca(P, w*_L(b), **k), c or MUREKKEP, a)
-def yen(b, O, D_, B, w0, w1, c, D=None, ol=1., n=5, tohum=1, kol_agzi=None, aci=None, gv=None):
-    """Yen: omuz O, dirsek D_, bilek B. Omuz başı gövdeye karışır; çizgi koltuktan başlar. Dirsekte toplanan kıvrımlar."""
-    O, D_, B = (np.array(q, float) for q in (O, D_, B)); Q = ornek([O, O*.45+D_*.55+(D_-O)[::-1]*(.02, -.02), D_, D_*.5+B*.5+(0, 4), B], 30); u = np.linspace(0, 1, 30); w = w0+(w1-w0)*u**.9; w = w*(1+.10*np.exp(-((u-.5)/.12)**2)); p = serit(Q, w); p = skia.Op(p, daire(*Q[1], w0*.5), skia.kUnion_PathOp) or p; d = turev(Q); d /= np.hypot(d[:, 0], d[:, 1])[:, None]+1e-6; N_ = np.stack([-d[:, 1], d[:, 0]], 1); kumas(b, p, c, D, ol, kay=tuple(O), aci=math.atan2(*(D_-O)[::-1])-math.pi/2 if aci is None else aci, kon=False); L = _L(b)
+def yen(b, O, D_, B, w0, w1, c, D=None, ol=1., n=5, tohum=1, kol_agzi=None, aci=None, gv=None, eri=False):
+    """Yen: omuz O, dirsek D_, bilek B. Omuz başı gövdeye karışır; çizgi koltuktan başlar. Dirsekte toplanan kıvrımlar. eri: omuz başı altındaki gövdeye yumuşakça erir (yuvarlak kapak izi kalmaz); ön kol omza katlanmışsa erimez."""
+    O, D_, B = (np.array(q, float) for q in (O, D_, B)); Q = ornek([O, O*.45+D_*.55+(D_-O)[::-1]*(.02, -.02), D_, D_*.5+B*.5+(0, 4), B], 30); u = np.linspace(0, 1, 30); w = w0+(w1-w0)*u**.9; w = w*(1+.10*np.exp(-((u-.5)/.12)**2)); p = serit(Q, w); p = skia.Op(p, daire(*Q[1], w0*.5), skia.kUnion_PathOp) or p; d = turev(Q); d /= np.hypot(d[:, 0], d[:, 1])[:, None]+1e-6; N_ = np.stack([-d[:, 1], d[:, 0]], 1); er_ = 0.
+    if eri: u_ = float(min(np.hypot(*(Q[13:]-Q[1]).T)-w[13:]*.5)); u_ = max(0., min(1., (u_-58)/46)); er_ = u_*u_*(3-2*u_)
+    if er_ > .01: R_y = p.getBounds(); [q.saveLayer(skia.Rect.MakeLTRB(R_y.left()-24, R_y.top()-24, R_y.right()+24, R_y.bottom()+24), None) for q in b.k]
+    kumas(b, p, c, D, ol, kay=tuple(O), aci=math.atan2(*(D_-O)[::-1])-math.pi/2 if aci is None else aci, kon=False); L = _L(b)
     ak = sum(c) > 735; b.save(); b.kirp(p); r = rg(tohum, 3); s_ = 1 if (D_[0]-O[0])*(B[1]-O[1])-(D_[1]-O[1])*(B[0]-O[0]) < 0 else -1
     alt_ = [tuple(q) for q in Q[3:]+N_[3:]*(w[3:]*(.5 if d[14][0]*N_[14][1] > 0 else -.5))[:, None]]; b.yika(serit(np.array(alt_), np.full(27, w0*.5)), rgb('cbbfa8') if ak else kar(c, MUREKKEP, .55), .30 if ak else .5, 10)
     for i in range(n): j = int(9+15*i/max(1, n-1)); e = Q[j]+N_[j]*w[j]*.5*s_; m = Q[j]+N_[j]*w[j]*r.uniform(-.05, .2)*s_+d[j]*w[j]*.10; kivrim(b, [e, m, Q[j]-N_[j]*w[j]*r.uniform(.1, .4)*s_+d[j]*w[j]*r.uniform(.15, .4)], 3.2, a=.7 if not ak else .5, uc=(.5, .05))
     b.restore()
     om = daire(*Q[1], w0*.60); om = (skia.Op(om, gv, skia.kIntersect_PathOp) or om) if gv is not None else om; sp = skia.Simplify(p) or p; b.C.save(); b.C.clipPath(om, skia.ClipOp.kDifference, True); b.kontur(sp, 4.6, MUREKKEP, uc=.6, en=70) if 0 else b.hat(kontur(sp, 4.4*L, uc=.6, en=70, tohum=tohum)); b.C.restore()
+    if er_ > .01:
+        d0 = Q[6]-Q[0]; d0 = d0/(np.hypot(*d0)+1e-6); m_ = Q[1]; a0, a1 = m_-d0*(w0*.5+3), m_+d0*50; q = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kDstOut, Shader=skia.GradientShader.MakeLinear([tuple(map(float, a0)), tuple(map(float, a1))], [skia.ColorSetARGB(int(255*er_*v), 0, 0, 0) for v in (1., .92, .50, .12, 0.)], [0., .30, .60, .85, 1.] if not D else [0., .45, .49, .53, .57]));          # desenli kumaşta geçiş kısa: iki desen üst üste binip hayalet olmaz, yen dikişi gibi durur
+        [k_.drawPath(daire(*m_, w0*.5+46), q) for k_ in b.k]; b.restore()
     MANSET[0] = None
     if kol_agzi:
         i = 26 if np.hypot(*(O-B)) < 900 else 28; q = serit(Q[i:], w[i:]*1.04); wu = float(w[-1]*1.04); M_ = b.C.getTotalMatrix(); u_ = d[-1]; U_ = Q[-1]; ko = kar(kol_agzi, SEPYA if not ak else rgb('8d7f68'), .55)
@@ -66,7 +72,7 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
         [kivrim(b, P, 3.4) for P in ([(-150, 500), (-176, 780), (-196+sw[4], 1086)], [(-84, 510), (-92, 760), (-104+sw[4], 1060)], [(128, 500), (150, 800), (178+sw[1], 1080)], [(-120, 700), (-136, 900), (-150+sw[4], 1096)], [(170, 640), (196, 860), (216+sw[1], 1084)])]
     O_u, O_y = (108, 240-n), (-130, 252-n)
     def kolu(O, v, yakin):
-        v = dict(v); B = v['b']; D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 116 if yakin else 112, 66, c, D, .95, tohum=7 if yakin else 11, kol_agzi=ic, gv=g if yakin else None); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), T, K_['golge'], elde=v.get('e'))
+        v = dict(v); B = v['b']; D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 116 if yakin else 112, 66, c, D, .95, tohum=7 if yakin else 11, kol_agzi=ic, gv=g if yakin else None, eri=yakin or bool(v.get('on'))); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), T, K_['golge'], elde=v.get('e'))
     if sol and not sol.get('on'): kolu(O_u, sol, False)
     g = egri([(-50, 148-n), (-110, 172-n), (-176, 208-n), (-206, 300), (-212, 420), (-196, 520), (0, 540), (190, 520), (192, 420), (184, 300), (152, 208-n), (96, 172-n), (46, 148-n)]); kumas(b, g, c, D, .95, kay=(-20, 150))
     b.save(); b.kirp(g); i_ = egri([(-36, 130), (44, 130), (62, 190), (52, 300), (44, 420), (40, 560), (6, 560), (4, 420), (-4, 300), (-26, 190)]); b.boya(i_, ic); (b.desen(i_, Di, 10, 150, .8) if Di else None); b.yika(egri([(-40, 130), (-10, 130), (10, 300), (16, 560), (0, 560)]), SEPYA, .35 if not ak else .18, 6); b.restore()
@@ -92,7 +98,7 @@ def kisi(b, x, y, s=1., yon=1, k='mus', yuz=None, sag=None, sol=None, egil=0., a
 def kol_(b, x, y, s, yon, k, v, uzak=True, giy=None, gs=None):
     """kisi ile aynı yerde duran birinin tek kolu: araya başka biri girdiğinde kol onun önünden geçsin diye sonradan çizilir."""
     c, D, ic, _, _ = giy or GIY[k]; D = D() if callable(D) else D; K_ = KISI[k]; coc = K_.get('cocuk', 0); gs = gs or (.70 if coc else .92 if K_.get('kadin') else 1.); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.tasi(0, 128-26*coc); b.olc(gs); b.tasi(0, -150); O = (108, 240) if uzak else (-130, 252); v = dict(v); B = v['b']
-    D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 112 if uzak else 116, 66, c, D, .95, tohum=11 if uzak else 7, kol_agzi=ic); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), K_['ten'], K_['golge'], elde=v.get('e')); b.restore()
+    D_ = v.get('d') or dirsek(O, B, 195, 185, v.get('yd', 1)); B, t = yen(b, O, D_, B, 112 if uzak else 116, 66, c, D, .95, tohum=11 if uzak else 7, kol_agzi=ic, eri=True); el(b, B[0]-10*math.cos(t), B[1]-10*math.sin(t), t if v.get('a') is None else v['a'], v.get('o', 1.)*(.94 if coc or K_.get('kadin') else 1.02), v.get('p', 'dur'), v.get('y', 1), K_['ten'], K_['golge'], elde=v.get('e')); b.restore()
 def sirt(b, x, y, s=1., c=None, sarik_=AK, tepe=None, alt='ayak', faz=0., yur=0., kol=None, D=None, ten=None, w=1., egil=0., bas_yok=False, kol2=None):
     """Arkadan: sarık, sırt, kaftan. kol: (bilek x, y, poz, açı) sağ kol uzanıyorsa; kol2 sol kol. c verilmezse Mustafa'nın o günkü kaftanı."""
     tepe = tepe or (AK if c is not None or beyaz() else NAR); kus_ = None if c is not None or beyaz() else LAL; c, D = (c, D) if c is not None else mk()[:2]
